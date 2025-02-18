@@ -1,36 +1,145 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SOH Shared UI Components
 
-## Getting Started
+This package provides reusable **Header** and **Footer** components for internal use within SOH repositories. It is built using **Next.js** and **TypeScript**, ensuring modularity, reusability, and easy integration.
 
-First, run the development server:
+## 📦 Installation
+
+To install the package locally in your Next.js project:
+
+```bash
+npm install soh-shared-ui
+# or
+yarn add soh-shared-ui
+```
+
+If you are working with a local version for development, use **npm link**:
+
+```bash
+cd path/to/soh-shared-ui
+npm link
+cd path/to/your-nextjs-project
+npm link soh-shared-ui
+```
+
+## 🚀 Usage
+
+### Importing Components
+
+```tsx
+import { Header, Footer } from "soh-shared-ui";
+
+export default function Home() {
+  return (
+    <div>
+      <Header
+        topImageUrl="https://example.com/logo.png"
+        topLabel="Free Shipping on orders over $50!"
+        logoUrl="https://example.com/logo.png"
+        topSearchTitle="Search"
+        topSearch={[
+          { label: "Product 1", url: "" },
+          { label: "Product 2", url: "" },
+        ]}
+        topBar={true}
+        mobileLogoUrl="https://example.com/logo-mobile.png"
+        textForAdviceSupportSection="Advice & Support"
+        textForAdviceSupportUrl="https://example.com/support"
+        myAccountMenu={[
+          {
+            label: "Login",
+            icon: "",
+            url: "www.google.com",
+            badgeNumber: 0,
+            showDivider: false,
+            showBadge: false,
+          },
+          {
+            label: "Sign up",
+            icon: "",
+            url: "www.google.com",
+            badgeNumber: 0,
+            showDivider: false,
+            showBadge: false,
+          },
+        ]}
+      />
+
+      {/* Your page content here */}
+
+      <Footer
+        logoUrl="https://example.com/logo.png"
+        socialMedias={[]}
+        certificates={[]}
+        paymentIcons={[]}
+        linksData={[
+          {
+            headline: "Company",
+            links: [{ title: "About Us", url: "/about" }],
+          },
+        ]}
+        phone="+1 234 567 890"
+        hours="Mon-Fri: 9AM - 5PM"
+        email="support@example.com"
+      />
+    </div>
+  );
+}
+```
+
+## 🌟 Features
+
+- **Reusable Header & Footer Components**
+- **Fully Typed with TypeScript**
+- **Optimized for Next.js Projects**
+- **TailwindCSS Support**
+- **GraphQL Support (Apollo Client)**
+- **Easy Customization with Props**
+
+## 🛠 Development & Contribution
+
+### Running the Package Locally
+
+To start the development server for testing:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To build the package:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To publish updates (internal use only):
 
-## Learn More
+```bash
+npm publish --access=restricted
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Folder Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+soh-shared-ui/
+│── src/
+│   ├── components/
+│   │   ├── Header/
+│   │   │   ├── Header.tsx
+│   │   │   ├── HeaderMain.tsx
+│   │   │   ├── types.ts
+│   │   ├── Footer/
+│   │   │   ├── Footer.tsx
+│   │   │   ├── FooterMain.tsx
+│   │   │   ├── types.ts
+│── tsconfig.json
+│── package.json
+│── README.md
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📄 License
 
-## Deploy on Vercel
+This package is **private** and for internal use within SOH repositories only.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For any questions or issues, reach out to the SOH development team.

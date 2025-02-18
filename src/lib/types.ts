@@ -1,0 +1,33 @@
+export interface CategoryProps {
+  name: string;
+  slug: string;
+}
+
+export interface APIStatus {
+  success: boolean;
+  status_code: number;
+}
+
+export interface APIResponse<T> {
+  data: T;
+  status: APIStatus;
+}
+
+export interface APIErrorResponse {
+  statusCode: number;
+  message: string;
+}
+
+export interface Cookie {
+  name: string;
+  value: string;
+}
+
+// Our medications section
+export type StockBadgeType = "Available" | "Back soon" | "Running low";
+
+export const StockBadgeValue = {
+  available: "Available",
+  back_soon: "Back soon",
+  running_low: "Running low",
+};

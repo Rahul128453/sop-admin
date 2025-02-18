@@ -1,0 +1,10 @@
+query categories($first: Int!) {
+  categories(first: $first) {
+    edges {
+      node {
+        name
+        slug
+      }
+    }
+  }
+}

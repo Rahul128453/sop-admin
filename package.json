@@ -1,24 +1,121 @@
 {
   "name": "soh-shared-ui",
   "version": "0.1.0",
+  "description": "A shared package for SOH",
+  "keywords": [
+    "soh",
+    "healthcare"
+  ],
   "private": true,
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "license": "SOH",
+  "main": "dist/index.tsx",
   "scripts": {
+    "prepare": "husky install",
+    "precommit": "prettier --write .",
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsup src/index.tsx --config tsup.config.ts",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "generate": "dotenv -c -- graphql-codegen --config codegen.yml -w",
+    "format": "prettier --write ."
   },
+  "entry": [
+    "src/index.tsx"
+  ],
+  "format": [
+    "esm",
+    "cjs"
+  ],
+  "outDir": "dist",
+  "dts": true,
+  "splitting": false,
+  "sourcemap": true,
+  "clean": true,
+  "minify": false,
+  "external": [
+    "react",
+    "react-dom"
+  ],
+  "injectStyle": true,
   "dependencies": {
+    "@apollo/client": "^3.13.0",
+    "@graphql-codegen/introspection": "^4.0.3",
+    "@graphql-codegen/typescript-apollo-client-helpers": "^3.0.0",
+    "@graphql-codegen/typescript-react-apollo": "^4.3.2",
+    "@marker.io/browser": "^0.20.2",
+    "@parcel/watcher": "^2.5.1",
+    "@radix-ui/react-accordion": "^1.2.3",
+    "@radix-ui/react-dropdown-menu": "^2.1.6",
+    "@radix-ui/react-slot": "^1.1.2",
+    "@radix-ui/react-toast": "^1.2.6",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dotenv": "^16.4.7",
+    "dotenv-cli": "^8.0.0",
+    "html-react-parser": "^5.2.2",
+    "lodash": "^4.17.21",
+    "lucide-react": "^0.475.0",
+    "next": "14.2.24",
     "react": "^18",
     "react-dom": "^18",
-    "next": "14.2.24"
+    "tailwind-merge": "^3.0.1",
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@arethetypeswrong/cli": "^0.17.3",
+    "@graphql-codegen/cli": "^5.0.5",
+    "@graphql-codegen/client-preset": "^4.6.2",
+    "@graphql-typed-document-node/core": "^3.2.0",
+    "@types/lodash": "^4.17.15",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "eslint": "^9.20.1",
+    "eslint-config-next": "^15.1.7",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-define-config": "^2.1.0",
+    "eslint-plugin-prettier": "^5.2.3",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-tailwindcss": "^3.18.0",
+    "graphql": "^16.10.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.4.3",
     "postcss": "^8",
-    "tailwindcss": "^3.4.1"
+    "tailwindcss": "^3.4.1",
+    "tsup": "^8.3.6",
+    "typescript": "^5"
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint",
+      "prettier --write",
+      "git add"
+    ],
+    "*.ts": [
+      "eslint",
+      "prettier --write",
+      "git add"
+    ],
+    "*.tsx": [
+      "eslint",
+      "prettier --write",
+      "git add"
+    ],
+    "*.jsx": [
+      "eslint",
+      "prettier --write",
+      "git add"
+    ]
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.cjs"
+    }
   }
 }

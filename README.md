@@ -1,6 +1,6 @@
 # SOH Shared UI Components
 
-This package provides reusable **Header** and **Footer** components for internal use within SOH repositories. It is built using **Next.js** and **TypeScript**, ensuring modularity, reusability, and easy integration.
+This package provides reusable **Header** and **Footer** components for internal use within SOH repositories. It is built using **Next.js** and **TypeScript** ensuring reusability, and easy integration.
 
 ## 📦 Installation
 
@@ -26,6 +26,8 @@ npm link soh-shared-ui
 ### Importing Components
 
 ```tsx
+"use client"; // Make sure this is added in the component where you import Header and Footer
+
 import { Header, Footer } from "soh-shared-ui";
 
 export default function Home() {
@@ -62,15 +64,32 @@ export default function Home() {
             showBadge: false,
           },
         ]}
+        loginRoute="/login" // By default if your route is "/login", you don't need to pass this prop
       />
 
       {/* Your page content here */}
 
       <Footer
         logoUrl="https://example.com/logo.png"
-        socialMedias={[]}
-        certificates={[]}
-        paymentIcons={[]}
+        socialMedias={[
+          {
+            imageSrc: "https://example.com/logo.png",
+            mediaName: "Facebook",
+            mediaUrl: "www.facebook.com",
+          },
+        ]}
+        certificates={[
+          {
+            imageSrc: "https://example.com/logo.png",
+            imageAlt: "Certificate Image Alt",
+          },
+        ]}
+        paymentIcons={[
+          {
+            imageSrc: "https://example.com/logo.png",
+            imageAlt: "Payment Icon",
+          },
+        ]}
         linksData={[
           {
             headline: "Company",
@@ -93,7 +112,7 @@ export default function Home() {
 - **Optimized for Next.js Projects**
 - **TailwindCSS Support**
 - **GraphQL Support (Apollo Client)**
-- **Easy Customization with Props**
+- **Inbuilt APIs for Header/Footer using GraphQL**
 
 ## 🛠 Development & Contribution
 
@@ -109,12 +128,6 @@ To build the package:
 
 ```bash
 npm run build
-```
-
-To publish updates (internal use only):
-
-```bash
-npm publish --access=restricted
 ```
 
 ### Folder Structure

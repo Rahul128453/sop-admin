@@ -63,8 +63,8 @@
     "next": "14.2.24",
     "tailwind-merge": "^3.0.1",
     "tailwindcss-animate": "^1.0.7",
-    "react": "^18.3.2",
-    "react-dom": "^18.3.2"
+    "react": ">=18",
+    "react-dom": ">=18"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.17.3",

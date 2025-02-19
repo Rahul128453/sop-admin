@@ -1,18 +1,16 @@
 {
   "name": "soh-shared-ui",
   "version": "0.1.0",
-  "description": "A shared package for SOH",
-  "keywords": [
-    "soh",
-    "healthcare"
-  ],
+  "description": "A shared package for SOH repository for the Header and Footer component",
   "private": true,
   "files": [
     "dist"
   ],
   "type": "module",
   "license": "SOH",
-  "main": "dist/index.tsx",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
   "scripts": {
     "prepare": "husky install",
     "precommit": "prettier --write .",
@@ -23,9 +21,6 @@
     "generate": "dotenv -c -- graphql-codegen --config codegen.yml -w",
     "format": "prettier --write ."
   },
-  "entry": [
-    "src/index.tsx"
-  ],
   "format": [
     "esm",
     "cjs"
@@ -40,7 +35,17 @@
     "react",
     "react-dom"
   ],
-  "injectStyle": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
   "dependencies": {
     "@apollo/client": "^3.13.0",
     "@graphql-codegen/introspection": "^4.0.3",
@@ -95,12 +100,5 @@
       "prettier --write",
       "git add"
     ]
-  },
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "default": "./dist/index.cjs"
-    }
   }
 }

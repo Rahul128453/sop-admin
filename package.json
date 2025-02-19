@@ -90,23 +90,8 @@
     "typescript": "^5"
   },
   "lint-staged": {
-    "*.js": [
-      "eslint",
-      "prettier --write",
-      "git add"
-    ],
-    "*.ts": [
-      "eslint",
-      "prettier --write",
-      "git add"
-    ],
-    "*.tsx": [
-      "eslint",
-      "prettier --write",
-      "git add"
-    ],
-    "*.jsx": [
-      "eslint",
+    "**/*.{js,ts,jsx,tsx}": [
+      "eslint --fix",
       "prettier --write",
       "git add"
     ]

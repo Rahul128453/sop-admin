@@ -17,7 +17,7 @@ const useActivityTracker = () => {
       const lastActivity = localStorage.getItem("lastActivity");
       if (lastActivity) {
         const diffMs = Math.abs(
-          new Date().getTime() - new Date(lastActivity).getTime()
+          new Date().getTime() - new Date(lastActivity).getTime(),
         );
         const minutesInactive = Math.floor(diffMs / (1000 * 60));
         if (minutesInactive >= 30) {

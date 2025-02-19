@@ -4,18 +4,18 @@ This package provides reusable **Header** and **Footer** components for internal
 
 ## 📦 Installation
 
-To install the package locally in your Next.js project:
+To install the package directly from GitHub:
 
 ```bash
-npm install soh-shared-ui
+npm install https://github.com/Simple-Online-Healthcare/global_modules
 # or
-yarn add soh-shared-ui
+yarn add https://github.com/Simple-Online-Healthcare/global_modules
 ```
 
 If you are working with a local version for development, use **npm link**:
 
 ```bash
-cd path/to/soh-shared-ui
+cd path/to/global_modules
 npm link
 cd path/to/your-nextjs-project
 npm link soh-shared-ui
@@ -120,7 +120,7 @@ npm publish --access=restricted
 ### Folder Structure
 
 ```
-soh-shared-ui/
+global_modules/
 │── src/
 │   ├── components/
 │   │   ├── Header/

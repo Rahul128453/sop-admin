@@ -43,7 +43,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
     (value: string, callback: (trimmedValue: string) => void) => {
       callback(value);
     },
-    300
+    300,
   );
 
   const handleSearchDebounced = useCallback(
@@ -52,7 +52,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
         debouncedFunction(value, setDebouncedSearchValue);
       }
     },
-    [debouncedFunction]
+    [debouncedFunction],
   );
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -85,7 +85,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
       <span
         key={part}
         className={cn(
-          part.toLowerCase() !== searchValue.toLowerCase() ? "font-bold" : ""
+          part.toLowerCase() !== searchValue.toLowerCase() ? "font-bold" : "",
         )}
       >
         {part}
@@ -99,14 +99,14 @@ const SearchBar: React.FC<SearchBarProps> = ({
         setTimeout(() => setIsFocused(false), 150);
       }
     },
-    [setIsFocused]
+    [setIsFocused],
   );
 
   const handleFocusSet = useCallback(
     (value: boolean) => () => {
       setIsFocused(value);
     },
-    [setIsFocused]
+    [setIsFocused],
   );
 
   const handleKeyDown = useCallback(
@@ -114,12 +114,12 @@ const SearchBar: React.FC<SearchBarProps> = ({
       if (e.key === "Enter" && !isEmpty(searchValue)) {
         router.push(
           `/browse/q-${encodeURIComponent(
-            searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
-          )}`
+            searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-"),
+          )}`,
         );
       }
     },
-    [searchValue, router]
+    [searchValue, router],
   );
 
   const isNoResults =
@@ -151,7 +151,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
           className={cn(
             "absolute",
             isFocused ? "left-8 block lg:hidden" : "left-3 hidden",
-            "top-1/2 z-50 -translate-y-1/2 text-grey-500"
+            "top-1/2 z-50 -translate-y-1/2 text-grey-500",
           )}
         >
           <ArrowLeft size={24} onClick={handleFocusSet(false)} />
@@ -221,7 +221,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
                     >
                       {highlightText(
                         data?.text || "No suggestion text available",
-                        debouncedSearchValue
+                        debouncedSearchValue,
                       )}
                     </Link>
                   ))}
@@ -237,7 +237,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
                       <Link
                         href={getAUProductUrl(
                           data.node.productName || "",
-                          data.node.conditionName || ""
+                          data.node.conditionName || "",
                         )}
                         key={`${data?.node?.productName}_${data?.node?.conditionName}`}
                         className="flex h-14 cursor-pointer items-center gap-3 px-4 text-sm lg:px-6"

@@ -54,7 +54,7 @@ export const handleGetCookie = async (cookieName?: string) => {
       `/api/cookie${cookieName ? "?cookieName=" + cookieName : ""}`,
       {
         method: "GET",
-      }
+      },
     );
     const data = await res.json();
     return data;
@@ -90,7 +90,7 @@ const handleTokenRefresh = async <T>(
   method: string,
   body: object | null,
   headers: Record<string, string>,
-  authFor: string
+  authFor: string,
 ): Promise<FetchResponse<T>> => {
   HAS_API_REFRESH_TOKEN_CHANGED = true;
 
@@ -104,7 +104,7 @@ const handleTokenRefresh = async <T>(
       {
         refresh_token: await handleGetCookie("refreshToken"),
       },
-      "auth"
+      "auth",
     );
 
     const { data: refreshTokenData, success: refreshTokenSuccess } =
@@ -172,7 +172,7 @@ export const fetchRequest = async <T>(
   method: string,
   body: object | null = null,
   authFor: string,
-  headers: Record<string, string> = { "Content-Type": "application/json" }
+  headers: Record<string, string> = { "Content-Type": "application/json" },
 ): Promise<FetchResponse<T>> => {
   const url = buildApiUrl(endPoint, authFor);
   const token = await handleGetCookie("token");
@@ -215,7 +215,7 @@ export const fetchRequest = async <T>(
         method,
         body,
         headers,
-        authFor
+        authFor,
       );
     }
 

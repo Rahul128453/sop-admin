@@ -72,7 +72,7 @@ const HeaderMain: React.FC<HeaderProps> = ({
       <div
         className={cn(
           "container relative block items-center justify-between py-0 lg:flex lg:py-3 lg:pt-5",
-          isFocused ? "px-0" : ""
+          isFocused ? "px-0" : "",
         )}
       >
         {/* <div> */}
@@ -117,7 +117,7 @@ const HeaderMain: React.FC<HeaderProps> = ({
             "mx-0 grow py-4 md:py-5 lg:mx-5 lg:block lg:py-0",
             isFocused
               ? "absolute -top-8 h-full w-full lg:relative lg:top-0 lg:w-auto"
-              : ""
+              : "",
           )}
         >
           <SearchBar

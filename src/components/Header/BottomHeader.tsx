@@ -48,7 +48,7 @@ const MainContent: React.FC<MainContentProps> = ({
         className={cn(
           "relative mb-48 flex-col lg:mb-0",
           !isEmpty(selectedCategory) ? "" : "flex",
-          !isEmpty(selectedCategory) && isSidebarOpen ? "hidden" : ""
+          !isEmpty(selectedCategory) && isSidebarOpen ? "hidden" : "",
         )}
       >
         <div className="container relative box-border flex shrink-0 flex-col">

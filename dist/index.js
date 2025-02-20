@@ -1,3 +1,5 @@
+"use client";
+
 // #style-inject:#style-inject
 function styleInject(css, { insertAt } = {}) {
   if (!css || typeof document === "undefined") return;
@@ -1099,7 +1101,7 @@ var FooterMain = ({
     /* @__PURE__ */ jsx15(
       "footer",
       {
-        className: "w-full pb-6 pt-12 md:pb-12 md:pt-[120px]",
+        className: "w-full pb-6 pt-12 md:pb-12 md:pt-[120px] bg-white",
         "aria-label": "Footer",
         children: /* @__PURE__ */ jsxs9("div", { className: "mx-auto flex w-full max-w-screen-2xl flex-col gap-12 px-4 md:px-10", children: [
           /* @__PURE__ */ jsxs9("div", { className: "flex flex-col justify-between gap-8 md:flex-row", children: [

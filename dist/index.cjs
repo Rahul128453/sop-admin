@@ -1,4 +1,5 @@
 "use strict";
+"use client";
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -1126,7 +1127,7 @@ var FooterMain = ({
     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
       "footer",
       {
-        className: "w-full pb-6 pt-12 md:pb-12 md:pt-[120px]",
+        className: "w-full pb-6 pt-12 md:pb-12 md:pt-[120px] bg-white",
         "aria-label": "Footer",
         children: /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "mx-auto flex w-full max-w-screen-2xl flex-col gap-12 px-4 md:px-10", children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "flex flex-col justify-between gap-8 md:flex-row", children: [

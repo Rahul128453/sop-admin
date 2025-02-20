@@ -16,12 +16,14 @@ type NavItemProps = {
   isSidebarOpen: boolean;
   myAccountMenu: MyAccountMenuType[];
   loginRoute?: string;
+  viewBasketRoute?: string;
 };
 
 const NavItem: React.FC<NavItemProps> = ({
   isSidebarOpen,
   myAccountMenu,
   loginRoute = "/login",
+  // TODO: Implement viewBasketRoute prop here with default value "/basket"
 }) => {
   const [isNotLoggedIn, setIsNotLoggedIn] = useState(true);
   const { user, logout } = useAuth();
@@ -72,7 +74,7 @@ const NavItem: React.FC<NavItemProps> = ({
               <span
                 className={cn(
                   "flex cursor-pointer flex-col items-center gap-1.5 sm:h-12 sm:rounded-full sm:px-4 sm:py-2 sm:hover:bg-grey-100 lg:flex-row",
-                  isSidebarOpen ? "gap-2 text-white lg:text-grey-900" : "",
+                  isSidebarOpen ? "gap-2 text-white lg:text-grey-900" : ""
                 )}
               >
                 <User />
@@ -124,7 +126,7 @@ const NavItem: React.FC<NavItemProps> = ({
                       </li>
                       {showDivider && <hr className="h-px bg-grey-200" />}
                     </>
-                  ),
+                  )
                 )}
                 <li
                   className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-100"
@@ -192,6 +194,7 @@ const NavItem: React.FC<NavItemProps> = ({
             </div>
 
             <div className="mt-6">
+              {/* TODO: Implement view basket route that redirects to "/basket" page when clicking on the button */}
               <Button className="w-full rounded-full bg-blue-600 py-3 text-white hover:bg-blue-700">
                 View basket
               </Button>

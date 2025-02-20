@@ -29,6 +29,7 @@ npm link soh-shared-ui
 "use client"; // Make sure this is added in the component where you import Header and Footer
 
 import { Header, Footer } from "soh-shared-ui";
+import { HeaderConfig, FooterConfig } from "soh-shared-ui"; // The `HeaderConfig` and `FooterConfig` modules are specifically for `soh-frontend` to integrate with Builder configuration.
 
 export default function Home() {
   return (
@@ -65,6 +66,7 @@ export default function Home() {
           },
         ]}
         loginRoute="/login" // By default if your route is "/login", you don't need to pass this prop
+        viewBasketRoute="/basket" // By default if your route is "/basket", you don't need to pass this prop
       />
 
       {/* Your page content here */}

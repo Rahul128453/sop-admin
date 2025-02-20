@@ -24,4 +24,5 @@ export interface HeaderProps {
   textForAdviceSupportUrl: string;
   myAccountMenu: MyAccountMenuType[];
   loginRoute?: string;
+  viewBasketRoute?: string;
 }

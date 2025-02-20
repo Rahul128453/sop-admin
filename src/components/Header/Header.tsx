@@ -22,6 +22,7 @@ const Header: React.FC<HeaderProps> = ({
   textForAdviceSupportUrl,
   myAccountMenu,
   loginRoute,
+  viewBasketRoute,
 }) => {
   return (
     <ApolloProviderWrapper>
@@ -42,6 +43,7 @@ const Header: React.FC<HeaderProps> = ({
                 textForAdviceSupportUrl={textForAdviceSupportUrl}
                 myAccountMenu={myAccountMenu}
                 loginRoute={loginRoute}
+                viewBasketRoute={viewBasketRoute}
               />
             </ClientRootLayout>
           </RedirectRoute>

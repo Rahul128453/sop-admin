@@ -1,4 +1,6 @@
 import * as react_jsx_runtime from 'react/jsx-runtime';
+import * as _builder_io_sdk from '@builder.io/sdk';
+import { Component } from '@builder.io/sdk';
 import * as react from 'react';
 
 interface LinkDatProps {
@@ -57,15 +59,22 @@ interface HeaderProps {
     textForAdviceSupportUrl: string;
     myAccountMenu: MyAccountMenuType[];
     loginRoute?: string;
+    viewBasketRoute?: string;
 }
 
 declare const Footer: ({ logoUrl, socialMedias, certificates, paymentIcons, linksData, email, hours, phone, }: FooterProps) => react_jsx_runtime.JSX.Element;
 
+declare const FooterConfig: Component;
+
 declare const Header: React.FC<HeaderProps>;
+
+declare const HeaderConfig: Component;
 
 declare const _default: {
     Header: react.FC<HeaderProps>;
+    HeaderConfig: _builder_io_sdk.Component;
     Footer: ({ logoUrl, socialMedias, certificates, paymentIcons, linksData, email, hours, phone, }: FooterProps) => react_jsx_runtime.JSX.Element;
+    FooterConfig: _builder_io_sdk.Component;
 };
 
-export { Footer, Header, _default as default };
+export { Footer, FooterConfig, Header, HeaderConfig, _default as default };

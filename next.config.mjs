@@ -21,7 +21,6 @@ const baseConfig = {
 let nextConfig = baseConfig;
 
 if (process.env.NEXT_PUBLIC_NODE_ENV === "dev") {
-  console.log("Loading BuilderDevTools for development");
   import("@builder.io/dev-tools/next").then((BuilderDevTools) => {
     nextConfig = BuilderDevTools.default()(baseConfig);
   }); // Lazy-load

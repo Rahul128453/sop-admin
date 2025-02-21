@@ -17,6 +17,5 @@ export interface LogOutResponse {
 export interface AuthContextProps {
   user: UserDetails | null;
   loading: boolean;
-  tokenVerify: (tokenVerifyData: string, refreshToken: string) => void;
   logout: () => void;
 }

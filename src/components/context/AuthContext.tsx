@@ -80,38 +80,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     }
   }, [user, router]);
 
-  // Verify token and update user state
-  const tokenVerify = useCallback(
-    async (tokenVerifyData: string, refreshToken: string) => {
-      try {
-        const { data, success } = await fetchRequest<APIResponse<UserDetails>>(
-          "auth/token-verify",
-          "POST",
-          { token: tokenVerifyData },
-          "auth"
-        );
-
-        if (!success || !data?.data) {
-          throw new Error("Invalid token.");
-        }
-
-        setUser({ ...data.data, refreshToken });
-        router.push("/");
-      } catch {
-        toast({
-          title: "Token Verification Failed",
-          description: "Invalid or expired token. Please log in again.",
-          variant: "destructive",
-        });
-        setUser(null);
-        router.push("/login");
-      }
-    },
-    [router]
-  );
-
   return (
-    <AuthContext.Provider value={{ user, loading, tokenVerify, logout }}>
+    <AuthContext.Provider value={{ user, loading, logout }}>
       {children}
     </AuthContext.Provider>
   );

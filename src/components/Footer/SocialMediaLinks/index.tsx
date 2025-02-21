@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -35,7 +34,7 @@ const SocialMediaLinks = ({
             <div
               className={cn(
                 "flex size-12 items-center justify-center rounded-full border border-grey-100",
-                className || "",
+                className || ""
               )}
             >
               {socialMedia?.imageSrc && (

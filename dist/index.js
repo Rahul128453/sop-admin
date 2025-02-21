@@ -432,7 +432,7 @@ var AuthProvider = ({
       try {
         const data = await handleGetCookie("authUser");
         if (data?.value) {
-          setUser(JSON.parse(data.value));
+          setUser(data.value);
         }
       } catch (error) {
         setLoading(false);

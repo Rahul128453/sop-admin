@@ -34,7 +34,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       try {
         const data = await handleGetCookie("authUser");
         if (data?.value) {
-          setUser(JSON.parse(data.value));
+          setUser(data.value);
         }
       } catch (error) {
         setLoading(false);
@@ -62,7 +62,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           user_id: user?.id,
           token: token.value,
         },
-        "auth",
+        "auth"
       );
 
       // Clear all authentication-related data
@@ -88,7 +88,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
           "auth/token-verify",
           "POST",
           { token: tokenVerifyData },
-          "auth",
+          "auth"
         );
 
         if (!success || !data?.data) {
@@ -107,7 +107,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         router.push("/login");
       }
     },
-    [router],
+    [router]
   );
 
   return (

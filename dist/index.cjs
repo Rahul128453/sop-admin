@@ -504,33 +504,7 @@ var AuthProvider = ({
       });
     }
   }, [user, router]);
-  const tokenVerify = (0, import_react.useCallback)(
-    async (tokenVerifyData, refreshToken) => {
-      try {
-        const { data, success } = await fetchRequest(
-          "auth/token-verify",
-          "POST",
-          { token: tokenVerifyData },
-          "auth"
-        );
-        if (!success || !data?.data) {
-          throw new Error("Invalid token.");
-        }
-        setUser({ ...data.data, refreshToken });
-        router.push("/");
-      } catch {
-        toast({
-          title: "Token Verification Failed",
-          description: "Invalid or expired token. Please log in again.",
-          variant: "destructive"
-        });
-        setUser(null);
-        router.push("/login");
-      }
-    },
-    [router]
-  );
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(AuthContext.Provider, { value: { user, loading, tokenVerify, logout }, children });
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(AuthContext.Provider, { value: { user, loading, logout }, children });
 };
 var useAuth = () => {
   const context = (0, import_react.useContext)(AuthContext);
@@ -2813,6 +2787,20 @@ var HeaderConfig = {
           type: "boolean"
         }
       ]
+    },
+    {
+      name: "loginRoute",
+      friendlyName: "Route to redirect to login page",
+      defaultValue: "/login",
+      type: "string",
+      required: false
+    },
+    {
+      name: "viewBasketRoute",
+      friendlyName: "Route to redirect to basket page when clicking on View Basket button",
+      defaultValue: "/basket",
+      type: "string",
+      required: false
     }
   ]
 };

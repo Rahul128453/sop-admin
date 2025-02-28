@@ -7,18 +7,9 @@ This package provides reusable **Header** and **Footer** components for internal
 To install the package directly from GitHub:
 
 ```bash
-npm install https://github.com/Simple-Online-Healthcare/global_modules
+npm install @bikash-webwizard/soh-shared-ui
 # or
-yarn add https://github.com/Simple-Online-Healthcare/global_modules
-```
-
-If you are working with a local version for development, use **npm link**:
-
-```bash
-cd path/to/global_modules
-npm link
-cd path/to/your-nextjs-project
-npm link soh-shared-ui
+yarn add @bikash-webwizard/soh-shared-ui
 ```
 
 ## 🚀 Usage
@@ -28,8 +19,8 @@ npm link soh-shared-ui
 ```tsx
 "use client"; // Make sure this is added in the component where you import Header and Footer
 
-import { Header, Footer } from "soh-shared-ui";
-import { HeaderConfig, FooterConfig } from "soh-shared-ui"; // The `HeaderConfig` and `FooterConfig` modules are specifically for `soh-frontend` to integrate with Builder configuration.
+import { Header, Footer } from "@bikash-webwizard/soh-shared-ui";
+import { HeaderConfig, FooterConfig } from "@bikash-webwizardsoh-shared-ui"; // The `HeaderConfig` and `FooterConfig` modules are specifically for `soh-frontend` to integrate with Builder configuration.
 
 export default function Home() {
   return (

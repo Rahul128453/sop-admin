@@ -1,0 +1,76 @@
+query customCheckout($checkoutId: ID!) {
+  customCheckout(id: $checkoutId) {
+    id
+    lines {
+      id
+      variant {
+        id
+        qty
+        qtyMeasurementUnit
+        strength
+        strengthMeasurementUnit
+        packSize
+        product {
+          name
+          productType {
+            name
+          }
+          conditions {
+            name
+          }
+          media {
+            url
+            alt
+            id
+          }
+        }
+      }
+      assessmentSubmissionId
+      undiscountedTotalPrice {
+        amount
+        currency
+      }
+      purchaseType
+      assessmentFormId
+      totalPrice {
+        net {
+          amount
+          currency
+        }
+      }
+    }
+    subtotalPrice {
+      net {
+        amount
+        currency
+      }
+      tax {
+        amount
+        currency
+      }
+    }
+    serviceCharges
+    shippingPrice {
+      net {
+        amount
+        currency
+      }
+    }
+    voucherCode
+    discount {
+      amount
+      currency
+    }
+    totalPrice {
+      gross {
+        amount
+        currency
+      }
+      tax {
+        amount
+        currency
+      }
+    }
+    taxLabel
+  }
+}

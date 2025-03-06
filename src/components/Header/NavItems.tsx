@@ -1,16 +1,17 @@
 "use client";
 
-import { LogOut, ShoppingCart, User } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useCallback, useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { DropdownMenuComponent } from "@/components/ui/dropdown-menu";
-import type { MyAccountMenuType } from "@/components/utils/types";
 import { cn, isEmpty } from "@/lib/utils";
 
+import Basket from "./Basket";
+import type { MyAccountMenuType } from "./types";
 import { useAuth } from "../context/AuthContext";
+import type { BasketValues } from "../utils/types";
 
 type NavItemProps = {
   isSidebarOpen: boolean;
@@ -23,10 +24,11 @@ const NavItem: React.FC<NavItemProps> = ({
   isSidebarOpen,
   myAccountMenu,
   loginRoute = "/login",
-  // TODO: Implement viewBasketRoute prop here with default value "/basket"
+  viewBasketRoute = "/basket",
 }) => {
   const [isNotLoggedIn, setIsNotLoggedIn] = useState(true);
   const { user, logout } = useAuth();
+  const [basketData, setBasketData] = useState<BasketValues | null>(null);
 
   useEffect(() => {
     setIsNotLoggedIn(isEmpty(user));
@@ -142,66 +144,13 @@ const NavItem: React.FC<NavItemProps> = ({
           </DropdownMenuComponent>
         )}
       </div>
-      <div className="relative box-border h-auto shrink-0">
-        <DropdownMenuComponent
-          title={
-            <span
-              className={`flex cursor-pointer flex-col items-center p-2 lg:flex-row ${
-                isSidebarOpen ? "text-white lg:text-grey-900" : ""
-              }`}
-            >
-              <ShoppingCart className="mr-2" />
-              <p
-                className={`${
-                  isSidebarOpen ? "text-xs font-medium sm:text-base" : "hidden"
-                }`}
-              >
-                Basket
-              </p>
-            </span>
-          }
-          width={"w-auto"}
-        >
-          <div className="w-80 rounded-lg p-4">
-            <h2 className="mb-4 text-lg font-semibold">Items (2)</h2>
 
-            <div className="space-y-4">
-              {/* Repeatable item component */}
-              {[1, 2].map((_, index) => (
-                <div
-                  key={index}
-                  className="flex items-center space-x-4 rounded-lg border p-2"
-                >
-                  <div className="flex size-16 items-center justify-center rounded-lg">
-                    {/* Placeholder for item image */}
-                    <Image
-                      src="/path-to-your-image.png"
-                      alt="Mounjaro Injection"
-                      className="size-full object-contain"
-                      width={80}
-                      height={80}
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-sm font-medium">
-                      Mounjaro 0.5mg Injection
-                    </h3>
-                    <p className="text-xs text-grey-500">1 month (4 doses)</p>
-                    <p className="text-sm font-semibold">£195/mo</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6">
-              {/* TODO: Implement view basket route that redirects to "/basket" page when clicking on the button */}
-              <Button className="w-full rounded-full bg-blue-600 py-3 text-white hover:bg-blue-700">
-                View basket
-              </Button>
-            </div>
-          </div>
-        </DropdownMenuComponent>
-      </div>
+      <Basket
+        basketData={basketData}
+        setBasketData={setBasketData}
+        isSidebarOpen={isSidebarOpen}
+        viewBasketRoute={viewBasketRoute}
+      />
     </div>
   );
 };

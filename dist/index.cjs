@@ -2244,7 +2244,6 @@ var Basket = ({
             },
             fetchPolicy: "no-cache"
           });
-          console.log("basket data---->", data);
           setBasketData(getFormattedBasketForLoggedIn(data));
         } else if (basketId) {
           const { data } = await apollo_client_default.query({

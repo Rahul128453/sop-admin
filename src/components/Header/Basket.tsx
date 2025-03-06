@@ -46,7 +46,6 @@ const Basket = ({
             },
             fetchPolicy: "no-cache",
           });
-          console.log("basket data---->", data);
           setBasketData(getFormattedBasketForLoggedIn(data));
         } else if (basketId) {
           const { data } = await client.query({

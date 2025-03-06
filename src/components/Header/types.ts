@@ -3,7 +3,7 @@ type TopSearchProps = {
   url: string;
 };
 
-type MyAccountMenuType = {
+export type MyAccountMenuType = {
   icon: string;
   label: string;
   url: string;

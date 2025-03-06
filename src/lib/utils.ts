@@ -2,9 +2,17 @@ import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 import type { GenerateTokenResponse } from "@/components/context/constants";
+import type {
+  AmountType,
+  BasketValues,
+  CheckoutItemType,
+  SubtotalPriceType,
+  TotalPriceType,
+} from "@/components/utils/types";
 import { toast } from "@/hooks/use-toast";
 
 import type { APIErrorResponse, APIResponse, Cookie } from "./types";
+import type { CheckoutsQuery, CustomCheckoutQuery } from "../../saleor/api";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -54,7 +62,7 @@ export const handleGetCookie = async (cookieName?: string) => {
       `/api/cookie${cookieName ? "?cookieName=" + cookieName : ""}`,
       {
         method: "GET",
-      },
+      }
     );
     const data = await res.json();
     return data;
@@ -90,7 +98,7 @@ const handleTokenRefresh = async <T>(
   method: string,
   body: object | null,
   headers: Record<string, string>,
-  authFor: string,
+  authFor: string
 ): Promise<FetchResponse<T>> => {
   HAS_API_REFRESH_TOKEN_CHANGED = true;
 
@@ -104,7 +112,7 @@ const handleTokenRefresh = async <T>(
       {
         refresh_token: await handleGetCookie("refreshToken"),
       },
-      "auth",
+      "auth"
     );
 
     const { data: refreshTokenData, success: refreshTokenSuccess } =
@@ -172,7 +180,7 @@ export const fetchRequest = async <T>(
   method: string,
   body: object | null = null,
   authFor: string,
-  headers: Record<string, string> = { "Content-Type": "application/json" },
+  headers: Record<string, string> = { "Content-Type": "application/json" }
 ): Promise<FetchResponse<T>> => {
   const url = buildApiUrl(endPoint, authFor);
   const token = await handleGetCookie("token");
@@ -215,10 +223,54 @@ export const fetchRequest = async <T>(
         method,
         body,
         headers,
-        authFor,
+        authFor
       );
     }
 
     return { error: err, success: false };
   }
 };
+
+export const getFormattedBasketForNotLoggedIn = (
+  data: CustomCheckoutQuery
+): BasketValues => {
+  return {
+    checkoutId: data?.customCheckout?.id ?? "",
+    checkoutItems: data?.customCheckout?.lines as CheckoutItemType[],
+    subtotalPrice: data?.customCheckout?.subtotalPrice as SubtotalPriceType,
+    serviceCharges: data?.customCheckout?.serviceCharges,
+    voucherCode: data?.customCheckout?.voucherCode ?? "",
+    discount: data?.customCheckout?.discount as AmountType,
+    totalPrice: data?.customCheckout?.totalPrice as TotalPriceType,
+    taxLabel: data?.customCheckout?.taxLabel ?? "",
+  };
+};
+export const getFormattedBasketForLoggedIn = (
+  data: CheckoutsQuery
+): BasketValues => {
+  return {
+    checkoutId: data?.customMe?.checkouts?.edges?.[0]?.node?.id ?? "",
+    checkoutItems: data?.customMe?.checkouts?.edges?.[0]?.node
+      ?.lines as CheckoutItemType[],
+    totalPrice: data?.customMe?.checkouts?.edges?.[0]?.node
+      ?.totalPrice as TotalPriceType,
+    subtotalPrice: data?.customMe?.checkouts?.edges?.[0]?.node
+      ?.subtotalPrice as SubtotalPriceType,
+    voucherCode: data?.customMe?.checkouts?.edges?.[0]?.node?.voucherCode ?? "",
+    discount: data?.customMe?.checkouts?.edges?.[0]?.node
+      ?.discount as AmountType,
+    taxLabel: data?.customMe?.checkouts?.edges?.[0]?.node?.taxLabel ?? "",
+    serviceCharges:
+      data?.customMe?.checkouts?.edges?.[0]?.node?.serviceCharges ?? "",
+  };
+};
+
+export function formatCurrency(value: number, currency: string) {
+  if (value < 0 || !currency) return "N/A";
+  return new Intl.NumberFormat("en-AU", {
+    style: "currency",
+    currency: currency,
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+}

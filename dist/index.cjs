@@ -2226,14 +2226,13 @@ var Basket = ({
   isSidebarOpen,
   viewBasketRoute
 }) => {
-  const [loading, setLoading] = (0, import_react8.useState)(true);
   const router = (0, import_navigation5.useRouter)();
   (0, import_react8.useEffect)(() => {
     const getBasketData = async () => {
       try {
         const token = await handleGetCookie("token");
         const basketId = await handleGetCookie("basket_id");
-        if (token) {
+        if (token && token?.value) {
           const { data } = await apollo_client_default.query({
             variables: { first: 10 },
             query: CheckoutsDocument,
@@ -2255,8 +2254,6 @@ var Basket = ({
         }
       } catch {
         setBasketData(null);
-      } finally {
-        setLoading(false);
       }
     };
     getBasketData();
@@ -2265,7 +2262,7 @@ var Basket = ({
     router.push(viewBasketRoute ?? "/basket");
   };
   return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "relative box-border h-auto shrink-0", children: [
-    !loading && (!basketData || basketData?.checkoutItems?.length === 0) && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
+    (!basketData || !basketData?.checkoutItems?.length) && /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(
       "span",
       {
         className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-900" : ""}`,
@@ -2282,7 +2279,7 @@ var Basket = ({
         ]
       }
     ),
-    !loading && basketData && basketData?.checkoutItems?.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+    basketData && basketData?.checkoutItems?.length && /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
       BasketListing_default,
       {
         basketData,

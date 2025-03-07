@@ -1352,7 +1352,7 @@ var FooterConfig = {
 // src/components/Header/HeaderMain.tsx
 import { Menu, X as X2 } from "lucide-react";
 import Image12 from "next/image";
-import { useMemo as useMemo2, useState as useState8 } from "react";
+import { useMemo as useMemo2, useState as useState7 } from "react";
 
 // src/components/Header/BottomHeader.tsx
 import { useEffect as useEffect7, useRef } from "react";
@@ -1748,7 +1748,7 @@ var logo_default = Logo;
 import { LogOut, User } from "lucide-react";
 import Image10 from "next/image";
 import Link8 from "next/link";
-import { useCallback as useCallback3, useEffect as useEffect9, useState as useState6 } from "react";
+import { useCallback as useCallback3, useEffect as useEffect9, useState as useState5 } from "react";
 
 // src/components/ui/dropdown-menu.tsx
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
@@ -1894,7 +1894,7 @@ var DropdownMenuComponent = ({
 // src/components/Header/Basket.tsx
 import { ShoppingCart as ShoppingCart2 } from "lucide-react";
 import { useRouter as useRouter4 } from "next/navigation";
-import { useEffect as useEffect8, useState as useState5 } from "react";
+import { useEffect as useEffect8 } from "react";
 
 // src/components/Header/BasketListing.tsx
 import { ShoppingCart } from "lucide-react";
@@ -2198,14 +2198,13 @@ var Basket = ({
   isSidebarOpen,
   viewBasketRoute
 }) => {
-  const [loading, setLoading] = useState5(true);
   const router = useRouter4();
   useEffect8(() => {
     const getBasketData = async () => {
       try {
         const token = await handleGetCookie("token");
         const basketId = await handleGetCookie("basket_id");
-        if (token) {
+        if (token && token?.value) {
           const { data } = await apollo_client_default.query({
             variables: { first: 10 },
             query: CheckoutsDocument,
@@ -2227,8 +2226,6 @@ var Basket = ({
         }
       } catch {
         setBasketData(null);
-      } finally {
-        setLoading(false);
       }
     };
     getBasketData();
@@ -2237,7 +2234,7 @@ var Basket = ({
     router.push(viewBasketRoute ?? "/basket");
   };
   return /* @__PURE__ */ jsxs17("div", { className: "relative box-border h-auto shrink-0", children: [
-    !loading && (!basketData || basketData?.checkoutItems?.length === 0) && /* @__PURE__ */ jsxs17(
+    (!basketData || !basketData?.checkoutItems?.length) && /* @__PURE__ */ jsxs17(
       "span",
       {
         className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-900" : ""}`,
@@ -2254,7 +2251,7 @@ var Basket = ({
         ]
       }
     ),
-    !loading && basketData && basketData?.checkoutItems?.length > 0 && /* @__PURE__ */ jsx24(
+    basketData && basketData?.checkoutItems?.length && /* @__PURE__ */ jsx24(
       BasketListing_default,
       {
         basketData,
@@ -2274,9 +2271,9 @@ var NavItem = ({
   loginRoute = "/login",
   viewBasketRoute = "/basket"
 }) => {
-  const [isNotLoggedIn, setIsNotLoggedIn] = useState6(true);
+  const [isNotLoggedIn, setIsNotLoggedIn] = useState5(true);
   const { user, logout } = useAuth();
-  const [basketData, setBasketData] = useState6(null);
+  const [basketData, setBasketData] = useState5(null);
   useEffect9(() => {
     setIsNotLoggedIn(isEmpty(user));
   }, [user]);
@@ -2405,7 +2402,7 @@ import { ArrowLeft, Search } from "lucide-react";
 import Image11 from "next/image";
 import Link9 from "next/link";
 import { useRouter as useRouter5 } from "next/navigation";
-import { useCallback as useCallback4, useState as useState7 } from "react";
+import { useCallback as useCallback4, useState as useState6 } from "react";
 
 // src/components/ui/input.tsx
 import * as React9 from "react";
@@ -2476,8 +2473,8 @@ var SearchBar = ({
   setIsFocused,
   isFocused
 }) => {
-  const [searchValue, setSearchValue] = useState7("");
-  const [debouncedSearchValue, setDebouncedSearchValue] = useState7("");
+  const [searchValue, setSearchValue] = useState6("");
+  const [debouncedSearchValue, setDebouncedSearchValue] = useState6("");
   const router = useRouter5();
   const debouncedFunction = debounce(
     (value, callback) => {
@@ -2700,9 +2697,9 @@ var HeaderMain = ({
   loginRoute,
   viewBasketRoute
 }) => {
-  const [isSidebarOpen, setSidebarOpen] = useState8(false);
-  const [selectedCategory, setSelectedCategory] = useState8("");
-  const [isFocused, setIsFocused] = useState8(false);
+  const [isSidebarOpen, setSidebarOpen] = useState7(false);
+  const [selectedCategory, setSelectedCategory] = useState7("");
+  const [isFocused, setIsFocused] = useState7(false);
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };

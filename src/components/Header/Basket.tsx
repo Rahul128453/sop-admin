@@ -2,7 +2,7 @@
 
 import { ShoppingCart } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 import client from "@/lib/apollo-client";
 import {
@@ -26,7 +26,6 @@ const Basket = ({
   isSidebarOpen: boolean;
   viewBasketRoute: string;
 }) => {
-  const [loading, setLoading] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
@@ -35,7 +34,7 @@ const Basket = ({
         const token = await handleGetCookie("token");
         const basketId = await handleGetCookie("basket_id");
 
-        if (token) {
+        if (token && token?.value) {
           const { data } = await client.query({
             variables: { first: 10 },
             query: CheckoutsDocument,
@@ -57,8 +56,6 @@ const Basket = ({
         }
       } catch {
         setBasketData(null);
-      } finally {
-        setLoading(false);
       }
     };
 
@@ -71,7 +68,7 @@ const Basket = ({
 
   return (
     <div className="relative box-border h-auto shrink-0">
-      {!loading && (!basketData || basketData?.checkoutItems?.length === 0) && (
+      {(!basketData || !basketData?.checkoutItems?.length) && (
         <span
           className={`flex cursor-pointer flex-col items-center p-2 lg:flex-row ${
             isSidebarOpen ? "text-white lg:text-grey-900" : ""
@@ -90,7 +87,7 @@ const Basket = ({
       )}
 
       {/* Show BasketListing only if we have checkoutItems */}
-      {!loading && basketData && basketData?.checkoutItems?.length > 0 && (
+      {basketData && basketData?.checkoutItems?.length && (
         <BasketListing
           basketData={basketData as BasketValues}
           isSidebarOpen={isSidebarOpen}

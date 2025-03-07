@@ -2275,7 +2275,11 @@ var NavItem = ({
   const { user, logout } = useAuth();
   const [basketData, setBasketData] = useState5(null);
   useEffect9(() => {
-    setIsNotLoggedIn(isEmpty(user));
+    const checkAuthStatus = async () => {
+      const token = await handleGetCookie("token");
+      setIsNotLoggedIn(isEmpty(user) || isEmpty(token.value));
+    };
+    checkAuthStatus();
   }, [user]);
   const handleLogout = useCallback3(() => {
     logout();

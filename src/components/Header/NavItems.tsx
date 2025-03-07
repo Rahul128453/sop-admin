@@ -6,7 +6,7 @@ import Link from "next/link";
 import React, { useCallback, useEffect, useState } from "react";
 
 import { DropdownMenuComponent } from "@/components/ui/dropdown-menu";
-import { cn, isEmpty } from "@/lib/utils";
+import { cn, handleGetCookie, isEmpty } from "@/lib/utils";
 
 import Basket from "./Basket";
 import type { MyAccountMenuType } from "./types";
@@ -31,7 +31,12 @@ const NavItem: React.FC<NavItemProps> = ({
   const [basketData, setBasketData] = useState<BasketValues | null>(null);
 
   useEffect(() => {
-    setIsNotLoggedIn(isEmpty(user));
+    const checkAuthStatus = async () => {
+      const token = await handleGetCookie("token");
+      setIsNotLoggedIn(isEmpty(user) || isEmpty(token.value));
+    };
+
+    checkAuthStatus();
   }, [user]);
 
   const handleLogout = useCallback(() => {

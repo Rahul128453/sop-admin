@@ -71,7 +71,7 @@ const Basket = ({
       {(!basketData || !basketData?.checkoutItems?.length) && (
         <span
           className={`flex cursor-pointer flex-col items-center p-2 lg:flex-row ${
-            isSidebarOpen ? "text-white lg:text-grey-900" : ""
+            isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
           }`}
           onClick={handleOnBasketClick}
         >

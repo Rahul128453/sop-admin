@@ -27,7 +27,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({
         </div>
         <Link
           href={textForAdviceSupportUrl || ""}
-          className="relative box-border h-auto shrink-0 font-medium text-grey-900"
+          className="relative box-border h-auto shrink-0 font-medium text-grey-old-900"
         >
           {textForAdviceSupportSection}
         </Link>

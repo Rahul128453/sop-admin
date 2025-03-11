@@ -62,7 +62,7 @@ const NavItem: React.FC<NavItemProps> = ({
           <Link
             href={loginRoute}
             className={`flex cursor-pointer flex-col items-center p-2 lg:flex-row ${
-              isSidebarOpen ? "text-white lg:text-grey-900" : ""
+              isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
             }`}
           >
             <User className={`${isSidebarOpen ? "mr-0" : "mr-2"}`} />
@@ -81,7 +81,7 @@ const NavItem: React.FC<NavItemProps> = ({
               <span
                 className={cn(
                   "flex cursor-pointer flex-col items-center gap-1.5 sm:h-12 sm:rounded-full sm:px-4 sm:py-2 sm:hover:bg-grey-100 lg:flex-row",
-                  isSidebarOpen ? "gap-2 text-white lg:text-grey-900" : ""
+                  isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
                 )}
               >
                 <User />

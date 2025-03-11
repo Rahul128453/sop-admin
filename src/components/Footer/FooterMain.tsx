@@ -44,7 +44,7 @@ const FooterMain: React.FC<FooterProps> = ({
               {(!!phone || !!email || !!hours) && (
                 <div className="flex flex-col gap-1">
                   {(!!hours || !!phone) && (
-                    <p className="flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-900">
+                    <p className="flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-old-900">
                       {!!phone && "Call us: "}
                       {!!hours && (
                         <span className="text-base text-alphaDark-60">
@@ -56,12 +56,14 @@ const FooterMain: React.FC<FooterProps> = ({
                   {!!phone && (
                     <p className="flex flex-row items-center gap-2 leading-7">
                       <Phone size={20} />{" "}
-                      <span className="text-base text-grey-900">{phone}</span>
+                      <span className="text-base text-grey-old-900">
+                        {phone}
+                      </span>
                     </p>
                   )}
                   {!!email && (
                     <>
-                      <p className="flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-900">
+                      <p className="flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-old-900">
                         Contact us:{" "}
                       </p>
                       <Link
@@ -69,7 +71,7 @@ const FooterMain: React.FC<FooterProps> = ({
                         className="flex flex-row items-center gap-2 leading-7"
                       >
                         <Mail size={20} />{" "}
-                        <span className="text-base text-grey-900">
+                        <span className="text-base text-grey-old-900">
                           Customer Services
                         </span>
                       </Link>

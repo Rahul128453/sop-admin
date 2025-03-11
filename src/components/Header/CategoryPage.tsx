@@ -171,7 +171,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                               href="#"
                               className={`relative flex cursor-pointer flex-col p-4 pl-0 max-md:ml-0 max-md:w-full lg:pl-5`}
                             >
-                              <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-900">
+                              <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900">
                                 {item}
                               </div>
                             </Link>
@@ -191,7 +191,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                                   : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"
                               } max-md:ml-0 max-md:w-full`}
                             >
-                              <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-900">
+                              <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900">
                                 {item}
                               </div>
                             </Link>
@@ -230,7 +230,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                               href="#"
                               className={`relative flex cursor-pointer flex-col p-4 pl-0 max-md:ml-0 max-md:w-full lg:pl-5`}
                             >
-                              <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-900">
+                              <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900">
                                 {item}
                               </div>
                             </Link>
@@ -253,7 +253,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                                   : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"
                               } max-md:ml-0 max-md:w-full`}
                             >
-                              <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-900">
+                              <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900">
                                 {item}
                               </div>
                             </Link>

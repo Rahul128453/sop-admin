@@ -1,14 +1,22 @@
 import type { Config } from "tailwindcss";
+import * as animate from "tailwindcss-animate";
 
 const config: Config = {
   darkMode: ["class"],
   content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    container: {
+      center: true,
+    },
     extend: {
+      fontSize: {
+        "xs-plus": "13px", // Custom font size for 13px
+      },
       container: {
         center: true, // Center the container on the page
         padding: {
@@ -29,7 +37,103 @@ const config: Config = {
         "2xl": "1280px",
       },
       colors: {
+        //re-skin
+        pure: {
+          black: "#1C1C1E",
+          "dark-grey": "#4E4E4E",
+          "super-grey": "393939",
+        },
+        button: {
+          DEFAULT: "#DEE9F2",
+          hover: "#C8D7E4",
+          focused: "#DEE9F2",
+          disabled: "#FAFAFA",
+          "disabled-text": "#BBBBBB",
+          "tertiary-stroke": "#E9E9E9",
+          "tertiary-stroke-2": "#E8E8E8",
+          "tertiary-stroke-focused": "#F3F3F3",
+          "search-text": "#737373",
+          search: "#FBFBFB",
+        },
+        font: {
+          primary: "#1C1C1E",
+          secondary: "#251B17",
+          tertiary: "#6A6A6A",
+          quarter: "#A4A4A5",
+        },
+        red: {
+          50: "#FFECE8",
+          100: "#FED8D2",
+          200: "#FFC5BB",
+          300: "#FFB2A5",
+          400: "#FF8B77",
+          500: "#FF654A",
+          600: "#FF3E1D",
+          700: "#CC3217",
+          800: "#9A2511",
+          900: "#66190C",
+        },
+        blue: {
+          50: "#EBF2F7",
+          100: "#E5EDF5",
+          200: "#DEE9F2",
+          300: "#BBCCDA",
+          400: "#98AFC2",
+          500: "#7692A9",
+          600: "#64849D",
+          700: "#537591",
+          800: "#416785",
+          900: "#305879",
+        },
         grey: {
+          50: "#FAF7F5",
+          100: "#F9F5F1",
+          200: "#F7F2EE",
+          300: "#DFD4CB",
+          400: "#C8B6A7",
+          500: "#B09784",
+          600: "#A48872",
+          700: "#997960",
+          800: "#8D6A4F",
+          900: "#815B3D",
+        },
+        error: {
+          50: "#FEF3F2",
+          100: "#FEE4E2",
+          200: "#FECDCA",
+          300: "#FDA29B",
+          400: "#F97066",
+          500: "#F04438",
+          600: "#D92D20",
+          700: "#B42318",
+          800: "#912018",
+          900: "#7A271A",
+        },
+        warning: {
+          50: "#FFFAEB",
+          100: "#FEF0C7",
+          200: "#FEDF89",
+          300: "#FEC84B",
+          400: "#FDB022",
+          500: "#F79009",
+          600: "#DC6803",
+          700: "#B54708",
+          800: "#93370D",
+          900: "#7A2E0E",
+        },
+        success: {
+          50: "#ECFDF3",
+          100: "#D1FADF",
+          200: "#A6F4C5",
+          300: "#6CE9A6",
+          400: "#32D583",
+          500: "#12B76A",
+          600: "#039855",
+          700: "#027A48",
+          800: "#05603A",
+          900: "#054F31",
+        },
+        "grey-old": {
           "50": "rgb(249, 250, 251)",
           "100": "rgb(242, 244, 247)",
           "200": "rgb(234, 236, 240)",
@@ -45,7 +149,7 @@ const config: Config = {
           "700": "rgb(26, 78, 219)",
           "900": "rgb(28, 58, 140)",
         },
-        blue: {
+        "blue-old": {
           "50": "rgb(239, 246, 255)",
           "100": "rgb(46, 106, 239)",
           "200": "rgb(190, 219, 255)",
@@ -65,10 +169,7 @@ const config: Config = {
         cyan: {
           "100": "rgb(203, 242, 255)",
         },
-        warning: {
-          "400": "rgb(253, 176, 34)",
-        },
-        success: {
+        "success-old": {
           "50": "rgb(236, 253, 243)",
           "100": "rgb(209, 250, 223)",
           "500": "rgb(18, 183, 106)",
@@ -79,7 +180,7 @@ const config: Config = {
           dot: "rgb(77, 255, 139)",
           dotBorder: "rgba(77, 255, 139 , 0.2)",
         },
-        error: {
+        "error-old": {
           "600": "rgb(217, 45, 32)",
           "700": "rgb(180, 35, 24)",
         },
@@ -168,6 +269,7 @@ const config: Config = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        "2.5xl": "20px",
       },
       lineHeight: {
         xs: "19.2px",
@@ -179,9 +281,16 @@ const config: Config = {
         heading: "57.6px",
         "title-heading": "72px",
         headingh3: "130%",
+        heading1: "45px",
+        heading2: "35px",
+        heading3: "27.2px",
+        desc1: "22.5px",
+        desc2: "18.2px",
       },
       letterSpacing: {
         heading: "-0.016em",
+        headiing1: "-0.01em",
+        heading2: "-0.02em",
         headingh3: "-0.013em",
         headingh3xl: "-0.038em",
       },
@@ -220,6 +329,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [animate],
 };
 export default config;

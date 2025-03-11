@@ -731,7 +731,7 @@ var AccordionTrigger = React4.forwardRef(
       {
         ref,
         className: cn(
-          "flex flex-1 items-center justify-between py-4 text-base font-medium leading-base text-grey-900 transition-all md:text-xl md:leading-[28px] text-left",
+          "flex flex-1 items-center justify-between py-4 text-base font-medium leading-base text-grey-old-900 transition-all md:text-xl md:leading-[28px] text-left",
           className,
           isAccordionIconDefault ? "[&[data-state=open]>svg]:rotate-180" : "[&[data-state=closed]>#minusicon]:hidden [&[data-state=open]>#plusicon]:hidden"
         ),
@@ -837,7 +837,7 @@ var Links = ({ linksData }) => {
           Link,
           {
             href: data.url,
-            className: "text-base font-normal leading-base text-grey-900",
+            className: "text-base font-normal leading-base text-grey-old-900",
             children: data.title
           }
         ) }, index2)),
@@ -1125,17 +1125,17 @@ var FooterMain = ({
                 }
               ),
               (!!phone || !!email || !!hours) && /* @__PURE__ */ jsxs9("div", { className: "flex flex-col gap-1", children: [
-                (!!hours || !!phone) && /* @__PURE__ */ jsxs9("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-900", children: [
+                (!!hours || !!phone) && /* @__PURE__ */ jsxs9("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-old-900", children: [
                   !!phone && "Call us: ",
                   !!hours && /* @__PURE__ */ jsx15("span", { className: "text-base text-alphaDark-60", children: hours })
                 ] }),
                 !!phone && /* @__PURE__ */ jsxs9("p", { className: "flex flex-row items-center gap-2 leading-7", children: [
                   /* @__PURE__ */ jsx15(Phone, { size: 20 }),
                   " ",
-                  /* @__PURE__ */ jsx15("span", { className: "text-base text-grey-900", children: phone })
+                  /* @__PURE__ */ jsx15("span", { className: "text-base text-grey-old-900", children: phone })
                 ] }),
                 !!email && /* @__PURE__ */ jsxs9(Fragment4, { children: [
-                  /* @__PURE__ */ jsxs9("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-900", children: [
+                  /* @__PURE__ */ jsxs9("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-old-900", children: [
                     "Contact us:",
                     " "
                   ] }),
@@ -1147,7 +1147,7 @@ var FooterMain = ({
                       children: [
                         /* @__PURE__ */ jsx15(Mail, { size: 20 }),
                         " ",
-                        /* @__PURE__ */ jsx15("span", { className: "text-base text-grey-900", children: "Customer Services" })
+                        /* @__PURE__ */ jsx15("span", { className: "text-base text-grey-old-900", children: "Customer Services" })
                       ]
                     }
                   )
@@ -1382,7 +1382,7 @@ var ContentSection = ({
         Link4,
         {
           href: textForAdviceSupportUrl || "",
-          className: "relative box-border h-auto shrink-0 font-medium text-grey-900",
+          className: "relative box-border h-auto shrink-0 font-medium text-grey-old-900",
           children: textForAdviceSupportSection
         }
       )
@@ -1425,7 +1425,7 @@ var Categories = ({
               href: "#",
               className: `relative flex cursor-pointer flex-col p-4 pl-0 lg:hidden lg:pl-5 ${selectedCategory === item?.name ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600" : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"} max-md:ml-0 max-md:w-full`,
               onClick: () => setSelectedCategory(item?.name),
-              children: /* @__PURE__ */ jsx18("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-900", children: item?.name })
+              children: /* @__PURE__ */ jsx18("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item?.name })
             }
           ) : /* @__PURE__ */ jsx18(
             Link5,
@@ -1436,7 +1436,7 @@ var Categories = ({
                 selectedCategory === item?.name ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600" : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"
               ),
               onMouseOver: () => setSelectedCategory(item?.name),
-              children: /* @__PURE__ */ jsx18("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-900", children: item?.name })
+              children: /* @__PURE__ */ jsx18("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item?.name })
             }
           )
         ] }),
@@ -1579,7 +1579,7 @@ var CategoryPage = ({
           {
             href: "#",
             className: `relative flex cursor-pointer flex-col p-4 pl-0 max-md:ml-0 max-md:w-full lg:pl-5`,
-            children: /* @__PURE__ */ jsx19("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-900", children: item })
+            children: /* @__PURE__ */ jsx19("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item })
           }
         ) }) }) : /* @__PURE__ */ jsx19(
           "li",
@@ -1590,7 +1590,7 @@ var CategoryPage = ({
               {
                 href: "#",
                 className: `relative flex cursor-pointer flex-col p-4 pl-0 lg:pl-5 ${selectedCategory === item ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600" : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"} max-md:ml-0 max-md:w-full`,
-                children: /* @__PURE__ */ jsx19("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-900", children: item })
+                children: /* @__PURE__ */ jsx19("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item })
               }
             ) })
           },
@@ -1620,7 +1620,7 @@ var CategoryPage = ({
           {
             href: "#",
             className: `relative flex cursor-pointer flex-col p-4 pl-0 max-md:ml-0 max-md:w-full lg:pl-5`,
-            children: /* @__PURE__ */ jsx19("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-900", children: item })
+            children: /* @__PURE__ */ jsx19("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item })
           }
         ) }) }) : /* @__PURE__ */ jsxs13(
           "li",
@@ -1635,7 +1635,7 @@ var CategoryPage = ({
                 {
                   href: "#",
                   className: `relative flex cursor-pointer flex-col p-4 pl-0 lg:pl-5 ${selectedCategory === item ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600" : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"} max-md:ml-0 max-md:w-full`,
-                  children: /* @__PURE__ */ jsx19("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-900", children: item })
+                  children: /* @__PURE__ */ jsx19("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item })
                 }
               ) }),
               /* @__PURE__ */ jsx19("div", { className: "flex lg:hidden", children: /* @__PURE__ */ jsx19(ChevronRight3, { className: "text-blue-600" }) })
@@ -1916,7 +1916,7 @@ var BasketListing = ({
       title: /* @__PURE__ */ jsxs16(
         "span",
         {
-          className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-900" : ""}`,
+          className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
           children: [
             /* @__PURE__ */ jsx23(ShoppingCart, { className: "mr-2" }),
             /* @__PURE__ */ jsx23(
@@ -2237,7 +2237,7 @@ var Basket = ({
     (!basketData || !basketData?.checkoutItems?.length) && /* @__PURE__ */ jsxs17(
       "span",
       {
-        className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-900" : ""}`,
+        className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
         onClick: handleOnBasketClick,
         children: [
           /* @__PURE__ */ jsx24(ShoppingCart2, { className: "mr-2" }),
@@ -2300,7 +2300,7 @@ var NavItem = ({
       Link8,
       {
         href: loginRoute,
-        className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-900" : ""}`,
+        className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
         children: [
           /* @__PURE__ */ jsx25(User, { className: `${isSidebarOpen ? "mr-0" : "mr-2"}` }),
           /* @__PURE__ */ jsxs18(
@@ -2323,7 +2323,7 @@ var NavItem = ({
           {
             className: cn(
               "flex cursor-pointer flex-col items-center gap-1.5 sm:h-12 sm:rounded-full sm:px-4 sm:py-2 sm:hover:bg-grey-100 lg:flex-row",
-              isSidebarOpen ? "gap-2 text-white lg:text-grey-900" : ""
+              isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
             ),
             children: [
               /* @__PURE__ */ jsx25(User, {}),
@@ -2600,7 +2600,7 @@ var SearchBar = ({
         children: [
           /* @__PURE__ */ jsx28("div", { className: "mt-4 block h-1 bg-blue-600 lg:hidden" }),
           /* @__PURE__ */ jsx28("div", { children: isEmpty(autoSuggestData?.autoSuggest) && isEmpty(productSearchData?.productSearch?.edges) && /* @__PURE__ */ jsxs20("div", { children: [
-            /* @__PURE__ */ jsx28("h3", { className: "py-4 pl-6 text-sm font-semibold text-grey-900", children: isNoResults ? /* @__PURE__ */ jsxs20(Fragment8, { children: [
+            /* @__PURE__ */ jsx28("h3", { className: "py-4 pl-6 text-sm font-semibold text-grey-old-900", children: isNoResults ? /* @__PURE__ */ jsxs20(Fragment8, { children: [
               /* @__PURE__ */ jsxs20("p", { className: "mb-4 mt-2 text-sm font-normal", children: [
                 'No results for "',
                 debouncedSearchValue,
@@ -2628,7 +2628,7 @@ var SearchBar = ({
                 Link9,
                 {
                   href: getAUProductUrl("", data?.text || ""),
-                  className: "h-10 w-max cursor-pointer px-6 py-2 text-base text-grey-900",
+                  className: "h-10 w-max cursor-pointer px-6 py-2 text-base text-grey-old-900",
                   children: highlightText(
                     data?.text || "No suggestion text available",
                     debouncedSearchValue
@@ -2661,7 +2661,7 @@ var SearchBar = ({
                         }
                       ) }),
                       /* @__PURE__ */ jsxs20("div", { className: "flex flex-col", children: [
-                        /* @__PURE__ */ jsx28("p", { className: "text-base text-grey-900", children: data?.node?.productName || "" }),
+                        /* @__PURE__ */ jsx28("p", { className: "text-base text-grey-old-900", children: data?.node?.productName || "" }),
                         /* @__PURE__ */ jsx28("p", { children: /* @__PURE__ */ jsx28(
                           StockBadge_default,
                           {

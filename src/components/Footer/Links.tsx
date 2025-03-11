@@ -25,7 +25,7 @@ const Links: React.FC<LinkDatProps> = ({ linksData }) => {
             ? category.links
                 .map(
                   (link, index) =>
-                    `<li className='mb-4 last:mb-0 list-none pl-0' href="${link.url} key={${index}}>${link.title}</li>`,
+                    `<li className='mb-4 last:mb-0 list-none pl-0' href="${link.url} key={${index}}>${link.title}</li>`
                 )
                 .join("")
             : ""
@@ -51,7 +51,7 @@ const Links: React.FC<LinkDatProps> = ({ linksData }) => {
                       <li key={index} className="list-none">
                         <Link
                           href={data.url}
-                          className="text-base font-normal leading-base text-grey-900"
+                          className="text-base font-normal leading-base text-grey-old-900"
                         >
                           {data.title}
                         </Link>

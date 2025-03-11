@@ -38,18 +38,18 @@ const AccordionTrigger = React.forwardRef<
       chevronColor = "rgb(102, 112, 133)",
       ...props
     },
-    ref,
+    ref
   ) => {
     return (
       <AccordionPrimitive.Header className="flex">
         <AccordionPrimitive.Trigger
           ref={ref}
           className={cn(
-            "flex flex-1 items-center justify-between py-4 text-base font-medium leading-base text-grey-900 transition-all md:text-xl md:leading-[28px] text-left",
+            "flex flex-1 items-center justify-between py-4 text-base font-medium leading-base text-grey-old-900 transition-all md:text-xl md:leading-[28px] text-left",
             className,
             isAccordionIconDefault
               ? "[&[data-state=open]>svg]:rotate-180"
-              : "[&[data-state=closed]>#minusicon]:hidden [&[data-state=open]>#plusicon]:hidden",
+              : "[&[data-state=closed]>#minusicon]:hidden [&[data-state=open]>#plusicon]:hidden"
           )}
           {...props}
         >
@@ -76,7 +76,7 @@ const AccordionTrigger = React.forwardRef<
         </AccordionPrimitive.Trigger>
       </AccordionPrimitive.Header>
     );
-  },
+  }
 );
 AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
 

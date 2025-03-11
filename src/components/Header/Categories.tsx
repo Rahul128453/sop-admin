@@ -52,7 +52,7 @@ const Categories: React.FC<CategoriesProps> = ({
                       } max-md:ml-0 max-md:w-full`}
                       onClick={() => setSelectedCategory(item?.name)}
                     >
-                      <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-900">
+                      <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900">
                         {item?.name}
                       </div>
                     </Link>
@@ -63,11 +63,11 @@ const Categories: React.FC<CategoriesProps> = ({
                         "relative hidden cursor-pointer flex-col pr-4 pt-4 pl-4 max-md:ml-0 max-md:w-full lg:flex h-0 lg:h-14",
                         selectedCategory === item?.name
                           ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600"
-                          : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600",
+                          : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"
                       )}
                       onMouseOver={() => setSelectedCategory(item?.name)}
                     >
-                      <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-900">
+                      <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900">
                         {item?.name}
                       </div>
                     </Link>

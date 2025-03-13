@@ -61,6 +61,10 @@ const config: Config = {
           tertiary: "#6A6A6A",
           quarter: "#A4A4A5",
         },
+        dark: {
+					700:"rgba(78, 78, 78)",
+					900: "rgba(28, 28, 30)"
+				},
         red: {
           50: "#FFECE8",
           100: "#FED8D2",

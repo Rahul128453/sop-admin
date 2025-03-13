@@ -8,7 +8,7 @@ export interface LinkDatProps {
     {
       headline: string;
       links: { url: string; title: string }[];
-    },
+    }
   ];
 }
 
@@ -19,13 +19,13 @@ const Links: React.FC<LinkDatProps> = ({ linksData }) => {
     linksData.map((category) => ({
       headline: category.headline,
       content: `
-			<ul>
+			<ul className='flex flex-col pl-4'>
 				${
           category.links && category.links.length > 0
             ? category.links
                 .map(
                   (link, index) =>
-                    `<li className='mb-4 last:mb-0 list-none pl-0' href="${link.url} key={${index}}>${link.title}</li>`
+                    `<li className='mb-4 last:mb-0 list-none pl-0'><a className='text-xs-plus text-dark-900' href="${link.url}" key=${index}>${link.title}</a></li>`
                 )
                 .join("")
             : ""
@@ -39,31 +39,25 @@ const Links: React.FC<LinkDatProps> = ({ linksData }) => {
         {linksData &&
           linksData.length > 0 &&
           linksData.map((category, index) => (
-            <div className="flex w-full flex-col gap-5" key={index}>
-              <h2 className="text-xl font-medium leading-7 text-grey-500">
+            <div className="flex w-full flex-col gap-6 py-6" key={index}>
+              <h2 className="text-dark-700 text-xs-plus leading-[1.7]">
                 {category.headline}
               </h2>
-              <div>
-                <ul className="flex flex-col gap-4 pl-0">
-                  {category.links &&
-                    category.links.length > 0 &&
-                    category.links.map((data, index) => (
-                      <li key={index} className="list-none">
-                        <Link
-                          href={data.url}
-                          className="text-base font-normal leading-base text-grey-old-900"
-                        >
-                          {data.title}
-                        </Link>
-                      </li>
-                    ))}
-                  {index === 3 ? (
-                    <p className="text-sm font-normal text-grey-400">
-                      © Copyright {new Date().getFullYear()}
-                    </p>
-                  ) : null}
-                </ul>
-              </div>
+
+              <ul className="flex flex-col gap-3 pl-0 pr-6">
+                {category.links &&
+                  category.links.length > 0 &&
+                  category.links.map((data, index) => (
+                    <li key={index} className="list-none">
+                      <Link
+                        href={data.url}
+                        className="text-dark-900 text-base font-normal leading-[1.7]"
+                      >
+                        {data.title}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
             </div>
           ))}
       </div>

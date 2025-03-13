@@ -10,7 +10,7 @@ interface CertificateProps {
 
 const Certificate: React.FC<CertificateProps> = ({ certificates }) => {
   return (
-    <div className="flex gap-5">
+    <div className="flex gap-[15.71px]">
       {certificates &&
         certificates.length > 0 &&
         certificates.map((icon, index) => (

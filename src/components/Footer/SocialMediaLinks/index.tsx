@@ -10,6 +10,7 @@ interface SocialMediaLinksProps {
     mediaUrl: string;
   }[];
   className?: string;
+  wrapperClassName?: string;
   width?: number;
   height?: number;
   isNameVisible?: boolean;
@@ -17,12 +18,13 @@ interface SocialMediaLinksProps {
 const SocialMediaLinks = ({
   socialMedias,
   className,
+  wrapperClassName,
   width = 24,
   height = 24,
   isNameVisible = false,
 }: SocialMediaLinksProps) => {
   return (
-    <div className="flex gap-3">
+    <div className={cn("flex gap-3", wrapperClassName)}>
       {socialMedias?.map((socialMedia, index) => (
         <Link
           key={`${socialMedia?.mediaName}_${index}`}
@@ -33,7 +35,7 @@ const SocialMediaLinks = ({
           <div className="flex flex-col items-center justify-center gap-y-1">
             <div
               className={cn(
-                "flex size-12 items-center justify-center rounded-full border border-grey-100",
+                "flex size-12 items-center justify-center rounded-full bg-blue-200",
                 className || ""
               )}
             >
@@ -47,7 +49,7 @@ const SocialMediaLinks = ({
               )}
             </div>
             {isNameVisible && (
-              <p className="w-max text-xs capitalize text-grey-500">
+              <p className="w-max text-xs capitalize text-grey-old-500">
                 {socialMedia?.mediaName}
               </p>
             )}

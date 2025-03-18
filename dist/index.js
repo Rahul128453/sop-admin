@@ -161,6 +161,12 @@ function cn(...inputs) {
 var getAUProductUrl = (drug, condition) => {
   return `/${condition}/${drug}`?.toLowerCase()?.replaceAll(" ", "-");
 };
+var formatUrl = (url) => {
+  return url?.toLowerCase()?.replaceAll(" ", "-");
+};
+var getAUTreatmentUrl = (condition) => {
+  return formatUrl(`/${condition}`);
+};
 var isEmpty = (val) => {
   if (val === void 0 || val === null || val === "" || val == 0 || val?.length === 0) {
     return true;
@@ -334,6 +340,56 @@ function formatCurrency(value, currency) {
     maximumFractionDigits: 2
   }).format(value);
 }
+var getInputSpacing = ({
+  type,
+  fieldDescription,
+  fieldValidated,
+  IconRight,
+  IconLeft
+}) => {
+  const variantStyles = {
+    iconRightClass: "",
+    iconRightInputClass: "",
+    iconLeftClass: "",
+    iconLeftInputClass: "",
+    fieldDescriptionClass: "",
+    passwordClass: ""
+  };
+  if (IconLeft) {
+    variantStyles.iconLeftClass = cn("left-4 top-[1.05rem]");
+    variantStyles.iconLeftInputClass = cn("pl-12");
+  }
+  if (fieldValidated) {
+    variantStyles.iconRightInputClass = cn("pr-12");
+  }
+  if (IconRight || type === "password") {
+    if (fieldDescription) {
+      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
+      variantStyles.fieldDescriptionClass = cn("right-12");
+    } else {
+      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
+    }
+    variantStyles.iconRightClass = cn("right-4 top-[1.05rem]");
+  }
+  if (type === "password") {
+    if (fieldValidated) {
+      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
+      variantStyles.passwordClass = cn("right-12 top-[1.05rem]");
+    } else {
+      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
+      variantStyles.passwordClass = cn("right-4 top-[1.05rem]");
+    }
+    if (fieldDescription) {
+      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
+    } else {
+      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
+    }
+  }
+  if (fieldDescription && !IconRight && type !== "password") {
+    variantStyles.iconRightInputClass = cn("pr-10");
+  }
+  return variantStyles;
+};
 
 // src/components/ui/toast.tsx
 import { jsx } from "react/jsx-runtime";
@@ -965,7 +1021,7 @@ var FooterMain = ({
           ] }),
           (!!phone || !!hours) && /* @__PURE__ */ jsxs7("div", { className: "flex flex-col gap-2", children: [
             (!!hours || !!phone) && /* @__PURE__ */ jsxs7("p", { className: "flex gap-[7.2px] text-base leading-[1.3]", children: [
-              !!phone && /* @__PURE__ */ jsx13("span", { className: "text-dark-900", children: "Call us:" }),
+              !!phone && /* @__PURE__ */ jsx13("span", { className: "text-dark-700", children: "Call us:" }),
               !!hours && /* @__PURE__ */ jsx13("span", { className: "text-dark-900", children: hours })
             ] }),
             !!phone && /* @__PURE__ */ jsxs7("p", { className: "flex items-center gap-2", children: [
@@ -983,7 +1039,7 @@ var FooterMain = ({
           )
         ] }) }),
         !!linksData?.length && /* @__PURE__ */ jsx13(Links_default, { linksData }),
-        /* @__PURE__ */ jsx13("hr", { className: "hidden my-4 h-px bg-grey-old-200 sm:flex" }),
+        /* @__PURE__ */ jsx13("hr", { className: "hidden my-4 h-px bg-dark-200 sm:flex" }),
         (!!certificates?.length || !!paymentIcons?.length) && /* @__PURE__ */ jsxs7("div", { className: "flex max-h-none flex-col items-start justify-between gap-[37.35px] md:gap-8 md:flex-row lg:max-h-6", children: [
           /* @__PURE__ */ jsx13(Certificate_default, { certificates }),
           /* @__PURE__ */ jsx13(PaymentIcons_default, { paymentIcons })
@@ -1174,15 +1230,462 @@ var FooterConfig = {
 };
 
 // src/components/Header/HeaderMain.tsx
-import { Menu, X as X2 } from "lucide-react";
+import { builder } from "@builder.io/sdk";
 import Image12 from "next/image";
-import { useMemo as useMemo2, useState as useState6 } from "react";
+import { useMemo, useState as useState8 } from "react";
+
+// src/components/Header/CategoriesSection.tsx
+import { ArrowRight } from "lucide-react";
+import Link3 from "next/link";
+import { Fragment as Fragment3, jsx as jsx15, jsxs as jsxs9 } from "react/jsx-runtime";
+var CategoriesSection = ({
+  categories,
+  selectedCategory,
+  setSelectedCategory
+}) => {
+  return /* @__PURE__ */ jsxs9(Fragment3, { children: [
+    /* @__PURE__ */ jsx15("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: categories?.map((c) => /* @__PURE__ */ jsxs9(
+      "li",
+      {
+        className: "flex w-full items-center justify-between border-b border-grey-new-200 pb-4 pt-6",
+        onClick: () => {
+          setSelectedCategory(c.name);
+        },
+        children: [
+          /* @__PURE__ */ jsx15("p", { className: "text-base leading-heading3 text-pure-black", children: c.name }),
+          /* @__PURE__ */ jsx15("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx15(ArrowRight, { size: 14 }) })
+        ]
+      },
+      c.name
+    )) }),
+    /* @__PURE__ */ jsx15("ul", { className: "hidden list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ jsx15("li", { className: "leading-heading3 text-pure-black", children: /* @__PURE__ */ jsx15(
+      Link3,
+      {
+        href: `${category?.slug}`,
+        className: cn(
+          selectedCategory === category.name ? "text-red-600" : ""
+        ),
+        onMouseOver: () => {
+          setSelectedCategory(category?.name);
+        },
+        children: category?.name
+      }
+    ) }, category.name)) })
+  ] });
+};
+var CategoriesSection_default = CategoriesSection;
+
+// src/components/Header/CategoryPage.tsx
+import { ArrowRight as ArrowRight2 } from "lucide-react";
+import Image5 from "next/image";
+import Link4 from "next/link";
+import { jsx as jsx16, jsxs as jsxs10 } from "react/jsx-runtime";
+var COLUMN_MAX_COUNT = 6;
+var CategoryPage = ({
+  selectedCategory,
+  conditionsAssociateWithCategory,
+  blogContent
+}) => {
+  const Treatments = [
+    "Treatment 1",
+    "Treatment 2",
+    "Treatment 3",
+    "Treatment 4"
+  ];
+  const subcategories = conditionsAssociateWithCategory?.[selectedCategory] || [];
+  const isGeneralCategory = selectedCategory?.toLowerCase() === "sexual health";
+  return /* @__PURE__ */ jsx16("div", { className: "absolute inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block", children: /* @__PURE__ */ jsxs10("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
+    /* @__PURE__ */ jsxs10("div", { className: "hidden lg:block", children: [
+      /* @__PURE__ */ jsx16("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
+      /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories.length > 0 ? (isGeneralCategory ? subcategories.slice(0, Math.ceil(subcategories.length / 2)) : subcategories).map((item, index) => /* @__PURE__ */ jsx16(
+        "li",
+        {
+          className: "cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600",
+          children: /* @__PURE__ */ jsx16(
+            Link4,
+            {
+              href: `${getAUTreatmentUrl(item)}`,
+              children: item
+            }
+          )
+        },
+        index
+      )) : /* @__PURE__ */ jsx16("li", { className: "list-none text-grey-old-500", children: "No conditions available." }) })
+    ] }),
+    isGeneralCategory && subcategories.length > COLUMN_MAX_COUNT && /* @__PURE__ */ jsxs10("div", { className: "hidden lg:block", children: [
+      /* @__PURE__ */ jsx16("h2", { className: "invisible mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
+      /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories?.length > 0 && subcategories.slice(Math.ceil(subcategories.length / 2)).map((item, index) => /* @__PURE__ */ jsx16(
+        "li",
+        {
+          className: "cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600",
+          children: /* @__PURE__ */ jsx16(
+            Link4,
+            {
+              href: `${getAUTreatmentUrl(item)}`,
+              children: item
+            }
+          )
+        },
+        index
+      )) })
+    ] }),
+    /* @__PURE__ */ jsxs10("div", { className: "hidden lg:block", children: [
+      /* @__PURE__ */ jsx16("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: "Popular Treatments" }),
+      /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0", children: Treatments.map((treatment, index) => /* @__PURE__ */ jsx16(
+        "li",
+        {
+          className: "flex list-none items-center gap-2 py-[6.5px] leading-heading3 text-pure-black",
+          children: /* @__PURE__ */ jsx16("span", { children: treatment })
+        },
+        index
+      )) })
+    ] }),
+    !isGeneralCategory && /* @__PURE__ */ jsxs10("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
+      /* @__PURE__ */ jsx16("div", { className: "test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3", children: blogContent?.blogTopic }),
+      /* @__PURE__ */ jsxs10("div", { className: "flex flex-col gap-2", children: [
+        /* @__PURE__ */ jsx16("p", { className: "text-2xl font-normal leading-[30px] text-pure-black", children: blogContent?.blogTitle }),
+        /* @__PURE__ */ jsxs10("p", { className: "flex items-center gap-3 text-lg leading-[25.2px] text-pure-black", children: [
+          "6 min read",
+          " ",
+          /* @__PURE__ */ jsx16(Link4, { href: blogContent?.blogLink || "#", children: /* @__PURE__ */ jsx16("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx16(ArrowRight2, { size: 12 }) }) })
+        ] })
+      ] }),
+      blogContent?.blogImage && /* @__PURE__ */ jsx16(
+        Image5,
+        {
+          src: blogContent.blogImage,
+          alt: blogContent.blogImageAltText || "blog image",
+          className: "h-[212px] w-[312px] rounded-2.5xl object-cover",
+          width: 312,
+          height: 212
+        }
+      )
+    ] })
+  ] }) });
+};
+var CategoryPage_default = CategoryPage;
+
+// src/components/Header/logo.tsx
+import Image6 from "next/image";
+import Link5 from "next/link";
+import { jsx as jsx17 } from "react/jsx-runtime";
+var Logo = ({
+  src,
+  height,
+  width
+}) => {
+  return /* @__PURE__ */ jsx17("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx17(Link5, { href: "/", children: src && /* @__PURE__ */ jsx17(
+    Image6,
+    {
+      loading: "lazy",
+      src,
+      alt: "Company Logo",
+      className: "mb-auto box-border shrink-0 overflow-hidden",
+      height,
+      width
+    }
+  ) }) });
+};
+var logo_default = Logo;
+
+// src/components/Header/MobileSidebar.tsx
+import { ArrowRight as ArrowRight3, ChevronLeft, X as X2 } from "lucide-react";
+import Link6 from "next/link";
+import { useState as useState3 } from "react";
+import { jsx as jsx18, jsxs as jsxs11 } from "react/jsx-runtime";
+var listHeadingClassName = "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter";
+var listItemClassName = "border-grey-new-200 flex w-full items-center justify-between border-b";
+var MobileSidebar = ({
+  isSidebarOpen,
+  logoUrl,
+  categories,
+  conditionsAssociateWithCategory,
+  productsAssociateWithCondition,
+  setOpen
+}) => {
+  const [selectedCondition, setSelectedCondition] = useState3("");
+  const [selectedCategory, setSelectedCategory] = useState3("");
+  const conditions = conditionsAssociateWithCategory?.[selectedCategory] || [];
+  const handleBack = () => {
+    if (selectedCondition) {
+      setSelectedCondition("");
+    } else if (selectedCategory) {
+      setSelectedCategory("");
+    }
+  };
+  const handleClose = () => {
+    setOpen(false);
+    setSelectedCategory("");
+    setSelectedCondition("");
+  };
+  const products = productsAssociateWithCondition?.[selectedCondition];
+  const popularTreatments = /* @__PURE__ */ jsxs11("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: [
+    /* @__PURE__ */ jsx18("p", { className: listHeadingClassName, children: "Popular treatments" }),
+    products?.map((p) => /* @__PURE__ */ jsxs11("li", { className: cn(listItemClassName, "py-[13.5px]"), children: [
+      /* @__PURE__ */ jsx18(
+        Link6,
+        {
+          href: `${getAUProductUrl(p.name, selectedCondition)}`,
+          className: "text-base leading-[20.8px] text-pure-black",
+          children: p.name
+        }
+      ),
+      /* @__PURE__ */ jsx18("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx18(ArrowRight3, { size: 14 }) })
+    ] }, p.name))
+  ] });
+  const conditionList = selectedCondition ? /* @__PURE__ */ jsxs11("div", { className: "flex flex-col gap-6", children: [
+    /* @__PURE__ */ jsxs11("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: [
+      /* @__PURE__ */ jsxs11("p", { className: listHeadingClassName, children: [
+        selectedCategory,
+        " / ",
+        selectedCondition
+      ] }),
+      products?.map((p) => /* @__PURE__ */ jsxs11("li", { className: cn(listItemClassName, "py-[13.5px]"), children: [
+        /* @__PURE__ */ jsx18(
+          Link6,
+          {
+            href: `${getAUProductUrl(p.name, selectedCondition)}`,
+            className: "text-base leading-[20.8px] text-pure-black",
+            children: p.name
+          }
+        ),
+        /* @__PURE__ */ jsx18("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx18(ArrowRight3, { size: 14 }) })
+      ] }, p.name))
+    ] }),
+    popularTreatments
+  ] }) : /* @__PURE__ */ jsxs11("ul", { className: "flex list-none flex-col p-0 lg:hidden", children: [
+    /* @__PURE__ */ jsx18("p", { className: listHeadingClassName, children: selectedCategory }),
+    conditions.map((sc) => /* @__PURE__ */ jsxs11(
+      "li",
+      {
+        onClick: () => setSelectedCondition(sc),
+        className: cn(listItemClassName, "pb-4 pt-6"),
+        children: [
+          /* @__PURE__ */ jsx18("p", { className: "text-base leading-[20.8px] text-pure-black", children: sc }),
+          /* @__PURE__ */ jsx18("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx18(ArrowRight3, { size: 14 }) })
+        ]
+      },
+      sc
+    ))
+  ] });
+  return /* @__PURE__ */ jsxs11(
+    "div",
+    {
+      className: cn(
+        "fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col overflow-y-auto bg-grey-200 px-4 py-6 transition-all duration-300",
+        isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+      ),
+      children: [
+        /* @__PURE__ */ jsxs11("div", { className: "mt-[22px] flex w-full justify-between px-2", children: [
+          /* @__PURE__ */ jsx18(
+            logo_default,
+            {
+              src: logoUrl,
+              height: 24,
+              width: 192
+            }
+          ),
+          /* @__PURE__ */ jsx18(X2, { onClick: handleClose })
+        ] }),
+        /* @__PURE__ */ jsx18(
+          "div",
+          {
+            className: cn(
+              "grow overflow-auto px-2",
+              !selectedCategory && !selectedCondition ? "mt-[52px]" : "mt-[28px]"
+            ),
+            children: selectedCategory ? conditionList : /* @__PURE__ */ jsx18(
+              CategoriesSection_default,
+              {
+                categories,
+                selectedCategory,
+                setSelectedCategory
+              }
+            )
+          }
+        ),
+        (selectedCategory || selectedCondition) && /* @__PURE__ */ jsx18("div", { onClick: handleBack, className: "", children: /* @__PURE__ */ jsxs11(
+          "button",
+          {
+            type: "button",
+            className: "flex w-full items-center justify-end gap-2",
+            children: [
+              /* @__PURE__ */ jsx18(ChevronLeft, { size: 20, className: "mt-1 text-dark-700" }),
+              /* @__PURE__ */ jsx18("span", { className: "leading-[1.7] text-dark-700 underline", children: "Back" })
+            ]
+          }
+        ) })
+      ]
+    }
+  );
+};
+var MobileSidebar_default = MobileSidebar;
+
+// src/components/Header/NavItems.tsx
+import { LogOut as LogOut2 } from "lucide-react";
+import Image10 from "next/image";
+import Link8 from "next/link";
+import {
+  useCallback as useCallback2,
+  useEffect as useEffect8,
+  useState as useState5
+} from "react";
+
+// src/components/ui/dropdown-menu.tsx
+import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import { Check, ChevronRight, Circle } from "lucide-react";
+import * as React5 from "react";
+import { jsx as jsx19, jsxs as jsxs12 } from "react/jsx-runtime";
+var DropdownMenu = DropdownMenuPrimitive.Root;
+var DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+var DropdownMenuSubTrigger = React5.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ jsxs12(
+  DropdownMenuPrimitive.SubTrigger,
+  {
+    ref,
+    className: cn(
+      "flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+      inset && "pl-8",
+      className
+    ),
+    ...props,
+    children: [
+      children,
+      /* @__PURE__ */ jsx19(ChevronRight, { className: "ml-auto" })
+    ]
+  }
+));
+DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
+var DropdownMenuSubContent = React5.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx19(
+  DropdownMenuPrimitive.SubContent,
+  {
+    ref,
+    className: cn(
+      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+));
+DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
+var DropdownMenuContent = React5.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ jsx19(DropdownMenuPrimitive.Portal, { children: /* @__PURE__ */ jsx19(
+  DropdownMenuPrimitive.Content,
+  {
+    ref,
+    sideOffset,
+    className: cn(
+      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      className
+    ),
+    ...props
+  }
+) }));
+DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
+var DropdownMenuItem = React5.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ jsx19(
+  DropdownMenuPrimitive.Item,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  }
+));
+DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
+var DropdownMenuCheckboxItem = React5.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ jsxs12(
+  DropdownMenuPrimitive.CheckboxItem,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    checked,
+    ...props,
+    children: [
+      /* @__PURE__ */ jsx19("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx19(DropdownMenuPrimitive.ItemIndicator, { children: /* @__PURE__ */ jsx19(Check, { className: "h-4 w-4" }) }) }),
+      children
+    ]
+  }
+));
+DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
+var DropdownMenuRadioItem = React5.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ jsxs12(
+  DropdownMenuPrimitive.RadioItem,
+  {
+    ref,
+    className: cn(
+      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      className
+    ),
+    ...props,
+    children: [
+      /* @__PURE__ */ jsx19("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx19(DropdownMenuPrimitive.ItemIndicator, { children: /* @__PURE__ */ jsx19(Circle, { className: "h-2 w-2 fill-current" }) }) }),
+      children
+    ]
+  }
+));
+DropdownMenuRadioItem.displayName = DropdownMenuPrimitive.RadioItem.displayName;
+var DropdownMenuLabel = React5.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ jsx19(
+  DropdownMenuPrimitive.Label,
+  {
+    ref,
+    className: cn(
+      "px-2 py-1.5 text-sm font-semibold",
+      inset && "pl-8",
+      className
+    ),
+    ...props
+  }
+));
+DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
+var DropdownMenuSeparator = React5.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx19(
+  DropdownMenuPrimitive.Separator,
+  {
+    ref,
+    className: cn("-mx-1 my-1 h-px bg-muted", className),
+    ...props
+  }
+));
+DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
+var DropdownMenuShortcut = ({
+  className,
+  ...props
+}) => {
+  return /* @__PURE__ */ jsx19(
+    "span",
+    {
+      className: cn("ml-auto text-xs tracking-widest opacity-60", className),
+      ...props
+    }
+  );
+};
+DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
+var DropdownMenuComponent = ({
+  title,
+  children,
+  width
+}) => {
+  return /* @__PURE__ */ jsxs12(DropdownMenu, { children: [
+    /* @__PURE__ */ jsx19(DropdownMenuTrigger, { asChild: true, children: /* @__PURE__ */ jsx19("span", { className: "flex cursor-pointer", children: title }) }),
+    /* @__PURE__ */ jsx19(DropdownMenuContent, { className: `${width}`, children })
+  ] });
+};
+
+// src/components/Header/Basket.tsx
+import Image8 from "next/image";
+import { useRouter as useRouter4 } from "next/navigation";
+import { useEffect as useEffect6 } from "react";
+
+// src/components/Header/BasketListing.tsx
+import Image7 from "next/image";
+import { useRouter as useRouter3 } from "next/navigation";
 
 // src/components/ui/button.tsx
 import { Slot } from "@radix-ui/react-slot";
 import { cva as cva2 } from "class-variance-authority";
-import * as React5 from "react";
-import { Fragment as Fragment3, jsx as jsx15, jsxs as jsxs9 } from "react/jsx-runtime";
+import * as React6 from "react";
+import { Fragment as Fragment4, jsx as jsx20, jsxs as jsxs13 } from "react/jsx-runtime";
 var buttonVariants = cva2(
   "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:text-grey-300",
   {
@@ -1211,7 +1714,7 @@ var buttonVariants = cva2(
     }
   }
 );
-var Button = React5.forwardRef(
+var Button = React6.forwardRef(
   ({
     className,
     variant = "primary",
@@ -1238,7 +1741,7 @@ var Button = React5.forwardRef(
           loadingClass += "";
       }
     }
-    return /* @__PURE__ */ jsx15(
+    return /* @__PURE__ */ jsx20(
       Comp,
       {
         className: cn(
@@ -1253,8 +1756,8 @@ var Button = React5.forwardRef(
         ),
         ref,
         ...props,
-        children: loading ? /* @__PURE__ */ jsxs9("div", { className: "flex items-center gap-1.5", children: [
-          /* @__PURE__ */ jsx15(
+        children: loading ? /* @__PURE__ */ jsxs13("div", { className: "flex items-center gap-1.5", children: [
+          /* @__PURE__ */ jsx20(
             "svg",
             {
               xmlns: "http://www.w3.org/2000/svg",
@@ -1264,7 +1767,7 @@ var Button = React5.forwardRef(
               fill: "none",
               stroke: "currentColor",
               className: "animate-spin",
-              children: /* @__PURE__ */ jsx15(
+              children: /* @__PURE__ */ jsx20(
                 "path",
                 {
                   d: "M7.00008 1.16699V3.50033M7.00008 10.5003V12.8337M2.87591 2.87616L4.52674 4.52699M9.47341 9.47366L11.1242 11.1245M1.16675 7.00033H3.50008M10.5001 7.00033H12.8334M2.87591 11.1245L4.52674 9.47366M9.47341 4.52699L11.1242 2.87616",
@@ -1275,10 +1778,10 @@ var Button = React5.forwardRef(
               )
             }
           ),
-          /* @__PURE__ */ jsx15("span", { className: "text-current", children: "Loading" })
-        ] }) : /* @__PURE__ */ jsxs9(Fragment3, { children: [
+          /* @__PURE__ */ jsx20("span", { className: "text-current", children: "Loading" })
+        ] }) : /* @__PURE__ */ jsxs13(Fragment4, { children: [
           props.children,
-          IconRight && !loading && /* @__PURE__ */ jsx15(
+          IconRight && !loading && /* @__PURE__ */ jsx20(
             IconRight,
             {
               color: "rgb(71, 84, 103)",
@@ -1292,553 +1795,8 @@ var Button = React5.forwardRef(
 );
 Button.displayName = "Button";
 
-// src/components/Header/BottomHeader.tsx
-import { useEffect as useEffect6, useRef } from "react";
-
-// src/components/Header/AdviceSupport.tsx
-import { ChevronRight } from "lucide-react";
-import Image5 from "next/image";
-import Link3 from "next/link";
-import { jsx as jsx16, jsxs as jsxs10 } from "react/jsx-runtime";
-var ContentSection = ({
-  textForAdviceSupportSection,
-  textForAdviceSupportUrl
-}) => {
-  return /* @__PURE__ */ jsxs10("section", { className: "flex flex-row gap-5 py-4 max-md:ml-0 max-md:w-full sm:gap-0 lg:flex-col", children: [
-    /* @__PURE__ */ jsxs10("div", { className: "flex flex-row items-center gap-5 max-lg:w-full max-md:ml-0 lg:flex-col", children: [
-      /* @__PURE__ */ jsx16("div", { className: "flex lg:hidden", children: /* @__PURE__ */ jsx16(
-        Image5,
-        {
-          width: 40,
-          height: 40,
-          className: "rounded-md",
-          src: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2F6c019ee1fdb14c1fb4bb59c0a78af768",
-          alt: "image"
-        }
-      ) }),
-      /* @__PURE__ */ jsx16(
-        Link3,
-        {
-          href: textForAdviceSupportUrl || "",
-          className: "relative box-border h-auto shrink-0 font-medium text-grey-old-900",
-          children: textForAdviceSupportSection
-        }
-      )
-    ] }),
-    /* @__PURE__ */ jsx16("div", { className: "flex lg:hidden", children: /* @__PURE__ */ jsx16(ChevronRight, { className: "text-blue-600" }) })
-  ] });
-};
-var AdviceSupport_default = ContentSection;
-
-// src/components/Header/Categories.tsx
-import { ChevronRight as ChevronRight2 } from "lucide-react";
-import Image6 from "next/image";
-import Link4 from "next/link";
-import { jsx as jsx17, jsxs as jsxs11 } from "react/jsx-runtime";
-var Categories = ({
-  selectedCategory,
-  setSelectedCategory,
-  isSidebarOpen,
-  categories
-}) => {
-  return /* @__PURE__ */ jsx17("nav", { className: "flex flex-col max-lg:ml-0 max-md:w-full", children: /* @__PURE__ */ jsx17("div", { className: "relative box-border flex shrink-0 flex-col", children: /* @__PURE__ */ jsx17("ul", { className: "flex gap-0 max-lg:flex-col sm:gap-5", children: categories && categories.length > 0 && categories.map((item, index) => /* @__PURE__ */ jsxs11(
-    "li",
-    {
-      className: "flex flex-row items-center gap-0 border-b-2 border-b-gray-100 py-0 max-md:ml-0 max-md:w-full sm:gap-5 lg:flex-col lg:border-0",
-      children: [
-        /* @__PURE__ */ jsxs11("div", { className: "flex flex-row items-center gap-5 max-lg:w-full max-md:ml-0 lg:flex-col", children: [
-          /* @__PURE__ */ jsx17("div", { className: "flex lg:hidden", children: /* @__PURE__ */ jsx17(
-            Image6,
-            {
-              width: 40,
-              height: 40,
-              className: "rounded-md",
-              src: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2F6c019ee1fdb14c1fb4bb59c0a78af768",
-              alt: ""
-            }
-          ) }),
-          isSidebarOpen ? /* @__PURE__ */ jsx17(
-            Link4,
-            {
-              href: "#",
-              className: `relative flex cursor-pointer flex-col p-4 pl-0 lg:hidden lg:pl-5 ${selectedCategory === item?.name ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600" : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"} max-md:ml-0 max-md:w-full`,
-              onClick: () => setSelectedCategory(item?.name),
-              children: /* @__PURE__ */ jsx17("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item?.name })
-            }
-          ) : /* @__PURE__ */ jsx17(
-            Link4,
-            {
-              href: `${item?.slug}`,
-              className: cn(
-                "relative hidden cursor-pointer flex-col pr-4 pt-4 pl-4 max-md:ml-0 max-md:w-full lg:flex h-0 lg:h-14",
-                selectedCategory === item?.name ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600" : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"
-              ),
-              onMouseOver: () => setSelectedCategory(item?.name),
-              children: /* @__PURE__ */ jsx17("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item?.name })
-            }
-          )
-        ] }),
-        /* @__PURE__ */ jsx17("div", { className: "flex lg:hidden", children: /* @__PURE__ */ jsx17(ChevronRight2, { className: "text-blue-600" }) })
-      ]
-    },
-    index
-  )) }) }) });
-};
-var Categories_default = Categories;
-
-// src/components/Header/CategoryPage.tsx
-import { ChevronLeft, ChevronRight as ChevronRight3 } from "lucide-react";
-import Image7 from "next/image";
-import Link5 from "next/link";
-import { useState as useState3 } from "react";
-import { Fragment as Fragment4, jsx as jsx18, jsxs as jsxs12 } from "react/jsx-runtime";
-var CategoryPage = ({
-  selectedCategory,
-  setSelectedCategory
-}) => {
-  const [selectedSubCategory, setSelectedSubCategory] = useState3(false);
-  const categoriesData = {
-    "Women's": [
-      "All women\u2019s health",
-      "Contraceptive pill",
-      "Cystitis",
-      "Period delay",
-      "Thrush"
-    ],
-    "Men's": [
-      "All men\u2019s health",
-      "Erectile dysfunction",
-      "Hair loss",
-      "Premature ejaculation"
-    ],
-    "Weight Loss": ["All weight loss"],
-    "Sexual Health": [
-      "All sexual health",
-      "Chlamydia treatment",
-      "Contraceptive pill",
-      "Erectile dysfunction"
-    ],
-    Skin: ["Skincare", "Acne", "Eczema/dry skin", "Psoriasis", "Rosacea"],
-    Hair: ["Men\u2019s hair loss", "Women\u2019s hair loss"],
-    General: ["Vitamins", "First aid", "Sleep aids"]
-  };
-  const Treatments = [
-    "Treatment 1",
-    "Treatment 2",
-    "Treatment 3",
-    "Treatment 4"
-  ];
-  const Medicines = [
-    "Medicines 1",
-    "Medicines 2",
-    "Medicines 3",
-    "Medicines 4"
-  ];
-  const subcategories = categoriesData[selectedCategory] || [];
-  return /* @__PURE__ */ jsxs12("div", { children: [
-    /* @__PURE__ */ jsx18("div", { className: "border-t bg-gray-200" }),
-    /* @__PURE__ */ jsx18("div", { className: "z-10 rounded-b-xl bg-white ", children: /* @__PURE__ */ jsx18("div", { className: "container p-0 lg:px-5 lg:py-8", children: /* @__PURE__ */ jsxs12("div", { className: "block gap-8 sm:grid-cols-2 lg:grid lg:grid-cols-3", children: [
-      /* @__PURE__ */ jsxs12("div", { className: "hidden lg:block", children: [
-        /* @__PURE__ */ jsxs12("h2", { className: "mb-4 text-lg font-semibold text-gray-800 sm:text-xl", children: [
-          selectedCategory || "Category",
-          " Health"
-        ] }),
-        /* @__PURE__ */ jsx18("ul", { className: "space-y-2 text-grey-700", children: subcategories.length > 0 ? subcategories.map((item, index) => /* @__PURE__ */ jsx18("li", { className: "hover:text-blue-600", children: item }, index)) : /* @__PURE__ */ jsx18("li", { className: "text-grey-500", children: "Please select a category." }) })
-      ] }),
-      /* @__PURE__ */ jsxs12("div", { className: "hidden lg:block", children: [
-        /* @__PURE__ */ jsx18("h2", { className: "mb-4 text-lg font-semibold text-gray-800", children: "Popular Treatments" }),
-        /* @__PURE__ */ jsx18("ul", { className: "space-y-2", children: Treatments.map((treatment, index) => /* @__PURE__ */ jsxs12(
-          "li",
-          {
-            className: "flex items-center gap-2 text-grey-700",
-            children: [
-              /* @__PURE__ */ jsx18("span", { children: treatment }),
-              /* @__PURE__ */ jsxs12(
-                "span",
-                {
-                  className: `flex items-center ${index === 2 ? "text-grey-500" : index === 3 ? "text-red-500" : "text-green-500"}`,
-                  children: [
-                    /* @__PURE__ */ jsx18(
-                      "span",
-                      {
-                        className: `mr-2 size-2 rounded-full ${index === 2 ? "bg-gray-500" : index === 3 ? "bg-red-500" : "bg-green-500"}`
-                      }
-                    ),
-                    index === 2 ? "Back soon" : index === 3 ? "Running low" : "Available"
-                  ]
-                }
-              )
-            ]
-          },
-          index
-        )) })
-      ] }),
-      /* @__PURE__ */ jsx18("div", { className: "hidden justify-center sm:justify-end lg:flex", children: /* @__PURE__ */ jsxs12("div", { className: "max-w-xs overflow-hidden rounded-lg bg-white shadow-md", children: [
-        /* @__PURE__ */ jsx18(
-          Image7,
-          {
-            src: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2Fb815ac80464846eebb1a92a6eabe86d6",
-            alt: "Probiotics",
-            className: "h-44 w-60 object-cover",
-            width: 180,
-            height: 240
-          }
-        ),
-        /* @__PURE__ */ jsxs12("div", { className: "bg-orange-50 p-4", children: [
-          /* @__PURE__ */ jsx18("h3", { className: "mb-2 text-lg font-semibold text-gray-800", children: "What are probiotics?" }),
-          /* @__PURE__ */ jsxs12("p", { className: "text-sm text-grey-600", children: [
-            "6 min read",
-            " ",
-            /* @__PURE__ */ jsx18("span", { className: "ml-1 text-blue-500 hover:underline", children: "\u2197" })
-          ] })
-        ] })
-      ] }) }),
-      selectedSubCategory ? /* @__PURE__ */ jsx18("div", { className: "relative box-border flex shrink-0 flex-col lg:hidden", children: /* @__PURE__ */ jsxs12("ul", { className: "flex gap-0 max-lg:flex-col lg:gap-5", children: [
-        /* @__PURE__ */ jsx18("div", { className: "flex flex-row items-center gap-0 border-b-2 border-b-gray-100 py-0 max-md:ml-0 max-md:w-full sm:gap-5 lg:flex-col lg:border-0", children: /* @__PURE__ */ jsxs12("div", { className: "flex flex-row items-center gap-5 max-lg:w-full max-md:ml-0 lg:flex-col", children: [
-          /* @__PURE__ */ jsx18(ChevronLeft, { className: "text-blue-600" }),
-          /* @__PURE__ */ jsx18(
-            Link5,
-            {
-              href: "#",
-              className: `relative flex cursor-pointer flex-col p-4 pl-0 max-md:ml-0 max-md:w-full lg:pl-5`,
-              children: /* @__PURE__ */ jsx18(
-                "div",
-                {
-                  className: "relative box-border h-auto shrink-0 text-base font-medium text-blue-600",
-                  onClick: () => setSelectedSubCategory(false),
-                  children: "Back"
-                }
-              )
-            }
-          )
-        ] }) }),
-        Medicines.map((item, index) => /* @__PURE__ */ jsx18(Fragment4, { children: index == 0 ? /* @__PURE__ */ jsx18("div", { className: "flex flex-row items-center gap-0 border-b-2 border-b-gray-100 py-0 max-md:ml-0 max-md:w-full sm:gap-5 lg:flex-col lg:border-0", children: /* @__PURE__ */ jsx18("div", { className: "flex flex-row items-center gap-5 max-lg:w-full max-md:ml-0 lg:flex-col", children: /* @__PURE__ */ jsx18(
-          Link5,
-          {
-            href: "#",
-            className: `relative flex cursor-pointer flex-col p-4 pl-0 max-md:ml-0 max-md:w-full lg:pl-5`,
-            children: /* @__PURE__ */ jsx18("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item })
-          }
-        ) }) }) : /* @__PURE__ */ jsx18(
-          "li",
-          {
-            className: "flex flex-row items-center gap-0 border-b-2 border-b-gray-100 py-0 max-md:ml-0 max-md:w-full sm:gap-5 lg:flex-col lg:border-0",
-            children: /* @__PURE__ */ jsx18("div", { className: "flex flex-row items-center gap-5 max-lg:w-full max-md:ml-0 lg:flex-col", children: /* @__PURE__ */ jsx18(
-              Link5,
-              {
-                href: "#",
-                className: `relative flex cursor-pointer flex-col p-4 pl-0 lg:pl-5 ${selectedCategory === item ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600" : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"} max-md:ml-0 max-md:w-full`,
-                children: /* @__PURE__ */ jsx18("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item })
-              }
-            ) })
-          },
-          index
-        ) }))
-      ] }) }) : /* @__PURE__ */ jsx18("div", { className: "relative box-border flex shrink-0 flex-col lg:hidden", children: /* @__PURE__ */ jsxs12("ul", { className: "flex gap-0 max-lg:flex-col lg:gap-5", children: [
-        /* @__PURE__ */ jsx18("div", { className: "flex flex-row items-center gap-0 border-b-2 border-b-gray-100 py-0 max-md:ml-0 max-md:w-full sm:gap-5 lg:flex-col lg:border-0", children: /* @__PURE__ */ jsxs12(
-          "div",
-          {
-            className: "flex flex-row items-center gap-5 max-lg:w-full max-md:ml-0 lg:flex-col",
-            onClick: () => setSelectedCategory(""),
-            children: [
-              /* @__PURE__ */ jsx18(ChevronLeft, { className: "text-blue-600" }),
-              /* @__PURE__ */ jsx18(
-                Link5,
-                {
-                  href: "#",
-                  className: `relative flex cursor-pointer flex-col p-4 pl-0 max-md:ml-0 max-md:w-full lg:pl-5`,
-                  children: /* @__PURE__ */ jsx18("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-blue-600", children: "Back" })
-                }
-              )
-            ]
-          }
-        ) }),
-        subcategories.map((item, index) => /* @__PURE__ */ jsx18(Fragment4, { children: index == 0 ? /* @__PURE__ */ jsx18("div", { className: "flex flex-row items-center gap-0 border-b-2 border-b-gray-100 py-0 max-md:ml-0 max-md:w-full sm:gap-5 lg:flex-col lg:border-0", children: /* @__PURE__ */ jsx18("div", { className: "flex flex-row items-center gap-5 max-lg:w-full max-md:ml-0 lg:flex-col", children: /* @__PURE__ */ jsx18(
-          Link5,
-          {
-            href: "#",
-            className: `relative flex cursor-pointer flex-col p-4 pl-0 max-md:ml-0 max-md:w-full lg:pl-5`,
-            children: /* @__PURE__ */ jsx18("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item })
-          }
-        ) }) }) : /* @__PURE__ */ jsxs12(
-          "li",
-          {
-            onClick: () => {
-              setSelectedSubCategory(true);
-            },
-            className: "flex flex-row items-center gap-0 border-b-2 border-b-gray-100 py-0 max-md:ml-0 max-md:w-full sm:gap-5 lg:flex-col lg:border-0",
-            children: [
-              /* @__PURE__ */ jsx18("div", { className: "flex flex-row items-center gap-5 max-lg:w-full max-md:ml-0 lg:flex-col", children: /* @__PURE__ */ jsx18(
-                Link5,
-                {
-                  href: "#",
-                  className: `relative flex cursor-pointer flex-col p-4 pl-0 lg:pl-5 ${selectedCategory === item ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600" : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"} max-md:ml-0 max-md:w-full`,
-                  children: /* @__PURE__ */ jsx18("div", { className: "relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900", children: item })
-                }
-              ) }),
-              /* @__PURE__ */ jsx18("div", { className: "flex lg:hidden", children: /* @__PURE__ */ jsx18(ChevronRight3, { className: "text-blue-600" }) })
-            ]
-          },
-          index
-        ) }))
-      ] }) })
-    ] }) }) })
-  ] });
-};
-var CategoryPage_default = CategoryPage;
-
-// src/components/Header/BottomHeader.tsx
-import { jsx as jsx19, jsxs as jsxs13 } from "react/jsx-runtime";
-var MainContent = ({
-  selectedCategory,
-  setSelectedCategory,
-  isSidebarOpen,
-  categories,
-  textForAdviceSupportSection,
-  textForAdviceSupportUrl
-}) => {
-  const containerRef = useRef(null);
-  useEffect6(() => {
-    const handleClickOutside = (event) => {
-      if (containerRef.current && !containerRef.current.contains(event.target)) {
-        setSelectedCategory("");
-      }
-    };
-    document.addEventListener("mousemove", handleClickOutside);
-    return () => {
-      document.removeEventListener("mousemove", handleClickOutside);
-    };
-  }, [setSelectedCategory]);
-  return /* @__PURE__ */ jsxs13("div", { ref: containerRef, className: "relative", children: [
-    /* @__PURE__ */ jsx19(
-      "main",
-      {
-        className: cn(
-          "relative mb-48 flex-col lg:mb-0",
-          !isEmpty(selectedCategory) ? "" : "flex",
-          !isEmpty(selectedCategory) && isSidebarOpen ? "hidden" : ""
-        ),
-        children: /* @__PURE__ */ jsx19("div", { className: "container relative box-border flex shrink-0 flex-col", children: /* @__PURE__ */ jsxs13("div", { className: "flex justify-between gap-0 max-lg:flex-col lg:gap-5", children: [
-          /* @__PURE__ */ jsx19(
-            Categories_default,
-            {
-              selectedCategory,
-              setSelectedCategory,
-              isSidebarOpen,
-              categories
-            }
-          ),
-          /* @__PURE__ */ jsx19(
-            AdviceSupport_default,
-            {
-              textForAdviceSupportSection,
-              textForAdviceSupportUrl
-            }
-          )
-        ] }) })
-      }
-    ),
-    isEmpty(selectedCategory) ? /* @__PURE__ */ jsx19("div", { className: "hidden h-1 bg-blue-600 lg:block" }) : /* @__PURE__ */ jsx19("div", { className: " h-1 bg-transparent lg:block" }),
-    !isEmpty(selectedCategory) && /* @__PURE__ */ jsx19("div", { className: "absolute top-0 z-50 hidden w-full md:top-14 lg:block", children: /* @__PURE__ */ jsx19(
-      CategoryPage_default,
-      {
-        selectedCategory,
-        setSelectedCategory
-      }
-    ) }),
-    !isEmpty(selectedCategory) && /* @__PURE__ */ jsx19("div", { className: "relative top-0 z-50 w-full lg:top-14 lg:hidden", children: /* @__PURE__ */ jsx19(
-      CategoryPage_default,
-      {
-        selectedCategory,
-        setSelectedCategory
-      }
-    ) })
-  ] });
-};
-var BottomHeader_default = MainContent;
-
-// src/components/Header/logo.tsx
-import Image8 from "next/image";
-import Link6 from "next/link";
-import { jsx as jsx20 } from "react/jsx-runtime";
-var Logo = ({
-  src,
-  height,
-  width,
-  mobileLogoUrl,
-  isSidebarOpen
-}) => {
-  return /* @__PURE__ */ jsx20("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx20(Link6, { href: "/", children: src && /* @__PURE__ */ jsx20(
-    Image8,
-    {
-      loading: "lazy",
-      src: isSidebarOpen ? mobileLogoUrl : src || "",
-      alt: "Company Logo",
-      className: "mb-auto box-border shrink-0 overflow-hidden",
-      height,
-      width
-    }
-  ) }) });
-};
-var logo_default = Logo;
-
-// src/components/Header/NavItems.tsx
-import { LogOut, User } from "lucide-react";
-import Image10 from "next/image";
-import Link7 from "next/link";
-import { useCallback as useCallback2, useEffect as useEffect8, useState as useState4 } from "react";
-
-// src/components/ui/dropdown-menu.tsx
-import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
-import { Check, ChevronRight as ChevronRight4, Circle } from "lucide-react";
-import * as React7 from "react";
-import { jsx as jsx21, jsxs as jsxs14 } from "react/jsx-runtime";
-var DropdownMenu = DropdownMenuPrimitive.Root;
-var DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
-var DropdownMenuSubTrigger = React7.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ jsxs14(
-  DropdownMenuPrimitive.SubTrigger,
-  {
-    ref,
-    className: cn(
-      "flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-      inset && "pl-8",
-      className
-    ),
-    ...props,
-    children: [
-      children,
-      /* @__PURE__ */ jsx21(ChevronRight4, { className: "ml-auto" })
-    ]
-  }
-));
-DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
-var DropdownMenuSubContent = React7.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx21(
-  DropdownMenuPrimitive.SubContent,
-  {
-    ref,
-    className: cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-));
-DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
-var DropdownMenuContent = React7.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ jsx21(DropdownMenuPrimitive.Portal, { children: /* @__PURE__ */ jsx21(
-  DropdownMenuPrimitive.Content,
-  {
-    ref,
-    sideOffset,
-    className: cn(
-      "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-      className
-    ),
-    ...props
-  }
-) }));
-DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
-var DropdownMenuItem = React7.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ jsx21(
-  DropdownMenuPrimitive.Item,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  }
-));
-DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
-var DropdownMenuCheckboxItem = React7.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ jsxs14(
-  DropdownMenuPrimitive.CheckboxItem,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
-    ),
-    checked,
-    ...props,
-    children: [
-      /* @__PURE__ */ jsx21("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx21(DropdownMenuPrimitive.ItemIndicator, { children: /* @__PURE__ */ jsx21(Check, { className: "h-4 w-4" }) }) }),
-      children
-    ]
-  }
-));
-DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
-var DropdownMenuRadioItem = React7.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ jsxs14(
-  DropdownMenuPrimitive.RadioItem,
-  {
-    ref,
-    className: cn(
-      "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
-    ),
-    ...props,
-    children: [
-      /* @__PURE__ */ jsx21("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx21(DropdownMenuPrimitive.ItemIndicator, { children: /* @__PURE__ */ jsx21(Circle, { className: "h-2 w-2 fill-current" }) }) }),
-      children
-    ]
-  }
-));
-DropdownMenuRadioItem.displayName = DropdownMenuPrimitive.RadioItem.displayName;
-var DropdownMenuLabel = React7.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ jsx21(
-  DropdownMenuPrimitive.Label,
-  {
-    ref,
-    className: cn(
-      "px-2 py-1.5 text-sm font-semibold",
-      inset && "pl-8",
-      className
-    ),
-    ...props
-  }
-));
-DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
-var DropdownMenuSeparator = React7.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx21(
-  DropdownMenuPrimitive.Separator,
-  {
-    ref,
-    className: cn("-mx-1 my-1 h-px bg-muted", className),
-    ...props
-  }
-));
-DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
-var DropdownMenuShortcut = ({
-  className,
-  ...props
-}) => {
-  return /* @__PURE__ */ jsx21(
-    "span",
-    {
-      className: cn("ml-auto text-xs tracking-widest opacity-60", className),
-      ...props
-    }
-  );
-};
-DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
-var DropdownMenuComponent = ({
-  title,
-  children,
-  width
-}) => {
-  return /* @__PURE__ */ jsxs14(DropdownMenu, { children: [
-    /* @__PURE__ */ jsx21(DropdownMenuTrigger, { asChild: true, children: /* @__PURE__ */ jsx21("span", { className: "flex cursor-pointer", children: title }) }),
-    /* @__PURE__ */ jsx21(DropdownMenuContent, { className: `${width}`, children })
-  ] });
-};
-
-// src/components/Header/Basket.tsx
-import { ShoppingCart as ShoppingCart2 } from "lucide-react";
-import { useRouter as useRouter4 } from "next/navigation";
-import { useEffect as useEffect7 } from "react";
-
 // src/components/Header/BasketListing.tsx
-import { ShoppingCart } from "lucide-react";
-import Image9 from "next/image";
-import { useRouter as useRouter3 } from "next/navigation";
-import { jsx as jsx22, jsxs as jsxs15 } from "react/jsx-runtime";
+import { jsx as jsx21, jsxs as jsxs14 } from "react/jsx-runtime";
 var BasketListing = ({
   basketData,
   isSidebarOpen,
@@ -1848,39 +1806,42 @@ var BasketListing = ({
   const handleOnBasketClick = () => {
     router.push(viewBasketRoute ?? "/basket");
   };
-  return /* @__PURE__ */ jsx22("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ jsx22(
+  return /* @__PURE__ */ jsx21("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ jsx21(
     DropdownMenuComponent,
     {
-      title: /* @__PURE__ */ jsxs15(
+      title: /* @__PURE__ */ jsxs14(
         "span",
         {
-          className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
+          className: `relative flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
           children: [
-            /* @__PURE__ */ jsx22(ShoppingCart, { className: "mr-2" }),
-            /* @__PURE__ */ jsx22(
-              "p",
+            /* @__PURE__ */ jsx21(
+              Image7,
               {
-                className: `${isSidebarOpen ? "text-xs font-medium sm:text-base" : "hidden"}`,
-                children: "Basket"
+                width: 24,
+                height: 24,
+                src: "/cart.svg",
+                alt: "cart icon",
+                className: "size-[19px]"
               }
-            )
+            ),
+            !!basketData?.checkoutItems?.length && /* @__PURE__ */ jsx21("span", { className: "absolute right-1 top-1 rounded-full bg-red-600 size-3 flex justify-center items-center text-[6.86px] leading-[0.84] tracking-heading2 text-white border-[1.03px] border-white", children: basketData.checkoutItems.length })
           ]
         }
       ),
       width: "w-auto",
-      children: /* @__PURE__ */ jsxs15("div", { className: "w-80 rounded-lg p-4", children: [
-        /* @__PURE__ */ jsxs15("h2", { className: "mb-4 text-lg font-semibold", children: [
+      children: /* @__PURE__ */ jsxs14("div", { className: "w-80 rounded-lg p-4", children: [
+        /* @__PURE__ */ jsxs14("h2", { className: "mb-4 text-lg font-semibold", children: [
           "Items (",
           basketData?.checkoutItems?.length,
           ")"
         ] }),
-        /* @__PURE__ */ jsx22("div", { className: "space-y-4", children: basketData?.checkoutItems?.map((checkoutItem) => /* @__PURE__ */ jsxs15(
+        /* @__PURE__ */ jsx21("div", { className: "space-y-4", children: basketData?.checkoutItems?.map((checkoutItem) => /* @__PURE__ */ jsxs14(
           "div",
           {
             className: "flex items-center space-x-4 rounded-lg border p-2",
             children: [
-              /* @__PURE__ */ jsx22("div", { className: "flex size-16 items-center justify-center rounded-lg", children: /* @__PURE__ */ jsx22(
-                Image9,
+              /* @__PURE__ */ jsx21("div", { className: "flex size-16 items-center justify-center rounded-lg", children: /* @__PURE__ */ jsx21(
+                Image7,
                 {
                   src: checkoutItem?.variant?.product?.media?.[0]?.url,
                   alt: checkoutItem?.variant?.product?.media?.[0]?.alt ?? checkoutItem?.variant?.product?.name,
@@ -1889,16 +1850,16 @@ var BasketListing = ({
                   height: 80
                 }
               ) }),
-              /* @__PURE__ */ jsxs15("div", { className: "flex-1", children: [
-                /* @__PURE__ */ jsx22("h3", { className: "text-sm font-medium", children: checkoutItem?.variant?.product?.name }),
-                /* @__PURE__ */ jsxs15("p", { className: "text-xs text-grey-500", children: [
+              /* @__PURE__ */ jsxs14("div", { className: "flex-1", children: [
+                /* @__PURE__ */ jsx21("h3", { className: "text-sm font-medium", children: checkoutItem?.variant?.product?.name }),
+                /* @__PURE__ */ jsxs14("p", { className: "text-xs text-grey-500", children: [
                   checkoutItem?.variant?.qty,
                   " ",
                   checkoutItem?.variant?.qtyMeasurementUnit,
                   " ",
                   isNaN(checkoutItem?.variant?.packSize) ? `(${checkoutItem?.variant?.packSize})` : ""
                 ] }),
-                /* @__PURE__ */ jsx22("p", { className: "text-sm font-semibold", children: formatCurrency(
+                /* @__PURE__ */ jsx21("p", { className: "text-sm font-semibold", children: formatCurrency(
                   checkoutItem?.undiscountedTotalPrice?.amount,
                   checkoutItem?.undiscountedTotalPrice?.currency
                 ) })
@@ -1907,7 +1868,7 @@ var BasketListing = ({
           },
           checkoutItem?.id
         )) }),
-        /* @__PURE__ */ jsx22("div", { className: "mt-6", children: /* @__PURE__ */ jsx22(
+        /* @__PURE__ */ jsx21("div", { className: "mt-6", children: /* @__PURE__ */ jsx21(
           Button,
           {
             className: "w-full rounded-full bg-blue-600 py-3 text-white hover:bg-blue-700",
@@ -1948,10 +1909,6 @@ var CategoriesDocument = gql`
   }
 }
     `;
-function useCategoriesQuery(baseOptions) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery(CategoriesDocument, options);
-}
 var CheckoutsDocument = gql`
     query checkouts($first: Int!) {
   customMe {
@@ -2106,6 +2063,41 @@ var CustomCheckoutDocument = gql`
   }
 }
     `;
+var GetHeaderCategoriesDocument = gql`
+    query getHeaderCategories($first: Int!, $firstConditionsCount: Int!, $firstProductsCounts: Int!) {
+  customCategories(first: $first) {
+    edges {
+      node {
+        id
+        name
+        globalCategoryId
+        slug
+        conditions(first: $firstConditionsCount) {
+          edges {
+            node {
+              name
+              id
+              slug
+              products(first: $firstProductsCounts) {
+                edges {
+                  node {
+                    name
+                    slug
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+    `;
+function useGetHeaderCategoriesQuery(baseOptions) {
+  const options = { ...defaultOptions, ...baseOptions };
+  return Apollo.useQuery(GetHeaderCategoriesDocument, options);
+}
 var ProductSearchDocument = gql`
     query ProductSearch($search: String!, $first: Int!) {
   productSearch(first: $first, search: $search) {
@@ -2129,7 +2121,7 @@ function useProductSearchQuery(baseOptions) {
 }
 
 // src/components/Header/Basket.tsx
-import { jsx as jsx23, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs15 } from "react/jsx-runtime";
 var Basket = ({
   setBasketData,
   basketData,
@@ -2137,7 +2129,7 @@ var Basket = ({
   viewBasketRoute
 }) => {
   const router = useRouter4();
-  useEffect7(() => {
+  useEffect6(() => {
     const getBasketData = async () => {
       try {
         const token = await handleGetCookie("token");
@@ -2171,25 +2163,25 @@ var Basket = ({
   const handleOnBasketClick = () => {
     router.push(viewBasketRoute ?? "/basket");
   };
-  return /* @__PURE__ */ jsxs16("div", { className: "relative box-border h-auto shrink-0", children: [
-    (!basketData || !basketData?.checkoutItems?.length) && /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsxs15("div", { className: "relative box-border h-auto shrink-0", children: [
+    (!basketData || !basketData?.checkoutItems?.length) && /* @__PURE__ */ jsx22(
       "span",
       {
-        className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
+        className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
         onClick: handleOnBasketClick,
-        children: [
-          /* @__PURE__ */ jsx23(ShoppingCart2, { className: "mr-2" }),
-          /* @__PURE__ */ jsx23(
-            "p",
-            {
-              className: `${isSidebarOpen ? "text-xs font-medium sm:text-base" : "hidden"}`,
-              children: "Basket"
-            }
-          )
-        ]
+        children: /* @__PURE__ */ jsx22(
+          Image8,
+          {
+            width: 24,
+            height: 24,
+            src: "/cart.svg",
+            alt: "cart icon",
+            className: "size-[19px]"
+          }
+        )
       }
     ),
-    basketData && basketData?.checkoutItems?.length && /* @__PURE__ */ jsx23(
+    basketData && basketData?.checkoutItems?.length && /* @__PURE__ */ jsx22(
       BasketListing_default,
       {
         basketData,
@@ -2201,97 +2193,185 @@ var Basket = ({
 };
 var Basket_default = Basket;
 
-// src/components/Header/NavItems.tsx
-import { Fragment as Fragment5, jsx as jsx24, jsxs as jsxs17 } from "react/jsx-runtime";
-var NavItem = ({
-  isSidebarOpen,
-  myAccountMenu,
-  loginRoute = "/login",
-  viewBasketRoute = "/basket"
+// src/components/Header/MobileAccountSidebar.tsx
+import { LogOut, X as X3 } from "lucide-react";
+import Image9 from "next/image";
+import Link7 from "next/link";
+import {
+  useEffect as useEffect7,
+  useState as useState4
+} from "react";
+import { Fragment as Fragment5, jsx as jsx23, jsxs as jsxs16 } from "react/jsx-runtime";
+var MobileAccountSidebar = ({
+  myAccountMenu
 }) => {
+  const [isOpen, setIsOpen] = useState4(false);
   const [isNotLoggedIn, setIsNotLoggedIn] = useState4(true);
   const { user, logout } = useAuth();
-  const [basketData, setBasketData] = useState4(null);
-  useEffect8(() => {
-    const checkAuthStatus = async () => {
-      const token = await handleGetCookie("token");
-      setIsNotLoggedIn(isEmpty(user) || isEmpty(token.value));
-    };
-    checkAuthStatus();
+  useEffect7(() => {
+    setIsNotLoggedIn(isEmpty(user));
   }, [user]);
-  const handleLogout = useCallback2(() => {
+  const handleLogout = () => {
     logout();
-  }, [logout]);
-  return /* @__PURE__ */ jsxs17("div", { className: "flex max-md:ml-0 max-md:w-full sm:items-center", children: [
-    /* @__PURE__ */ jsx24("div", { className: "hidden p-3 lg:flex", children: /* @__PURE__ */ jsx24(
-      Image10,
+  };
+  return /* @__PURE__ */ jsxs16(Fragment5, { children: [
+    isNotLoggedIn ? /* @__PURE__ */ jsx23(Link7, { href: "/login", children: /* @__PURE__ */ jsx23(
+      Image9,
       {
-        loading: "lazy",
-        src: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2F0b4c8c56cea948b58bef07017f16f44f",
-        alt: "country flag",
-        className: "box-border aspect-square size-6 min-h-5 min-w-5 shrink-0 overflow-hidden object-cover",
+        width: 24,
         height: 24,
-        width: 24
+        src: "/user.svg",
+        alt: "user icon",
+        className: "h-[19px] w-[16.39px]"
+      }
+    ) }) : /* @__PURE__ */ jsx23("button", { type: "button", onClick: () => setIsOpen(true), children: /* @__PURE__ */ jsx23(
+      Image9,
+      {
+        width: 24,
+        height: 24,
+        src: "/user.svg",
+        alt: "user icon",
+        className: "h-[19px] w-[16.39px]"
       }
     ) }),
-    /* @__PURE__ */ jsx24("div", { className: "relative box-border h-auto shrink-0", children: isNotLoggedIn ? /* @__PURE__ */ jsxs17(
-      Link7,
+    /* @__PURE__ */ jsxs16(
+      "div",
       {
-        href: loginRoute,
-        className: `flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
+        className: cn(
+          "fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col items-start bg-white p-6 transition-all duration-300",
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        ),
         children: [
-          /* @__PURE__ */ jsx24(User, { className: `${isSidebarOpen ? "mr-0" : "mr-2"}` }),
-          /* @__PURE__ */ jsxs17(
-            "span",
+          /* @__PURE__ */ jsxs16("div", { className: "w-full grow", children: [
+            /* @__PURE__ */ jsxs16("div", { className: "mb-[19.5px] mt-[23.5px] flex w-full justify-between", children: [
+              /* @__PURE__ */ jsx23("p", { className: "text-xl font-normal leading-[25px] text-pure-black", children: "My Account" }),
+              /* @__PURE__ */ jsx23(X3, { size: 24, onClick: () => setIsOpen(false) })
+            ] }),
+            /* @__PURE__ */ jsx23("ul", { className: "flex list-none flex-col p-0", children: myAccountMenu?.map((option) => /* @__PURE__ */ jsxs16(
+              "li",
+              {
+                className: "flex items-center gap-2 border-b py-6",
+                children: [
+                  /* @__PURE__ */ jsx23(Image9, { src: option.icon, alt: "icon", width: 20, height: 20 }),
+                  /* @__PURE__ */ jsx23("p", { children: option.label })
+                ]
+              },
+              option.label
+            )) })
+          ] }),
+          /* @__PURE__ */ jsxs16(
+            "button",
             {
-              className: `${isSidebarOpen ? "text-xs font-medium sm:text-base" : "hidden"}`,
+              onClick: handleLogout,
+              type: "button",
+              className: "mb-2 flex w-full gap-2 border-t border-grey-200 pb-2 pt-6 text-base font-normal leading-heading3 text-font-tertiary",
               children: [
-                /* @__PURE__ */ jsx24("p", { className: "hidden lg:block", children: "Log in" }),
-                /* @__PURE__ */ jsx24("p", { className: "block lg:hidden", children: "Sign up" })
+                /* @__PURE__ */ jsx23(LogOut, {}),
+                "Log out"
               ]
             }
           )
         ]
       }
-    ) : /* @__PURE__ */ jsx24(
-      DropdownMenuComponent,
-      {
-        title: /* @__PURE__ */ jsxs17(
-          "span",
+    )
+  ] });
+};
+var MobileAccountSidebar_default = MobileAccountSidebar;
+
+// src/components/Header/NavItems.tsx
+import { Fragment as Fragment6, jsx as jsx24, jsxs as jsxs17 } from "react/jsx-runtime";
+var NavItems = ({
+  isSidebarOpen,
+  myAccountMenu,
+  isForMobileView,
+  setSelectedCategory,
+  loginRoute = "/login",
+  viewBasketRoute = "/basket"
+}) => {
+  const [isNotLoggedIn, setIsNotLoggedIn] = useState5(true);
+  const [basketData, setBasketData] = useState5(null);
+  const { user, logout } = useAuth();
+  useEffect8(() => {
+    setIsNotLoggedIn(isEmpty(user));
+  }, [user]);
+  const handleLogout = useCallback2(() => {
+    logout();
+  }, [logout]);
+  if (isForMobileView) {
+    return /* @__PURE__ */ jsxs17("div", { className: "flex mr-[13px] lg:mr-0 items-center gap-5 lg:hidden", children: [
+      /* @__PURE__ */ jsx24(MobileAccountSidebar_default, { myAccountMenu }),
+      /* @__PURE__ */ jsx24(
+        Basket_default,
+        {
+          basketData,
+          setBasketData,
+          isSidebarOpen,
+          viewBasketRoute
+        }
+      )
+    ] });
+  }
+  return /* @__PURE__ */ jsx24(Fragment6, { children: /* @__PURE__ */ jsxs17(
+    "div",
+    {
+      className: "hidden lg:flex gap-6 max-md:ml-0 max-md:w-full sm:items-center",
+      onMouseEnter: () => setSelectedCategory(""),
+      children: [
+        /* @__PURE__ */ jsx24("div", { className: "hidden lg:flex", children: /* @__PURE__ */ jsx24(
+          Image10,
           {
-            className: cn(
-              "flex cursor-pointer flex-col items-center gap-1.5 sm:h-12 sm:rounded-full sm:px-4 sm:py-2 sm:hover:bg-grey-100 lg:flex-row",
-              isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
-            ),
-            children: [
-              /* @__PURE__ */ jsx24(User, {}),
-              /* @__PURE__ */ jsx24(
-                "p",
-                {
-                  className: isSidebarOpen ? "text-xs font-medium sm:text-base" : "hidden",
-                  children: "My account"
-                }
-              )
-            ]
+            loading: "lazy",
+            src: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2F0b4c8c56cea948b58bef07017f16f44f",
+            alt: "country flag",
+            className: "box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover",
+            height: 16.39,
+            width: 19
           }
-        ),
-        width: "w-56",
-        children: /* @__PURE__ */ jsx24("div", { className: "rounded-lg", children: /* @__PURE__ */ jsxs17("ul", { className: "space-y-2 border-0 pl-0", children: [
-          myAccountMenu?.map(
-            ({
-              icon,
-              label,
-              url,
-              showBadge,
-              showDivider,
-              badgeNumber
-            }) => /* @__PURE__ */ jsxs17(Fragment5, { children: [
-              /* @__PURE__ */ jsxs17(
-                "li",
-                {
-                  className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-100",
-                  children: [
-                    /* @__PURE__ */ jsx24("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxs17(Link7, { href: url ?? "", className: "flex space-x-2", children: [
+        ) }),
+        /* @__PURE__ */ jsx24("div", { className: "relative box-border h-auto shrink-0", children: isNotLoggedIn ? /* @__PURE__ */ jsx24(
+          Link8,
+          {
+            href: loginRoute,
+            className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
+            children: /* @__PURE__ */ jsx24(
+              Image10,
+              {
+                width: 24,
+                height: 24,
+                src: "/user.svg",
+                className: "h-[19px] w-[16.39px]",
+                alt: "user icon"
+              }
+            )
+          }
+        ) : /* @__PURE__ */ jsx24(
+          DropdownMenuComponent,
+          {
+            title: /* @__PURE__ */ jsx24(
+              "span",
+              {
+                className: cn(
+                  "hidden cursor-pointer flex-col items-center gap-1.5 sm:h-12 sm:rounded-full sm:px-4 sm:py-2 sm:hover:bg-grey-old-100 lg:flex lg:flex-row",
+                  isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
+                ),
+                children: /* @__PURE__ */ jsx24(
+                  Image10,
+                  {
+                    width: 24,
+                    height: 24,
+                    src: "/user.svg",
+                    alt: "user icon",
+                    className: "h-[19px] w-[16.39px]"
+                  }
+                )
+              }
+            ),
+            width: "w-56",
+            children: /* @__PURE__ */ jsx24("div", { className: "hidden rounded-lg lg:block", children: /* @__PURE__ */ jsxs17("ul", { className: "space-y-2 border-0 pl-0", children: [
+              myAccountMenu?.map(
+                ({ icon, label, url, showBadge, showDivider, badgeNumber }, index) => /* @__PURE__ */ jsxs17("li", { children: [
+                  /* @__PURE__ */ jsxs17("div", { className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100", children: [
+                    /* @__PURE__ */ jsx24("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxs17(Link8, { href: url ?? "", className: "flex space-x-2", children: [
                       /* @__PURE__ */ jsx24(
                         Image10,
                         {
@@ -2301,71 +2381,51 @@ var NavItem = ({
                           height: 24
                         }
                       ),
-                      /* @__PURE__ */ jsx24("span", { className: "text-grey-700", children: label })
+                      /* @__PURE__ */ jsx24("span", { className: "text-grey-old-700", children: label })
                     ] }) }),
-                    showBadge && /* @__PURE__ */ jsx24("span", { className: "ml-auto flex h-6 items-center rounded-full bg-error-600 px-2 text-xs font-medium text-white", children: badgeNumber })
-                  ]
-                },
-                label
+                    showBadge && /* @__PURE__ */ jsx24("span", { className: "ml-auto flex h-6 items-center rounded-full bg-error-old-600 px-2 text-xs font-medium text-white", children: badgeNumber })
+                  ] }),
+                  showDivider && /* @__PURE__ */ jsx24("hr", { className: "h-px bg-grey-old-200" })
+                ] }, `${label}_${index}`)
               ),
-              showDivider && /* @__PURE__ */ jsx24("hr", { className: "h-px bg-grey-200" })
-            ] })
-          ),
-          /* @__PURE__ */ jsx24(
-            "li",
-            {
-              className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-100",
-              onClick: handleLogout,
-              children: /* @__PURE__ */ jsxs17("div", { className: "flex items-center gap-3", children: [
-                /* @__PURE__ */ jsx24(LogOut, { className: "text-grey-600" }),
-                /* @__PURE__ */ jsx24("span", { className: "text-grey-700", children: "Log out" })
-              ] })
-            }
-          )
-        ] }) })
-      }
-    ) }),
-    /* @__PURE__ */ jsx24(
-      Basket_default,
-      {
-        basketData,
-        setBasketData,
-        isSidebarOpen,
-        viewBasketRoute
-      }
-    )
-  ] });
+              /* @__PURE__ */ jsx24(
+                "li",
+                {
+                  className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100",
+                  onClick: handleLogout,
+                  children: /* @__PURE__ */ jsxs17("div", { className: "flex items-center gap-3", children: [
+                    /* @__PURE__ */ jsx24(LogOut2, { className: "text-grey-old-600" }),
+                    /* @__PURE__ */ jsx24("span", { className: "text-grey-old-700", children: "Log out" })
+                  ] })
+                }
+              )
+            ] }, "nav-items") })
+          }
+        ) }),
+        /* @__PURE__ */ jsx24("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ jsx24(
+          Basket_default,
+          {
+            basketData,
+            setBasketData,
+            isSidebarOpen,
+            viewBasketRoute
+          }
+        ) })
+      ]
+    }
+  ) });
 };
-var NavItems_default = NavItem;
+var NavItems_default = NavItems;
 
-// src/components/Header/SearchBar.tsx
+// src/components/Header/SearchModal.tsx
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import Image11 from "next/image";
-import Link8 from "next/link";
-import { useRouter as useRouter5 } from "next/navigation";
-import { useCallback as useCallback3, useState as useState5 } from "react";
-
-// src/components/ui/input.tsx
-import * as React9 from "react";
-import { jsx as jsx25 } from "react/jsx-runtime";
-var Input = React9.forwardRef(
-  ({ className, type, ...props }, ref) => {
-    return /* @__PURE__ */ jsx25(
-      "input",
-      {
-        type,
-        className: cn(
-          "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
-          className
-        ),
-        ref,
-        ...props
-      }
-    );
-  }
-);
-Input.displayName = "Input";
+import Link9 from "next/link";
+import {
+  useCallback as useCallback3,
+  useState as useState7
+} from "react";
 
 // src/lib/types.ts
 var StockBadgeValue = {
@@ -2374,50 +2434,357 @@ var StockBadgeValue = {
   running_low: "Running low"
 };
 
-// src/components/Header/StockBadge/index.tsx
-import { useMemo } from "react";
-import { Fragment as Fragment6, jsx as jsx26, jsxs as jsxs18 } from "react/jsx-runtime";
-var StockBadge = ({ status, className, from }) => {
-  const statusColor = useMemo(() => {
-    switch (status) {
-      case "Available":
-        return "text-success-600";
-      case "Back soon":
-        return "text-grey-400";
-      case "Running low":
-        return "text-error-600";
-      default:
-        return "text-success-600";
-    }
-  }, [status]);
-  return /* @__PURE__ */ jsx26(
-    "span",
-    {
-      className: cn(
-        "min-h-7 text-ellipsis whitespace-nowrap rounded-md bg-white px-2 py-1 text-xs leading-relaxed shadow",
-        statusColor,
-        className
-      ),
-      children: from == "search" ? /* @__PURE__ */ jsxs18(Fragment6, { children: [
-        /* @__PURE__ */ jsx26("p", { className: "mr-1.5", children: "\u2022" }),
-        /* @__PURE__ */ jsx26("p", { className: "text-sm leading-sm", children: status || "Available" })
-      ] }) : status || "Available"
-    }
-  );
-};
-var StockBadge_default = StockBadge;
+// src/components/ui/dialog.tsx
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { X as X4 } from "lucide-react";
+import * as React8 from "react";
+import { jsx as jsx25, jsxs as jsxs18 } from "react/jsx-runtime";
+var Dialog = DialogPrimitive.Root;
+var DialogPortal = DialogPrimitive.Portal;
+var DialogOverlay = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx25(
+  DialogPrimitive.Overlay,
+  {
+    ref,
+    className: cn(
+      "fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      className
+    ),
+    ...props
+  }
+));
+DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
+var DialogContent = React8.forwardRef(
+  ({
+    className,
+    closeButton = false,
+    children,
+    overlayHidden = false,
+    ...props
+  }, ref) => /* @__PURE__ */ jsxs18(DialogPortal, { children: [
+    /* @__PURE__ */ jsx25(DialogOverlay, { className: cn(overlayHidden ? "hidden" : "") }),
+    /* @__PURE__ */ jsxs18(
+      DialogPrimitive.Content,
+      {
+        ref,
+        className: cn(
+          "fixed left-1/2 z-50 grid h-[396px] w-full max-w-lg -translate-x-1/2 transform bg-background shadow-lg duration-200 sm:h-fit",
+          // Bottom on mobile, centered on desktop
+          overlayHidden ? "p-0" : "",
+          "bottom-0 sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:transform sm:rounded-lg",
+          className
+        ),
+        ...props,
+        children: [
+          children,
+          !closeButton ? null : /* @__PURE__ */ jsxs18(DialogPrimitive.Close, { className: "absolute right-2 top-2 flex size-9 items-center justify-center rounded-full transition-opacity focus:outline-none disabled:pointer-events-none md:right-4 md:top-4 md:size-8 focus:md:ring-2 focus:md:ring-offset-2 lg:right-4 lg:top-4 lg:size-10 hover:lg:bg-black/20", children: [
+            /* @__PURE__ */ jsx25(
+              X4,
+              {
+                className: "size-6 md:size-6 lg:size-7",
+                color: "rgba(255, 255, 255, 1)"
+              }
+            ),
+            /* @__PURE__ */ jsx25("span", { className: "sr-only", children: "Close" })
+          ] })
+        ]
+      }
+    )
+  ] })
+);
+DialogContent.displayName = DialogPrimitive.Content.displayName;
+var DialogHeader = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ jsx25(
+  "div",
+  {
+    className: cn("flex gap-y-1 text-center sm:text-left", className),
+    ...props
+  }
+);
+DialogHeader.displayName = "DialogHeader";
+var DialogFooter = ({
+  className,
+  ...props
+}) => /* @__PURE__ */ jsx25(
+  "div",
+  {
+    className: cn(
+      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+      className
+    ),
+    ...props
+  }
+);
+DialogFooter.displayName = "DialogFooter";
+var DialogTitle = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx25(
+  DialogPrimitive.Title,
+  {
+    ref,
+    className: cn(
+      "text-lg font-semibold leading-none tracking-tight",
+      className
+    ),
+    ...props
+  }
+));
+DialogTitle.displayName = DialogPrimitive.Title.displayName;
+var DialogDescription = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx25(
+  DialogPrimitive.Description,
+  {
+    ref,
+    className: cn("mb-0 text-sm text-muted-foreground sm:mb-3", className),
+    ...props
+  }
+));
+DialogDescription.displayName = DialogPrimitive.Description.displayName;
 
-// src/components/Header/SearchBar.tsx
-import { Fragment as Fragment7, jsx as jsx27, jsxs as jsxs19 } from "react/jsx-runtime";
-var SearchBar = ({
+// src/components/ui/input.tsx
+import { cva as cva4 } from "class-variance-authority";
+import { Check as Check2, Eye, EyeOff } from "lucide-react";
+import * as Icons from "lucide-react";
+import * as React10 from "react";
+
+// src/components/ui/label.tsx
+import * as LabelPrimitive from "@radix-ui/react-label";
+import { cva as cva3 } from "class-variance-authority";
+import * as React9 from "react";
+import { jsx as jsx26 } from "react/jsx-runtime";
+var labelVariants = cva3(
+  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+);
+var Label2 = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx26(
+  LabelPrimitive.Root,
+  {
+    ref,
+    className: cn(labelVariants(), className),
+    ...props
+  }
+));
+Label2.displayName = LabelPrimitive.Root.displayName;
+
+// src/components/ui/input.tsx
+import { jsx as jsx27, jsxs as jsxs19 } from "react/jsx-runtime";
+var inputVariants = cva4(
+  "flex w-full gap-4 rounded-lg border bg-white text-base text-grey-old-900 ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-grey-old-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:border-grey-old-50 disabled:bg-grey-50 disabled:text-button-disabled-text disabled:opacity-50",
+  {
+    variants: {
+      variant: {
+        default: "border-grey-300 hover:border-grey-400 focus-visible:border-red-600 focus-visible:shadow-[0px_0px_0px_4px_rgb(255,236,232,1)] focus-visible:ring-red-600",
+        destructive: "border-error-600 hover:border-error-old-700 focus-visible:border-error-600 focus-visible:shadow-[0px_0px_0px_4px_rgba(254,228,226,1)] focus-visible:ring-error-old-600"
+      },
+      size: {
+        default: "h-14 px-4 py-2",
+        small: "h-12 px-4 py-2"
+      }
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default"
+    }
+  }
+);
+var Input = React10.forwardRef(
+  ({
+    className,
+    description,
+    fieldDescription,
+    iconLeft,
+    iconRight,
+    label,
+    id,
+    size,
+    type,
+    variant,
+    error,
+    onBlur,
+    onChange,
+    showError = true,
+    wrapperClassName,
+    helperText,
+    ...props
+  }, ref) => {
+    const [passwordVisible, setPasswordVisible] = React10.useState(false);
+    const [isBlur, setIsBlur] = React10.useState(false);
+    const fieldValidated = !Boolean(error) && Boolean(props.value) && isBlur && type !== "password" && type !== "search";
+    const hasFieldDescription = fieldDescription !== "" && fieldDescription ? true : false;
+    const handleVisibilityChange = () => {
+      setPasswordVisible(!passwordVisible);
+    };
+    let IconLeft;
+    if (iconLeft) {
+      IconLeft = Icons[iconLeft];
+    }
+    let IconRight;
+    if (iconRight) {
+      IconRight = Icons[iconRight];
+    }
+    variant = Boolean(error) ? "destructive" : variant;
+    const handleBlur = (e) => {
+      if (onBlur) {
+        onBlur(e);
+      }
+      setIsBlur(true);
+    };
+    const handleChange = (e) => {
+      if (onChange) {
+        onChange(e);
+      }
+      setIsBlur(false);
+    };
+    return /* @__PURE__ */ jsxs19(
+      "div",
+      {
+        className: cn(
+          "flex w-full flex-col",
+          Boolean(label) ? "gap-2" : "",
+          wrapperClassName
+        ),
+        children: [
+          (label || description) && /* @__PURE__ */ jsxs19("div", { children: [
+            label && /* @__PURE__ */ jsx27(
+              Label2,
+              {
+                htmlFor: id,
+                className: cn(
+                  "text-pure-black",
+                  size === "small" ? "text-sm leading-sm" : "md:loading-base text-sm leading-sm md:text-base"
+                ),
+                children: label
+              }
+            ),
+            description && /* @__PURE__ */ jsx27("p", { className: "text-sm leading-sm text-grey-old-500", children: description })
+          ] }),
+          /* @__PURE__ */ jsxs19("div", { className: "relative", children: [
+            iconLeft && IconLeft !== void 0 ? /* @__PURE__ */ jsx27(
+              IconLeft,
+              {
+                color: "#98A2B3",
+                className: cn(
+                  "absolute size-5",
+                  getInputSpacing({
+                    type,
+                    fieldDescription: hasFieldDescription,
+                    fieldValidated,
+                    IconRight,
+                    IconLeft
+                  }).iconLeftClass
+                )
+              }
+            ) : null,
+            /* @__PURE__ */ jsx27(
+              "input",
+              {
+                type: type === "password" ? passwordVisible ? "text" : "password" : void 0,
+                id,
+                className: cn(
+                  inputVariants({ variant, size, className }),
+                  getInputSpacing({
+                    type,
+                    fieldDescription: hasFieldDescription,
+                    fieldValidated,
+                    IconRight,
+                    IconLeft
+                  }).iconRightInputClass,
+                  getInputSpacing({
+                    type,
+                    fieldDescription: hasFieldDescription,
+                    fieldValidated,
+                    IconRight,
+                    IconLeft
+                  }).iconLeftInputClass
+                ),
+                onChange: handleChange,
+                onBlur: handleBlur,
+                ref,
+                ...props
+              }
+            ),
+            helperText && /* @__PURE__ */ jsx27("p", { className: "text-sm leading-sm text-grey-old-500", children: helperText }),
+            iconRight && IconRight !== void 0 ? /* @__PURE__ */ jsx27(
+              IconRight,
+              {
+                color: "#98A2B3",
+                className: cn(
+                  "absolute size-5",
+                  getInputSpacing({
+                    type,
+                    fieldDescription: hasFieldDescription,
+                    fieldValidated,
+                    IconRight,
+                    IconLeft
+                  }).iconRightClass
+                )
+              }
+            ) : null,
+            fieldValidated ? (
+              // TODO: change background color
+              /* @__PURE__ */ jsx27("div", { className: "absolute right-4 top-[1.10rem] flex size-5 items-center justify-center rounded-full bg-red-500", children: /* @__PURE__ */ jsx27(Check2, { className: "size-3 text-white" }) })
+            ) : null,
+            type === "password" ? /* @__PURE__ */ jsx27(
+              "button",
+              {
+                className: cn(
+                  "absolute",
+                  getInputSpacing({
+                    type,
+                    fieldDescription: hasFieldDescription,
+                    fieldValidated,
+                    IconRight,
+                    IconLeft
+                  }).passwordClass
+                ),
+                onClick: handleVisibilityChange,
+                type: "button",
+                children: passwordVisible ? /* @__PURE__ */ jsx27(EyeOff, { color: "#667085", className: "size-5" }) : /* @__PURE__ */ jsx27(Eye, { color: "#667085", className: "size-5" })
+              }
+            ) : null,
+            hasFieldDescription ? /* @__PURE__ */ jsx27(
+              "button",
+              {
+                className: cn(
+                  "absolute right-4 top-[1.30rem]",
+                  getInputSpacing({
+                    type,
+                    fieldDescription: hasFieldDescription,
+                    fieldValidated,
+                    IconRight,
+                    IconLeft
+                  }).fieldDescriptionClass
+                ),
+                type: "button",
+                children: /* @__PURE__ */ jsx27(Icons.HelpCircle, { color: "#98A2B3", className: "size-4" })
+              }
+            ) : null,
+            Boolean(error) && showError && /* @__PURE__ */ jsx27("div", { className: "mt-2 text-sm leading-sm text-error-old-600", children: error })
+          ] })
+        ]
+      }
+    );
+  }
+);
+Input.displayName = "Input";
+
+// src/components/Header/SearchModal.tsx
+import { Fragment as Fragment7, jsx as jsx28, jsxs as jsxs20 } from "react/jsx-runtime";
+var getBgColor = (status) => {
+  if (status === StockBadgeValue.available) {
+    return "bg-green-500";
+  } else if (status === StockBadgeValue.back_soon) {
+    return "bg-grey-old-500";
+  } else if (status === StockBadgeValue.running_low) {
+    return "bg-red-600";
+  }
+  return "";
+};
+var SearchModal = ({
   topSearchTitle,
   topSearches,
-  setIsFocused,
-  isFocused
+  setSelectedCategory
 }) => {
-  const [searchValue, setSearchValue] = useState5("");
-  const [debouncedSearchValue, setDebouncedSearchValue] = useState5("");
-  const router = useRouter5();
+  const [open, setOpen] = useState7(false);
+  const [searchValue, setSearchValue] = useState7("");
+  const [debouncedSearchValue, setDebouncedSearchValue] = useState7("");
   const debouncedFunction = debounce(
     (value, callback) => {
       callback(value);
@@ -2451,7 +2818,7 @@ var SearchBar = ({
     if (!searchValue2) return text;
     const regex = new RegExp(`(${searchValue2})`, "i");
     const parts = text.split(regex);
-    return parts.map((part) => /* @__PURE__ */ jsx27(
+    return parts.map((part) => /* @__PURE__ */ jsx28(
       "span",
       {
         className: cn(
@@ -2462,423 +2829,388 @@ var SearchBar = ({
       part
     ));
   };
-  const focusOut = useCallback3(
-    (e) => {
-      if (!e.relatedTarget?.closest("#suggestions-list")) {
-        setTimeout(() => setIsFocused(false), 150);
-      }
-    },
-    [setIsFocused]
-  );
-  const handleFocusSet = useCallback3(
-    (value) => () => {
-      setIsFocused(value);
-    },
-    [setIsFocused]
-  );
-  const handleKeyDown = useCallback3(
-    (e) => {
-      if (e.key === "Enter" && !isEmpty(searchValue)) {
-        router.push(
-          `/browse/q-${encodeURIComponent(
-            searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
-          )}`
-        );
-      }
-    },
-    [searchValue, router]
-  );
   const isNoResults = isEmpty(autoSuggestData?.autoSuggest) && !productSearchDataLoading && !autoSuggestLoading && isEmpty(productSearchData?.productSearch?.edges) && !isEmpty(debouncedSearchValue);
-  return /* @__PURE__ */ jsxs19("div", { className: "relative z-30 flex h-12 flex-col max-md:ml-0 max-md:w-full", children: [
-    isFocused && /* @__PURE__ */ jsx27(
-      "div",
+  return /* @__PURE__ */ jsxs20(Fragment7, { children: [
+    /* @__PURE__ */ jsxs20(
+      Button,
       {
-        className: "fixed inset-0 z-40 bg-black/50",
-        onClick: handleFocusSet(false)
+        onClick: () => {
+          setSelectedCategory("");
+          setOpen(true);
+        },
+        className: "w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit",
+        children: [
+          /* @__PURE__ */ jsx28(Search, { className: "mr-[5px]" }),
+          "Search"
+        ]
       }
     ),
-    /* @__PURE__ */ jsxs19("div", { className: `relative ${isFocused ? "px-5" : ""} z-50`, children: [
-      /* @__PURE__ */ jsx27(
-        "span",
+    /* @__PURE__ */ jsxs20(Dialog, { open, children: [
+      /* @__PURE__ */ jsx28(DialogTitle, { className: "sr-only", children: "Search" }),
+      /* @__PURE__ */ jsx28(
+        DialogContent,
         {
-          className: `absolute ${isFocused ? "left-8 hidden lg:block" : "left-3"} top-1/2 z-50 -translate-y-1/2 text-grey-500`,
-          children: /* @__PURE__ */ jsx27(Search, { size: 24 })
-        }
-      ),
-      /* @__PURE__ */ jsx27(
-        "span",
-        {
-          className: cn(
-            "absolute",
-            isFocused ? "left-8 block lg:hidden" : "left-3 hidden",
-            "top-1/2 z-50 -translate-y-1/2 text-grey-500"
-          ),
-          children: /* @__PURE__ */ jsx27(ArrowLeft, { size: 24, onClick: handleFocusSet(false) })
-        }
-      ),
-      /* @__PURE__ */ jsx27(
-        Input,
-        {
-          placeholder: "Search",
-          type: "search",
-          value: searchValue,
-          onChange: handleInputChange,
-          className: "h-12 rounded-full bg-grey-100 pl-12 placeholder:text-base placeholder:text-grey-500",
-          onFocus: handleFocusSet(true),
-          onBlur: focusOut,
-          onKeyDown: handleKeyDown
-        }
-      )
-    ] }),
-    isFocused && /* @__PURE__ */ jsxs19(
-      "div",
-      {
-        id: "suggestions-list",
-        className: "absolute z-40 -mt-3 w-full rounded-xl border bg-white pt-14 shadow-md",
-        children: [
-          /* @__PURE__ */ jsx27("div", { className: "mt-4 block h-1 bg-blue-600 lg:hidden" }),
-          /* @__PURE__ */ jsx27("div", { children: isEmpty(autoSuggestData?.autoSuggest) && isEmpty(productSearchData?.productSearch?.edges) && /* @__PURE__ */ jsxs19("div", { children: [
-            /* @__PURE__ */ jsx27("h3", { className: "py-4 pl-6 text-sm font-semibold text-grey-old-900", children: isNoResults ? /* @__PURE__ */ jsxs19(Fragment7, { children: [
-              /* @__PURE__ */ jsxs19("p", { className: "mb-4 mt-2 text-sm font-normal", children: [
+          className: "max-w-screen h-dvh max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen sm:top-[64px] sm:max-h-[70dvh] sm:translate-y-0 sm:rounded-[32px] lg:h-fit lg:max-w-lg",
+          onInteractOutside: () => setOpen(false),
+          children: /* @__PURE__ */ jsxs20("div", { className: "flex flex-col p-0 lg:p-5", children: [
+            /* @__PURE__ */ jsxs20("div", { className: "relative mb-4 max-lg:m-4 lg:mb-6 lg:p-0", children: [
+              /* @__PURE__ */ jsx28("div", { className: "absolute left-4 top-1/2 z-30 size-6 -translate-y-1/2 text-pure-black lg:size-6", children: /* @__PURE__ */ jsx28(
+                ArrowLeft,
+                {
+                  className: "cursor-pointer",
+                  size: 24,
+                  onClick: () => setOpen(false)
+                }
+              ) }),
+              /* @__PURE__ */ jsx28(
+                Input,
+                {
+                  placeholder: "Search",
+                  value: searchValue,
+                  onChange: handleInputChange,
+                  className: "h-12 rounded-full bg-grey-old-100 pl-12 placeholder:text-base placeholder:text-grey-old-500 lg:pl-12"
+                }
+              )
+            ] }),
+            /* @__PURE__ */ jsx28("hr", { className: "mb-10 block h-0.5 bg-pure-black/10 lg:hidden" }),
+            /* @__PURE__ */ jsxs20("div", { className: "px-4 lg:px-0", children: [
+              isEmpty(autoSuggestData?.autoSuggest) && isEmpty(productSearchData?.productSearch?.edges) && (!isNoResults ? /* @__PURE__ */ jsxs20("div", { className: "mb-2 flex flex-col gap-3", children: [
+                /* @__PURE__ */ jsx28("p", { className: "text-[15px] leading-desc1 text-pure-black opacity-70", children: topSearchTitle }),
+                /* @__PURE__ */ jsx28("div", { className: "flex flex-wrap gap-2", children: topSearches?.map((data) => /* @__PURE__ */ jsxs20(
+                  Link9,
+                  {
+                    className: "flex cursor-pointer items-center gap-1 rounded-[100px] border border-[#E8DFD7] px-4 py-[6.5px] text-[15px] font-normal leading-sm text-pure-black",
+                    href: data.url,
+                    children: [
+                      /* @__PURE__ */ jsx28(Search, { className: "inline-block size-4" }),
+                      data.label
+                    ]
+                  },
+                  data.label + data.url
+                )) })
+              ] }) : /* @__PURE__ */ jsxs20("p", { className: "mb-4 mt-2 text-sm font-normal", children: [
                 'No results for "',
                 debouncedSearchValue,
                 '"'
+              ] })),
+              !isEmpty(autoSuggestData?.autoSuggest) && /* @__PURE__ */ jsxs20("div", { className: "flex flex-col", children: [
+                /* @__PURE__ */ jsx28("p", { className: "py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70", children: "Suggested searches" }),
+                autoSuggestData?.autoSuggest?.map((data, index) => /* @__PURE__ */ jsx28(
+                  Link9,
+                  {
+                    href: getAUProductUrl("", data?.text || ""),
+                    className: "py-[6.5px] text-base font-normal leading-heading3",
+                    children: highlightText(
+                      data?.text || "No suggestion text available",
+                      debouncedSearchValue
+                    )
+                  },
+                  `${data?.text}_${index}`
+                ))
               ] }),
-              /* @__PURE__ */ jsx27("p", { children: "You might be interested in these popular searches" })
-            ] }) : topSearchTitle }),
-            /* @__PURE__ */ jsx27("div", { className: "flex flex-wrap gap-2 px-5 pb-3", children: topSearches?.map((data) => /* @__PURE__ */ jsxs19(
-              Link8,
-              {
-                className: "cursor-pointer rounded-full border border-grey-300 px-3 py-1.5 text-sm font-medium leading-sm text-grey-600 transition",
-                href: data.url,
-                children: [
-                  /* @__PURE__ */ jsx27(Search, { className: "mr-1 inline-block size-4" }),
-                  data.label
-                ]
-              },
-              data.label + data.url
-            )) })
-          ] }) }),
-          /* @__PURE__ */ jsx27("div", { children: /* @__PURE__ */ jsxs19("div", { className: "mx-0 my-6 flex h-[calc(100vh-225px)] flex-col lg:mx-10 lg:h-full", children: [
-            !isEmpty(autoSuggestData?.autoSuggest) && /* @__PURE__ */ jsxs19(Fragment7, { children: [
-              /* @__PURE__ */ jsx27("p", { className: "flex h-10 items-center pl-4 text-sm text-grey-500 lg:pl-6", children: "Suggested searches" }),
-              autoSuggestData?.autoSuggest?.map((data, index) => /* @__PURE__ */ jsx27(
-                Link8,
-                {
-                  href: getAUProductUrl("", data?.text || ""),
-                  className: "h-10 w-max cursor-pointer px-6 py-2 text-base text-grey-old-900",
-                  children: highlightText(
-                    data?.text || "No suggestion text available",
-                    debouncedSearchValue
-                  )
-                },
-                `${data?.text}_${index}`
-              ))
-            ] }),
-            !isEmpty(productSearchData?.productSearch?.edges) && /* @__PURE__ */ jsxs19(Fragment7, { children: [
-              /* @__PURE__ */ jsx27("p", { className: "flex h-10 items-center pl-4 text-sm text-grey-500 lg:pl-6", children: "Suggested products" }),
-              productSearchData?.productSearch?.edges.map((data) => {
-                return /* @__PURE__ */ jsxs19(
-                  Link8,
+              !isEmpty(productSearchData?.productSearch?.edges) && /* @__PURE__ */ jsxs20("div", { children: [
+                /* @__PURE__ */ jsx28("p", { className: "py-[11px] text-xs-plus leading-[22.1px] text-pure-black lg:py-[9px]", children: "Suggested products" }),
+                /* @__PURE__ */ jsx28("div", { className: "flex flex-col", children: productSearchData?.productSearch?.edges.map((data) => /* @__PURE__ */ jsxs20(
+                  Link9,
                   {
                     href: getAUProductUrl(
                       data.node.productName || "",
                       data.node.conditionName || ""
                     ),
-                    className: "flex h-14 cursor-pointer items-center gap-3 px-4 text-sm lg:px-6",
+                    className: "flex h-[88px] w-full cursor-pointer items-center justify-between py-1",
                     children: [
-                      /* @__PURE__ */ jsx27("div", { className: "size-10 rounded-md bg-grey-50 p-1", children: /* @__PURE__ */ jsx27(
-                        Image11,
-                        {
-                          src: data?.node?.image && data.node.image !== null ? data.node.image : "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2Fb5238974f3ce4d25bb6c1d277bff1a7d",
-                          alt: data?.node?.productName || "",
-                          width: 40,
-                          height: 40,
-                          objectFit: "cover",
-                          className: "relative size-8"
-                        }
-                      ) }),
-                      /* @__PURE__ */ jsxs19("div", { className: "flex flex-col", children: [
-                        /* @__PURE__ */ jsx27("p", { className: "text-base text-grey-old-900", children: data?.node?.productName || "" }),
-                        /* @__PURE__ */ jsx27("p", { children: /* @__PURE__ */ jsx27(
-                          StockBadge_default,
+                      /* @__PURE__ */ jsxs20("div", { className: "flex items-center gap-3", children: [
+                        /* @__PURE__ */ jsx28(
+                          Image11,
                           {
-                            status: StockBadgeValue[data?.node?.stockStatus],
-                            className: "flex h-5 min-h-1 items-center bg-transparent pl-0 shadow-none",
-                            from: "search"
+                            src: data?.node?.image && data.node.image !== null ? data.node.image : "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2Fb5238974f3ce4d25bb6c1d277bff1a7d",
+                            alt: data?.node?.productName || "",
+                            width: 80,
+                            height: 80,
+                            objectFit: "cover",
+                            className: "size-20 rounded-2xl"
                           }
-                        ) })
+                        ),
+                        /* @__PURE__ */ jsxs20("div", { className: "flex flex-col", children: [
+                          /* @__PURE__ */ jsx28("p", { className: "text-base leading-heading3 text-pure-black", children: data?.node?.productName || "" }),
+                          /* @__PURE__ */ jsxs20("p", { className: "text-base leading-heading3 text-pure-black opacity-70", children: [
+                            "From $",
+                            data?.node?.pricePerDose,
+                            " per dose"
+                          ] })
+                        ] })
+                      ] }),
+                      /* @__PURE__ */ jsxs20("div", { className: "flex items-center gap-[5px] rounded-lg border border-pure-black px-[17px] py-[7px]", children: [
+                        /* @__PURE__ */ jsx28(
+                          "span",
+                          {
+                            className: cn(
+                              "size-[9px] rounded-full",
+                              getBgColor(
+                                StockBadgeValue[data?.node?.stockStatus]
+                              )
+                            )
+                          }
+                        ),
+                        /* @__PURE__ */ jsx28("p", { className: "text-xs-plus leading-[22.1px] text-pure-black", children: StockBadgeValue[data?.node?.stockStatus] })
                       ] })
                     ]
                   },
                   `${data?.node?.productName}_${data?.node?.conditionName}`
-                );
-              })
+                )) })
+              ] })
             ] })
-          ] }) })
-        ]
-      }
-    )
+          ] })
+        }
+      )
+    ] })
   ] });
 };
-var SearchBar_default = SearchBar;
+var SearchModal_default = SearchModal;
 
 // src/components/Header/HeaderMain.tsx
-import { jsx as jsx28, jsxs as jsxs20 } from "react/jsx-runtime";
-var HeaderMain = ({
-  topImageUrl,
-  topLabel,
+import { jsx as jsx29, jsxs as jsxs21 } from "react/jsx-runtime";
+builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
+var Header2 = ({
+  topBarContent,
   logoUrl,
   topSearchTitle,
   topSearch,
   topBar = true,
-  mobileLogoUrl,
-  textForAdviceSupportSection,
-  textForAdviceSupportUrl,
+  blogContent,
   myAccountMenu,
   loginRoute,
   viewBasketRoute
 }) => {
-  const [isSidebarOpen, setSidebarOpen] = useState6(false);
-  const [selectedCategory, setSelectedCategory] = useState6("");
-  const [isFocused, setIsFocused] = useState6(false);
+  const [isSidebarOpen, setSidebarOpen] = useState8(false);
+  const [selectedCategory, setSelectedCategory] = useState8("");
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };
-  const { data } = useCategoriesQuery({
-    variables: { first: 6 }
+  const { data } = useGetHeaderCategoriesQuery({
+    variables: { first: 4, firstConditionsCount: 50, firstProductsCounts: 100 }
   });
-  const categoriesData = useMemo2(() => {
-    if (data?.categories?.edges) {
-      return data.categories.edges.map((edge) => ({
+  const categoriesData = useMemo(() => {
+    if (data?.customCategories?.edges) {
+      return data.customCategories.edges.map((edge) => ({
         name: edge.node.name,
         slug: edge.node.slug
       }));
     }
     return [];
   }, [data]);
-  return /* @__PURE__ */ jsxs20(
+  const conditionsAssociateWithCategory = useMemo(() => {
+    const categoriesData2 = {};
+    data?.customCategories?.edges.forEach(({ node }) => {
+      const categoryName = node.name;
+      const conditions = node.conditions?.edges?.map((condition) => condition.node.name) || [];
+      if (categoriesData2[categoryName]) {
+        categoriesData2[categoryName].push(...conditions);
+      } else {
+        categoriesData2[categoryName] = conditions;
+      }
+    });
+    return categoriesData2;
+  }, [data?.customCategories]);
+  const productsAssociateWithCondition = useMemo(() => {
+    const conditionData = {};
+    data?.customCategories?.edges.forEach(({ node }) => {
+      node.conditions?.edges?.forEach(({ node: node2 }) => {
+        const conditionName = node2.name;
+        const products = node2.products?.edges?.map((product) => ({
+          name: product.node.name,
+          slug: product.node.slug
+        })) || [];
+        if (conditionData[conditionName]) {
+          conditionData[conditionName].push(...products);
+        } else {
+          conditionData[conditionName] = products;
+        }
+      });
+    });
+    return conditionData;
+  }, [data?.customCategories]);
+  return /* @__PURE__ */ jsxs21(
     "header",
     {
-      className: "relative box-border flex h-auto shrink-0 flex-col bg-white",
+      className: "relative box-border flex h-auto shrink-0 flex-col gap-5 bg-transparent",
       "aria-label": "Page header",
       children: [
-        topBar && /* @__PURE__ */ jsxs20("div", { className: "flex items-center justify-center bg-blue-600 py-1 text-white lg:py-2", children: [
-          topImageUrl && /* @__PURE__ */ jsx28(
-            Image12,
-            {
-              loading: "lazy",
-              src: topImageUrl || "",
-              alt: "Company Logo",
-              className: "!relative mr-2 box-border !size-3 shrink-0 overflow-hidden",
-              fill: true
-            }
-          ),
-          /* @__PURE__ */ jsx28("span", { className: "text-sm", children: topLabel })
-        ] }),
-        /* @__PURE__ */ jsxs20(
+        topBar && !!topBarContent?.length && /* @__PURE__ */ jsx29("div", { className: "flex items-center justify-center gap-20 bg-red-600 py-1 text-white lg:py-2", children: topBarContent?.map((content) => /* @__PURE__ */ jsxs21(
           "div",
           {
             className: cn(
-              "container relative block items-center justify-between py-0 lg:flex lg:py-3 lg:pt-5",
-              isFocused ? "px-0" : ""
+              "flex items-center gap-2",
+              content.shouldShowOnMobile ? "" : "hidden lg:flex"
             ),
             children: [
-              /* @__PURE__ */ jsxs20("div", { className: "flex items-center justify-between pt-4 md:pt-0 lg:block", children: [
-                /* @__PURE__ */ jsxs20("div", { className: "flex items-center gap-2", children: [
-                  /* @__PURE__ */ jsx28(
-                    Button,
-                    {
-                      className: "flex items-center p-2 text-gray-800 lg:hidden",
-                      onClick: toggleSidebar,
-                      "aria-label": "Toggle menu 1",
-                      variant: "textGrey",
-                      children: isSidebarOpen ? /* @__PURE__ */ jsx28(X2, { size: 24 }) : /* @__PURE__ */ jsx28(Menu, { size: 24, className: "!size-6" })
-                    }
-                  ),
-                  /* @__PURE__ */ jsx28(
-                    logo_default,
-                    {
-                      src: logoUrl,
-                      height: 32,
-                      width: 130,
-                      mobileLogoUrl,
-                      isSidebarOpen
-                    }
-                  )
-                ] }),
-                /* @__PURE__ */ jsx28("div", { children: /* @__PURE__ */ jsx28("div", { className: "lg:hidden", children: /* @__PURE__ */ jsx28(
-                  NavItems_default,
-                  {
-                    isSidebarOpen,
-                    myAccountMenu,
-                    loginRoute,
-                    viewBasketRoute
-                  }
-                ) }) })
-              ] }),
-              /* @__PURE__ */ jsx28(
+              /* @__PURE__ */ jsx29(
+                Image12,
+                {
+                  loading: "lazy",
+                  height: 18,
+                  width: 18,
+                  src: content.topImageUrl || "",
+                  alt: "info icon",
+                  className: "shrink-0"
+                }
+              ),
+              /* @__PURE__ */ jsx29("p", { className: "text-xs-plus leading-[22.1px] text-white", children: content.topLabel })
+            ]
+          },
+          content.topLabel
+        )) }),
+        /* @__PURE__ */ jsxs21(
+          "div",
+          {
+            onMouseLeave: () => setSelectedCategory(""),
+            className: "container relative flex flex-col",
+            children: [
+              /* @__PURE__ */ jsxs21(
                 "div",
                 {
                   className: cn(
-                    "mx-0 grow py-4 md:py-5 lg:mx-5 lg:block lg:py-0",
-                    isFocused ? "absolute -top-8 h-full w-full lg:relative lg:top-0 lg:w-auto" : ""
+                    "relative block items-center justify-between rounded-2.5xl bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
+                    selectedCategory || isSidebarOpen ? "rounded-bl-none rounded-br-none" : ""
                   ),
-                  children: /* @__PURE__ */ jsx28(
-                    SearchBar_default,
-                    {
-                      setIsFocused,
-                      isFocused,
-                      topSearchTitle,
-                      topSearches: topSearch
-                    }
-                  )
-                }
-              ),
-              /* @__PURE__ */ jsx28("div", { className: "hidden lg:flex", children: /* @__PURE__ */ jsx28(
-                NavItems_default,
-                {
-                  isSidebarOpen: true,
-                  myAccountMenu,
-                  loginRoute,
-                  viewBasketRoute
-                }
-              ) })
-            ]
-          }
-        ),
-        /* @__PURE__ */ jsx28("div", { className: "block h-1 bg-blue-600 lg:hidden" }),
-        /* @__PURE__ */ jsx28(
-          "div",
-          {
-            className: `absolute left-0 top-0 z-40 w-full bg-white shadow-lg lg:h-full ${isSidebarOpen ? "translate-x-0 rounded-b-xl" : "-translate-x-full"} transition-transform duration-300 lg:hidden`,
-            children: /* @__PURE__ */ jsxs20("div", { className: "flex h-full flex-col", children: [
-              /* @__PURE__ */ jsxs20("div", { className: "bg-blue-600 px-4 py-3", children: [
-                /* @__PURE__ */ jsxs20("div", { className: "flex items-center justify-between", children: [
-                  /* @__PURE__ */ jsxs20("div", { className: "flex items-center", children: [
-                    /* @__PURE__ */ jsx28("div", { className: "mr-4", children: /* @__PURE__ */ jsx28(
-                      logo_default,
+                  children: [
+                    /* @__PURE__ */ jsxs21("div", { className: "flex items-center justify-between lg:block", children: [
+                      /* @__PURE__ */ jsxs21("div", { className: "flex items-center gap-[13px]", children: [
+                        /* @__PURE__ */ jsx29(
+                          Button,
+                          {
+                            className: "flex h-auto items-center p-0 text-gray-800 lg:hidden",
+                            onClick: toggleSidebar,
+                            "aria-label": "Toggle menu 1",
+                            variant: "textGrey",
+                            children: /* @__PURE__ */ jsx29(
+                              Image12,
+                              {
+                                src: "/hamburger.svg",
+                                alt: "hamburger menu icon",
+                                className: "h-[13px] w-[15px]",
+                                height: 13,
+                                width: 15
+                              }
+                            )
+                          }
+                        ),
+                        /* @__PURE__ */ jsx29(logo_default, { src: logoUrl, height: 24, width: 192 })
+                      ] }),
+                      /* @__PURE__ */ jsx29(
+                        NavItems_default,
+                        {
+                          isForMobileView: true,
+                          loginRoute,
+                          viewBasketRoute,
+                          setSelectedCategory,
+                          isSidebarOpen: true,
+                          myAccountMenu
+                        }
+                      )
+                    ] }),
+                    /* @__PURE__ */ jsx29("div", { className: "mt-4 flex lg:hidden", children: /* @__PURE__ */ jsx29(
+                      SearchModal_default,
                       {
-                        src: logoUrl,
-                        height: 40,
-                        width: 40,
-                        mobileLogoUrl,
-                        isSidebarOpen
+                        setSelectedCategory,
+                        topSearchTitle,
+                        topSearches: topSearch
                       }
                     ) }),
-                    /* @__PURE__ */ jsxs20(
-                      Button,
+                    /* @__PURE__ */ jsx29("div", { className: "hidden lg:block", children: /* @__PURE__ */ jsx29(
+                      CategoriesSection_default,
                       {
-                        className: "flex flex-col items-center gap-0 p-0 text-gray-800 lg:hidden",
-                        onClick: toggleSidebar,
-                        "aria-label": "Toggle menu",
-                        variant: "textGrey",
-                        size: "xl",
-                        children: [
-                          isSidebarOpen ? /* @__PURE__ */ jsx28(X2, { size: 24, className: "!size-6 text-white" }) : /* @__PURE__ */ jsx28(Menu, { size: 24 }),
-                          /* @__PURE__ */ jsx28("p", { className: "text-sm text-white", children: "Close" })
-                        ]
+                        selectedCategory,
+                        setSelectedCategory,
+                        categories: categoriesData
                       }
-                    )
-                  ] }),
-                  /* @__PURE__ */ jsx28("div", { children: /* @__PURE__ */ jsx28("nav", { className: "", children: /* @__PURE__ */ jsx28(
-                    NavItems_default,
-                    {
-                      isSidebarOpen,
-                      myAccountMenu,
-                      loginRoute,
-                      viewBasketRoute
-                    }
-                  ) }) })
-                ] }),
-                /* @__PURE__ */ jsx28("div", { className: "grow pt-3 lg:flex", children: /* @__PURE__ */ jsx28(
-                  SearchBar_default,
-                  {
-                    setIsFocused,
-                    isFocused,
-                    topSearchTitle,
-                    topSearches: topSearch
-                  }
-                ) })
-              ] }),
-              /* @__PURE__ */ jsx28("div", { className: "block lg:hidden", children: isSidebarOpen && /* @__PURE__ */ jsx28(
-                BottomHeader_default,
+                    ) }),
+                    /* @__PURE__ */ jsxs21("div", { className: "hidden lg:flex lg:items-center", children: [
+                      /* @__PURE__ */ jsx29(
+                        SearchModal_default,
+                        {
+                          setSelectedCategory,
+                          topSearchTitle,
+                          topSearches: topSearch
+                        }
+                      ),
+                      /* @__PURE__ */ jsx29(
+                        NavItems_default,
+                        {
+                          loginRoute,
+                          viewBasketRoute,
+                          setSelectedCategory,
+                          isSidebarOpen: true,
+                          myAccountMenu
+                        }
+                      )
+                    ] })
+                  ]
+                }
+              ),
+              /* @__PURE__ */ jsx29(
+                MobileSidebar_default,
+                {
+                  isSidebarOpen,
+                  setOpen: setSidebarOpen,
+                  logoUrl,
+                  conditionsAssociateWithCategory,
+                  categories: categoriesData,
+                  productsAssociateWithCondition
+                }
+              ),
+              !isSidebarOpen && selectedCategory && /* @__PURE__ */ jsx29(
+                CategoryPage_default,
                 {
                   selectedCategory,
                   setSelectedCategory,
-                  isSidebarOpen,
-                  categories: categoriesData,
-                  textForAdviceSupportSection,
-                  textForAdviceSupportUrl
+                  conditionsAssociateWithCategory,
+                  blogContent
                 }
-              ) })
-            ] })
+              )
+            ]
           }
         ),
-        isSidebarOpen && /* @__PURE__ */ jsx28(
-          "div",
-          {
-            className: "fixed inset-0 z-30 bg-black/50 lg:hidden",
-            onClick: toggleSidebar,
-            "aria-hidden": "true"
-          }
-        ),
-        /* @__PURE__ */ jsx28("div", { className: "hidden lg:block", children: !isSidebarOpen && /* @__PURE__ */ jsx28(
-          BottomHeader_default,
-          {
-            selectedCategory,
-            setSelectedCategory,
-            isSidebarOpen,
-            categories: categoriesData,
-            textForAdviceSupportSection,
-            textForAdviceSupportUrl
-          }
-        ) })
+        selectedCategory && !isSidebarOpen && /* @__PURE__ */ jsx29("div", { className: "fixed top-[78px] z-40 hidden h-[calc(100vh-78px)] w-full bg-black opacity-40 lg:block" })
       ]
     }
   );
 };
-var HeaderMain_default = HeaderMain;
+var HeaderMain_default = Header2;
 
 // src/components/Header/Header.tsx
-import { jsx as jsx29, jsxs as jsxs21 } from "react/jsx-runtime";
-var Header2 = ({
-  topImageUrl,
-  topLabel,
+import { jsx as jsx30, jsxs as jsxs22 } from "react/jsx-runtime";
+var Header3 = ({
+  topBarContent,
   logoUrl,
   topSearchTitle,
   topSearch,
   topBar = true,
-  mobileLogoUrl,
-  textForAdviceSupportSection,
-  textForAdviceSupportUrl,
+  blogContent,
   myAccountMenu,
   loginRoute,
   viewBasketRoute
 }) => {
-  return /* @__PURE__ */ jsxs21(ApolloProvider_default, { children: [
-    process.env.NEXT_PUBLIC_NODE_ENV === "stage" && /* @__PURE__ */ jsx29(MarkerComponent_default, {}),
-    /* @__PURE__ */ jsx29("main", { children: /* @__PURE__ */ jsx29(AuthProvider, { children: /* @__PURE__ */ jsx29(RedirectRoute_default, { children: /* @__PURE__ */ jsx29(ClientRootLayout, { children: /* @__PURE__ */ jsx29(
+  return /* @__PURE__ */ jsxs22(ApolloProvider_default, { children: [
+    process.env.NEXT_PUBLIC_NODE_ENV === "stage" && /* @__PURE__ */ jsx30(MarkerComponent_default, {}),
+    /* @__PURE__ */ jsx30("main", { children: /* @__PURE__ */ jsx30(AuthProvider, { children: /* @__PURE__ */ jsx30(RedirectRoute_default, { children: /* @__PURE__ */ jsx30(ClientRootLayout, { children: /* @__PURE__ */ jsx30(
       HeaderMain_default,
       {
-        topImageUrl,
-        topLabel,
+        topBarContent,
         logoUrl,
         topSearchTitle,
         topSearch,
         topBar,
-        mobileLogoUrl,
-        textForAdviceSupportSection,
-        textForAdviceSupportUrl,
+        blogContent,
         myAccountMenu,
         loginRoute,
         viewBasketRoute
       }
     ) }) }) }) }),
-    /* @__PURE__ */ jsx29(Toaster, {})
+    /* @__PURE__ */ jsx30(Toaster, {})
   ] });
 };
-var Header_default = Header2;
+var Header_default = Header3;
 
 // src/components/Header/HeaderConfig.ts
 var HeaderConfig = {
@@ -2893,18 +3225,81 @@ var HeaderConfig = {
       helperText: "Toggle to top announcement bar is visible or not."
     },
     {
-      name: "topImageUrl",
-      type: "file",
-      allowedFileTypes: ["jpeg", "png", "webp", "svg"],
-      friendlyName: "Top bar image",
-      helperText: "Toggle to top announcement bar is visible or not."
+      name: "topBarContent",
+      friendlyName: "Top bar content",
+      type: "list",
+      subFields: [
+        {
+          name: "topImageUrl",
+          friendlyName: "Top bar image",
+          type: "file",
+          required: true,
+          allowedFileTypes: ["jpeg", "png", "webp", "svg"]
+        },
+        {
+          name: "topLabel",
+          friendlyName: "A heading or introductory text",
+          defaultValue: "Free next day delivery on orders over \xA335",
+          type: "text",
+          required: true
+        },
+        {
+          name: "shouldShowOnMobile",
+          friendlyName: "Is it visible on mobile?",
+          defaultValue: "Free next day delivery on orders over \xA335",
+          type: "boolean",
+          required: true
+        }
+      ]
     },
     {
-      name: "topLabel",
-      friendlyName: "A heading or introductory text",
-      defaultValue: "Free next day delivery on orders over \xA335",
-      type: "text",
-      required: true
+      name: "blogContent",
+      friendlyName: "Blog content",
+      type: "object",
+      subFields: [
+        {
+          name: "blogTopic",
+          friendlyName: "Blog topic",
+          type: "text",
+          defaultValue: "Weight loss",
+          required: true
+        },
+        {
+          name: "blogImage",
+          friendlyName: "Blog image",
+          type: "file",
+          allowedFileTypes: ["jpeg", "png", "webp", "svg"],
+          required: true
+        },
+        {
+          name: "blogImageAltText",
+          friendlyName: "Blog image alt text",
+          type: "text",
+          defaultValue: "Blog Image",
+          required: true
+        },
+        {
+          name: "blogTitle",
+          friendlyName: "Blog title",
+          type: "text",
+          defaultValue: "What are probiotics?",
+          required: true
+        },
+        {
+          name: "blogSubTitle",
+          friendlyName: "Blog sub title",
+          type: "text",
+          defaultValue: "6 min read",
+          required: true
+        },
+        {
+          name: "blogLink",
+          friendlyName: "Blog link",
+          type: "text",
+          defaultValue: "/blogs",
+          required: true
+        }
+      ]
     },
     {
       name: "logoUrl",
@@ -2914,30 +3309,9 @@ var HeaderConfig = {
       required: true
     },
     {
-      name: "MobileLogoUrl",
-      friendlyName: "Header Logo for Mobile and Tablet",
-      type: "file",
-      allowedFileTypes: ["jpeg", "png", "webp", "svg"],
-      required: true
-    },
-    {
       name: "topSearchTitle",
       friendlyName: "Top search title",
       defaultValue: "Top searches on Simple",
-      type: "string",
-      required: true
-    },
-    {
-      name: "textForAdviceSupportSection",
-      friendlyName: "Text for advice and support label",
-      defaultValue: "Advice & support",
-      type: "string",
-      required: true
-    },
-    {
-      name: "textForAdviceSupportUrl",
-      friendlyName: "Text for advice and support Url",
-      defaultValue: "/Advice&support",
       type: "string",
       required: true
     },

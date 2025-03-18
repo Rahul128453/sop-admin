@@ -11,7 +11,7 @@ import type {
 } from "@/components/utils/types";
 import { toast } from "@/hooks/use-toast";
 
-import type { APIErrorResponse, APIResponse, Cookie } from "./types";
+import type { APIErrorResponse, APIResponse, Cookie, InputSpacing } from "./types";
 import type { CheckoutsQuery, CustomCheckoutQuery } from "../../saleor/api";
 
 export function cn(...inputs: ClassValue[]) {
@@ -20,6 +20,14 @@ export function cn(...inputs: ClassValue[]) {
 
 export const getAUProductUrl = (drug: string, condition: string) => {
   return `/${condition}/${drug}`?.toLowerCase()?.replaceAll(" ", "-");
+};
+
+const formatUrl = (url: string) => {
+	return url?.toLowerCase()?.replaceAll(" ", "-");
+};
+
+export const getAUTreatmentUrl = (condition: string) => {
+	return formatUrl(`/${condition}`);
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -274,3 +282,61 @@ export function formatCurrency(value: number, currency: string) {
     maximumFractionDigits: 2,
   }).format(value);
 }
+
+export const getInputSpacing = ({
+	type,
+	fieldDescription,
+	fieldValidated,
+	IconRight,
+	IconLeft,
+}: InputSpacing) => {
+	const variantStyles = {
+		iconRightClass: "",
+		iconRightInputClass: "",
+		iconLeftClass: "",
+		iconLeftInputClass: "",
+		fieldDescriptionClass: "",
+		passwordClass: "",
+	};
+
+	if (IconLeft) {
+		variantStyles.iconLeftClass = cn("left-4 top-[1.05rem]");
+		variantStyles.iconLeftInputClass = cn("pl-12");
+	}
+
+	if (fieldValidated) {
+		variantStyles.iconRightInputClass = cn("pr-12");
+	}
+
+	if (IconRight || type === "password") {
+		if (fieldDescription) {
+			variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
+			variantStyles.fieldDescriptionClass = cn("right-12");
+		} else {
+			variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
+		}
+		variantStyles.iconRightClass = cn("right-4 top-[1.05rem]");
+	}
+
+	if (type === "password") {
+		if (fieldValidated) {
+			variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
+			variantStyles.passwordClass = cn("right-12 top-[1.05rem]");
+		} else {
+			variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
+			variantStyles.passwordClass = cn("right-4 top-[1.05rem]");
+		}
+
+		if (fieldDescription) {
+			variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
+		} else {
+			variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
+		}
+	}
+
+	if (fieldDescription && !IconRight && type !== "password") {
+		variantStyles.iconRightInputClass = cn("pr-10");
+	}
+
+	return variantStyles;
+};

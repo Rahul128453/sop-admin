@@ -1,0 +1,60 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import type { Dispatch, SetStateAction } from "react";
+
+import type { CategoryProps } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+interface Props {
+	categories: CategoryProps[];
+	selectedCategory: string;
+	setSelectedCategory: Dispatch<SetStateAction<string>>;
+}
+
+const CategoriesSection = ({
+	categories,
+	selectedCategory,
+	setSelectedCategory,
+}: Props) => {
+	return (
+		<>
+			<ul className='flex list-none flex-col gap-[5px] p-0 lg:hidden'>
+				{categories?.map((c) => (
+					<li
+						key={c.name}
+						className='flex w-full items-center justify-between border-b border-grey-new-200 pb-4 pt-6'
+						onClick={() => {
+							setSelectedCategory(c.name);
+						}}
+					>
+						<p className='text-base leading-heading3 text-pure-black'>
+							{c.name}
+						</p>
+						<div className='flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200'>
+							<ArrowRight size={14} />
+						</div>
+					</li>
+				))}
+			</ul>
+			<ul className='hidden list-none lg:flex lg:gap-6 xl:gap-8'>
+				{categories.map((category) => (
+					<li key={category.name} className='leading-heading3 text-pure-black'>
+						<Link
+							href={`${category?.slug}`}
+							className={cn(
+								selectedCategory === category.name ? "text-red-600" : "",
+							)}
+							onMouseOver={() => {
+								setSelectedCategory(category?.name);
+							}}
+						>
+							{category?.name}
+						</Link>
+					</li>
+				))}
+			</ul>
+		</>
+	);
+};
+
+export default CategoriesSection;

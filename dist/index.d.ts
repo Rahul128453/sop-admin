@@ -48,18 +48,26 @@ type MyAccountMenuType = {
     showBadge: boolean;
 };
 interface HeaderProps {
-    topImageUrl: string;
-    topLabel: string;
+    topBarContent: {
+        topImageUrl: string;
+        topLabel: string;
+        shouldShowOnMobile: boolean;
+    }[];
     logoUrl: string;
     topSearchTitle: string;
     topSearch: TopSearchProps[];
     topBar: boolean;
-    mobileLogoUrl: string;
-    textForAdviceSupportSection: string;
-    textForAdviceSupportUrl: string;
     myAccountMenu: MyAccountMenuType[];
-    loginRoute?: string;
-    viewBasketRoute?: string;
+    blogContent: {
+        blogTopic: string;
+        blogImage: string;
+        blogImageAltText: string;
+        blogTitle: string;
+        blogSubTitle: string;
+        blogLink: string;
+    };
+    loginRoute: string;
+    viewBasketRoute: string;
 }
 
 declare const Footer: ({ logoUrl, socialMedias, certificates, paymentIcons, linksData, email, hours, phone, }: FooterProps) => react_jsx_runtime.JSX.Element;

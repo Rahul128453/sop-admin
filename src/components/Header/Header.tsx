@@ -11,16 +11,13 @@ import HeaderMain from "./HeaderMain";
 import type { HeaderProps } from "./types";
 
 const Header: React.FC<HeaderProps> = ({
-  topImageUrl,
-  topLabel,
-  logoUrl,
-  topSearchTitle,
-  topSearch,
-  topBar = true,
-  mobileLogoUrl,
-  textForAdviceSupportSection,
-  textForAdviceSupportUrl,
-  myAccountMenu,
+  topBarContent,
+	logoUrl,
+	topSearchTitle,
+	topSearch,
+	topBar = true,
+	blogContent,
+	myAccountMenu,
   loginRoute,
   viewBasketRoute,
 }) => {
@@ -32,15 +29,12 @@ const Header: React.FC<HeaderProps> = ({
           <RedirectRoute>
             <ClientRootLayout>
               <HeaderMain
-                topImageUrl={topImageUrl}
-                topLabel={topLabel}
+                topBarContent={topBarContent}
                 logoUrl={logoUrl}
                 topSearchTitle={topSearchTitle}
                 topSearch={topSearch}
                 topBar={topBar}
-                mobileLogoUrl={mobileLogoUrl}
-                textForAdviceSupportSection={textForAdviceSupportSection}
-                textForAdviceSupportUrl={textForAdviceSupportUrl}
+                blogContent={blogContent}
                 myAccountMenu={myAccountMenu}
                 loginRoute={loginRoute}
                 viewBasketRoute={viewBasketRoute}

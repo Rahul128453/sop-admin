@@ -1,46 +1,48 @@
 "use client";
-import { Menu, X } from "lucide-react";
+import { builder } from "@builder.io/sdk";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import MainContent from "./BottomHeader";
+import CategoriesSection from "./CategoriesSection";
+import CategoryPage from "./CategoryPage";
 import Logo from "./logo";
+import MobileSidebar from "./MobileSidebar";
 import NavItems from "./NavItems";
-import SearchBar from "./SearchBar";
+import SearchModal from "./SearchModal";
 import type { HeaderProps } from "./types";
-import { useCategoriesQuery } from "../../../saleor/api";
+import { useGetHeaderCategoriesQuery } from "../../../saleor/api";
+import { Button } from "../ui/button";
 
-const HeaderMain: React.FC<HeaderProps> = ({
-  topImageUrl,
-  topLabel,
+type CategoriesData = Record<string, string[]>;
+
+builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
+
+const Header: React.FC<HeaderProps> = ({
+  topBarContent,
   logoUrl,
   topSearchTitle,
   topSearch,
   topBar = true,
-  mobileLogoUrl,
-  textForAdviceSupportSection,
-  textForAdviceSupportUrl,
+  blogContent,
   myAccountMenu,
   loginRoute,
   viewBasketRoute,
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
-  const [isFocused, setIsFocused] = useState(false);
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };
 
-  const { data } = useCategoriesQuery({
-    variables: { first: 6 },
+  const { data } = useGetHeaderCategoriesQuery({
+    variables: { first: 4, firstConditionsCount: 50, firstProductsCounts: 100 },
   });
 
   const categoriesData = useMemo(() => {
-    if (data?.categories?.edges) {
-      return data.categories.edges.map((edge) => ({
+    if (data?.customCategories?.edges) {
+      return data.customCategories.edges.map((edge) => ({
         name: edge.node.name,
         slug: edge.node.slug,
       }));
@@ -48,194 +50,168 @@ const HeaderMain: React.FC<HeaderProps> = ({
     return [];
   }, [data]);
 
+  const conditionsAssociateWithCategory = useMemo(() => {
+    const categoriesData: CategoriesData = {};
+
+    data?.customCategories?.edges.forEach(({ node }) => {
+      const categoryName = node.name;
+      const conditions =
+        node.conditions?.edges?.map((condition) => condition.node.name) || [];
+      if (categoriesData[categoryName]) {
+        categoriesData[categoryName].push(...conditions);
+      } else {
+        categoriesData[categoryName] = conditions;
+      }
+    });
+    return categoriesData;
+  }, [data?.customCategories]);
+
+  const productsAssociateWithCondition = useMemo(() => {
+    const conditionData: { [x: string]: { name: string; slug: string }[] } = {};
+
+    data?.customCategories?.edges.forEach(({ node }) => {
+      node.conditions?.edges?.forEach(({ node }) => {
+        const conditionName = node.name;
+        const products =
+          node.products?.edges?.map((product) => ({
+            name: product.node.name,
+            slug: product.node.slug,
+          })) || [];
+        if (conditionData[conditionName]) {
+          conditionData[conditionName].push(...products);
+        } else {
+          conditionData[conditionName] = products;
+        }
+      });
+    });
+    return conditionData;
+  }, [data?.customCategories]);
+
   return (
     <header
-      className="relative box-border flex h-auto shrink-0 flex-col bg-white"
+      className="relative box-border flex h-auto shrink-0 flex-col gap-5 bg-transparent"
       aria-label="Page header"
     >
       {/* Top announcement bar */}
-      {topBar && (
-        <div className="flex items-center justify-center bg-blue-600 py-1 text-white lg:py-2">
-          {topImageUrl && (
-            <Image
-              loading="lazy"
-              src={topImageUrl || ""}
-              alt="Company Logo"
-              className="!relative mr-2 box-border !size-3 shrink-0 overflow-hidden"
-              fill
-            />
-          )}
-          <span className="text-sm">{topLabel}</span>
+      {topBar && !!topBarContent?.length && (
+        <div className="flex items-center justify-center gap-20 bg-red-600 py-1 text-white lg:py-2">
+          {topBarContent?.map((content) => (
+            <div
+              key={content.topLabel}
+              className={cn(
+                "flex items-center gap-2",
+                content.shouldShowOnMobile ? "" : "hidden lg:flex"
+              )}
+            >
+              <Image
+                loading="lazy"
+                height={18}
+                width={18}
+                src={content.topImageUrl || ""}
+                alt="info icon"
+                className="shrink-0"
+              />
+              <p className="text-xs-plus leading-[22.1px] text-white">
+                {content.topLabel}
+              </p>
+            </div>
+          ))}
         </div>
       )}
 
-      {/* Main header */}
       <div
-        className={cn(
-          "container relative block items-center justify-between py-0 lg:flex lg:py-3 lg:pt-5",
-          isFocused ? "px-0" : ""
-        )}
+        onMouseLeave={() => setSelectedCategory("")}
+        className="container relative flex flex-col"
       >
-        {/* <div> */}
-        <div className="flex items-center justify-between pt-4 md:pt-0 lg:block">
-          <div className="flex items-center gap-2">
-            <Button
-              className="flex items-center p-2 text-gray-800 lg:hidden"
-              onClick={toggleSidebar}
-              aria-label="Toggle menu 1"
-              variant="textGrey"
-            >
-              {isSidebarOpen ? (
-                <X size={24} />
-              ) : (
-                <Menu size={24} className="!size-6" />
-              )}
-            </Button>
-            <Logo
-              src={logoUrl}
-              height={32}
-              width={130}
-              mobileLogoUrl={mobileLogoUrl}
-              isSidebarOpen={isSidebarOpen}
-            />
-          </div>
-          <div>
-            <div className="lg:hidden">
-              <NavItems
-                isSidebarOpen={isSidebarOpen}
-                myAccountMenu={myAccountMenu}
-                loginRoute={loginRoute}
-                viewBasketRoute={viewBasketRoute}
-              />
-            </div>
-          </div>
-
-          {/* Logo */}
-        </div>
-
-        {/* Search bar */}
         <div
           className={cn(
-            "mx-0 grow py-4 md:py-5 lg:mx-5 lg:block lg:py-0",
-            isFocused
-              ? "absolute -top-8 h-full w-full lg:relative lg:top-0 lg:w-auto"
+            "relative block items-center justify-between rounded-2.5xl bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
+            selectedCategory || isSidebarOpen
+              ? "rounded-bl-none rounded-br-none"
               : ""
           )}
         >
-          <SearchBar
-            setIsFocused={setIsFocused}
-            isFocused={isFocused}
-            topSearchTitle={topSearchTitle}
-            topSearches={topSearch}
-          />
-        </div>
-        <div className="hidden lg:flex">
-          <NavItems
-            isSidebarOpen={true}
-            myAccountMenu={myAccountMenu}
-            loginRoute={loginRoute}
-            viewBasketRoute={viewBasketRoute}
-          />
-        </div>
-      </div>
-      <div className="block h-1 bg-blue-600 lg:hidden"></div>
-
-      {/* Sidebar for mobile */}
-      <div
-        className={`absolute left-0 top-0 z-40 w-full bg-white shadow-lg lg:h-full ${
-          isSidebarOpen ? "translate-x-0 rounded-b-xl" : "-translate-x-full"
-        } transition-transform duration-300 lg:hidden`}
-      >
-        <div className="flex h-full flex-col">
-          <div className="bg-blue-600 px-4 py-3">
-            <div className="flex items-center justify-between">
-              {/* Logo */}
-              <div className="flex items-center">
-                <div className="mr-4">
-                  <Logo
-                    src={logoUrl}
-                    height={40}
-                    width={40}
-                    mobileLogoUrl={mobileLogoUrl}
-                    isSidebarOpen={isSidebarOpen}
-                  />
-                </div>
-                <Button
-                  className="flex flex-col items-center gap-0 p-0 text-gray-800 lg:hidden"
-                  onClick={toggleSidebar}
-                  aria-label="Toggle menu"
-                  variant="textGrey"
-                  size="xl"
-                >
-                  {isSidebarOpen ? (
-                    <X size={24} className="!size-6 text-white" />
-                  ) : (
-                    <Menu size={24} />
-                  )}
-                  <p className="text-sm text-white">Close</p>
-                </Button>
-              </div>
-
-              <div>
-                <nav className="">
-                  <NavItems
-                    isSidebarOpen={isSidebarOpen}
-                    myAccountMenu={myAccountMenu}
-                    loginRoute={loginRoute}
-                    viewBasketRoute={viewBasketRoute}
-                  />
-                </nav>
-              </div>
+          <div className="flex items-center justify-between lg:block">
+            <div className="flex items-center gap-[13px]">
+              <Button
+                className="flex h-auto items-center p-0 text-gray-800 lg:hidden"
+                onClick={toggleSidebar}
+                aria-label="Toggle menu 1"
+                variant="textGrey"
+              >
+                <Image
+                  src="/hamburger.svg"
+                  alt="hamburger menu icon"
+                  className="h-[13px] w-[15px]"
+                  height={13}
+                  width={15}
+                />
+              </Button>
+              <Logo src={logoUrl} height={24} width={192} />
             </div>
 
-            {/* Search bar */}
-            <div className="grow pt-3 lg:flex">
-              <SearchBar
-                setIsFocused={setIsFocused}
-                isFocused={isFocused}
-                topSearchTitle={topSearchTitle}
-                topSearches={topSearch}
-              />
-            </div>
+            <NavItems
+              isForMobileView
+              loginRoute={loginRoute}
+              viewBasketRoute={viewBasketRoute}
+              setSelectedCategory={setSelectedCategory}
+              isSidebarOpen={true}
+              myAccountMenu={myAccountMenu}
+            />
+          </div>
+          <div className="mt-4 flex lg:hidden">
+            <SearchModal
+              setSelectedCategory={setSelectedCategory}
+              topSearchTitle={topSearchTitle}
+              topSearches={topSearch}
+            />
+          </div>
+          <div className="hidden lg:block">
+            <CategoriesSection
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              categories={categoriesData}
+            />
           </div>
 
-          <div className="block lg:hidden">
-            {isSidebarOpen && (
-              <MainContent
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-                isSidebarOpen={isSidebarOpen}
-                categories={categoriesData}
-                textForAdviceSupportSection={textForAdviceSupportSection}
-                textForAdviceSupportUrl={textForAdviceSupportUrl}
-              />
-            )}
+          <div className="hidden lg:flex lg:items-center">
+            <SearchModal
+              setSelectedCategory={setSelectedCategory}
+              topSearchTitle={topSearchTitle}
+              topSearches={topSearch}
+            />
+            <NavItems
+              loginRoute={loginRoute}
+              viewBasketRoute={viewBasketRoute}
+              setSelectedCategory={setSelectedCategory}
+              isSidebarOpen={true}
+              myAccountMenu={myAccountMenu}
+            />
           </div>
         </div>
-      </div>
+        <MobileSidebar
+          isSidebarOpen={isSidebarOpen}
+          setOpen={setSidebarOpen}
+          logoUrl={logoUrl}
+          conditionsAssociateWithCategory={conditionsAssociateWithCategory}
+          categories={categoriesData}
+          productsAssociateWithCondition={productsAssociateWithCondition}
+        />
 
-      {isSidebarOpen && (
-        <div
-          className="fixed inset-0 z-30 bg-black/50 lg:hidden"
-          onClick={toggleSidebar}
-          aria-hidden="true"
-        ></div>
-      )}
-
-      <div className="hidden lg:block">
-        {!isSidebarOpen && (
-          <MainContent
+        {!isSidebarOpen && selectedCategory && (
+          <CategoryPage
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}
-            isSidebarOpen={isSidebarOpen}
-            categories={categoriesData}
-            textForAdviceSupportSection={textForAdviceSupportSection}
-            textForAdviceSupportUrl={textForAdviceSupportUrl}
+            conditionsAssociateWithCategory={conditionsAssociateWithCategory}
+            blogContent={blogContent}
           />
         )}
       </div>
+      {selectedCategory && !isSidebarOpen && (
+        <div className="fixed top-[78px] z-40 hidden h-[calc(100vh-78px)] w-full bg-black opacity-40 lg:block" />
+      )}
     </header>
   );
 };
 
-export default HeaderMain;
+export default Header;

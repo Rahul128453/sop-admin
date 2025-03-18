@@ -1,6 +1,6 @@
 "use client";
 
-import { ShoppingCart } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
@@ -70,19 +70,18 @@ const Basket = ({
     <div className="relative box-border h-auto shrink-0">
       {(!basketData || !basketData?.checkoutItems?.length) && (
         <span
-          className={`flex cursor-pointer flex-col items-center p-2 lg:flex-row ${
+          className={`flex cursor-pointer flex-col items-center lg:flex-row ${
             isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
           }`}
           onClick={handleOnBasketClick}
         >
-          <ShoppingCart className="mr-2" />
-          <p
-            className={`${
-              isSidebarOpen ? "text-xs font-medium sm:text-base" : "hidden"
-            }`}
-          >
-            Basket
-          </p>
+          <Image
+            width={24}
+            height={24}
+            src="/cart.svg"
+            alt="cart icon"
+            className="size-[19px]"
+          />
         </span>
       )}
 

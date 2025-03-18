@@ -49,7 +49,7 @@ const FooterMain: React.FC<FooterProps> = ({
                 {(!!hours || !!phone) && (
                   <p className="flex gap-[7.2px] text-base leading-[1.3]">
                     {/* TODO: need to update color once resolved in figma */}
-                    {!!phone && <span className="text-dark-900">Call us:</span>}
+                    {!!phone && <span className="text-dark-700">Call us:</span>}
                     {!!hours && <span className="text-dark-900">{hours}</span>}
                   </p>
                 )}
@@ -72,8 +72,7 @@ const FooterMain: React.FC<FooterProps> = ({
           </div>
         </div>
         {!!linksData?.length && <Links linksData={linksData} />}
-        {/* TODO: need to update color once resolved in figma */}
-        <hr className="hidden my-4 h-px bg-grey-old-200 sm:flex" />
+        <hr className="hidden my-4 h-px bg-dark-200 sm:flex" />
         {(!!certificates?.length || !!paymentIcons?.length) && (
           <div className="flex max-h-none flex-col items-start justify-between gap-[37.35px] md:gap-8 md:flex-row lg:max-h-6">
             <Certificate certificates={certificates} />

@@ -1,4 +1,3 @@
-import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
@@ -28,18 +27,22 @@ const BasketListing = ({
       <DropdownMenuComponent
         title={
           <span
-            className={`flex cursor-pointer flex-col items-center p-2 lg:flex-row ${
+            className={`relative flex cursor-pointer flex-col items-center p-2 lg:flex-row ${
               isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
             }`}
           >
-            <ShoppingCart className="mr-2" />
-            <p
-              className={`${
-                isSidebarOpen ? "text-xs font-medium sm:text-base" : "hidden"
-              }`}
-            >
-              Basket
-            </p>
+            <Image
+              width={24}
+              height={24}
+              src="/cart.svg"
+              alt="cart icon"
+              className="size-[19px]"
+            />
+            {!!basketData?.checkoutItems?.length && (
+              <span className="absolute right-1 top-1 rounded-full bg-red-600 size-3 flex justify-center items-center text-[6.86px] leading-[0.84] tracking-heading2 text-white border-[1.03px] border-white">
+                {basketData.checkoutItems.length}
+              </span>
+            )}
           </span>
         }
         width={"w-auto"}

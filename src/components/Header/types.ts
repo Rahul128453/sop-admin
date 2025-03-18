@@ -13,16 +13,25 @@ export type MyAccountMenuType = {
 };
 
 export interface HeaderProps {
-  topImageUrl: string;
-  topLabel: string;
+  topBarContent: {
+    topImageUrl: string;
+    topLabel: string;
+    shouldShowOnMobile: boolean;
+  }[];
   logoUrl: string;
   topSearchTitle: string;
   topSearch: TopSearchProps[];
   topBar: boolean;
-  mobileLogoUrl: string;
-  textForAdviceSupportSection: string;
-  textForAdviceSupportUrl: string;
   myAccountMenu: MyAccountMenuType[];
-  loginRoute?: string;
-  viewBasketRoute?: string;
+  blogContent: {
+    blogTopic: string;
+    blogImage: string;
+    blogImageAltText: string;
+    blogTitle: string;
+    blogSubTitle: string;
+    blogLink: string;
+  };
+  loginRoute: string
+  viewBasketRoute: string
+
 }

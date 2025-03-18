@@ -1,0 +1,257 @@
+import { debounce } from "lodash";
+import { ArrowLeft, Search } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  type Dispatch,
+  type SetStateAction,
+  useCallback,
+  useState,
+} from "react";
+
+import { Button } from "@/components/ui/button";
+import { StockBadgeValue } from "@/lib/types";
+import { cn, getAUProductUrl, isEmpty } from "@/lib/utils";
+
+import type { TopSearchProps } from "./SearchBar";
+import { useAutoSuggestQuery, useProductSearchQuery } from "../../../saleor/api";
+import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
+import { Input } from "../ui/input";
+
+const getBgColor = (status: string) => {
+  if (status === StockBadgeValue.available) {
+    return "bg-green-500";
+  } else if (status === StockBadgeValue.back_soon) {
+    return "bg-grey-old-500";
+  } else if (status === StockBadgeValue.running_low) {
+    return "bg-red-600";
+  }
+  return "";
+};
+
+const SearchModal = ({
+  topSearchTitle,
+  topSearches,
+  setSelectedCategory,
+}: {
+  topSearchTitle: string;
+  topSearches: TopSearchProps[];
+  setSelectedCategory: Dispatch<SetStateAction<string>>;
+}) => {
+  const [open, setOpen] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
+  const [debouncedSearchValue, setDebouncedSearchValue] = useState("");
+
+  const debouncedFunction = debounce(
+    (value: string, callback: (trimmedValue: string) => void) => {
+      callback(value);
+    },
+    300
+  );
+
+  const handleSearchDebounced = useCallback(
+    (value: string) => {
+      if (value.length > 2 || !value?.length) {
+        debouncedFunction(value, setDebouncedSearchValue);
+      }
+    },
+    [debouncedFunction]
+  );
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.value;
+    setSearchValue(value);
+    handleSearchDebounced(value);
+  };
+
+  // Auto-suggest query
+  const { data: autoSuggestData, loading: autoSuggestLoading } =
+    useAutoSuggestQuery({
+      variables: { search: debouncedSearchValue },
+      skip: !debouncedSearchValue, // Skip query if no debounced search value
+    });
+
+
+  // Product search query
+  const { data: productSearchData, loading: productSearchDataLoading } =
+    useProductSearchQuery({
+      variables: { first: 10, search: debouncedSearchValue },
+      skip: !debouncedSearchValue, // Skip query if no debounced search value
+    });
+
+  const highlightText = (text: string, searchValue: string) => {
+    if (!searchValue) return text;
+
+    const regex = new RegExp(`(${searchValue})`, "i");
+    const parts = text.split(regex);
+
+    return parts.map((part) => (
+      <span
+        key={part}
+        className={cn(
+          part.toLowerCase() !== searchValue.toLowerCase() ? "font-bold" : ""
+        )}
+      >
+        {part}
+      </span>
+    ));
+  };
+  const isNoResults =
+    isEmpty(autoSuggestData?.autoSuggest) &&
+    !productSearchDataLoading &&
+    !autoSuggestLoading &&
+    isEmpty(productSearchData?.productSearch?.edges) &&
+    !isEmpty(debouncedSearchValue);
+
+  return (
+    <>
+      <Button
+        onClick={() => {
+          setSelectedCategory("");
+          setOpen(true);
+        }}
+        className="w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit"
+      >
+        <Search className="mr-[5px]" />
+        Search
+      </Button>
+      <Dialog open={open}>
+        <DialogTitle className="sr-only">Search</DialogTitle>
+        <DialogContent
+          className="max-w-screen h-dvh max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen sm:top-[64px] sm:max-h-[70dvh] sm:translate-y-0 sm:rounded-[32px] lg:h-fit lg:max-w-lg"
+          onInteractOutside={() => setOpen(false)}
+        >
+          <div className="flex flex-col p-0 lg:p-5">
+            <div className="relative mb-4 max-lg:m-4 lg:mb-6 lg:p-0">
+              <div className="absolute left-4 top-1/2 z-30 size-6 -translate-y-1/2 text-pure-black lg:size-6">
+                <ArrowLeft
+                  className="cursor-pointer"
+                  size={24}
+                  onClick={() => setOpen(false)}
+                />
+              </div>
+              <Input
+                placeholder="Search"
+                value={searchValue}
+                onChange={handleInputChange}
+                className="h-12 rounded-full bg-grey-old-100 pl-12 placeholder:text-base placeholder:text-grey-old-500 lg:pl-12"
+              />
+            </div>
+            <hr className="mb-10 block h-0.5 bg-pure-black/10 lg:hidden" />
+            <div className="px-4 lg:px-0">
+              {isEmpty(autoSuggestData?.autoSuggest) &&
+                isEmpty(productSearchData?.productSearch?.edges) &&
+                (!isNoResults ? (
+                  <div className="mb-2 flex flex-col gap-3">
+                    <p className="text-[15px] leading-desc1 text-pure-black opacity-70">
+                      {topSearchTitle}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {topSearches?.map((data: TopSearchProps) => (
+                        <Link
+                          key={data.label + data.url}
+                          className="flex cursor-pointer items-center gap-1 rounded-[100px] border border-[#E8DFD7] px-4 py-[6.5px] text-[15px] font-normal leading-sm text-pure-black"
+                          href={data.url}
+                        >
+                          <Search className="inline-block size-4" />
+                          {data.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <p className="mb-4 mt-2 text-sm font-normal">
+                    No results for &quot;{debouncedSearchValue}&quot;
+                  </p>
+                ))}
+              {!isEmpty(autoSuggestData?.autoSuggest) && (
+                <div className="flex flex-col">
+                  <p className="py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70">
+                    Suggested searches
+                  </p>
+                  {autoSuggestData?.autoSuggest?.map((data, index) => (
+                    <Link
+                      href={getAUProductUrl("", data?.text || "")}
+                      key={`${data?.text}_${index}`}
+                      className="py-[6.5px] text-base font-normal leading-heading3"
+                    >
+                      {highlightText(
+                        data?.text || "No suggestion text available",
+                        debouncedSearchValue
+                      )}
+                    </Link>
+                  ))}
+                </div>
+              )}
+              {!isEmpty(productSearchData?.productSearch?.edges) && (
+                <div>
+                  <p className="py-[11px] text-xs-plus leading-[22.1px] text-pure-black lg:py-[9px]">
+                    Suggested products
+                  </p>
+                  <div className="flex flex-col">
+                    {productSearchData?.productSearch?.edges.map((data) => (
+                      <Link
+                        href={getAUProductUrl(
+                          data.node.productName || "",
+                          data.node.conditionName || ""
+                        )}
+                        key={`${data?.node?.productName}_${data?.node?.conditionName}`}
+                        className="flex h-[88px] w-full cursor-pointer items-center justify-between py-1"
+                      >
+                        <div className="flex items-center gap-3">
+                          <Image
+                            src={
+                              data?.node?.image && data.node.image !== null
+                                ? data.node.image
+                                : "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2Fb5238974f3ce4d25bb6c1d277bff1a7d"
+                            }
+                            alt={data?.node?.productName || ""}
+                            width={80}
+                            height={80}
+                            objectFit="cover"
+                            className="size-20 rounded-2xl"
+                          />
+                          <div className="flex flex-col">
+                            <p className="text-base leading-heading3 text-pure-black">
+                              {data?.node?.productName || ""}
+                            </p>
+                            <p className="text-base leading-heading3 text-pure-black opacity-70">
+                              From ${data?.node?.pricePerDose} per dose
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-[5px] rounded-lg border border-pure-black px-[17px] py-[7px]">
+                          <span
+                            className={cn(
+                              "size-[9px] rounded-full",
+                              getBgColor(
+                                StockBadgeValue[
+                                  data?.node
+                                    ?.stockStatus as keyof typeof StockBadgeValue
+                                ]
+                              )
+                            )}
+                          />
+                          <p className="text-xs-plus leading-[22.1px] text-pure-black">
+                            {
+                              StockBadgeValue[
+                                data?.node
+                                  ?.stockStatus as keyof typeof StockBadgeValue
+                              ]
+                            }
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+
+export default SearchModal;

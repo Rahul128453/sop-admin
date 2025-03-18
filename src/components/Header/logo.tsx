@@ -6,16 +6,12 @@ interface LogoProps {
   src: string;
   height: number;
   width: number;
-  mobileLogoUrl: string;
-  isSidebarOpen: boolean;
 }
 
 const Logo: React.FC<LogoProps> = ({
   src,
   height,
   width,
-  mobileLogoUrl,
-  isSidebarOpen,
 }) => {
   return (
     <div className="block flex-col max-md:ml-0 lg:flex">
@@ -23,7 +19,7 @@ const Logo: React.FC<LogoProps> = ({
         {src && (
           <Image
             loading="lazy"
-            src={isSidebarOpen ? mobileLogoUrl : src || ""}
+            src={src}
             alt="Company Logo"
             className="mb-auto box-border shrink-0 overflow-hidden"
             height={height}

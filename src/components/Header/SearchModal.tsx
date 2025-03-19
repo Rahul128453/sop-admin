@@ -2,10 +2,13 @@ import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import type { KeyboardEvent } from "react";
 import {
   type Dispatch,
   type SetStateAction,
   useCallback,
+  useEffect,
   useState,
 } from "react";
 
@@ -14,7 +17,10 @@ import { StockBadgeValue } from "@/lib/types";
 import { cn, getAUProductUrl, isEmpty } from "@/lib/utils";
 
 import type { TopSearchProps } from "./SearchBar";
-import { useAutoSuggestQuery, useProductSearchQuery } from "../../../saleor/api";
+import {
+  useAutoSuggestQuery,
+  useProductSearchQuery,
+} from "../../../saleor/api";
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
 
@@ -38,6 +44,7 @@ const SearchModal = ({
   topSearches: TopSearchProps[];
   setSelectedCategory: Dispatch<SetStateAction<string>>;
 }) => {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState("");
@@ -71,13 +78,20 @@ const SearchModal = ({
       skip: !debouncedSearchValue, // Skip query if no debounced search value
     });
 
-
   // Product search query
   const { data: productSearchData, loading: productSearchDataLoading } =
     useProductSearchQuery({
       variables: { first: 10, search: debouncedSearchValue },
       skip: !debouncedSearchValue, // Skip query if no debounced search value
     });
+
+  useEffect(() => {
+    if (!open) {
+      setSearchValue("");
+      handleSearchDebounced("");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   const highlightText = (text: string, searchValue: string) => {
     if (!searchValue) return text;
@@ -96,6 +110,20 @@ const SearchModal = ({
       </span>
     ));
   };
+
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLInputElement>) => {
+      if (e.key === "Enter" && !isEmpty(searchValue)) {
+        router.push(
+          `/browse/q-${encodeURIComponent(
+            searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
+          )}`
+        );
+      }
+    },
+    [searchValue, router]
+  );
+
   const isNoResults =
     isEmpty(autoSuggestData?.autoSuggest) &&
     !productSearchDataLoading &&
@@ -119,7 +147,9 @@ const SearchModal = ({
         <DialogTitle className="sr-only">Search</DialogTitle>
         <DialogContent
           className="max-w-screen h-dvh max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen sm:top-[64px] sm:max-h-[70dvh] sm:translate-y-0 sm:rounded-[32px] lg:h-fit lg:max-w-lg"
-          onInteractOutside={() => setOpen(false)}
+          onInteractOutside={() => {
+            setOpen(false);
+          }}
         >
           <div className="flex flex-col p-0 lg:p-5">
             <div className="relative mb-4 max-lg:m-4 lg:mb-6 lg:p-0">
@@ -134,6 +164,7 @@ const SearchModal = ({
                 placeholder="Search"
                 value={searchValue}
                 onChange={handleInputChange}
+                onKeyDown={handleKeyDown}
                 className="h-12 rounded-full bg-grey-old-100 pl-12 placeholder:text-base placeholder:text-grey-old-500 lg:pl-12"
               />
             </div>

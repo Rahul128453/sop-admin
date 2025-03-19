@@ -31,7 +31,8 @@ const Header: React.FC<HeaderProps> = ({
   viewBasketRoute,
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [selectedCategory, setSelectedCategory] =
+    useState<string>("");
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };
@@ -87,14 +88,26 @@ const Header: React.FC<HeaderProps> = ({
     return conditionData;
   }, [data?.customCategories]);
 
+  const topBarVisible = topBar && !!topBarContent?.length;
+
   return (
     <header
-      className="relative box-border flex h-auto shrink-0 flex-col gap-5 bg-transparent"
+      className={cn(
+        "relative box-border flex h-auto shrink-0 flex-col gap-5 bg-transparent",
+        topBarVisible ? "" : "mt-6"
+      )}
       aria-label="Page header"
     >
       {/* Top announcement bar */}
-      {topBar && !!topBarContent?.length && (
-        <div className="flex items-center justify-center gap-20 bg-red-600 py-1 text-white lg:py-2">
+      {topBarVisible && (
+        <div
+          className={cn(
+            "flex flex-col gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
+            topBarContent.every((s) => !s.shouldShowOnMobile)
+              ? "max-lg:hidden"
+              : ""
+          )}
+        >
           {topBarContent?.map((content) => (
             <div
               key={content.topLabel}
@@ -126,8 +139,8 @@ const Header: React.FC<HeaderProps> = ({
         <div
           className={cn(
             "relative block items-center justify-between rounded-2.5xl bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
-            selectedCategory || isSidebarOpen
-              ? "rounded-bl-none rounded-br-none"
+            selectedCategory
+              ? "lg:rounded-bl-none lg:rounded-br-none"
               : ""
           )}
         >
@@ -208,7 +221,7 @@ const Header: React.FC<HeaderProps> = ({
         )}
       </div>
       {selectedCategory && !isSidebarOpen && (
-        <div className="fixed top-[78px] z-40 hidden h-[calc(100vh-78px)] w-full bg-black opacity-40 lg:block" />
+        <div className="fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black opacity-40 lg:block" />
       )}
     </header>
   );

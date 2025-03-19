@@ -74,9 +74,7 @@ const NavItems: React.FC<NavItemProps> = ({
         <div className="hidden lg:flex">
           <Image
             loading="lazy"
-            src={
-              "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2F0b4c8c56cea948b58bef07017f16f44f"
-            }
+            src="/country-icon.svg"
             alt="country flag"
             className="box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover"
             height={16.39}

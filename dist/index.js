@@ -995,7 +995,7 @@ var FooterMain = ({
   return /* @__PURE__ */ jsx13(
     "footer",
     {
-      className: "md:mx-6 rounded-[30px] bg-white py-8 lg:py-10",
+      className: "md:mx-6 rounded-[30px] bg-white py-8 lg:py-10 lg:mb-6",
       "aria-label": "Footer",
       children: /* @__PURE__ */ jsxs7("div", { className: "container px-6 lg:px-20 flex max-w-screen-2xl flex-col gap-10 md:gap-2", children: [
         /* @__PURE__ */ jsx13("div", { className: "flex w-full flex-col justify-between gap-8 md:flex-row", children: /* @__PURE__ */ jsxs7("div", { className: "flex w-full flex-col gap-10 md:gap-4", children: [
@@ -1258,11 +1258,12 @@ var CategoriesSection = ({
       },
       c.name
     )) }),
-    /* @__PURE__ */ jsx15("ul", { className: "hidden list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ jsx15("li", { className: "leading-heading3 text-pure-black", children: /* @__PURE__ */ jsx15(
+    /* @__PURE__ */ jsx15("ul", { className: "hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ jsx15("li", { className: "leading-heading3 text-pure-black", children: /* @__PURE__ */ jsx15(
       Link3,
       {
         href: `${category?.slug}`,
         className: cn(
+          "whitespace-nowrap",
           selectedCategory === category.name ? "text-red-600" : ""
         ),
         onMouseOver: () => {
@@ -1294,23 +1295,17 @@ var CategoryPage = ({
   ];
   const subcategories = conditionsAssociateWithCategory?.[selectedCategory] || [];
   const isGeneralCategory = selectedCategory?.toLowerCase() === "sexual health";
-  return /* @__PURE__ */ jsx16("div", { className: "absolute inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block", children: /* @__PURE__ */ jsxs10("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
+  return /* @__PURE__ */ jsx16("div", { className: "absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block", children: /* @__PURE__ */ jsxs10("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
     /* @__PURE__ */ jsxs10("div", { className: "hidden lg:block", children: [
       /* @__PURE__ */ jsx16("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
-      /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories.length > 0 ? (isGeneralCategory ? subcategories.slice(0, Math.ceil(subcategories.length / 2)) : subcategories).map((item, index) => /* @__PURE__ */ jsx16(
-        "li",
+      /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories.length > 0 ? (isGeneralCategory ? subcategories.slice(0, Math.ceil(subcategories.length / 2)) : subcategories).map((item, index) => /* @__PURE__ */ jsx16("li", { className: " list-none py-[6.5px]", children: /* @__PURE__ */ jsx16(
+        Link4,
         {
-          className: "cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600",
-          children: /* @__PURE__ */ jsx16(
-            Link4,
-            {
-              href: `${getAUTreatmentUrl(item)}`,
-              children: item
-            }
-          )
-        },
-        index
-      )) : /* @__PURE__ */ jsx16("li", { className: "list-none text-grey-old-500", children: "No conditions available." }) })
+          href: `${getAUTreatmentUrl(item)}`,
+          className: "hover:text-red-600 text-pure-black  text-base leading-heading3",
+          children: item
+        }
+      ) }, index)) : /* @__PURE__ */ jsx16("li", { className: "list-none text-grey-old-500", children: "No conditions available." }) })
     ] }),
     isGeneralCategory && subcategories.length > COLUMN_MAX_COUNT && /* @__PURE__ */ jsxs10("div", { className: "hidden lg:block", children: [
       /* @__PURE__ */ jsx16("h2", { className: "invisible mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
@@ -1369,18 +1364,14 @@ var CategoryPage_default = CategoryPage;
 import Image6 from "next/image";
 import Link5 from "next/link";
 import { jsx as jsx17 } from "react/jsx-runtime";
-var Logo = ({
-  src,
-  height,
-  width
-}) => {
+var Logo = ({ src, height, width }) => {
   return /* @__PURE__ */ jsx17("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx17(Link5, { href: "/", children: src && /* @__PURE__ */ jsx17(
     Image6,
     {
       loading: "lazy",
       src,
       alt: "Company Logo",
-      className: "mb-auto box-border shrink-0 overflow-hidden",
+      className: "mb-auto box-border shrink-0 overflow-hidden h-6 w-[192px] object-fill",
       height,
       width
     }
@@ -2321,7 +2312,7 @@ var NavItems = ({
           Image10,
           {
             loading: "lazy",
-            src: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2F0b4c8c56cea948b58bef07017f16f44f",
+            src: "/country-icon.svg",
             alt: "country flag",
             className: "box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover",
             height: 16.39,
@@ -2422,8 +2413,10 @@ import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import Image11 from "next/image";
 import Link9 from "next/link";
+import { useRouter as useRouter5 } from "next/navigation";
 import {
   useCallback as useCallback3,
+  useEffect as useEffect9,
   useState as useState7
 } from "react";
 
@@ -2782,6 +2775,7 @@ var SearchModal = ({
   topSearches,
   setSelectedCategory
 }) => {
+  const router = useRouter5();
   const [open, setOpen] = useState7(false);
   const [searchValue, setSearchValue] = useState7("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState7("");
@@ -2814,6 +2808,12 @@ var SearchModal = ({
     skip: !debouncedSearchValue
     // Skip query if no debounced search value
   });
+  useEffect9(() => {
+    if (!open) {
+      setSearchValue("");
+      handleSearchDebounced("");
+    }
+  }, [open]);
   const highlightText = (text, searchValue2) => {
     if (!searchValue2) return text;
     const regex = new RegExp(`(${searchValue2})`, "i");
@@ -2829,6 +2829,18 @@ var SearchModal = ({
       part
     ));
   };
+  const handleKeyDown = useCallback3(
+    (e) => {
+      if (e.key === "Enter" && !isEmpty(searchValue)) {
+        router.push(
+          `/browse/q-${encodeURIComponent(
+            searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
+          )}`
+        );
+      }
+    },
+    [searchValue, router]
+  );
   const isNoResults = isEmpty(autoSuggestData?.autoSuggest) && !productSearchDataLoading && !autoSuggestLoading && isEmpty(productSearchData?.productSearch?.edges) && !isEmpty(debouncedSearchValue);
   return /* @__PURE__ */ jsxs20(Fragment7, { children: [
     /* @__PURE__ */ jsxs20(
@@ -2851,7 +2863,9 @@ var SearchModal = ({
         DialogContent,
         {
           className: "max-w-screen h-dvh max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen sm:top-[64px] sm:max-h-[70dvh] sm:translate-y-0 sm:rounded-[32px] lg:h-fit lg:max-w-lg",
-          onInteractOutside: () => setOpen(false),
+          onInteractOutside: () => {
+            setOpen(false);
+          },
           children: /* @__PURE__ */ jsxs20("div", { className: "flex flex-col p-0 lg:p-5", children: [
             /* @__PURE__ */ jsxs20("div", { className: "relative mb-4 max-lg:m-4 lg:mb-6 lg:p-0", children: [
               /* @__PURE__ */ jsx28("div", { className: "absolute left-4 top-1/2 z-30 size-6 -translate-y-1/2 text-pure-black lg:size-6", children: /* @__PURE__ */ jsx28(
@@ -2868,6 +2882,7 @@ var SearchModal = ({
                   placeholder: "Search",
                   value: searchValue,
                   onChange: handleInputChange,
+                  onKeyDown: handleKeyDown,
                   className: "h-12 rounded-full bg-grey-old-100 pl-12 placeholder:text-base placeholder:text-grey-old-500 lg:pl-12"
                 }
               )
@@ -3030,36 +3045,49 @@ var Header2 = ({
     });
     return conditionData;
   }, [data?.customCategories]);
+  const topBarVisible = topBar && !!topBarContent?.length;
   return /* @__PURE__ */ jsxs21(
     "header",
     {
-      className: "relative box-border flex h-auto shrink-0 flex-col gap-5 bg-transparent",
+      className: cn(
+        "relative box-border flex h-auto shrink-0 flex-col gap-5 bg-transparent",
+        topBarVisible ? "" : "mt-6"
+      ),
       "aria-label": "Page header",
       children: [
-        topBar && !!topBarContent?.length && /* @__PURE__ */ jsx29("div", { className: "flex items-center justify-center gap-20 bg-red-600 py-1 text-white lg:py-2", children: topBarContent?.map((content) => /* @__PURE__ */ jsxs21(
+        topBarVisible && /* @__PURE__ */ jsx29(
           "div",
           {
             className: cn(
-              "flex items-center gap-2",
-              content.shouldShowOnMobile ? "" : "hidden lg:flex"
+              "flex flex-col gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
+              topBarContent.every((s) => !s.shouldShowOnMobile) ? "max-lg:hidden" : ""
             ),
-            children: [
-              /* @__PURE__ */ jsx29(
-                Image12,
-                {
-                  loading: "lazy",
-                  height: 18,
-                  width: 18,
-                  src: content.topImageUrl || "",
-                  alt: "info icon",
-                  className: "shrink-0"
-                }
-              ),
-              /* @__PURE__ */ jsx29("p", { className: "text-xs-plus leading-[22.1px] text-white", children: content.topLabel })
-            ]
-          },
-          content.topLabel
-        )) }),
+            children: topBarContent?.map((content) => /* @__PURE__ */ jsxs21(
+              "div",
+              {
+                className: cn(
+                  "flex items-center gap-2",
+                  content.shouldShowOnMobile ? "" : "hidden lg:flex"
+                ),
+                children: [
+                  /* @__PURE__ */ jsx29(
+                    Image12,
+                    {
+                      loading: "lazy",
+                      height: 18,
+                      width: 18,
+                      src: content.topImageUrl || "",
+                      alt: "info icon",
+                      className: "shrink-0"
+                    }
+                  ),
+                  /* @__PURE__ */ jsx29("p", { className: "text-xs-plus leading-[22.1px] text-white", children: content.topLabel })
+                ]
+              },
+              content.topLabel
+            ))
+          }
+        ),
         /* @__PURE__ */ jsxs21(
           "div",
           {
@@ -3071,7 +3099,7 @@ var Header2 = ({
                 {
                   className: cn(
                     "relative block items-center justify-between rounded-2.5xl bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
-                    selectedCategory || isSidebarOpen ? "rounded-bl-none rounded-br-none" : ""
+                    selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : ""
                   ),
                   children: [
                     /* @__PURE__ */ jsxs21("div", { className: "flex items-center justify-between lg:block", children: [
@@ -3171,7 +3199,7 @@ var Header2 = ({
             ]
           }
         ),
-        selectedCategory && !isSidebarOpen && /* @__PURE__ */ jsx29("div", { className: "fixed top-[78px] z-40 hidden h-[calc(100vh-78px)] w-full bg-black opacity-40 lg:block" })
+        selectedCategory && !isSidebarOpen && /* @__PURE__ */ jsx29("div", { className: "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black opacity-40 lg:block" })
       ]
     }
   );
@@ -3228,6 +3256,7 @@ var HeaderConfig = {
       name: "topBarContent",
       friendlyName: "Top bar content",
       type: "list",
+      max: 3,
       subFields: [
         {
           name: "topImageUrl",
@@ -3250,12 +3279,22 @@ var HeaderConfig = {
           type: "boolean",
           required: true
         }
-      ]
+      ],
+      onChange: function(options) {
+        if (options.get("topBarContent")?.length > 3) {
+          options.set(
+            "topBarContent",
+            options.get("topBarContent")?.slice(0, 3)
+          );
+          alert("You can add a maximum of 3 items");
+        }
+      }
     },
     {
       name: "blogContent",
       friendlyName: "Blog content",
       type: "object",
+      required: true,
       subFields: [
         {
           name: "blogTopic",

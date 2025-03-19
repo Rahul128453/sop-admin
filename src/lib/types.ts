@@ -41,3 +41,9 @@ export type InputSpacing = {
 	IconRight: React.ElementType | undefined;
 	IconLeft: React.ElementType | undefined;
 };
+
+
+export type Options = {
+	get<T = string | boolean | undefined>(key: string): T; // Default to 'string | undefined' but allow overriding
+	set<T>(key: string, value: T): void;
+};

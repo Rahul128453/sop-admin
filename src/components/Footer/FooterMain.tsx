@@ -20,7 +20,7 @@ const FooterMain: React.FC<FooterProps> = ({
 }) => {
   return (
     <footer
-      className="md:mx-6 rounded-[30px] bg-white py-8 lg:py-10"
+      className="md:mx-6 rounded-[30px] bg-white py-8 lg:py-10 lg:mb-6"
       aria-label="Footer"
     >
       <div className="container px-6 lg:px-20 flex max-w-screen-2xl flex-col gap-10 md:gap-2">

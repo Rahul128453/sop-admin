@@ -40,7 +40,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
   const isGeneralCategory = selectedCategory?.toLowerCase() === "sexual health";
 
   return (
-    <div className="absolute inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block">
+    <div className="absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block">
       <div className="lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3">
         <div className="hidden lg:block">
           <h2 className="mb-3 text-lg font-normal leading-[25.2px] text-font-quarter">
@@ -52,12 +52,10 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                 ? subcategories.slice(0, Math.ceil(subcategories.length / 2))
                 : subcategories
               ).map((item, index) => (
-                <li
-                  key={index}
-                  className="cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600"
-                >
+                <li key={index} className=" list-none py-[6.5px]">
                   <Link
                     href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+                    className="hover:text-red-600 text-pure-black  text-base leading-heading3"
                   >
                     {item}
                   </Link>

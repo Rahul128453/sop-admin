@@ -8,11 +8,7 @@ interface LogoProps {
   width: number;
 }
 
-const Logo: React.FC<LogoProps> = ({
-  src,
-  height,
-  width,
-}) => {
+const Logo: React.FC<LogoProps> = ({ src, height, width }) => {
   return (
     <div className="block flex-col max-md:ml-0 lg:flex">
       <Link href={"/"}>
@@ -21,7 +17,7 @@ const Logo: React.FC<LogoProps> = ({
             loading="lazy"
             src={src}
             alt="Company Logo"
-            className="mb-auto box-border shrink-0 overflow-hidden"
+            className="mb-auto box-border shrink-0 overflow-hidden h-6 w-[192px] object-fill"
             height={height}
             width={width}
           />

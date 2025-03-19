@@ -11,7 +11,11 @@ import React, {
 
 import { toast } from "@/hooks/use-toast";
 import type { APIResponse } from "@/lib/types";
-import { fetchRequest, handleDeleteCookie, handleGetCookie } from "@/lib/utils";
+import {
+  fetchRequest,
+  handleDeleteCookie,
+  handleGetCookie,
+} from "@/lib/utils";
 
 import type {
   AuthContextProps,

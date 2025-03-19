@@ -36,12 +36,13 @@ const CategoriesSection = ({
 					</li>
 				))}
 			</ul>
-			<ul className='hidden list-none lg:flex lg:gap-6 xl:gap-8'>
+			<ul className='hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8'>
 				{categories.map((category) => (
 					<li key={category.name} className='leading-heading3 text-pure-black'>
 						<Link
 							href={`${category?.slug}`}
 							className={cn(
+                "whitespace-nowrap",
 								selectedCategory === category.name ? "text-red-600" : "",
 							)}
 							onMouseOver={() => {

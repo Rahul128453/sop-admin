@@ -3015,7 +3015,7 @@ var Header2 = ({
   viewBasketRoute
 }) => {
   const [isSidebarOpen, setSidebarOpen] = (0, import_react10.useState)(false);
-  const [selectedCategory, setSelectedCategory] = (0, import_react10.useState)("Men's health");
+  const [selectedCategory, setSelectedCategory] = (0, import_react10.useState)("");
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };

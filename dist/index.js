@@ -2998,7 +2998,7 @@ var Header2 = ({
   viewBasketRoute
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState8(false);
-  const [selectedCategory, setSelectedCategory] = useState8("Men's health");
+  const [selectedCategory, setSelectedCategory] = useState8("");
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };

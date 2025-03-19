@@ -521,7 +521,7 @@ var AuthProvider = ({
       try {
         const data = await handleGetCookie("authUser");
         if (data?.value) {
-          setUser(data.value);
+          setUser(JSON.parse(data.value));
         }
       } catch (error) {
         setLoading(false);
@@ -537,18 +537,19 @@ var AuthProvider = ({
       const token = await handleGetCookie("token");
       if (!token?.value) {
         throw new Error("Token not found. Unable to log out.");
+      } else {
+        await fetchRequest(
+          "auth/logout",
+          "POST",
+          {
+            user_id: user?.id,
+            token: token.value
+          },
+          "auth"
+        );
       }
-      await fetchRequest(
-        "auth/logout",
-        "POST",
-        {
-          user_id: user?.id,
-          token: token.value
-        },
-        "auth"
-      );
       setUser(null);
-      handleDeleteCookie();
+      await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
       router.push("/login");
@@ -2367,7 +2368,7 @@ var NavItems = ({
             children: /* @__PURE__ */ jsx24("div", { className: "hidden rounded-lg lg:block", children: /* @__PURE__ */ jsxs17("ul", { className: "space-y-2 border-0 pl-0", children: [
               myAccountMenu?.map(
                 ({ icon, label, url, showBadge, showDivider, badgeNumber }, index) => /* @__PURE__ */ jsxs17("li", { children: [
-                  /* @__PURE__ */ jsxs17("div", { className: "flex cursor-pointer items-center justify-between rounded-lg hover:bg-grey-old-100", children: [
+                  /* @__PURE__ */ jsxs17("div", { className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100", children: [
                     /* @__PURE__ */ jsx24("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxs17(Link8, { href: url ?? "", className: "flex space-x-2", children: [
                       /* @__PURE__ */ jsx24(
                         Image10,

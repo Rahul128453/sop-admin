@@ -126,7 +126,7 @@ const NavItems: React.FC<NavItemProps> = ({
                       index
                     ) => (
                       <li key={`${label}_${index}`}>
-                        <div className="flex cursor-pointer items-center justify-between rounded-lg hover:bg-grey-old-100">
+                        <div className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100">
                           <div className="flex items-center gap-3">
                             <Link href={url ?? ""} className="flex space-x-2">
                               <Image

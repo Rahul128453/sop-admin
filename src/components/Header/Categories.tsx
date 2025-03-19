@@ -50,7 +50,9 @@ const Categories: React.FC<CategoriesProps> = ({
                           ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600"
                           : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"
                       } max-md:ml-0 max-md:w-full`}
-                      onClick={() => setSelectedCategory(item?.name)}
+                      onClick={() => {
+                        setSelectedCategory(item?.name);
+                      }}
                     >
                       <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900">
                         {item?.name}
@@ -65,7 +67,10 @@ const Categories: React.FC<CategoriesProps> = ({
                           ? "before:absolute before:bottom-0 sm:text-blue-600 sm:before:inset-x-4 sm:before:h-1 sm:before:bg-blue-600"
                           : "hover:before:absolute hover:before:inset-x-4 hover:before:bottom-0 hover:before:h-1 hover:before:transition-all hover:before:duration-300 lg:hover:text-blue-600 lg:hover:before:bg-blue-600"
                       )}
-                      onMouseOver={() => setSelectedCategory(item?.name)}
+                      onMouseOver={() => {
+                        setSelectedCategory(item?.name);
+                        document.body.classList.add("overflow-hidden");
+                      }}
                     >
                       <div className="relative box-border h-auto shrink-0 text-base font-medium text-grey-old-900">
                         {item?.name}

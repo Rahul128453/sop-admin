@@ -133,7 +133,10 @@ const Header: React.FC<HeaderProps> = ({
       )}
 
       <div
-        onMouseLeave={() => setSelectedCategory("")}
+        onMouseLeave={() => {
+          document.body.classList.remove('overflow-hidden')
+          setSelectedCategory("")
+        }}
         className="container relative flex flex-col"
       >
         <div

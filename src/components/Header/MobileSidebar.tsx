@@ -40,6 +40,7 @@ const MobileSidebar = ({
     if (selectedCondition) {
       setSelectedCondition("");
     } else if (selectedCategory) {
+      document.body.classList.remove('overflow-hidden')
       setSelectedCategory("");
     }
   };
@@ -47,6 +48,7 @@ const MobileSidebar = ({
   const handleClose = () => {
     setOpen(false);
     setSelectedCategory("");
+    document.body.classList.remove('overflow-hidden')
     setSelectedCondition("");
   };
   const products = productsAssociateWithCondition?.[selectedCondition];

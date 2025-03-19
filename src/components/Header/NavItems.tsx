@@ -69,7 +69,10 @@ const NavItems: React.FC<NavItemProps> = ({
     <>
       <div
         className="hidden lg:flex gap-6 max-md:ml-0 max-md:w-full sm:items-center"
-        onMouseEnter={() => setSelectedCategory("")}
+        onMouseEnter={() => {
+          setSelectedCategory("");
+          document.body.classList.remove("overflow-hidden");
+        }}
       >
         <div className="hidden lg:flex">
           <Image
@@ -100,7 +103,7 @@ const NavItems: React.FC<NavItemProps> = ({
               title={
                 <span
                   className={cn(
-                    "hidden cursor-pointer flex-col items-center gap-1.5 sm:h-12 sm:rounded-full sm:px-4 sm:py-2 sm:hover:bg-grey-old-100 lg:flex lg:flex-row",
+                    "hidden cursor-pointer h-[19px] flex-col items-center gap-1.5 sm:rounded-full lg:flex lg:flex-row",
                     isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
                   )}
                 >
@@ -123,7 +126,7 @@ const NavItems: React.FC<NavItemProps> = ({
                       index
                     ) => (
                       <li key={`${label}_${index}`}>
-                        <div className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100">
+                        <div className="flex cursor-pointer items-center justify-between rounded-lg hover:bg-grey-old-100">
                           <div className="flex items-center gap-3">
                             <Link href={url ?? ""} className="flex space-x-2">
                               <Image

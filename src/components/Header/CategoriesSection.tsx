@@ -40,13 +40,14 @@ const CategoriesSection = ({
 				{categories.map((category) => (
 					<li key={category.name} className='leading-heading3 text-pure-black'>
 						<Link
-							href={`${category?.slug}`}
+							href={`/${category?.slug}`}
 							className={cn(
                 "whitespace-nowrap",
 								selectedCategory === category.name ? "text-red-600" : "",
 							)}
 							onMouseOver={() => {
 								setSelectedCategory(category?.name);
+                document.body.classList.add('overflow-hidden')
 							}}
 						>
 							{category?.name}

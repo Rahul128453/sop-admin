@@ -1289,13 +1289,14 @@ var CategoriesSection = ({
     /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("ul", { className: "hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("li", { className: "leading-heading3 text-pure-black", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
       import_link3.default,
       {
-        href: `${category?.slug}`,
+        href: `/${category?.slug}`,
         className: cn(
           "whitespace-nowrap",
           selectedCategory === category.name ? "text-red-600" : ""
         ),
         onMouseOver: () => {
           setSelectedCategory(category?.name);
+          document.body.classList.add("overflow-hidden");
         },
         children: category?.name
       }
@@ -1429,12 +1430,14 @@ var MobileSidebar = ({
     if (selectedCondition) {
       setSelectedCondition("");
     } else if (selectedCategory) {
+      document.body.classList.remove("overflow-hidden");
       setSelectedCategory("");
     }
   };
   const handleClose = () => {
     setOpen(false);
     setSelectedCategory("");
+    document.body.classList.remove("overflow-hidden");
     setSelectedCondition("");
   };
   const products = productsAssociateWithCondition?.[selectedCondition];
@@ -2327,7 +2330,10 @@ var NavItems = ({
     "div",
     {
       className: "hidden lg:flex gap-6 max-md:ml-0 max-md:w-full sm:items-center",
-      onMouseEnter: () => setSelectedCategory(""),
+      onMouseEnter: () => {
+        setSelectedCategory("");
+        document.body.classList.remove("overflow-hidden");
+      },
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "hidden lg:flex", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
           import_image10.default,
@@ -2363,7 +2369,7 @@ var NavItems = ({
               "span",
               {
                 className: cn(
-                  "hidden cursor-pointer flex-col items-center gap-1.5 sm:h-12 sm:rounded-full sm:px-4 sm:py-2 sm:hover:bg-grey-old-100 lg:flex lg:flex-row",
+                  "hidden cursor-pointer h-[19px] flex-col items-center gap-1.5 sm:rounded-full lg:flex lg:flex-row",
                   isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
                 ),
                 children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
@@ -2382,7 +2388,7 @@ var NavItems = ({
             children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "hidden rounded-lg lg:block", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("ul", { className: "space-y-2 border-0 pl-0", children: [
               myAccountMenu?.map(
                 ({ icon, label, url, showBadge, showDivider, badgeNumber }, index) => /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("li", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "flex cursor-pointer items-center justify-between rounded-lg hover:bg-grey-old-100", children: [
                     /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_link8.default, { href: url ?? "", className: "flex space-x-2", children: [
                       /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
                         import_image10.default,
@@ -2865,6 +2871,7 @@ var SearchModal = ({
       {
         onClick: () => {
           setSelectedCategory("");
+          document.body.classList.remove("overflow-hidden");
           setOpen(true);
         },
         className: "w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit",
@@ -3108,7 +3115,10 @@ var Header2 = ({
         /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
           "div",
           {
-            onMouseLeave: () => setSelectedCategory(""),
+            onMouseLeave: () => {
+              document.body.classList.remove("overflow-hidden");
+              setSelectedCategory("");
+            },
             className: "container relative flex flex-col",
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(

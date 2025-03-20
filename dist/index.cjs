@@ -1805,10 +1805,23 @@ var BasketListing = ({
   return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
     DropdownMenuComponent,
     {
-      title: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
+      title: /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(
         "span",
         {
-          className: `relative flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`
+          className: `relative flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
+              import_image7.default,
+              {
+                width: 24,
+                height: 24,
+                src: "/cart.svg",
+                alt: "cart icon",
+                className: "size-[19px]"
+              }
+            ),
+            !!basketData?.checkoutItems?.length && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "absolute right-1 top-1 rounded-full bg-red-600 size-3 flex justify-center items-center text-[6.86px] leading-[0.84] tracking-heading2 text-white border-[1.03px] border-white", children: basketData.checkoutItems.length })
+          ]
         }
       ),
       width: "w-auto",

@@ -18,7 +18,8 @@ const listHeadingClassName =
 const listItemClassName =
   "border-grey-new-200 flex w-full items-center justify-between border-b";
 
-const treatments = ["Treatment 1", "Treatment 2", "Treatment 3"];
+const treatments = ["Mounjaro", "Wegovy", "Saxenda"];
+
 const MobileSidebar = ({
   isSidebarOpen,
   logoUrl,

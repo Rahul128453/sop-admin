@@ -1,7 +1,6 @@
 query getHeaderCategories(
 	$first: Int!
   $firstConditionsCount: Int!
-  $firstProductsCounts: Int!
 ) {
 	customCategories(first: $first) {
 		edges {
@@ -16,14 +15,6 @@ query getHeaderCategories(
 							name
 							id
 							slug
-							products (first: $firstProductsCounts) {
-                edges {
-                  node {
-                    name
-                    slug
-                  }
-                }
-              }
 						}
 					}
 				}

@@ -20366,6 +20366,12 @@
             "deprecationReason": null
           },
           {
+            "name": "INVALID_ASSESSMENT_DETAILS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "INVALID_SHIPPING_METHOD",
             "description": null,
             "isDeprecated": false,
@@ -26599,6 +26605,12 @@
             "deprecationReason": null
           },
           {
+            "name": "CONDITION_HAS_ASSOCIATED_PRODUCTS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "DUPLICATED_INPUT_ITEM",
             "description": null,
             "isDeprecated": false,
@@ -31702,6 +31714,18 @@
         "isOneOf": null,
         "fields": [
           {
+            "name": "assessmentData",
+            "description": "URL detail for real time photos and prior to treatment after order placement.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "JSONString",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "authorizeStatus",
             "description": "The authorize status of the checkout.\n\nAdded in Saleor 3.13.\n\nNote: this API is currently in Feature Preview and can be subject to changes at later point.\n\nTriggers the following webhook events:\n- CHECKOUT_CALCULATE_TAXES (sync): Optionally triggered when checkout prices are expired.",
             "args": [],
@@ -33134,8 +33158,8 @@
             "description": "One time or Subscription based purchase",
             "args": [],
             "type": {
-              "kind": "SCALAR",
-              "name": "String",
+              "kind": "ENUM",
+              "name": "PurchaseTypeEnum",
               "ofType": null
             },
             "isDeprecated": false,
@@ -33169,6 +33193,66 @@
                 "name": "Boolean",
                 "ofType": null
               }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionFrequency",
+            "description": "Formatted subscription frequency (e.g., '4 weeks')",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionName",
+            "description": "Snapshot of subscription name when added to checkout",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionPrice",
+            "description": "Snapshot of subscription price when added to checkout",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Money",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionTitrationStep",
+            "description": "Titration step for step-up subscription plans",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionType",
+            "description": "Snapshot of subscription type (e.g., Maintenance)",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -33537,8 +33621,8 @@
             "name": "purchaseType",
             "description": "One time or Subscription based purchase",
             "type": {
-              "kind": "SCALAR",
-              "name": "String",
+              "kind": "ENUM",
+              "name": "PurchaseTypeEnum",
               "ofType": null
             },
             "defaultValue": null,
@@ -33556,6 +33640,30 @@
                 "name": "Int",
                 "ofType": null
               }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionFrequencyId",
+            "description": "ID of the selected delivery frequency",
+            "type": {
+              "kind": "SCALAR",
+              "name": "ID",
+              "ofType": null
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionVariantId",
+            "description": "ID of the specific subscription variant selected",
+            "type": {
+              "kind": "SCALAR",
+              "name": "ID",
+              "ofType": null
             },
             "defaultValue": null,
             "isDeprecated": false,
@@ -33651,6 +33759,30 @@
             "type": {
               "kind": "SCALAR",
               "name": "Int",
+              "ofType": null
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionFrequencyId",
+            "description": "ID of the subscription frequency selected for this product.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "ID",
+              "ofType": null
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionVariantId",
+            "description": "ID of the subscription variant selected for this product.",
+            "type": {
+              "kind": "SCALAR",
+              "name": "ID",
               "ofType": null
             },
             "defaultValue": null,
@@ -36395,7 +36527,7 @@
       {
         "kind": "OBJECT",
         "name": "CustomProductCreate",
-        "description": "Creates a new product. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+        "description": "Creates a new product. \n\nRequires one of the following permissions: CREATE_PRODUCTS.",
         "isOneOf": null,
         "fields": [
           {
@@ -37975,7 +38107,7 @@
       {
         "kind": "OBJECT",
         "name": "CustomProductMediaUpdate",
-        "description": "Updates a product media. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+        "description": "Updates a product media. \n\nRequires one of the following permissions: UPDATE_PRODUCTS.",
         "isOneOf": null,
         "fields": [
           {
@@ -38303,7 +38435,7 @@
       {
         "kind": "OBJECT",
         "name": "CustomProductUpdate",
-        "description": "Updates an existing product. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+        "description": "Updates an existing product. \n\nRequires one of the following permissions: UPDATE_PRODUCTS.",
         "isOneOf": null,
         "fields": [
           {
@@ -41316,7 +41448,7 @@
       {
         "kind": "OBJECT",
         "name": "CustomProductWithVariantCreate",
-        "description": "Creates a new product along with its first product variant. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+        "description": "Creates a new product along with its first product variant. \n\nRequires one of the following permissions: CREATE_PRODUCTS.",
         "isOneOf": null,
         "fields": [
           {
@@ -41902,6 +42034,18 @@
           {
             "name": "externalReference",
             "description": "External ID of this user. \n\nAdded in Saleor 3.10.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "externalUserId",
+            "description": "User external id.",
             "args": [],
             "type": {
               "kind": "SCALAR",
@@ -51594,6 +51738,18 @@
             "deprecationReason": null
           },
           {
+            "name": "assessmentData",
+            "description": "URL detail for real time photos and prior to treatment after order placement.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "JSONString",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "authorizeStatus",
             "description": "The authorize status of the order.\n\nAdded in Saleor 3.4.",
             "args": [],
@@ -51906,6 +52062,30 @@
             "deprecationReason": null
           },
           {
+            "name": "forgeOrderEvents",
+            "description": "List of events associated with the order.\n\nRequires one of the following permissions: MANAGE_ORDERS.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "ForgeOrderEvent",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "forgeOrderStatus",
             "description": "Forge order status.",
             "args": [],
@@ -51920,6 +52100,18 @@
           {
             "name": "forgeOrderStatusValue",
             "description": "The forge order status value.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "forgePaymentStatus",
+            "description": "Payment status for the order",
             "args": [],
             "type": {
               "kind": "SCALAR",
@@ -52227,6 +52419,18 @@
                 "name": "String",
                 "ofType": null
               }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "orderTrackingNumber",
+            "description": "BC order tracking number. ",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -52987,11 +53191,11 @@
           },
           {
             "name": "user",
-            "description": "User who placed the order. This field is set only for orders placed by authenticated users. Can be fetched for orders created in Saleor 3.2 and later, for other orders requires one of the following permissions: MANAGE_USERS, MANAGE_ORDERS, HANDLE_PAYMENTS, OWNER.",
+            "description": "Forge User",
             "args": [],
             "type": {
               "kind": "OBJECT",
-              "name": "User",
+              "name": "CustomUser",
               "ofType": null
             },
             "isDeprecated": false,
@@ -53187,6 +53391,364 @@
         "possibleTypes": null
       },
       {
+        "kind": "OBJECT",
+        "name": "ForgeOrderEvent",
+        "description": "History log of the order.",
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "amount",
+            "description": "Amount of money.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Float",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "app",
+            "description": "App that performed the action. Requires of of the following permissions: MANAGE_APPS, MANAGE_ORDERS, OWNER.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "App",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "composedId",
+            "description": "Composed ID of the Fulfillment.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "date",
+            "description": "Date when event happened at in ISO 8601 format.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "DateTime",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "discount",
+            "description": "The discount applied to the order.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "OrderEventDiscountObject",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "email",
+            "description": "Email of the customer.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "emailType",
+            "description": "Type of an email sent to the customer.",
+            "args": [],
+            "type": {
+              "kind": "ENUM",
+              "name": "OrderEventsEmailsEnum",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "eventMessage",
+            "description": "Content of the event.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "fulfilledItems",
+            "description": "The lines fulfilled.",
+            "args": [],
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "FulfillmentLine",
+                  "ofType": null
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "id",
+            "description": "ID of the event associated with an order.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "ID",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "invoiceNumber",
+            "description": "Number of an invoice related to the order.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "lines",
+            "description": "The concerned lines.",
+            "args": [],
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "OrderEventOrderLineObject",
+                  "ofType": null
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "message",
+            "description": "Content of the event.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "orderNumber",
+            "description": "User-friendly number of an order.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "oversoldItems",
+            "description": "List of oversold lines names.",
+            "args": [],
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "paymentGateway",
+            "description": "The payment gateway of the payment.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "paymentId",
+            "description": "The payment reference from the payment provider.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "quantity",
+            "description": "Number of items.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "reference",
+            "description": "The reference of payment's transaction.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "related",
+            "description": "The order event which is related to this event.\n\nAdded in Saleor 3.15.\n\nNote: this API is currently in Feature Preview and can be subject to changes at later point.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "OrderEvent",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "relatedOrder",
+            "description": "The order which is related to this order.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Order",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "shippingCostsIncluded",
+            "description": "Define if shipping costs were included to the refund.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "transactionReference",
+            "description": "The transaction reference of captured payment.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "type",
+            "description": "Order event type.",
+            "args": [],
+            "type": {
+              "kind": "ENUM",
+              "name": "OrderEventsEnum",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "user",
+            "description": "User who performed the action.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "User",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "warehouse",
+            "description": "The warehouse were items were restocked.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Warehouse",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [
+          {
+            "kind": "INTERFACE",
+            "name": "Node",
+            "ofType": null
+          }
+        ],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
         "kind": "INPUT_OBJECT",
         "name": "ForgeOrderFilterInput",
         "description": null,
@@ -53356,6 +53918,26 @@
               "kind": "SCALAR",
               "name": "String",
               "ofType": null
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "externalUserIds",
+            "description": null,
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
             },
             "defaultValue": null,
             "isDeprecated": false,
@@ -53903,6 +54485,18 @@
             "deprecationReason": null
           },
           {
+            "name": "nextPaymentDate",
+            "description": "Date of the next subscription payment (calculated as frequency - 7 days buffer)",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "DateTime",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "privateMetadata",
             "description": "List of private metadata items. Requires staff permissions to access.",
             "args": [],
@@ -54033,8 +54627,8 @@
             "description": "One time or Subscription based purchase",
             "args": [],
             "type": {
-              "kind": "SCALAR",
-              "name": "String",
+              "kind": "ENUM",
+              "name": "PurchaseTypeEnum",
               "ofType": null
             },
             "isDeprecated": false,
@@ -54107,6 +54701,66 @@
             "type": {
               "kind": "SCALAR",
               "name": "ID",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionFrequency",
+            "description": "Formatted subscription frequency (e.g., '4 weeks')",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionName",
+            "description": "Name of the subscription",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionPrice",
+            "description": "Price for the subscription",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Money",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionTitrationStep",
+            "description": "Titration step for step-up subscription plans",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "subscriptionType",
+            "description": "Type of subscription plan",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
               "ofType": null
             },
             "isDeprecated": false,
@@ -54447,6 +55101,78 @@
         "possibleTypes": null
       },
       {
+        "kind": "OBJECT",
+        "name": "ForgeOrderQueueCounts",
+        "description": null,
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "fulfillmentQueue",
+            "description": "Fulfillment queue statistics.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ForgeQueueStats",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pctQueue",
+            "description": "Patient Care Team queue statistics.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ForgeQueueStats",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pharmacistQueue",
+            "description": "Pharmacist queue statistics.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ForgeQueueStats",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "prescriberQueue",
+            "description": "Prescriber queue statistics.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ForgeQueueStats",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "totalOrdersInFlight",
+            "description": "Total number of orders currently in the system.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
         "kind": "ENUM",
         "name": "ForgeOrderSortField",
         "description": null,
@@ -54462,14 +55188,68 @@
             "deprecationReason": null
           },
           {
+            "name": "CREATION_DATE",
+            "description": "Sort orders by creation date. \n\nDEPRECATED: this field will be removed in Saleor 4.0.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CUSTOMER",
+            "description": "Sort orders by customer.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "FORGE_ORDER_STATUS",
+            "description": "Sort orders by forge order status.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "FULFILLMENT_STATUS",
+            "description": "Sort orders by fulfillment status.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "LAST_MODIFIED_AT",
+            "description": "Sort orders by last modified at.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "NUMBER",
+            "description": "Sort orders by number.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "PATIENT_NAME",
             "description": "Sort orders by patient name.",
             "isDeprecated": false,
             "deprecationReason": null
           },
           {
+            "name": "PAYMENT",
+            "description": "Sort orders by payment.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PRODUCT_NAME",
+            "description": "Sort orders by product name.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "PURCHASE_TYPE",
             "description": "Sort orders by purchase type.",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "RANK",
+            "description": "Sort orders by rank. Note: This option is available only with the `search` filter.",
             "isDeprecated": false,
             "deprecationReason": null
           },
@@ -54821,6 +55601,234 @@
         "possibleTypes": null
       },
       {
+        "kind": "ENUM",
+        "name": "ForgeOrderStatusEnum",
+        "description": null,
+        "isOneOf": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "APPROVED_ALTERNATIVE_DECREASED_PR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "APPROVED_ALTERNATIVE_INCREASED_PR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_PAYMENT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_PRE_SCREEN_PCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_PT_RESPONSE_PCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_PT_RESPONSE_PH",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_PT_RESPONSE_PR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_PT_TO_BOOK_CALL_PCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_REVIEW_CBT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_REVIEW_DT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_REVIEW_PH",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_REVIEW_PR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_RE_REVIEW_CBT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_RE_REVIEW_DT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_RE_REVIEW_PCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_RE_REVIEW_PH",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "AWAITING_RE_REVIEW_PR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CANCELLED_REFUNDED_PCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "EXPIRED_REFUNDED_CBT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "EXPIRED_REFUNDED_DT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "EXPIRED_REFUNDED_PCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "EXPIRED_REFUNDED_PH",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "EXPIRED_REFUNDED_PR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "ONBOARDING_CALL_BOOKED_PCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "ORDER_PARTIALLY_REFUNDED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PATIENT_RESPONDED_PCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PATIENT_RESPONDED_PH",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PATIENT_RESPONDED_PR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PRESCRIPTION_SENT_TO_PATIENT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "READY_TO_PICK_WA",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "REJECTED_REFUNDED_PH",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "REJECTED_REFUNDED_PR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SUBSCRIPTION_CANCELLED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SUBSCRIPTION_NEXT_REFILL_SKIPPED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SUBSCRIPTION_PAUSED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SUBSCRIPTION_REFILL_REVIEW",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
         "kind": "OBJECT",
         "name": "ForgeOrderStatusType",
         "description": null,
@@ -54945,10 +55953,10 @@
         "inputFields": [
           {
             "name": "forgeOrderStatus",
-            "description": null,
+            "description": "Forge order status.",
             "type": {
               "kind": "ENUM",
-              "name": "ForgeOrderStatus",
+              "name": "ForgeOrderStatusEnum",
               "ofType": null
             },
             "defaultValue": null,
@@ -55311,6 +56319,46 @@
           }
         ],
         "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "ForgeQueueStats",
+        "description": null,
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "statuses",
+            "description": "Breakdown of orders by status.",
+            "args": [],
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "ForgeStatusCount",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "total",
+            "description": "Total number of orders in this queue.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
         "enumValues": null,
         "possibleTypes": null
       },
@@ -55679,6 +56727,54 @@
                 "name": "ForgeShippingMethod",
                 "ofType": null
               }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "ForgeStatusCount",
+        "description": null,
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "count",
+            "description": "The number of orders with this status.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "displayName",
+            "description": "Display name for the status.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "status",
+            "description": "The order status code.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -80476,7 +81572,7 @@
           },
           {
             "name": "customProductCreate",
-            "description": "Creates a new product. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+            "description": "Creates a new product. \n\nRequires one of the following permissions: CREATE_PRODUCTS.",
             "args": [
               {
                 "name": "input",
@@ -80534,7 +81630,7 @@
           },
           {
             "name": "customProductMediaUpdate",
-            "description": "Updates a product media. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+            "description": "Updates a product media. \n\nRequires one of the following permissions: UPDATE_PRODUCTS.",
             "args": [
               {
                 "name": "id",
@@ -80579,7 +81675,7 @@
           },
           {
             "name": "customProductUpdate",
-            "description": "Updates an existing product. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+            "description": "Updates an existing product. \n\nRequires one of the following permissions: UPDATE_PRODUCTS.",
             "args": [
               {
                 "name": "externalReference",
@@ -80702,7 +81798,7 @@
           },
           {
             "name": "customProductWithVariantCreate",
-            "description": "Creates a new product along with its first product variant. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+            "description": "Creates a new product along with its first product variant. \n\nRequires one of the following permissions: CREATE_PRODUCTS.",
             "args": [
               {
                 "name": "input",
@@ -86889,7 +87985,7 @@
           },
           {
             "name": "productDelete",
-            "description": "Deletes a product. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+            "description": "Deletes a product. \n\nRequires one of the following permissions: DELETE_PRODUCTS.",
             "args": [
               {
                 "name": "externalReference",
@@ -87095,7 +88191,7 @@
           },
           {
             "name": "productMediaDelete",
-            "description": "Deletes a product media. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+            "description": "Deletes a product media. \n\nRequires one of the following permissions: DELETE_PRODUCTS.",
             "args": [
               {
                 "name": "id",
@@ -92817,6 +93913,11 @@
           },
           {
             "kind": "OBJECT",
+            "name": "ForgeOrderEvent",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
             "name": "ForgeOrderLine",
             "ofType": null
           },
@@ -94010,6 +95111,30 @@
               "kind": "SCALAR",
               "name": "String",
               "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "forgeOrderEvents",
+            "description": "List of events associated with the order.\n\nRequires one of the following permissions: MANAGE_ORDERS.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "ForgeOrderEvent",
+                    "ofType": null
+                  }
+                }
+              }
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -99477,6 +100602,12 @@
             "deprecationReason": null
           },
           {
+            "name": "BILLING_ADDRESS_UPDATED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "CANCELED",
             "description": null,
             "isDeprecated": false,
@@ -99724,6 +100855,18 @@
           },
           {
             "name": "REMOVED_PRODUCTS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SHIPPING_ADDRESS_UPDATED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "STATUS_CHANGED",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -113267,6 +114410,78 @@
         "interfaces": null,
         "enumValues": [
           {
+            "name": "CREATE_CATEGORY",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CREATE_COLLECTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CREATE_CONDITION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CREATE_PRODUCTS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CREATE_SUBSCRIPTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CREATE_VOUCHER_CODE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "DELETE_CATEGORY",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "DELETE_COLLECTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "DELETE_CONDITION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "DELETE_PRODUCTS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "DELETE_SUBSCRIPTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "DELETE_VOUCHER_CODE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "HANDLE_CHECKOUTS",
             "description": null,
             "isDeprecated": false,
@@ -113412,6 +114627,78 @@
           },
           {
             "name": "MANAGE_USERS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_CATEGORY",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_COLLECTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_CONDITION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_PRODUCTS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_SUBSCRIPTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_VOUCHER_CODE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "VIEW_ALL_CATEGORY",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "VIEW_ALL_COLLECTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "VIEW_ALL_CONDITION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "VIEW_ALL_PRODUCTS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "VIEW_ALL_SUBSCRIPTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "VIEW_ALL_VOUCHER_CODE",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -118791,7 +120078,7 @@
       {
         "kind": "OBJECT",
         "name": "ProductDelete",
-        "description": "Deletes a product. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+        "description": "Deletes a product. \n\nRequires one of the following permissions: DELETE_PRODUCTS.",
         "isOneOf": null,
         "fields": [
           {
@@ -121689,7 +122976,7 @@
       {
         "kind": "OBJECT",
         "name": "ProductMediaDelete",
-        "description": "Deletes a product media. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+        "description": "Deletes a product media. \n\nRequires one of the following permissions: DELETE_PRODUCTS.",
         "isOneOf": null,
         "fields": [
           {
@@ -134768,6 +136055,30 @@
         "possibleTypes": null
       },
       {
+        "kind": "ENUM",
+        "name": "PurchaseTypeEnum",
+        "description": null,
+        "isOneOf": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "ONE_TIME",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SUBSCRIPTION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
         "kind": "OBJECT",
         "name": "Query",
         "description": null,
@@ -137463,6 +138774,18 @@
             "type": {
               "kind": "OBJECT",
               "name": "ForgeOrder",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "forgeOrderQueueCounts",
+            "description": "Return order counts grouped by status organized into queues.\n\nRequires one of the following permissions: MANAGE_ORDERS.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ForgeOrderQueueCounts",
               "ofType": null
             },
             "isDeprecated": false,
@@ -156567,7 +157890,7 @@
             "deprecationReason": null
           },
           {
-            "name": "frequencies",
+            "name": "frequencyIds",
             "description": "List of subscription frequency IDs",
             "type": {
               "kind": "NON_NULL",

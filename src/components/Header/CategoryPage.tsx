@@ -36,8 +36,9 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
   const subcategories =
     conditionsAssociateWithCategory?.[selectedCategory] || [];
 
-  // TODO: need to update general here
-  const isGeneralCategory = selectedCategory?.toLowerCase() === "sexual health";
+  const isGeneralCategory = selectedCategory
+    ?.toLowerCase()
+    ?.includes("general");
 
   return (
     <div className="absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block">
@@ -94,6 +95,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
           </div>
         )}
 
+        {/* TODO: Currently it's static */}
         <div className="hidden lg:block">
           <h2 className="mb-3 text-lg font-normal leading-[25.2px] text-font-quarter">
             Popular Treatments

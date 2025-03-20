@@ -3,7 +3,12 @@ import Link from "next/link";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
 
-import { cn, getAUProductUrl } from "@/lib/utils";
+import {
+  cn,
+  // TODO: Updated when we implemented popular treatments
+  // getAUProductUrl,
+  getAUTreatmentUrl,
+} from "@/lib/utils";
 
 import CategoriesSection from "./CategoriesSection";
 import Logo from "./logo";
@@ -13,34 +18,27 @@ const listHeadingClassName =
 const listItemClassName =
   "border-grey-new-200 flex w-full items-center justify-between border-b";
 
+const treatments = ["Treatment 1", "Treatment 2", "Treatment 3"];
 const MobileSidebar = ({
   isSidebarOpen,
   logoUrl,
   categories,
   conditionsAssociateWithCategory,
-  productsAssociateWithCondition,
   setOpen,
-}:
-{
+}: {
   isSidebarOpen: boolean;
   logoUrl: string;
   categories: { name: string; slug: string }[];
   conditionsAssociateWithCategory: { [key: string]: string[] };
-  productsAssociateWithCondition: {
-    [key: string]: { name: string; slug: string }[];
-  };
   setOpen: Dispatch<SetStateAction<boolean>>;
 }) => {
-  const [selectedCondition, setSelectedCondition] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
 
   const conditions = conditionsAssociateWithCategory?.[selectedCategory] || [];
 
   const handleBack = () => {
-    if (selectedCondition) {
-      setSelectedCondition("");
-    } else if (selectedCategory) {
-      document.body.classList.remove('overflow-hidden')
+    if (selectedCategory) {
+      document.body.classList.remove("overflow-hidden");
       setSelectedCategory("");
     }
   };
@@ -48,65 +46,23 @@ const MobileSidebar = ({
   const handleClose = () => {
     setOpen(false);
     setSelectedCategory("");
-    document.body.classList.remove('overflow-hidden')
-    setSelectedCondition("");
+    document.body.classList.remove("overflow-hidden");
   };
-  const products = productsAssociateWithCondition?.[selectedCondition];
 
   const popularTreatments = (
+    // TODO: Updated when we implemented popular treatments
     <ul className="flex list-none flex-col gap-[5px] p-0 lg:hidden">
       <p className={listHeadingClassName}>Popular treatments</p>
-      {products?.map((p) => (
-        <li key={p.name} className={cn(listItemClassName, "py-[13.5px]")}>
+      {treatments.map((p) => (
+        <li key={p} className={cn(listItemClassName, "py-[13.5px]")}>
           <Link
-            href={`${getAUProductUrl(p.name, selectedCondition)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+            // TODO: Updated when we implemented popular treatments
+            // href={`${getAUProductUrl(p.name, selectedCondition)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+            href={"/"}
             className="text-base leading-[20.8px] text-pure-black"
           >
-            {p.name}
+            {p}
           </Link>
-
-          <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
-            <ArrowRight size={14} />
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-
-  const conditionList = selectedCondition ? (
-    <div className="flex flex-col gap-6">
-      <ul className="flex list-none flex-col gap-[5px] p-0 lg:hidden">
-        <p className={listHeadingClassName}>
-          {selectedCategory} / {selectedCondition}
-        </p>
-        {products?.map((p) => (
-          <li key={p.name} className={cn(listItemClassName, "py-[13.5px]")}>
-            <Link
-              href={`${getAUProductUrl(p.name, selectedCondition)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
-              className="text-base leading-[20.8px] text-pure-black"
-            >
-              {p.name}
-            </Link>
-
-            <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
-              <ArrowRight size={14} />
-            </div>
-          </li>
-        ))}
-      </ul>
-      {popularTreatments}
-    </div>
-  ) : (
-    <ul className="flex list-none flex-col p-0 lg:hidden">
-      <p className={listHeadingClassName}>{selectedCategory}</p>
-
-      {conditions.map((sc) => (
-        <li
-          key={sc}
-          onClick={() => setSelectedCondition(sc)}
-          className={cn(listItemClassName, "pb-4 pt-6")}
-        >
-          <p className="text-base leading-[20.8px] text-pure-black">{sc}</p>
           <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
             <ArrowRight size={14} />
           </div>
@@ -123,21 +79,46 @@ const MobileSidebar = ({
       )}
     >
       <div className="mt-[22px] flex w-full justify-between px-2">
-        <Logo
-          src={logoUrl}
-          height={24}
-          width={192}
-        />
+        <Logo src={logoUrl} height={24} width={192} />
         <X onClick={handleClose} />
       </div>
       <div
         className={cn(
           "grow overflow-auto px-2",
-          !selectedCategory && !selectedCondition ? "mt-[52px]" : "mt-[28px]"
+          !selectedCategory ? "mt-[52px]" : "mt-[28px]"
         )}
       >
         {selectedCategory ? (
-          conditionList
+          <div className="flex flex-col gap-6">
+            <ul className="flex list-none flex-col p-0 lg:hidden">
+              <p className={listHeadingClassName}>{selectedCategory}</p>
+
+              {conditions.map((sc) => (
+                <li key={sc} className={cn(listItemClassName, "pb-4 pt-6")}>
+                  <Link
+                    href={getAUTreatmentUrl(sc)}
+                    className="text-base leading-[20.8px] text-pure-black"
+                  >
+                    {sc}
+                  </Link>
+                  <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
+                    <ArrowRight size={14} />
+                  </div>
+                </li>
+              ))}
+              {!conditions?.length && (
+                <li
+                  className={cn(
+                    listItemClassName,
+                    "pb-4 pt-6 text-base leading-[20.8px] text-pure-black"
+                  )}
+                >
+                  No Conditions available.
+                </li>
+              )}
+            </ul>
+            {popularTreatments}
+          </div>
         ) : (
           <CategoriesSection
             categories={categories}
@@ -146,7 +127,7 @@ const MobileSidebar = ({
           />
         )}
       </div>
-      {(selectedCategory || selectedCondition) && (
+      {selectedCategory && (
         <div onClick={handleBack} className="">
           <button
             type="button"

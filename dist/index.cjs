@@ -924,7 +924,7 @@ var Links = ({ linksData }) => {
         import_link.default,
         {
           href: data.url,
-          className: "text-dark-900 text-base font-normal leading-[1.7]",
+          className: "text-dark-900 hover:text-red-600 text-base font-normal leading-[1.7]",
           children: data.title
         }
       ) }, index2)) })
@@ -1324,7 +1324,7 @@ var CategoryPage = ({
     "Treatment 4"
   ];
   const subcategories = conditionsAssociateWithCategory?.[selectedCategory] || [];
-  const isGeneralCategory = selectedCategory?.toLowerCase() === "sexual health";
+  const isGeneralCategory = selectedCategory?.toLowerCase()?.includes("general");
   return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
     /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "hidden lg:block", children: [
       /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
@@ -1416,21 +1416,18 @@ var import_react5 = require("react");
 var import_jsx_runtime18 = require("react/jsx-runtime");
 var listHeadingClassName = "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter";
 var listItemClassName = "border-grey-new-200 flex w-full items-center justify-between border-b";
+var treatments = ["Treatment 1", "Treatment 2", "Treatment 3"];
 var MobileSidebar = ({
   isSidebarOpen,
   logoUrl,
   categories,
   conditionsAssociateWithCategory,
-  productsAssociateWithCondition,
   setOpen
 }) => {
-  const [selectedCondition, setSelectedCondition] = (0, import_react5.useState)("");
   const [selectedCategory, setSelectedCategory] = (0, import_react5.useState)("");
   const conditions = conditionsAssociateWithCategory?.[selectedCategory] || [];
   const handleBack = () => {
-    if (selectedCondition) {
-      setSelectedCondition("");
-    } else if (selectedCategory) {
+    if (selectedCategory) {
       document.body.classList.remove("overflow-hidden");
       setSelectedCategory("");
     }
@@ -1439,58 +1436,24 @@ var MobileSidebar = ({
     setOpen(false);
     setSelectedCategory("");
     document.body.classList.remove("overflow-hidden");
-    setSelectedCondition("");
   };
-  const products = productsAssociateWithCondition?.[selectedCondition];
-  const popularTreatments = /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: listHeadingClassName, children: "Popular treatments" }),
-    products?.map((p) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("li", { className: cn(listItemClassName, "py-[13.5px]"), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
-        import_link6.default,
-        {
-          href: `${getAUProductUrl(p.name, selectedCondition)}`,
-          className: "text-base leading-[20.8px] text-pure-black",
-          children: p.name
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react6.ArrowRight, { size: 14 }) })
-    ] }, p.name))
-  ] });
-  const conditionList = selectedCondition ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "flex flex-col gap-6", children: [
+  const popularTreatments = (
+    // TODO: Updated when we implemented popular treatments
     /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("p", { className: listHeadingClassName, children: [
-        selectedCategory,
-        " / ",
-        selectedCondition
-      ] }),
-      products?.map((p) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("li", { className: cn(listItemClassName, "py-[13.5px]"), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: listHeadingClassName, children: "Popular treatments" }),
+      treatments.map((p) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("li", { className: cn(listItemClassName, "py-[13.5px]"), children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
           import_link6.default,
           {
-            href: `${getAUProductUrl(p.name, selectedCondition)}`,
+            href: "/",
             className: "text-base leading-[20.8px] text-pure-black",
-            children: p.name
+            children: p
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react6.ArrowRight, { size: 14 }) })
-      ] }, p.name))
-    ] }),
-    popularTreatments
-  ] }) : /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("ul", { className: "flex list-none flex-col p-0 lg:hidden", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: listHeadingClassName, children: selectedCategory }),
-    conditions.map((sc) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
-      "li",
-      {
-        onClick: () => setSelectedCondition(sc),
-        className: cn(listItemClassName, "pb-4 pt-6"),
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: "text-base leading-[20.8px] text-pure-black", children: sc }),
-          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react6.ArrowRight, { size: 14 }) })
-        ]
-      },
-      sc
-    ))
-  ] });
+      ] }, p))
+    ] })
+  );
   return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
     "div",
     {
@@ -1500,14 +1463,7 @@ var MobileSidebar = ({
       ),
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "mt-[22px] flex w-full justify-between px-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
-            logo_default,
-            {
-              src: logoUrl,
-              height: 24,
-              width: 192
-            }
-          ),
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(logo_default, { src: logoUrl, height: 24, width: 192 }),
           /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react6.X, { onClick: handleClose })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
@@ -1515,9 +1471,35 @@ var MobileSidebar = ({
           {
             className: cn(
               "grow overflow-auto px-2",
-              !selectedCategory && !selectedCondition ? "mt-[52px]" : "mt-[28px]"
+              !selectedCategory ? "mt-[52px]" : "mt-[28px]"
             ),
-            children: selectedCategory ? conditionList : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+            children: selectedCategory ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "flex flex-col gap-6", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("ul", { className: "flex list-none flex-col p-0 lg:hidden", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { className: listHeadingClassName, children: selectedCategory }),
+                conditions.map((sc) => /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("li", { className: cn(listItemClassName, "pb-4 pt-6"), children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+                    import_link6.default,
+                    {
+                      href: getAUTreatmentUrl(sc),
+                      className: "text-base leading-[20.8px] text-pure-black",
+                      children: sc
+                    }
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react6.ArrowRight, { size: 14 }) })
+                ] }, sc)),
+                !conditions?.length && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+                  "li",
+                  {
+                    className: cn(
+                      listItemClassName,
+                      "pb-4 pt-6 text-base leading-[20.8px] text-pure-black"
+                    ),
+                    children: "No Conditions available."
+                  }
+                )
+              ] }),
+              popularTreatments
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
               CategoriesSection_default,
               {
                 categories,
@@ -1527,7 +1509,7 @@ var MobileSidebar = ({
             )
           }
         ),
-        (selectedCategory || selectedCondition) && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { onClick: handleBack, className: "", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
+        selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { onClick: handleBack, className: "", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(
           "button",
           {
             type: "button",
@@ -2083,7 +2065,7 @@ var CustomCheckoutDocument = import_client3.gql`
 }
     `;
 var GetHeaderCategoriesDocument = import_client3.gql`
-    query getHeaderCategories($first: Int!, $firstConditionsCount: Int!, $firstProductsCounts: Int!) {
+    query getHeaderCategories($first: Int!, $firstConditionsCount: Int!) {
   customCategories(first: $first) {
     edges {
       node {
@@ -2097,14 +2079,6 @@ var GetHeaderCategoriesDocument = import_client3.gql`
               name
               id
               slug
-              products(first: $firstProductsCounts) {
-                edges {
-                  node {
-                    name
-                    slug
-                  }
-                }
-              }
             }
           }
         }
@@ -3028,7 +3002,7 @@ var Header2 = ({
     setSidebarOpen(!isSidebarOpen);
   };
   const { data } = useGetHeaderCategoriesQuery({
-    variables: { first: 4, firstConditionsCount: 50, firstProductsCounts: 100 }
+    variables: { first: 4, firstConditionsCount: 50 }
   });
   const categoriesData = (0, import_react10.useMemo)(() => {
     if (data?.customCategories?.edges) {
@@ -3051,24 +3025,6 @@ var Header2 = ({
       }
     });
     return categoriesData2;
-  }, [data?.customCategories]);
-  const productsAssociateWithCondition = (0, import_react10.useMemo)(() => {
-    const conditionData = {};
-    data?.customCategories?.edges.forEach(({ node }) => {
-      node.conditions?.edges?.forEach(({ node: node2 }) => {
-        const conditionName = node2.name;
-        const products = node2.products?.edges?.map((product) => ({
-          name: product.node.name,
-          slug: product.node.slug
-        })) || [];
-        if (conditionData[conditionName]) {
-          conditionData[conditionName].push(...products);
-        } else {
-          conditionData[conditionName] = products;
-        }
-      });
-    });
-    return conditionData;
   }, [data?.customCategories]);
   const topBarVisible = topBar && !!topBarContent?.length;
   return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
@@ -3211,8 +3167,7 @@ var Header2 = ({
                   setOpen: setSidebarOpen,
                   logoUrl,
                   conditionsAssociateWithCategory,
-                  categories: categoriesData,
-                  productsAssociateWithCondition
+                  categories: categoriesData
                 }
               ),
               !isSidebarOpen && selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(

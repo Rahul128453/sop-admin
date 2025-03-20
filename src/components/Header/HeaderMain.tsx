@@ -31,14 +31,13 @@ const Header: React.FC<HeaderProps> = ({
   viewBasketRoute,
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] =
-    useState<string>("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("");
   const toggleSidebar = () => {
     setSidebarOpen(!isSidebarOpen);
   };
 
   const { data } = useGetHeaderCategoriesQuery({
-    variables: { first: 4, firstConditionsCount: 50, firstProductsCounts: 100 },
+    variables: { first: 4, firstConditionsCount: 50 },
   });
 
   const categoriesData = useMemo(() => {
@@ -65,27 +64,6 @@ const Header: React.FC<HeaderProps> = ({
       }
     });
     return categoriesData;
-  }, [data?.customCategories]);
-
-  const productsAssociateWithCondition = useMemo(() => {
-    const conditionData: { [x: string]: { name: string; slug: string }[] } = {};
-
-    data?.customCategories?.edges.forEach(({ node }) => {
-      node.conditions?.edges?.forEach(({ node }) => {
-        const conditionName = node.name;
-        const products =
-          node.products?.edges?.map((product) => ({
-            name: product.node.name,
-            slug: product.node.slug,
-          })) || [];
-        if (conditionData[conditionName]) {
-          conditionData[conditionName].push(...products);
-        } else {
-          conditionData[conditionName] = products;
-        }
-      });
-    });
-    return conditionData;
   }, [data?.customCategories]);
 
   const topBarVisible = topBar && !!topBarContent?.length;
@@ -134,17 +112,15 @@ const Header: React.FC<HeaderProps> = ({
 
       <div
         onMouseLeave={() => {
-          document.body.classList.remove('overflow-hidden')
-          setSelectedCategory("")
+          document.body.classList.remove("overflow-hidden");
+          setSelectedCategory("");
         }}
         className="container relative flex flex-col"
       >
         <div
           className={cn(
             "relative block items-center justify-between rounded-2.5xl bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
-            selectedCategory
-              ? "lg:rounded-bl-none lg:rounded-br-none"
-              : ""
+            selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : ""
           )}
         >
           <div className="flex items-center justify-between lg:block">
@@ -211,7 +187,6 @@ const Header: React.FC<HeaderProps> = ({
           logoUrl={logoUrl}
           conditionsAssociateWithCategory={conditionsAssociateWithCategory}
           categories={categoriesData}
-          productsAssociateWithCondition={productsAssociateWithCondition}
         />
 
         {!isSidebarOpen && selectedCategory && (

@@ -1781,23 +1781,10 @@ var BasketListing = ({
   return /* @__PURE__ */ jsx21("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ jsx21(
     DropdownMenuComponent,
     {
-      title: /* @__PURE__ */ jsxs14(
+      title: /* @__PURE__ */ jsx21(
         "span",
         {
-          className: `relative flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
-          children: [
-            /* @__PURE__ */ jsx21(
-              Image7,
-              {
-                width: 24,
-                height: 24,
-                src: "/cart.svg",
-                alt: "cart icon",
-                className: "size-[19px]"
-              }
-            ),
-            !!basketData?.checkoutItems?.length && /* @__PURE__ */ jsx21("span", { className: "absolute right-1 top-1 rounded-full bg-red-600 size-3 flex justify-center items-center text-[6.86px] leading-[0.84] tracking-heading2 text-white border-[1.03px] border-white", children: basketData.checkoutItems.length })
-          ]
+          className: `relative flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`
         }
       ),
       width: "w-auto",
@@ -2145,7 +2132,7 @@ var Basket = ({
         )
       }
     ),
-    basketData && basketData?.checkoutItems?.length && /* @__PURE__ */ jsx22(
+    Boolean(basketData && basketData?.checkoutItems?.length) && /* @__PURE__ */ jsx22(
       BasketListing_default,
       {
         basketData,

@@ -86,7 +86,7 @@ const Basket = ({
       )}
 
       {/* Show BasketListing only if we have checkoutItems */}
-      {basketData && basketData?.checkoutItems?.length && (
+      {Boolean(basketData && basketData?.checkoutItems?.length) && (
         <BasketListing
           basketData={basketData as BasketValues}
           isSidebarOpen={isSidebarOpen}

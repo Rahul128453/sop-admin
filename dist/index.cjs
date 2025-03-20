@@ -535,11 +535,10 @@ function Toaster() {
 }
 
 // src/hooks/useActivityTracker.ts
-var import_navigation2 = require("next/navigation");
+var import_navigation = require("next/navigation");
 var import_react2 = require("react");
 
 // src/components/context/AuthContext.tsx
-var import_navigation = require("next/navigation");
 var import_react = require("react");
 var import_jsx_runtime3 = require("react/jsx-runtime");
 var AuthContext = (0, import_react.createContext)(void 0);
@@ -548,7 +547,6 @@ var AuthProvider = ({
 }) => {
   const [user, setUser] = (0, import_react.useState)(null);
   const [loading, setLoading] = (0, import_react.useState)(true);
-  const router = (0, import_navigation.useRouter)();
   (0, import_react.useEffect)(() => {
     const initializeUserData = async () => {
       try {
@@ -585,7 +583,6 @@ var AuthProvider = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
-      router.push("/login");
     } catch {
       toast({
         title: "Request Failed",
@@ -593,7 +590,7 @@ var AuthProvider = ({
         variant: "destructive"
       });
     }
-  }, [user, router]);
+  }, [user]);
   return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(AuthContext.Provider, { value: { user, loading, logout }, children });
 };
 var useAuth = () => {
@@ -606,7 +603,7 @@ var useAuth = () => {
 
 // src/hooks/useActivityTracker.ts
 var useActivityTracker = () => {
-  const router = (0, import_navigation2.useRouter)();
+  const router = (0, import_navigation.useRouter)();
   const { logout } = useAuth();
   (0, import_react2.useEffect)(() => {
     const updateLastActivity = () => {
@@ -721,7 +718,7 @@ var MarkerComponent = () => {
 var MarkerComponent_default = MarkerComponent;
 
 // src/components/RedirectRoute.tsx
-var import_navigation3 = require("next/navigation");
+var import_navigation2 = require("next/navigation");
 var import_react4 = require("react");
 var import_jsx_runtime6 = require("react/jsx-runtime");
 var EXCLUDED_PATHS = [
@@ -737,7 +734,7 @@ var EXCLUDED_PATHS = [
   "/"
 ];
 var RedirectRoute = ({ children }) => {
-  const pathname = (0, import_navigation3.usePathname)();
+  const pathname = (0, import_navigation2.usePathname)();
   const { user, loading } = useAuth();
   (0, import_react4.useEffect)(() => {
     if (loading) return;
@@ -1670,12 +1667,12 @@ var DropdownMenuComponent = ({
 
 // src/components/Header/Basket.tsx
 var import_image8 = __toESM(require("next/image"), 1);
-var import_navigation5 = require("next/navigation");
+var import_navigation4 = require("next/navigation");
 var import_react6 = require("react");
 
 // src/components/Header/BasketListing.tsx
 var import_image7 = __toESM(require("next/image"), 1);
-var import_navigation4 = require("next/navigation");
+var import_navigation3 = require("next/navigation");
 
 // src/components/ui/button.tsx
 var import_react_slot = require("@radix-ui/react-slot");
@@ -1798,7 +1795,7 @@ var BasketListing = ({
   isSidebarOpen,
   viewBasketRoute
 }) => {
-  const router = (0, import_navigation4.useRouter)();
+  const router = (0, import_navigation3.useRouter)();
   const handleOnBasketClick = () => {
     router.push(viewBasketRoute ?? "/basket");
   };
@@ -2116,7 +2113,7 @@ var Basket = ({
   isSidebarOpen,
   viewBasketRoute
 }) => {
-  const router = (0, import_navigation5.useRouter)();
+  const router = (0, import_navigation4.useRouter)();
   (0, import_react6.useEffect)(() => {
     const getBasketData = async () => {
       try {
@@ -2410,7 +2407,7 @@ var import_lodash = require("lodash");
 var import_lucide_react12 = require("lucide-react");
 var import_image11 = __toESM(require("next/image"), 1);
 var import_link9 = __toESM(require("next/link"), 1);
-var import_navigation6 = require("next/navigation");
+var import_navigation5 = require("next/navigation");
 var import_react9 = require("react");
 
 // src/lib/types.ts
@@ -2768,7 +2765,7 @@ var SearchModal = ({
   topSearches,
   setSelectedCategory
 }) => {
-  const router = (0, import_navigation6.useRouter)();
+  const router = (0, import_navigation5.useRouter)();
   const [open, setOpen] = (0, import_react9.useState)(false);
   const [searchValue, setSearchValue] = (0, import_react9.useState)("");
   const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react9.useState)("");

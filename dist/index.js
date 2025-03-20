@@ -496,11 +496,10 @@ function Toaster() {
 }
 
 // src/hooks/useActivityTracker.ts
-import { useRouter as useRouter2 } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect as useEffect3 } from "react";
 
 // src/components/context/AuthContext.tsx
-import { useRouter } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -515,7 +514,6 @@ var AuthProvider = ({
 }) => {
   const [user, setUser] = useState2(null);
   const [loading, setLoading] = useState2(true);
-  const router = useRouter();
   useEffect2(() => {
     const initializeUserData = async () => {
       try {
@@ -552,7 +550,6 @@ var AuthProvider = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
-      router.push("/login");
     } catch {
       toast({
         title: "Request Failed",
@@ -560,7 +557,7 @@ var AuthProvider = ({
         variant: "destructive"
       });
     }
-  }, [user, router]);
+  }, [user]);
   return /* @__PURE__ */ jsx3(AuthContext.Provider, { value: { user, loading, logout }, children });
 };
 var useAuth = () => {
@@ -573,7 +570,7 @@ var useAuth = () => {
 
 // src/hooks/useActivityTracker.ts
 var useActivityTracker = () => {
-  const router = useRouter2();
+  const router = useRouter();
   const { logout } = useAuth();
   useEffect3(() => {
     const updateLastActivity = () => {
@@ -1646,12 +1643,12 @@ var DropdownMenuComponent = ({
 
 // src/components/Header/Basket.tsx
 import Image8 from "next/image";
-import { useRouter as useRouter4 } from "next/navigation";
+import { useRouter as useRouter3 } from "next/navigation";
 import { useEffect as useEffect6 } from "react";
 
 // src/components/Header/BasketListing.tsx
 import Image7 from "next/image";
-import { useRouter as useRouter3 } from "next/navigation";
+import { useRouter as useRouter2 } from "next/navigation";
 
 // src/components/ui/button.tsx
 import { Slot } from "@radix-ui/react-slot";
@@ -1774,7 +1771,7 @@ var BasketListing = ({
   isSidebarOpen,
   viewBasketRoute
 }) => {
-  const router = useRouter3();
+  const router = useRouter2();
   const handleOnBasketClick = () => {
     router.push(viewBasketRoute ?? "/basket");
   };
@@ -2092,7 +2089,7 @@ var Basket = ({
   isSidebarOpen,
   viewBasketRoute
 }) => {
-  const router = useRouter4();
+  const router = useRouter3();
   useEffect6(() => {
     const getBasketData = async () => {
       try {
@@ -2389,7 +2386,7 @@ import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import Image11 from "next/image";
 import Link9 from "next/link";
-import { useRouter as useRouter5 } from "next/navigation";
+import { useRouter as useRouter4 } from "next/navigation";
 import {
   useCallback as useCallback3,
   useEffect as useEffect9,
@@ -2751,7 +2748,7 @@ var SearchModal = ({
   topSearches,
   setSelectedCategory
 }) => {
-  const router = useRouter5();
+  const router = useRouter4();
   const [open, setOpen] = useState7(false);
   const [searchValue, setSearchValue] = useState7("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState7("");

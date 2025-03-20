@@ -1317,12 +1317,7 @@ var CategoryPage = ({
   conditionsAssociateWithCategory,
   blogContent
 }) => {
-  const Treatments = [
-    "Treatment 1",
-    "Treatment 2",
-    "Treatment 3",
-    "Treatment 4"
-  ];
+  const Treatments = ["Mounjaro", "Wegovy", "Saxenda"];
   const subcategories = conditionsAssociateWithCategory?.[selectedCategory] || [];
   const isGeneralCategory = selectedCategory?.toLowerCase()?.includes("general");
   return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
@@ -1416,7 +1411,7 @@ var import_react5 = require("react");
 var import_jsx_runtime18 = require("react/jsx-runtime");
 var listHeadingClassName = "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter";
 var listItemClassName = "border-grey-new-200 flex w-full items-center justify-between border-b";
-var treatments = ["Treatment 1", "Treatment 2", "Treatment 3"];
+var treatments = ["Mounjaro", "Wegovy", "Saxenda"];
 var MobileSidebar = ({
   isSidebarOpen,
   logoUrl,

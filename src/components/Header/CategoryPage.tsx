@@ -26,12 +26,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
   conditionsAssociateWithCategory,
   blogContent,
 }) => {
-  const Treatments = [
-    "Treatment 1",
-    "Treatment 2",
-    "Treatment 3",
-    "Treatment 4",
-  ];
+  const Treatments = ["Mounjaro", "Wegovy", "Saxenda"];
 
   const subcategories =
     conditionsAssociateWithCategory?.[selectedCategory] || [];

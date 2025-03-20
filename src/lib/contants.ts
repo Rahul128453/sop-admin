@@ -3,5 +3,4 @@ export const COOKIE_CONFIG = {
   path: "/",
   domain: process.env.NEXT_PUBLIC_APP_DOMAIN ?? "localhost",
   httpOnly: true,
-  secure: true,
 };

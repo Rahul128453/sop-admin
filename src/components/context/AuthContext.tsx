@@ -11,11 +11,7 @@ import React, {
 
 import { toast } from "@/hooks/use-toast";
 import type { APIResponse } from "@/lib/types";
-import {
-  fetchRequest,
-  handleDeleteCookie,
-  handleGetCookie,
-} from "@/lib/utils";
+import { fetchRequest, handleDeleteCookie, handleGetCookie } from "@/lib/utils";
 
 import type {
   AuthContextProps,
@@ -38,7 +34,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       try {
         const data = await handleGetCookie("authUser");
         if (data?.value) {
-          setUser(data.value);
+          setUser(JSON.parse(data.value));
         }
       } catch (error) {
         setLoading(false);
@@ -57,21 +53,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
       if (!token?.value) {
         throw new Error("Token not found. Unable to log out.");
+      } else {
+        await fetchRequest<APIResponse<LogOutResponse>>(
+          "auth/logout",
+          "POST",
+          {
+            user_id: user?.id,
+            token: token.value,
+          },
+          "auth"
+        );
       }
 
-      await fetchRequest<APIResponse<LogOutResponse>>(
-        "auth/logout",
-        "POST",
-        {
-          user_id: user?.id,
-          token: token.value,
-        },
-        "auth"
-      );
-
-      // Clear all authentication-related data
       setUser(null);
-      handleDeleteCookie();
+      await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
       router.push("/login");

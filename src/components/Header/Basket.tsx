@@ -9,6 +9,7 @@ import {
   getFormattedBasketForLoggedIn,
   getFormattedBasketForNotLoggedIn,
   handleGetCookie,
+  handleSetCookie,
 } from "@/lib/utils";
 
 import BasketListing from "./BasketListing";
@@ -31,28 +32,38 @@ const Basket = ({
   useEffect(() => {
     const getBasketData = async () => {
       try {
-        const token = await handleGetCookie("token");
-        const basketId = await handleGetCookie("basket_id");
+        const [token, basketId] = await Promise.all([
+          handleGetCookie("token"),
+          handleGetCookie("basket_id"),
+        ]);
 
-        if (token && token?.value) {
+        if (token?.value) {
           const { data } = await client.query({
             variables: { first: 10 },
             query: CheckoutsDocument,
             context: {
               headers: {
-                Authorization: `Bearer ${token?.value}`,
+                Authorization: `Bearer ${token.value}`,
               },
             },
             fetchPolicy: "no-cache",
           });
+
+          const newBasketId = data?.customMe?.checkouts?.edges?.[0]?.node?.id;
+          if (newBasketId) {
+            await handleSetCookie({ name: "basket_id", value: newBasketId });
+          }
+
           setBasketData(getFormattedBasketForLoggedIn(data));
-        } else if (basketId) {
+        } else if (basketId?.value) {
           const { data } = await client.query({
-            variables: { checkoutId: basketId },
+            variables: { checkoutId: basketId.value },
             query: CustomCheckoutDocument,
             fetchPolicy: "no-cache",
           });
           setBasketData(getFormattedBasketForNotLoggedIn(data));
+        } else {
+          setBasketData(null);
         }
       } catch {
         setBasketData(null);

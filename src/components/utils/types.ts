@@ -1,3 +1,5 @@
+import type { PurchaseTypeEnum } from "../../../saleor/api";
+
 export type AmountType = {
   amount: number;
   currency: string;
@@ -6,7 +8,6 @@ export type PriceType = {
   net: AmountType;
 };
 export type PaymentType = "applePay" | "paypal" | "gpay";
-export type PurchaseType = "one_time";
 export type ProductType = "Prescription" | "Non-prescription";
 export type CheckoutItemType = {
   id: string;
@@ -34,7 +35,7 @@ export type CheckoutItemType = {
   };
   assessmentSubmissionId: string;
   undiscountedTotalPrice: AmountType;
-  purchaseType: PurchaseType;
+  purchaseType: PurchaseTypeEnum;
   assessmentFormId: string;
 };
 export type SummaryType = {

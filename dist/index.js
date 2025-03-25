@@ -25,15 +25,14 @@ function styleInject(css, { insertAt } = {}) {
 // src/app/globals.css
 styleInject('@tailwind base;\n@tailwind components;\n@tailwind utilities;\nhtml {\n  scroll-behavior: smooth;\n}\n.pr-do-not-use-dbff-a-179hcsm {\n  display: none;\n}\ndiv.pr-do-not-use-baee-a-1bhhqx0 {\n  justify-content: start !important;\n}\n.pr-do-not-use-adfb-a-fgur50 {\n  margin-top: 15px;\n}\ndiv.pr-do-not-use-baee-a-x7t9kj {\n  width: 150px;\n}\n@layer utilities {\n  .text-balance {\n    text-wrap: balance;\n  }\n  .no-scrollbar::-webkit-scrollbar {\n    display: none;\n  }\n  .no-scrollbar {\n    -ms-overflow-style: none;\n    scrollbar-width: none;\n  }\n}\n@layer base {\n  :root {\n    --background: 0 0% 100%;\n    --foreground: 240 10% 3.9%;\n    --card: 0 0% 100%;\n    --card-foreground: 240 10% 3.9%;\n    --popover: 0 0% 100%;\n    --popover-foreground: 240 10% 3.9%;\n    --primary: 240 5.9% 10%;\n    --primary-foreground: 0 0% 98%;\n    --secondary: 240 4.8% 95.9%;\n    --secondary-foreground: 240 5.9% 10%;\n    --muted: 240 4.8% 95.9%;\n    --muted-foreground: 240 3.8% 46.1%;\n    --accent: 240 4.8% 95.9%;\n    --accent-foreground: 240 5.9% 10%;\n    --destructive: 0 84.2% 60.2%;\n    --destructive-foreground: 0 0% 98%;\n    --border: 240 5.9% 90%;\n    --input: 240 5.9% 90%;\n    --ring: 240 10% 3.9%;\n    --chart-1: 12 76% 61%;\n    --chart-2: 173 58% 39%;\n    --chart-3: 197 37% 24%;\n    --chart-4: 43 74% 66%;\n    --chart-5: 27 87% 67%;\n    --radius: 0.5rem;\n  }\n  .dark {\n    --background: 240 10% 3.9%;\n    --foreground: 0 0% 98%;\n    --card: 240 10% 3.9%;\n    --card-foreground: 0 0% 98%;\n    --popover: 240 10% 3.9%;\n    --popover-foreground: 0 0% 98%;\n    --primary: 0 0% 98%;\n    --primary-foreground: 240 5.9% 10%;\n    --secondary: 240 3.7% 15.9%;\n    --secondary-foreground: 0 0% 98%;\n    --muted: 240 3.7% 15.9%;\n    --muted-foreground: 240 5% 64.9%;\n    --accent: 240 3.7% 15.9%;\n    --accent-foreground: 0 0% 98%;\n    --destructive: 0 62.8% 30.6%;\n    --destructive-foreground: 0 0% 98%;\n    --border: 240 3.7% 15.9%;\n    --input: 240 3.7% 15.9%;\n    --ring: 240 4.9% 83.9%;\n    --chart-1: 220 70% 50%;\n    --chart-2: 160 60% 45%;\n    --chart-3: 30 80% 55%;\n    --chart-4: 280 65% 60%;\n    --chart-5: 340 75% 55%;\n  }\n  *,\n  *::before,\n  *::after {\n    @apply box-border;\n  }\n  body {\n    @apply m-0 p-0;\n  }\n  .gradient-div:after {\n    @apply absolute inset-x-0 top-1/2 h-[325px] rounded-full blur-[170px];\n    content: "";\n    background: -moz-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, rgba(44, 106, 239, 0.3)), color-stop(100%, rgba(125, 185, 232, 0)));\n    background: -webkit-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -o-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -ms-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background:\n      radial-gradient(\n        ellipse at center,\n        rgba(44, 106, 239, 0.3) 0%,\n        rgba(125, 185, 232, 0) 100%);\n    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#4d2c6aef", endColorstr="#007db9e8", GradientType=1);\n  }\n  ol,\n  ul,\n  menu {\n    list-style: initial;\n    margin: initial;\n    padding: revert;\n  }\n  ol {\n    list-style: auto;\n  }\n}\ndiv.pac-container {\n  display: flex;\n  flex-direction: column;\n  background-color: #ffffff;\n  padding: 4px;\n  gap: 2px;\n  border-radius: 12px;\n  border: none;\n  box-shadow:\n    0px 8px 40px 0px #0000000a,\n    0px 2px 5px 0px #0000000d,\n    0px 0px 2px 0px #00000026;\n}\ndiv.pac-container:after {\n  content: none !important;\n}\ndiv.pac-item {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  text-align: left;\n  background-color: #ffffff;\n  padding: 10px 16px;\n  border-radius: 8px;\n  border: none;\n  font-size: 16px !important;\n  font-family: "DM Sans", sans-serif !important;\n  width: 100%;\n}\ndiv.pac-item-query,\ndiv.pac-item span {\n  font-size: 16px !important;\n  font-weight: 400 !important;\n  font-family: "DM Sans", sans-serif !important;\n}\ndiv.pac-item:hover {\n  background-color: #f2f4f7 !important;\n  text-decoration: underline !important;\n}\ndiv.pac-item::after {\n  content: "+";\n  font-size: 20px;\n  opacity: 0;\n  transition: opacity 0.2s ease-in-out;\n  position: absolute;\n  right: 16px;\n}\ndiv.pac-item:hover::after {\n  opacity: 1;\n}\n.pac-icon,\n.pac-icon-marker {\n  display: none !important;\n}\n');
 
-// src/components/ui/toast.tsx
-import * as ToastPrimitives from "@radix-ui/react-toast";
-import { cva } from "class-variance-authority";
-import { X } from "lucide-react";
-import * as React2 from "react";
-
-// src/lib/utils.ts
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
+// src/components/context/AuthContext.tsx
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect as useEffect2,
+  useState as useState2
+} from "react";
 
 // src/hooks/use-toast.ts
 import * as React from "react";
@@ -155,6 +154,8 @@ function useToast() {
 }
 
 // src/lib/utils.ts
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
 function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
@@ -391,124 +392,11 @@ var getInputSpacing = ({
   return variantStyles;
 };
 
-// src/components/ui/toast.tsx
-import { jsx } from "react/jsx-runtime";
-var ToastProvider = ToastPrimitives.Provider;
-var ToastViewport = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  ToastPrimitives.Viewport,
-  {
-    ref,
-    className: cn(
-      "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]",
-      className
-    ),
-    ...props
-  }
-));
-ToastViewport.displayName = ToastPrimitives.Viewport.displayName;
-var toastVariants = cva(
-  "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
-  {
-    variants: {
-      variant: {
-        default: "border bg-background text-foreground",
-        destructive: "destructive group border-destructive bg-destructive text-destructive-foreground"
-      }
-    },
-    defaultVariants: {
-      variant: "default"
-    }
-  }
-);
-var Toast = React2.forwardRef(({ className, variant, ...props }, ref) => {
-  return /* @__PURE__ */ jsx(
-    ToastPrimitives.Root,
-    {
-      ref,
-      className: cn(toastVariants({ variant }), className),
-      ...props
-    }
-  );
-});
-Toast.displayName = ToastPrimitives.Root.displayName;
-var ToastAction = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  ToastPrimitives.Action,
-  {
-    ref,
-    className: cn(
-      "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
-      className
-    ),
-    ...props
-  }
-));
-ToastAction.displayName = ToastPrimitives.Action.displayName;
-var ToastClose = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  ToastPrimitives.Close,
-  {
-    ref,
-    className: cn(
-      "absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
-      className
-    ),
-    "toast-close": "",
-    ...props,
-    children: /* @__PURE__ */ jsx(X, { className: "h-4 w-4" })
-  }
-));
-ToastClose.displayName = ToastPrimitives.Close.displayName;
-var ToastTitle = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  ToastPrimitives.Title,
-  {
-    ref,
-    className: cn("text-sm font-semibold", className),
-    ...props
-  }
-));
-ToastTitle.displayName = ToastPrimitives.Title.displayName;
-var ToastDescription = React2.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx(
-  ToastPrimitives.Description,
-  {
-    ref,
-    className: cn("text-sm opacity-90", className),
-    ...props
-  }
-));
-ToastDescription.displayName = ToastPrimitives.Description.displayName;
-
-// src/components/ui/toaster.tsx
-import { jsx as jsx2, jsxs } from "react/jsx-runtime";
-function Toaster() {
-  const { toasts } = useToast();
-  return /* @__PURE__ */ jsxs(ToastProvider, { children: [
-    toasts.map(function({ id, title, description, action, ...props }) {
-      return /* @__PURE__ */ jsxs(Toast, { ...props, children: [
-        /* @__PURE__ */ jsxs("div", { className: "grid gap-1", children: [
-          title && /* @__PURE__ */ jsx2(ToastTitle, { children: title }),
-          description && /* @__PURE__ */ jsx2(ToastDescription, { children: description })
-        ] }),
-        action,
-        /* @__PURE__ */ jsx2(ToastClose, {})
-      ] }, id);
-    }),
-    /* @__PURE__ */ jsx2(ToastViewport, {})
-  ] });
-}
-
-// src/hooks/useActivityTracker.ts
-import { useRouter } from "next/navigation";
-import { useEffect as useEffect3 } from "react";
-
 // src/components/context/AuthContext.tsx
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect as useEffect2,
-  useState as useState2
-} from "react";
-import { jsx as jsx3 } from "react/jsx-runtime";
-var AuthContext = createContext(void 0);
+import { jsx } from "react/jsx-runtime";
+var AuthContext = createContext(
+  void 0
+);
 var AuthProvider = ({
   children
 }) => {
@@ -558,7 +446,7 @@ var AuthProvider = ({
       });
     }
   }, [user]);
-  return /* @__PURE__ */ jsx3(AuthContext.Provider, { value: { user, loading, logout }, children });
+  return /* @__PURE__ */ jsx(AuthContext.Provider, { value: { user, loading, logout, setUser }, children });
 };
 var useAuth = () => {
   const context = useContext(AuthContext);
@@ -568,7 +456,117 @@ var useAuth = () => {
   return context;
 };
 
+// src/components/ui/toast.tsx
+import * as ToastPrimitives from "@radix-ui/react-toast";
+import { cva } from "class-variance-authority";
+import { X } from "lucide-react";
+import * as React3 from "react";
+import { jsx as jsx2 } from "react/jsx-runtime";
+var ToastProvider = ToastPrimitives.Provider;
+var ToastViewport = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
+  ToastPrimitives.Viewport,
+  {
+    ref,
+    className: cn(
+      "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]",
+      className
+    ),
+    ...props
+  }
+));
+ToastViewport.displayName = ToastPrimitives.Viewport.displayName;
+var toastVariants = cva(
+  "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
+  {
+    variants: {
+      variant: {
+        default: "border bg-background text-foreground",
+        destructive: "destructive group border-destructive bg-destructive text-destructive-foreground"
+      }
+    },
+    defaultVariants: {
+      variant: "default"
+    }
+  }
+);
+var Toast = React3.forwardRef(({ className, variant, ...props }, ref) => {
+  return /* @__PURE__ */ jsx2(
+    ToastPrimitives.Root,
+    {
+      ref,
+      className: cn(toastVariants({ variant }), className),
+      ...props
+    }
+  );
+});
+Toast.displayName = ToastPrimitives.Root.displayName;
+var ToastAction = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
+  ToastPrimitives.Action,
+  {
+    ref,
+    className: cn(
+      "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
+      className
+    ),
+    ...props
+  }
+));
+ToastAction.displayName = ToastPrimitives.Action.displayName;
+var ToastClose = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
+  ToastPrimitives.Close,
+  {
+    ref,
+    className: cn(
+      "absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
+      className
+    ),
+    "toast-close": "",
+    ...props,
+    children: /* @__PURE__ */ jsx2(X, { className: "h-4 w-4" })
+  }
+));
+ToastClose.displayName = ToastPrimitives.Close.displayName;
+var ToastTitle = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
+  ToastPrimitives.Title,
+  {
+    ref,
+    className: cn("text-sm font-semibold", className),
+    ...props
+  }
+));
+ToastTitle.displayName = ToastPrimitives.Title.displayName;
+var ToastDescription = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
+  ToastPrimitives.Description,
+  {
+    ref,
+    className: cn("text-sm opacity-90", className),
+    ...props
+  }
+));
+ToastDescription.displayName = ToastPrimitives.Description.displayName;
+
+// src/components/ui/toaster.tsx
+import { jsx as jsx3, jsxs } from "react/jsx-runtime";
+function Toaster() {
+  const { toasts } = useToast();
+  return /* @__PURE__ */ jsxs(ToastProvider, { children: [
+    toasts.map(function({ id, title, description, action, ...props }) {
+      return /* @__PURE__ */ jsxs(Toast, { ...props, children: [
+        /* @__PURE__ */ jsxs("div", { className: "grid gap-1", children: [
+          title && /* @__PURE__ */ jsx3(ToastTitle, { children: title }),
+          description && /* @__PURE__ */ jsx3(ToastDescription, { children: description })
+        ] }),
+        action,
+        /* @__PURE__ */ jsx3(ToastClose, {})
+      ] }, id);
+    }),
+    /* @__PURE__ */ jsx3(ToastViewport, {})
+  ] });
+}
+
 // src/hooks/useActivityTracker.ts
+import { useRouter } from "next/navigation";
+import { useEffect as useEffect3 } from "react";
 var useActivityTracker = () => {
   const router = useRouter();
   const { logout } = useAuth();
@@ -3402,8 +3400,17 @@ var HeaderConfig = {
 };
 
 // src/index.tsx
-var index_default = { Header: Header_default, HeaderConfig, Footer: Footer_default, FooterConfig };
+var index_default = {
+  Header: Header_default,
+  HeaderConfig,
+  Footer: Footer_default,
+  FooterConfig,
+  AuthContext,
+  AuthProvider
+};
 export {
+  AuthContext,
+  AuthProvider,
   Footer_default as Footer,
   FooterConfig,
   Header_default as Header,

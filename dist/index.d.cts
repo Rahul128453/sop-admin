@@ -1,7 +1,23 @@
+import * as React$1 from 'react';
+import React__default, { Dispatch, SetStateAction } from 'react';
 import * as react_jsx_runtime from 'react/jsx-runtime';
 import * as _builder_io_sdk from '@builder.io/sdk';
 import { Component } from '@builder.io/sdk';
-import * as react from 'react';
+
+interface UserDetails {
+    id?: string;
+    refreshToken: string;
+    authToken: string;
+    user_email: string;
+    first_name?: string;
+    last_name?: string;
+}
+interface AuthContextProps {
+    user: UserDetails | null;
+    loading: boolean;
+    logout: () => void;
+    setUser: Dispatch<SetStateAction<UserDetails | null>>;
+}
 
 interface LinkDatProps {
     linksData: [
@@ -70,6 +86,11 @@ interface HeaderProps {
     viewBasketRoute: string;
 }
 
+declare const AuthContext: React__default.Context<AuthContextProps | undefined>;
+declare const AuthProvider: React__default.FC<{
+    children: React__default.ReactNode;
+}>;
+
 declare const Footer: ({ logoUrl, socialMedias, certificates, paymentIcons, linksData, email, hours, phone, }: FooterProps) => react_jsx_runtime.JSX.Element;
 
 declare const FooterConfig: Component;
@@ -79,10 +100,14 @@ declare const Header: React.FC<HeaderProps>;
 declare const HeaderConfig: Component;
 
 declare const _default: {
-    Header: react.FC<HeaderProps>;
+    Header: React$1.FC<HeaderProps>;
     HeaderConfig: _builder_io_sdk.Component;
     Footer: ({ logoUrl, socialMedias, certificates, paymentIcons, linksData, email, hours, phone, }: FooterProps) => react_jsx_runtime.JSX.Element;
     FooterConfig: _builder_io_sdk.Component;
+    AuthContext: React$1.Context<AuthContextProps | undefined>;
+    AuthProvider: React$1.FC<{
+        children: React.ReactNode;
+    }>;
 };
 
-export { Footer, FooterConfig, Header, HeaderConfig, _default as default };
+export { AuthContext, AuthProvider, Footer, FooterConfig, Header, HeaderConfig, _default as default };

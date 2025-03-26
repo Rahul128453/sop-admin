@@ -473,6 +473,11 @@ var AuthProvider = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
+      toast({
+        title: "Successfully logged out",
+        description: "You have been signed out of your account.",
+        variant: "success"
+      });
     } catch {
       toast({
         title: "Request Failed",
@@ -503,7 +508,8 @@ var ToastViewport = React3.forwardRef(({ className, ...props }, ref) => /* @__PU
   {
     ref,
     className: cn(
-      "fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]",
+      "fixed z-[100] flex max-h-screen w-full flex-col-reverse p-4",
+      "bottom-0 right-0 sm:bottom-auto sm:top-0 sm:flex-col md:max-w-[420px]",
       className
     ),
     ...props
@@ -516,7 +522,8 @@ var toastVariants = (0, import_class_variance_authority.cva)(
     variants: {
       variant: {
         default: "border bg-background text-foreground",
-        destructive: "destructive group border-destructive bg-destructive text-destructive-foreground"
+        destructive: "group border-destructive bg-destructive text-destructive-foreground",
+        success: "bg-success-old-600 text-white"
       }
     },
     defaultVariants: {
@@ -524,13 +531,17 @@ var toastVariants = (0, import_class_variance_authority.cva)(
     }
   }
 );
-var Toast = React3.forwardRef(({ className, variant, ...props }, ref) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+var Toast = React3.forwardRef(({ className, variant, children, ...props }, ref) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
     ToastPrimitives.Root,
     {
       ref,
       className: cn(toastVariants({ variant }), className),
-      ...props
+      ...props,
+      children: [
+        children,
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ToastClose, { variant })
+      ]
     }
   );
 });
@@ -547,17 +558,17 @@ var ToastAction = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE
   }
 ));
 ToastAction.displayName = ToastPrimitives.Action.displayName;
-var ToastClose = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+var ToastClose = React3.forwardRef(({ className, variant, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
   ToastPrimitives.Close,
   {
     ref,
     className: cn(
-      "absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
+      "absolute right-2 top-2 rounded-md p-1 transition-opacity focus:outline-none focus:ring-2",
+      variant === "default" ? "text-black hover:text-black focus:ring-gray-300" : "text-white hover:text-white focus:ring-white",
       className
     ),
-    "toast-close": "",
     ...props,
-    children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react.X, { className: "h-4 w-4" })
+    children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react.X, { className: "size-4" })
   }
 ));
 ToastClose.displayName = ToastPrimitives.Close.displayName;
@@ -565,7 +576,11 @@ var ToastTitle = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE_
   ToastPrimitives.Title,
   {
     ref,
-    className: cn("text-sm font-semibold", className),
+    className: cn(
+      "text-sm font-semibold",
+      className,
+      "max-w-full overflow-hidden whitespace-normal break-words"
+    ),
     ...props
   }
 ));
@@ -574,7 +589,11 @@ var ToastDescription = React3.forwardRef(({ className, ...props }, ref) => /* @_
   ToastPrimitives.Description,
   {
     ref,
-    className: cn("text-sm opacity-90", className),
+    className: cn(
+      "text-sm opacity-90",
+      className,
+      "max-w-full overflow-hidden whitespace-normal break-words"
+    ),
     ...props
   }
 ));

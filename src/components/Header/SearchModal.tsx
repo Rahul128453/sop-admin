@@ -2,7 +2,7 @@ import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
 import {
   type Dispatch,
@@ -14,7 +14,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { StockBadgeValue } from "@/lib/types";
-import { cn, getAUProductUrl, isEmpty } from "@/lib/utils";
+import { cn, getAUProductUrl, isEmpty, removeOverflowClass } from "@/lib/utils";
 
 import type { TopSearchProps } from "./SearchBar";
 import {
@@ -45,6 +45,7 @@ const SearchModal = ({
   setSelectedCategory: Dispatch<SetStateAction<string>>;
 }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState("");
@@ -114,14 +115,16 @@ const SearchModal = ({
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
-        router.push(
-          `/browse/q-${encodeURIComponent(
-            searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
-          )}`
-        );
+        const url = `/browse/q-${encodeURIComponent(
+          searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
+        )}`;
+        router.push(url);
+        if (pathname === url) {
+          setOpen(false);
+        }
       }
     },
-    [searchValue, router]
+    [searchValue, router, pathname]
   );
 
   const isNoResults =
@@ -136,7 +139,7 @@ const SearchModal = ({
       <Button
         onClick={() => {
           setSelectedCategory("");
-          document.body.classList.remove('overflow-hidden')
+          removeOverflowClass();
           setOpen(true);
         }}
         className="w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit"

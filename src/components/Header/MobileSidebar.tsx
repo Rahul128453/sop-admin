@@ -8,13 +8,15 @@ import {
   // TODO: Updated when we implemented popular treatments
   // getAUProductUrl,
   getAUTreatmentUrl,
+  removeOverflowClass,
 } from "@/lib/utils";
 
 import CategoriesSection from "./CategoriesSection";
 import Logo from "./logo";
 
 const listHeadingClassName =
-  "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter";
+  "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter tracking-heading1";
+
 const listItemClassName =
   "border-grey-new-200 flex w-full items-center justify-between border-b";
 
@@ -39,7 +41,7 @@ const MobileSidebar = ({
 
   const handleBack = () => {
     if (selectedCategory) {
-      document.body.classList.remove("overflow-hidden");
+      removeOverflowClass();
       setSelectedCategory("");
     }
   };
@@ -47,7 +49,7 @@ const MobileSidebar = ({
   const handleClose = () => {
     setOpen(false);
     setSelectedCategory("");
-    document.body.classList.remove("overflow-hidden");
+    removeOverflowClass();
   };
 
   const popularTreatments = (
@@ -60,7 +62,7 @@ const MobileSidebar = ({
             // TODO: Updated when we implemented popular treatments
             // href={`${getAUProductUrl(p.name, selectedCondition)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
             href={"/"}
-            className="text-base leading-[20.8px] text-pure-black"
+            className="text-base leading-[20.8px] text-pure-black tracking-heading1"
           >
             {p}
           </Link>
@@ -98,7 +100,7 @@ const MobileSidebar = ({
                 <li key={sc} className={cn(listItemClassName, "pb-4 pt-6")}>
                   <Link
                     href={getAUTreatmentUrl(sc)}
-                    className="text-base leading-[20.8px] text-pure-black"
+                    className="text-base tracking-heading1 leading-[20.8px] text-pure-black"
                   >
                     {sc}
                   </Link>
@@ -135,7 +137,9 @@ const MobileSidebar = ({
             className="flex w-full items-center justify-end gap-2"
           >
             <ChevronLeft size={20} className="mt-1 text-dark-700" />
-            <span className="leading-[1.7] text-dark-700 underline">Back</span>
+            <span className="leading-[1.7] text-dark-700 underline tracking-heading1">
+              Back
+            </span>
           </button>
         </div>
       )}

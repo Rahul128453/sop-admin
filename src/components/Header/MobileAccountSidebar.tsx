@@ -1,10 +1,7 @@
 import { LogOut, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-	useEffect,
-	useState
-} from "react";
+import { useEffect, useState } from "react";
 
 import { cn, isEmpty } from "@/lib/utils";
 
@@ -12,82 +9,83 @@ import type { MyAccountMenuType } from "./types";
 import { useAuth } from "../context/AuthContext";
 
 const MobileAccountSidebar = ({
-	myAccountMenu,
+  myAccountMenu,
 }: {
-	myAccountMenu: MyAccountMenuType[];
+  myAccountMenu: MyAccountMenuType[];
 }) => {
-	const [isOpen, setIsOpen] = useState(false);
-	const [isNotLoggedIn, setIsNotLoggedIn] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isNotLoggedIn, setIsNotLoggedIn] = useState(true);
 
-	const { user, logout } = useAuth();
+  const { user, logout } = useAuth();
 
-	useEffect(() => {
-		setIsNotLoggedIn(isEmpty(user));
-	}, [user]);
+  useEffect(() => {
+    setIsNotLoggedIn(isEmpty(user));
+  }, [user]);
 
-	const handleLogout = () => {
-		logout();
-	};
+  const handleLogout = () => {
+    setIsOpen(false);
+    logout();
+  };
 
-	return (
-		<>
-			{isNotLoggedIn ? (
-				<Link href='/login'>
-					<Image
-						width={24}
-						height={24}
-						src='/user.svg'
-						alt='user icon'
-						className='h-[19px] w-[16.39px]'
-					/>
-				</Link>
-			) : (
-				<button type='button' onClick={() => setIsOpen(true)}>
-					<Image
-						width={24}
-						height={24}
-						src='/user.svg'
-						alt='user icon'
-						className='h-[19px] w-[16.39px]'
-					/>
-				</button>
-			)}
-			<div
-				className={cn(
-					"fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col items-start bg-white p-6 transition-all duration-300",
-					isOpen ? "translate-x-0" : "-translate-x-full",
-				)}
-			>
-				<div className='w-full grow'>
-					<div className='mb-[19.5px] mt-[23.5px] flex w-full justify-between'>
-						<p className='text-xl font-normal leading-[25px] text-pure-black'>
-							My Account
-						</p>
-						<X size={24} onClick={() => setIsOpen(false)} />
-					</div>
-					<ul className='flex list-none flex-col p-0'>
-						{myAccountMenu?.map((option) => (
-							<li
-								key={option.label}
-								className='flex items-center gap-2 border-b py-6'
-							>
-								<Image src={option.icon} alt='icon' width={20} height={20} />
-								<p>{option.label}</p>
-							</li>
-						))}
-					</ul>
-				</div>
-				<button
-					onClick={handleLogout}
-					type='button'
-					className='mb-2 flex w-full gap-2 border-t border-grey-200 pb-2 pt-6 text-base font-normal leading-heading3 text-font-tertiary'
-				>
-					<LogOut />
-					Log out
-				</button>
-			</div>
-		</>
-	);
+  return (
+    <>
+      {isNotLoggedIn ? (
+        <Link href="/login">
+          <Image
+            width={24}
+            height={24}
+            src="/user.svg"
+            alt="user icon"
+            className="h-[19px] w-[16.39px]"
+          />
+        </Link>
+      ) : (
+        <button type="button" onClick={() => setIsOpen(true)}>
+          <Image
+            width={24}
+            height={24}
+            src="/user.svg"
+            alt="user icon"
+            className="h-[19px] w-[16.39px]"
+          />
+        </button>
+      )}
+      <div
+        className={cn(
+          "fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col items-start bg-white p-6 transition-all duration-300",
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        )}
+      >
+        <div className="w-full grow">
+          <div className="mb-[19.5px] mt-[23.5px] flex w-full justify-between">
+            <p className="text-xl font-normal leading-[25px] text-pure-black">
+              My Account
+            </p>
+            <X size={24} onClick={() => setIsOpen(false)} />
+          </div>
+          <ul className="flex list-none flex-col p-0">
+            {myAccountMenu?.map((option) => (
+              <li
+                key={option.label}
+                className="flex items-center gap-2 border-b py-6"
+              >
+                <Image src={option.icon} alt="icon" width={20} height={20} />
+                <p>{option.label}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <button
+          onClick={handleLogout}
+          type="button"
+          className="mb-2 flex w-full gap-2 border-t border-grey-200 pb-2 pt-6 text-base font-normal leading-heading3 text-font-tertiary"
+        >
+          <LogOut />
+          Log out
+        </button>
+      </div>
+    </>
+  );
 };
 
 export default MobileAccountSidebar;

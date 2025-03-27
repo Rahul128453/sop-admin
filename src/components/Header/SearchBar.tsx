@@ -1,3 +1,4 @@
+// TODO: to remove this file as we replaced this functionality with search modal.
 "use client";
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";

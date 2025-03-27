@@ -340,3 +340,7 @@ export const getInputSpacing = ({
 
 	return variantStyles;
 };
+
+export const removeOverflowClass = () => {
+  document.body.classList.remove("overflow-hidden");
+};

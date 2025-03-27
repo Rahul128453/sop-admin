@@ -426,6 +426,9 @@ var getInputSpacing = ({
   }
   return variantStyles;
 };
+var removeOverflowClass = () => {
+  document.body.classList.remove("overflow-hidden");
+};
 
 // src/components/context/AuthContext.tsx
 var import_jsx_runtime = require("react/jsx-runtime");
@@ -1297,16 +1300,17 @@ var CategoriesSection = ({
           setSelectedCategory(c.name);
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "text-base leading-heading3 text-pure-black", children: c.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "text-base leading-heading3 text-pure-black tracking-heading1", children: c.name }),
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_lucide_react4.ArrowRight, { size: 14 }) })
         ]
       },
       c.name
     )) }),
-    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("ul", { className: "hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("li", { className: "leading-heading3 text-pure-black", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("ul", { className: "hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("li", { className: "leading-heading3 text-pure-black tracking-heading1", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(
       import_link3.default,
       {
         href: `/${category?.slug}`,
+        onClick: () => removeOverflowClass(),
         className: cn(
           "whitespace-nowrap",
           selectedCategory === category.name ? "text-red-600" : ""
@@ -1336,68 +1340,81 @@ var CategoryPage = ({
   const Treatments = ["Mounjaro", "Wegovy", "Saxenda"];
   const subcategories = conditionsAssociateWithCategory?.[selectedCategory] || [];
   const isGeneralCategory = selectedCategory?.toLowerCase()?.includes("general");
-  return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "hidden lg:block", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories.length > 0 ? (isGeneralCategory ? subcategories.slice(0, Math.ceil(subcategories.length / 2)) : subcategories).map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("li", { className: " list-none py-[6.5px]", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-        import_link4.default,
-        {
-          href: `${getAUTreatmentUrl(item)}`,
-          className: "hover:text-red-600 text-pure-black  text-base leading-heading3",
-          children: item
-        }
-      ) }, index)) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("li", { className: "list-none text-grey-old-500", children: "No conditions available." }) })
-    ] }),
-    isGeneralCategory && subcategories.length > COLUMN_MAX_COUNT && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "hidden lg:block", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h2", { className: "invisible mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories?.length > 0 && subcategories.slice(Math.ceil(subcategories.length / 2)).map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-        "li",
-        {
-          className: "cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600",
-          children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+    "div",
+    {
+      className: cn(
+        "absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
+        selectedCategory ? "h-auto max-h-screen opacity-100" : "max-h-0 h-0 py-0 opacity-0"
+      ),
+      children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "hidden lg:block", children: selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter tracking-heading4", children: selectedCategory || "Category" }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories.length > 0 ? (isGeneralCategory ? subcategories.slice(
+            0,
+            Math.ceil(subcategories.length / 2)
+          ) : subcategories).map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("li", { className: " list-none py-[6.5px]", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
             import_link4.default,
             {
               href: `${getAUTreatmentUrl(item)}`,
+              onClick: () => removeOverflowClass(),
+              className: "hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1",
               children: item
             }
+          ) }, index)) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("li", { className: "list-none text-grey-old-500", children: "No conditions available." }) })
+        ] }) }),
+        isGeneralCategory && subcategories.length > COLUMN_MAX_COUNT && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "hidden lg:block", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h2", { className: "invisible mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories?.length > 0 && subcategories.slice(Math.ceil(subcategories.length / 2)).map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+            "li",
+            {
+              className: "cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600 tracking-heading1",
+              children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+                import_link4.default,
+                {
+                  href: `${getAUTreatmentUrl(item)}`,
+                  children: item
+                }
+              )
+            },
+            index
+          )) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "hidden lg:block", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h2", { className: "mb-3 text-lg font-norma tracking-heading4l leading-[25.2px] text-font-quarter", children: "Popular Treatments" }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ul", { className: "space-y-0.5 pl-0", children: Treatments.map((treatment, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+            "li",
+            {
+              className: "flex tracking-heading1 list-none items-center gap-2 py-[6.5px] leading-heading3 text-pure-black",
+              children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: treatment })
+            },
+            index
+          )) })
+        ] }),
+        !isGeneralCategory && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3", children: blogContent?.blogTopic }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "flex flex-col gap-2", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "text-2xl font-normal leading-[30px] text-pure-black", children: blogContent?.blogTitle }),
+            /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("p", { className: "flex items-center gap-3 text-lg leading-[25.2px] text-pure-black", children: [
+              "6 min read",
+              " ",
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_link4.default, { href: blogContent?.blogLink || "#", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_lucide_react5.ArrowRight, { size: 12 }) }) })
+            ] })
+          ] }),
+          blogContent?.blogImage && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
+            import_image5.default,
+            {
+              src: blogContent.blogImage,
+              alt: blogContent.blogImageAltText || "blog image",
+              className: "h-[212px] w-[312px] rounded-2.5xl object-cover",
+              width: 312,
+              height: 212
+            }
           )
-        },
-        index
-      )) })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "hidden lg:block", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: "Popular Treatments" }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ul", { className: "space-y-0.5 pl-0", children: Treatments.map((treatment, index) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-        "li",
-        {
-          className: "flex list-none items-center gap-2 py-[6.5px] leading-heading3 text-pure-black",
-          children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { children: treatment })
-        },
-        index
-      )) })
-    ] }),
-    !isGeneralCategory && /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3", children: blogContent?.blogTopic }),
-      /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "flex flex-col gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "text-2xl font-normal leading-[30px] text-pure-black", children: blogContent?.blogTitle }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("p", { className: "flex items-center gap-3 text-lg leading-[25.2px] text-pure-black", children: [
-          "6 min read",
-          " ",
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_link4.default, { href: blogContent?.blogLink || "#", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_lucide_react5.ArrowRight, { size: 12 }) }) })
         ] })
-      ] }),
-      blogContent?.blogImage && /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-        import_image5.default,
-        {
-          src: blogContent.blogImage,
-          alt: blogContent.blogImageAltText || "blog image",
-          className: "h-[212px] w-[312px] rounded-2.5xl object-cover",
-          width: 312,
-          height: 212
-        }
-      )
-    ] })
-  ] }) });
+      ] })
+    }
+  );
 };
 var CategoryPage_default = CategoryPage;
 
@@ -1406,7 +1423,7 @@ var import_image6 = __toESM(require("next/image"), 1);
 var import_link5 = __toESM(require("next/link"), 1);
 var import_jsx_runtime17 = require("react/jsx-runtime");
 var Logo = ({ src, height, width }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_link5.default, { href: "/", children: src && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_link5.default, { href: "/", onClick: () => removeOverflowClass(), children: src && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
     import_image6.default,
     {
       loading: "lazy",
@@ -1425,7 +1442,7 @@ var import_lucide_react6 = require("lucide-react");
 var import_link6 = __toESM(require("next/link"), 1);
 var import_react5 = require("react");
 var import_jsx_runtime18 = require("react/jsx-runtime");
-var listHeadingClassName = "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter";
+var listHeadingClassName = "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter tracking-heading1";
 var listItemClassName = "border-grey-new-200 flex w-full items-center justify-between border-b";
 var treatments = ["Mounjaro", "Wegovy", "Saxenda"];
 var MobileSidebar = ({
@@ -1439,14 +1456,14 @@ var MobileSidebar = ({
   const conditions = conditionsAssociateWithCategory?.[selectedCategory] || [];
   const handleBack = () => {
     if (selectedCategory) {
-      document.body.classList.remove("overflow-hidden");
+      removeOverflowClass();
       setSelectedCategory("");
     }
   };
   const handleClose = () => {
     setOpen(false);
     setSelectedCategory("");
-    document.body.classList.remove("overflow-hidden");
+    removeOverflowClass();
   };
   const popularTreatments = (
     // TODO: Updated when we implemented popular treatments
@@ -1457,7 +1474,7 @@ var MobileSidebar = ({
           import_link6.default,
           {
             href: "/",
-            className: "text-base leading-[20.8px] text-pure-black",
+            className: "text-base leading-[20.8px] text-pure-black tracking-heading1",
             children: p
           }
         ),
@@ -1492,7 +1509,7 @@ var MobileSidebar = ({
                     import_link6.default,
                     {
                       href: getAUTreatmentUrl(sc),
-                      className: "text-base leading-[20.8px] text-pure-black",
+                      className: "text-base tracking-heading1 leading-[20.8px] text-pure-black",
                       children: sc
                     }
                   ),
@@ -1527,7 +1544,7 @@ var MobileSidebar = ({
             className: "flex w-full items-center justify-end gap-2",
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react6.ChevronLeft, { size: 20, className: "mt-1 text-dark-700" }),
-              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "leading-[1.7] text-dark-700 underline", children: "Back" })
+              /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "leading-[1.7] text-dark-700 underline tracking-heading1", children: "Back" })
             ]
           }
         ) })
@@ -2221,6 +2238,7 @@ var MobileAccountSidebar = ({
     setIsNotLoggedIn(isEmpty(user));
   }, [user]);
   const handleLogout = () => {
+    setIsOpen(false);
     logout();
   };
   return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(import_jsx_runtime23.Fragment, { children: [
@@ -2326,7 +2344,7 @@ var NavItems = ({
       className: "hidden lg:flex gap-6 max-md:ml-0 max-md:w-full sm:items-center",
       onMouseEnter: () => {
         setSelectedCategory("");
-        document.body.classList.remove("overflow-hidden");
+        removeOverflowClass();
       },
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("div", { className: "hidden lg:flex", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
@@ -2793,6 +2811,7 @@ var SearchModal = ({
   setSelectedCategory
 }) => {
   const router = (0, import_navigation5.useRouter)();
+  const pathname = (0, import_navigation5.usePathname)();
   const [open, setOpen] = (0, import_react9.useState)(false);
   const [searchValue, setSearchValue] = (0, import_react9.useState)("");
   const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react9.useState)("");
@@ -2849,14 +2868,16 @@ var SearchModal = ({
   const handleKeyDown = (0, import_react9.useCallback)(
     (e) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
-        router.push(
-          `/browse/q-${encodeURIComponent(
-            searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
-          )}`
-        );
+        const url = `/browse/q-${encodeURIComponent(
+          searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
+        )}`;
+        router.push(url);
+        if (pathname === url) {
+          setOpen(false);
+        }
       }
     },
-    [searchValue, router]
+    [searchValue, router, pathname]
   );
   const isNoResults = isEmpty(autoSuggestData?.autoSuggest) && !productSearchDataLoading && !autoSuggestLoading && isEmpty(productSearchData?.productSearch?.edges) && !isEmpty(debouncedSearchValue);
   return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
@@ -2865,7 +2886,7 @@ var SearchModal = ({
       {
         onClick: () => {
           setSelectedCategory("");
-          document.body.classList.remove("overflow-hidden");
+          removeOverflowClass();
           setOpen(true);
         },
         className: "w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit",
@@ -3092,7 +3113,7 @@ var Header2 = ({
           "div",
           {
             onMouseLeave: () => {
-              document.body.classList.remove("overflow-hidden");
+              removeOverflowClass();
               setSelectedCategory("");
             },
             className: "container relative flex flex-col",
@@ -3101,7 +3122,7 @@ var Header2 = ({
                 "div",
                 {
                   className: cn(
-                    "relative block items-center justify-between rounded-2.5xl bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
+                    "relative block items-center justify-between rounded-2.5xl duration-0 bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
                     selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : ""
                   ),
                   children: [
@@ -3189,7 +3210,7 @@ var Header2 = ({
                   categories: categoriesData
                 }
               ),
-              !isSidebarOpen && selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                 CategoryPage_default,
                 {
                   selectedCategory,
@@ -3201,7 +3222,15 @@ var Header2 = ({
             ]
           }
         ),
-        selectedCategory && !isSidebarOpen && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black opacity-40 lg:block" })
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+          "div",
+          {
+            className: cn(
+              "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black duration-300 lg:block",
+              selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30"
+            )
+          }
+        )
       ]
     }
   );

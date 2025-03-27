@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
+import { removeOverflowClass } from "@/lib/utils";
+
 interface LogoProps {
   src: string;
   height: number;
@@ -11,7 +13,7 @@ interface LogoProps {
 const Logo: React.FC<LogoProps> = ({ src, height, width }) => {
   return (
     <div className="block flex-col max-md:ml-0 lg:flex">
-      <Link href={"/"}>
+      <Link href={"/"} onClick={() => removeOverflowClass()}>
         {src && (
           <Image
             loading="lazy"

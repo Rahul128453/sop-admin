@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { getAUTreatmentUrl } from "@/lib/utils";
+import { cn, getAUTreatmentUrl, removeOverflowClass } from "@/lib/utils";
 
 type CategoryPageProps = {
   selectedCategory: string;
@@ -36,33 +36,48 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
     ?.includes("general");
 
   return (
-    <div className="absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block">
+    <div
+      className={cn(
+        "absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
+        selectedCategory
+          ? "h-auto max-h-screen opacity-100"
+          : "max-h-0 h-0 py-0 opacity-0"
+      )}
+    >
       <div className="lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3">
         <div className="hidden lg:block">
-          <h2 className="mb-3 text-lg font-normal leading-[25.2px] text-font-quarter">
-            {selectedCategory || "Category"}
-          </h2>
-          <ul className="space-y-0.5 pl-0 text-grey-old-700">
-            {subcategories.length > 0 ? (
-              (isGeneralCategory
-                ? subcategories.slice(0, Math.ceil(subcategories.length / 2))
-                : subcategories
-              ).map((item, index) => (
-                <li key={index} className=" list-none py-[6.5px]">
-                  <Link
-                    href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
-                    className="hover:text-red-600 text-pure-black  text-base leading-heading3"
-                  >
-                    {item}
-                  </Link>
-                </li>
-              ))
-            ) : (
-              <li className="list-none text-grey-old-500">
-                No conditions available.
-              </li>
-            )}
-          </ul>
+          {selectedCategory && (
+            <>
+              <h2 className="mb-3 text-lg font-normal leading-[25.2px] text-font-quarter tracking-heading4">
+                {selectedCategory || "Category"}
+              </h2>
+              <ul className="space-y-0.5 pl-0 text-grey-old-700">
+                {subcategories.length > 0 ? (
+                  (isGeneralCategory
+                    ? subcategories.slice(
+                        0,
+                        Math.ceil(subcategories.length / 2)
+                      )
+                    : subcategories
+                  ).map((item, index) => (
+                    <li key={index} className=" list-none py-[6.5px]">
+                      <Link
+                        href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+                        onClick={() => removeOverflowClass()}
+                        className="hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1"
+                      >
+                        {item}
+                      </Link>
+                    </li>
+                  ))
+                ) : (
+                  <li className="list-none text-grey-old-500">
+                    No conditions available.
+                  </li>
+                )}
+              </ul>
+            </>
+          )}
         </div>
 
         {isGeneralCategory && subcategories.length > COLUMN_MAX_COUNT && (
@@ -77,7 +92,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                   .map((item, index) => (
                     <li
                       key={index}
-                      className="cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600"
+                      className="cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600 tracking-heading1"
                     >
                       <Link
                         href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
@@ -92,14 +107,14 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
 
         {/* TODO: Currently it's static */}
         <div className="hidden lg:block">
-          <h2 className="mb-3 text-lg font-normal leading-[25.2px] text-font-quarter">
+          <h2 className="mb-3 text-lg font-norma tracking-heading4l leading-[25.2px] text-font-quarter">
             Popular Treatments
           </h2>
           <ul className="space-y-0.5 pl-0">
             {Treatments.map((treatment, index) => (
               <li
                 key={index}
-                className="flex list-none items-center gap-2 py-[6.5px] leading-heading3 text-pure-black"
+                className="flex tracking-heading1 list-none items-center gap-2 py-[6.5px] leading-heading3 text-pure-black"
               >
                 <span>{treatment}</span>
               </li>

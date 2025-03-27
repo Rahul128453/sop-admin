@@ -12,7 +12,7 @@ import React, {
 } from "react";
 
 import { DropdownMenuComponent } from "@/components/ui/dropdown-menu";
-import { cn, isEmpty } from "@/lib/utils";
+import { cn, isEmpty, removeOverflowClass } from "@/lib/utils";
 
 import Basket from "./Basket";
 import MobileAccountSidebar from "./MobileAccountSidebar";
@@ -71,7 +71,7 @@ const NavItems: React.FC<NavItemProps> = ({
         className="hidden lg:flex gap-6 max-md:ml-0 max-md:w-full sm:items-center"
         onMouseEnter={() => {
           setSelectedCategory("");
-          document.body.classList.remove("overflow-hidden");
+          removeOverflowClass()
         }}
       >
         <div className="hidden lg:flex">

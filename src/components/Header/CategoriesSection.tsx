@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Dispatch, SetStateAction } from "react";
 
 import type { CategoryProps } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, removeOverflowClass } from "@/lib/utils";
 
 interface Props {
 	categories: CategoryProps[];
@@ -27,7 +27,7 @@ const CategoriesSection = ({
 							setSelectedCategory(c.name);
 						}}
 					>
-						<p className='text-base leading-heading3 text-pure-black'>
+						<p className='text-base leading-heading3 text-pure-black tracking-heading1'>
 							{c.name}
 						</p>
 						<div className='flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200'>
@@ -38,9 +38,10 @@ const CategoriesSection = ({
 			</ul>
 			<ul className='hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8'>
 				{categories.map((category) => (
-					<li key={category.name} className='leading-heading3 text-pure-black'>
+					<li key={category.name} className='leading-heading3 text-pure-black tracking-heading1'>
 						<Link
 							href={`/${category?.slug}`}
+							onClick={() => removeOverflowClass()}
 							className={cn(
                 "whitespace-nowrap",
 								selectedCategory === category.name ? "text-red-600" : "",

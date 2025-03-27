@@ -3,7 +3,7 @@ import { builder } from "@builder.io/sdk";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 
-import { cn } from "@/lib/utils";
+import { cn, removeOverflowClass } from "@/lib/utils";
 
 import CategoriesSection from "./CategoriesSection";
 import CategoryPage from "./CategoryPage";
@@ -112,14 +112,14 @@ const Header: React.FC<HeaderProps> = ({
 
       <div
         onMouseLeave={() => {
-          document.body.classList.remove("overflow-hidden");
+          removeOverflowClass()
           setSelectedCategory("");
         }}
         className="container relative flex flex-col"
       >
         <div
           className={cn(
-            "relative block items-center justify-between rounded-2.5xl bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
+            "relative block items-center justify-between rounded-2.5xl duration-0 bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
             selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : ""
           )}
         >
@@ -188,19 +188,20 @@ const Header: React.FC<HeaderProps> = ({
           conditionsAssociateWithCategory={conditionsAssociateWithCategory}
           categories={categoriesData}
         />
+        <CategoryPage
+          selectedCategory={selectedCategory}
+          setSelectedCategory={setSelectedCategory}
+          conditionsAssociateWithCategory={conditionsAssociateWithCategory}
+          blogContent={blogContent}
+        />
 
-        {!isSidebarOpen && selectedCategory && (
-          <CategoryPage
-            selectedCategory={selectedCategory}
-            setSelectedCategory={setSelectedCategory}
-            conditionsAssociateWithCategory={conditionsAssociateWithCategory}
-            blogContent={blogContent}
-          />
-        )}
       </div>
-      {selectedCategory && !isSidebarOpen && (
-        <div className="fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black opacity-40 lg:block" />
-      )}
+      <div
+        className={cn(
+          "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black duration-300 lg:block",
+          selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30"
+        )}
+      />
     </header>
   );
 };

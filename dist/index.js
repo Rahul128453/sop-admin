@@ -391,6 +391,9 @@ var getInputSpacing = ({
   }
   return variantStyles;
 };
+var removeOverflowClass = () => {
+  document.body.classList.remove("overflow-hidden");
+};
 
 // src/components/context/AuthContext.tsx
 import { jsx } from "react/jsx-runtime";
@@ -1267,16 +1270,17 @@ var CategoriesSection = ({
           setSelectedCategory(c.name);
         },
         children: [
-          /* @__PURE__ */ jsx15("p", { className: "text-base leading-heading3 text-pure-black", children: c.name }),
+          /* @__PURE__ */ jsx15("p", { className: "text-base leading-heading3 text-pure-black tracking-heading1", children: c.name }),
           /* @__PURE__ */ jsx15("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx15(ArrowRight, { size: 14 }) })
         ]
       },
       c.name
     )) }),
-    /* @__PURE__ */ jsx15("ul", { className: "hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ jsx15("li", { className: "leading-heading3 text-pure-black", children: /* @__PURE__ */ jsx15(
+    /* @__PURE__ */ jsx15("ul", { className: "hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ jsx15("li", { className: "leading-heading3 text-pure-black tracking-heading1", children: /* @__PURE__ */ jsx15(
       Link3,
       {
         href: `/${category?.slug}`,
+        onClick: () => removeOverflowClass(),
         className: cn(
           "whitespace-nowrap",
           selectedCategory === category.name ? "text-red-600" : ""
@@ -1296,7 +1300,7 @@ var CategoriesSection_default = CategoriesSection;
 import { ArrowRight as ArrowRight2 } from "lucide-react";
 import Image5 from "next/image";
 import Link4 from "next/link";
-import { jsx as jsx16, jsxs as jsxs11 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx16, jsxs as jsxs11 } from "react/jsx-runtime";
 var COLUMN_MAX_COUNT = 6;
 var CategoryPage = ({
   selectedCategory,
@@ -1306,68 +1310,81 @@ var CategoryPage = ({
   const Treatments = ["Mounjaro", "Wegovy", "Saxenda"];
   const subcategories = conditionsAssociateWithCategory?.[selectedCategory] || [];
   const isGeneralCategory = selectedCategory?.toLowerCase()?.includes("general");
-  return /* @__PURE__ */ jsx16("div", { className: "absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden h-auto max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block", children: /* @__PURE__ */ jsxs11("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
-    /* @__PURE__ */ jsxs11("div", { className: "hidden lg:block", children: [
-      /* @__PURE__ */ jsx16("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
-      /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories.length > 0 ? (isGeneralCategory ? subcategories.slice(0, Math.ceil(subcategories.length / 2)) : subcategories).map((item, index) => /* @__PURE__ */ jsx16("li", { className: " list-none py-[6.5px]", children: /* @__PURE__ */ jsx16(
-        Link4,
-        {
-          href: `${getAUTreatmentUrl(item)}`,
-          className: "hover:text-red-600 text-pure-black  text-base leading-heading3",
-          children: item
-        }
-      ) }, index)) : /* @__PURE__ */ jsx16("li", { className: "list-none text-grey-old-500", children: "No conditions available." }) })
-    ] }),
-    isGeneralCategory && subcategories.length > COLUMN_MAX_COUNT && /* @__PURE__ */ jsxs11("div", { className: "hidden lg:block", children: [
-      /* @__PURE__ */ jsx16("h2", { className: "invisible mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
-      /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories?.length > 0 && subcategories.slice(Math.ceil(subcategories.length / 2)).map((item, index) => /* @__PURE__ */ jsx16(
-        "li",
-        {
-          className: "cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600",
-          children: /* @__PURE__ */ jsx16(
+  return /* @__PURE__ */ jsx16(
+    "div",
+    {
+      className: cn(
+        "absolute inset-x-8 xl:inset-x-10 top-full z-50 hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
+        selectedCategory ? "h-auto max-h-screen opacity-100" : "max-h-0 h-0 py-0 opacity-0"
+      ),
+      children: /* @__PURE__ */ jsxs11("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
+        /* @__PURE__ */ jsx16("div", { className: "hidden lg:block", children: selectedCategory && /* @__PURE__ */ jsxs11(Fragment4, { children: [
+          /* @__PURE__ */ jsx16("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter tracking-heading4", children: selectedCategory || "Category" }),
+          /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories.length > 0 ? (isGeneralCategory ? subcategories.slice(
+            0,
+            Math.ceil(subcategories.length / 2)
+          ) : subcategories).map((item, index) => /* @__PURE__ */ jsx16("li", { className: " list-none py-[6.5px]", children: /* @__PURE__ */ jsx16(
             Link4,
             {
               href: `${getAUTreatmentUrl(item)}`,
+              onClick: () => removeOverflowClass(),
+              className: "hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1",
               children: item
             }
+          ) }, index)) : /* @__PURE__ */ jsx16("li", { className: "list-none text-grey-old-500", children: "No conditions available." }) })
+        ] }) }),
+        isGeneralCategory && subcategories.length > COLUMN_MAX_COUNT && /* @__PURE__ */ jsxs11("div", { className: "hidden lg:block", children: [
+          /* @__PURE__ */ jsx16("h2", { className: "invisible mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: selectedCategory || "Category" }),
+          /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories?.length > 0 && subcategories.slice(Math.ceil(subcategories.length / 2)).map((item, index) => /* @__PURE__ */ jsx16(
+            "li",
+            {
+              className: "cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600 tracking-heading1",
+              children: /* @__PURE__ */ jsx16(
+                Link4,
+                {
+                  href: `${getAUTreatmentUrl(item)}`,
+                  children: item
+                }
+              )
+            },
+            index
+          )) })
+        ] }),
+        /* @__PURE__ */ jsxs11("div", { className: "hidden lg:block", children: [
+          /* @__PURE__ */ jsx16("h2", { className: "mb-3 text-lg font-norma tracking-heading4l leading-[25.2px] text-font-quarter", children: "Popular Treatments" }),
+          /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0", children: Treatments.map((treatment, index) => /* @__PURE__ */ jsx16(
+            "li",
+            {
+              className: "flex tracking-heading1 list-none items-center gap-2 py-[6.5px] leading-heading3 text-pure-black",
+              children: /* @__PURE__ */ jsx16("span", { children: treatment })
+            },
+            index
+          )) })
+        ] }),
+        !isGeneralCategory && /* @__PURE__ */ jsxs11("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
+          /* @__PURE__ */ jsx16("div", { className: "test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3", children: blogContent?.blogTopic }),
+          /* @__PURE__ */ jsxs11("div", { className: "flex flex-col gap-2", children: [
+            /* @__PURE__ */ jsx16("p", { className: "text-2xl font-normal leading-[30px] text-pure-black", children: blogContent?.blogTitle }),
+            /* @__PURE__ */ jsxs11("p", { className: "flex items-center gap-3 text-lg leading-[25.2px] text-pure-black", children: [
+              "6 min read",
+              " ",
+              /* @__PURE__ */ jsx16(Link4, { href: blogContent?.blogLink || "#", children: /* @__PURE__ */ jsx16("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx16(ArrowRight2, { size: 12 }) }) })
+            ] })
+          ] }),
+          blogContent?.blogImage && /* @__PURE__ */ jsx16(
+            Image5,
+            {
+              src: blogContent.blogImage,
+              alt: blogContent.blogImageAltText || "blog image",
+              className: "h-[212px] w-[312px] rounded-2.5xl object-cover",
+              width: 312,
+              height: 212
+            }
           )
-        },
-        index
-      )) })
-    ] }),
-    /* @__PURE__ */ jsxs11("div", { className: "hidden lg:block", children: [
-      /* @__PURE__ */ jsx16("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter", children: "Popular Treatments" }),
-      /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0", children: Treatments.map((treatment, index) => /* @__PURE__ */ jsx16(
-        "li",
-        {
-          className: "flex list-none items-center gap-2 py-[6.5px] leading-heading3 text-pure-black",
-          children: /* @__PURE__ */ jsx16("span", { children: treatment })
-        },
-        index
-      )) })
-    ] }),
-    !isGeneralCategory && /* @__PURE__ */ jsxs11("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
-      /* @__PURE__ */ jsx16("div", { className: "test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3", children: blogContent?.blogTopic }),
-      /* @__PURE__ */ jsxs11("div", { className: "flex flex-col gap-2", children: [
-        /* @__PURE__ */ jsx16("p", { className: "text-2xl font-normal leading-[30px] text-pure-black", children: blogContent?.blogTitle }),
-        /* @__PURE__ */ jsxs11("p", { className: "flex items-center gap-3 text-lg leading-[25.2px] text-pure-black", children: [
-          "6 min read",
-          " ",
-          /* @__PURE__ */ jsx16(Link4, { href: blogContent?.blogLink || "#", children: /* @__PURE__ */ jsx16("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx16(ArrowRight2, { size: 12 }) }) })
         ] })
-      ] }),
-      blogContent?.blogImage && /* @__PURE__ */ jsx16(
-        Image5,
-        {
-          src: blogContent.blogImage,
-          alt: blogContent.blogImageAltText || "blog image",
-          className: "h-[212px] w-[312px] rounded-2.5xl object-cover",
-          width: 312,
-          height: 212
-        }
-      )
-    ] })
-  ] }) });
+      ] })
+    }
+  );
 };
 var CategoryPage_default = CategoryPage;
 
@@ -1376,7 +1393,7 @@ import Image6 from "next/image";
 import Link5 from "next/link";
 import { jsx as jsx17 } from "react/jsx-runtime";
 var Logo = ({ src, height, width }) => {
-  return /* @__PURE__ */ jsx17("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx17(Link5, { href: "/", children: src && /* @__PURE__ */ jsx17(
+  return /* @__PURE__ */ jsx17("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx17(Link5, { href: "/", onClick: () => removeOverflowClass(), children: src && /* @__PURE__ */ jsx17(
     Image6,
     {
       loading: "lazy",
@@ -1395,7 +1412,7 @@ import { ArrowRight as ArrowRight3, ChevronLeft, X as X2 } from "lucide-react";
 import Link6 from "next/link";
 import { useState as useState3 } from "react";
 import { jsx as jsx18, jsxs as jsxs12 } from "react/jsx-runtime";
-var listHeadingClassName = "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter";
+var listHeadingClassName = "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter tracking-heading1";
 var listItemClassName = "border-grey-new-200 flex w-full items-center justify-between border-b";
 var treatments = ["Mounjaro", "Wegovy", "Saxenda"];
 var MobileSidebar = ({
@@ -1409,14 +1426,14 @@ var MobileSidebar = ({
   const conditions = conditionsAssociateWithCategory?.[selectedCategory] || [];
   const handleBack = () => {
     if (selectedCategory) {
-      document.body.classList.remove("overflow-hidden");
+      removeOverflowClass();
       setSelectedCategory("");
     }
   };
   const handleClose = () => {
     setOpen(false);
     setSelectedCategory("");
-    document.body.classList.remove("overflow-hidden");
+    removeOverflowClass();
   };
   const popularTreatments = (
     // TODO: Updated when we implemented popular treatments
@@ -1427,7 +1444,7 @@ var MobileSidebar = ({
           Link6,
           {
             href: "/",
-            className: "text-base leading-[20.8px] text-pure-black",
+            className: "text-base leading-[20.8px] text-pure-black tracking-heading1",
             children: p
           }
         ),
@@ -1462,7 +1479,7 @@ var MobileSidebar = ({
                     Link6,
                     {
                       href: getAUTreatmentUrl(sc),
-                      className: "text-base leading-[20.8px] text-pure-black",
+                      className: "text-base tracking-heading1 leading-[20.8px] text-pure-black",
                       children: sc
                     }
                   ),
@@ -1497,7 +1514,7 @@ var MobileSidebar = ({
             className: "flex w-full items-center justify-end gap-2",
             children: [
               /* @__PURE__ */ jsx18(ChevronLeft, { size: 20, className: "mt-1 text-dark-700" }),
-              /* @__PURE__ */ jsx18("span", { className: "leading-[1.7] text-dark-700 underline", children: "Back" })
+              /* @__PURE__ */ jsx18("span", { className: "leading-[1.7] text-dark-700 underline tracking-heading1", children: "Back" })
             ]
           }
         ) })
@@ -1671,7 +1688,7 @@ import { useRouter as useRouter2 } from "next/navigation";
 import { Slot } from "@radix-ui/react-slot";
 import { cva as cva2 } from "class-variance-authority";
 import * as React6 from "react";
-import { Fragment as Fragment4, jsx as jsx20, jsxs as jsxs14 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx20, jsxs as jsxs14 } from "react/jsx-runtime";
 var buttonVariants = cva2(
   "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:text-grey-300",
   {
@@ -1765,7 +1782,7 @@ var Button = React6.forwardRef(
             }
           ),
           /* @__PURE__ */ jsx20("span", { className: "text-current", children: "Loading" })
-        ] }) : /* @__PURE__ */ jsxs14(Fragment4, { children: [
+        ] }) : /* @__PURE__ */ jsxs14(Fragment5, { children: [
           props.children,
           IconRight && !loading && /* @__PURE__ */ jsx20(
             IconRight,
@@ -2183,11 +2200,8 @@ var Basket_default = Basket;
 import { LogOut, X as X3 } from "lucide-react";
 import Image9 from "next/image";
 import Link7 from "next/link";
-import {
-  useEffect as useEffect7,
-  useState as useState4
-} from "react";
-import { Fragment as Fragment5, jsx as jsx23, jsxs as jsxs17 } from "react/jsx-runtime";
+import { useEffect as useEffect7, useState as useState4 } from "react";
+import { Fragment as Fragment6, jsx as jsx23, jsxs as jsxs17 } from "react/jsx-runtime";
 var MobileAccountSidebar = ({
   myAccountMenu
 }) => {
@@ -2198,9 +2212,10 @@ var MobileAccountSidebar = ({
     setIsNotLoggedIn(isEmpty(user));
   }, [user]);
   const handleLogout = () => {
+    setIsOpen(false);
     logout();
   };
-  return /* @__PURE__ */ jsxs17(Fragment5, { children: [
+  return /* @__PURE__ */ jsxs17(Fragment6, { children: [
     isNotLoggedIn ? /* @__PURE__ */ jsx23(Link7, { href: "/login", children: /* @__PURE__ */ jsx23(
       Image9,
       {
@@ -2265,7 +2280,7 @@ var MobileAccountSidebar = ({
 var MobileAccountSidebar_default = MobileAccountSidebar;
 
 // src/components/Header/NavItems.tsx
-import { Fragment as Fragment6, jsx as jsx24, jsxs as jsxs18 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx24, jsxs as jsxs18 } from "react/jsx-runtime";
 var NavItems = ({
   isSidebarOpen,
   myAccountMenu,
@@ -2297,13 +2312,13 @@ var NavItems = ({
       )
     ] });
   }
-  return /* @__PURE__ */ jsx24(Fragment6, { children: /* @__PURE__ */ jsxs18(
+  return /* @__PURE__ */ jsx24(Fragment7, { children: /* @__PURE__ */ jsxs18(
     "div",
     {
       className: "hidden lg:flex gap-6 max-md:ml-0 max-md:w-full sm:items-center",
       onMouseEnter: () => {
         setSelectedCategory("");
-        document.body.classList.remove("overflow-hidden");
+        removeOverflowClass();
       },
       children: [
         /* @__PURE__ */ jsx24("div", { className: "hidden lg:flex", children: /* @__PURE__ */ jsx24(
@@ -2411,7 +2426,7 @@ import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import Image11 from "next/image";
 import Link9 from "next/link";
-import { useRouter as useRouter4 } from "next/navigation";
+import { usePathname as usePathname2, useRouter as useRouter4 } from "next/navigation";
 import {
   useCallback as useCallback3,
   useEffect as useEffect9,
@@ -2757,7 +2772,7 @@ var Input = React10.forwardRef(
 Input.displayName = "Input";
 
 // src/components/Header/SearchModal.tsx
-import { Fragment as Fragment7, jsx as jsx28, jsxs as jsxs21 } from "react/jsx-runtime";
+import { Fragment as Fragment8, jsx as jsx28, jsxs as jsxs21 } from "react/jsx-runtime";
 var getBgColor = (status) => {
   if (status === StockBadgeValue.available) {
     return "bg-green-500";
@@ -2774,6 +2789,7 @@ var SearchModal = ({
   setSelectedCategory
 }) => {
   const router = useRouter4();
+  const pathname = usePathname2();
   const [open, setOpen] = useState7(false);
   const [searchValue, setSearchValue] = useState7("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState7("");
@@ -2830,23 +2846,25 @@ var SearchModal = ({
   const handleKeyDown = useCallback3(
     (e) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
-        router.push(
-          `/browse/q-${encodeURIComponent(
-            searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
-          )}`
-        );
+        const url = `/browse/q-${encodeURIComponent(
+          searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
+        )}`;
+        router.push(url);
+        if (pathname === url) {
+          setOpen(false);
+        }
       }
     },
-    [searchValue, router]
+    [searchValue, router, pathname]
   );
   const isNoResults = isEmpty(autoSuggestData?.autoSuggest) && !productSearchDataLoading && !autoSuggestLoading && isEmpty(productSearchData?.productSearch?.edges) && !isEmpty(debouncedSearchValue);
-  return /* @__PURE__ */ jsxs21(Fragment7, { children: [
+  return /* @__PURE__ */ jsxs21(Fragment8, { children: [
     /* @__PURE__ */ jsxs21(
       Button,
       {
         onClick: () => {
           setSelectedCategory("");
-          document.body.classList.remove("overflow-hidden");
+          removeOverflowClass();
           setOpen(true);
         },
         className: "w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit",
@@ -3073,7 +3091,7 @@ var Header2 = ({
           "div",
           {
             onMouseLeave: () => {
-              document.body.classList.remove("overflow-hidden");
+              removeOverflowClass();
               setSelectedCategory("");
             },
             className: "container relative flex flex-col",
@@ -3082,7 +3100,7 @@ var Header2 = ({
                 "div",
                 {
                   className: cn(
-                    "relative block items-center justify-between rounded-2.5xl bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
+                    "relative block items-center justify-between rounded-2.5xl duration-0 bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
                     selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : ""
                   ),
                   children: [
@@ -3170,7 +3188,7 @@ var Header2 = ({
                   categories: categoriesData
                 }
               ),
-              !isSidebarOpen && selectedCategory && /* @__PURE__ */ jsx29(
+              /* @__PURE__ */ jsx29(
                 CategoryPage_default,
                 {
                   selectedCategory,
@@ -3182,7 +3200,15 @@ var Header2 = ({
             ]
           }
         ),
-        selectedCategory && !isSidebarOpen && /* @__PURE__ */ jsx29("div", { className: "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black opacity-40 lg:block" })
+        /* @__PURE__ */ jsx29(
+          "div",
+          {
+            className: cn(
+              "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black duration-300 lg:block",
+              selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30"
+            )
+          }
+        )
       ]
     }
   );

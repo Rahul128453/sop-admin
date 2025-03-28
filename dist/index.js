@@ -1824,7 +1824,7 @@ var BasketListing = ({
                 width: 24,
                 height: 24,
                 src: cartLogo || "",
-                alt: "cart icon",
+                alt: "Cart icon",
                 className: "size-[19px]"
               }
             ),

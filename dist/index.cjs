@@ -779,17 +779,27 @@ var import_image4 = __toESM(require("next/image"), 1);
 var import_image = __toESM(require("next/image"), 1);
 var import_jsx_runtime7 = require("react/jsx-runtime");
 var Certificate = ({ certificates }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "flex gap-[15.71px]", children: certificates && certificates.length > 0 && certificates.map((icon, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "flex h-7 items-center gap-4", children: certificates && certificates.length > 0 && certificates.map((icon, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
     "div",
     {
-      className: "flex h-6 flex-col max-md:ml-0 max-md:w-auto",
+      className: cn(
+        "flex flex-col items-center max-md:ml-0 max-md:w-auto",
+        icon.height === "Full" && "h-9",
+        icon.height === "Medium" && "h-6",
+        icon.height === "Small" && "h-4"
+      ),
       children: icon?.imageSrc && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
         import_image.default,
         {
           loading: "lazy",
           src: icon?.imageSrc || "",
           alt: icon?.imageAlt || "",
-          className: "box-border aspect-auto h-6 min-h-5 w-full min-w-5 shrink-0 overflow-hidden object-contain",
+          className: cn(
+            "box-border aspect-auto min-h-3 w-full min-w-5 shrink-0 overflow-hidden object-contain",
+            icon.height === "Full" && "h-9",
+            icon.height === "Medium" && "h-6",
+            icon.height === "Small" && "h-4"
+          ),
           height: 24,
           width: 100
         }
@@ -1206,6 +1216,14 @@ var FooterConfig = {
           type: "text",
           defaultValue: "Answer to be provided here.",
           required: true
+        },
+        {
+          name: "height",
+          friendlyName: "Height",
+          type: "enum",
+          defaultValue: "Full",
+          helperText: "Define the size of the certificate icon within the list.",
+          enum: ["Full", "Medium", "Small"]
         }
       ]
     },

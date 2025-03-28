@@ -17,6 +17,7 @@ export interface FooterProps {
   certificates: {
     imageSrc: string;
     imageAlt: string;
+    height: "Full" | "Medium" | "Small";
   }[];
   paymentIcons: {
     imageSrc: string;

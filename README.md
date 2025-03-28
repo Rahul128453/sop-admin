@@ -78,6 +78,7 @@ export default function Home() {
           {
             imageSrc: "https://example.com/logo.png",
             imageAlt: "Certificate Image Alt",
+            height: "Full",
           },
         ]}
         paymentIcons={[

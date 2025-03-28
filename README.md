@@ -29,6 +29,9 @@ export default function Home() {
         topImageUrl="https://example.com/logo.png"
         topLabel="Free Shipping on orders over $50!"
         logoUrl="https://example.com/logo.png"
+        cartLogo="https://example.com/logo.png"
+        userLogo="https://example.com/logo.png"
+        countryLogo="https://example.com/logo.png"
         topSearchTitle="Search"
         topSearch={[
           { label: "Product 1", url: "" },

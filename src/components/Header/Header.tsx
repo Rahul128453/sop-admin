@@ -12,12 +12,15 @@ import type { HeaderProps } from "./types";
 
 const Header: React.FC<HeaderProps> = ({
   topBarContent,
-	logoUrl,
-	topSearchTitle,
-	topSearch,
-	topBar = true,
-	blogContent,
-	myAccountMenu,
+  logoUrl,
+  cartLogo,
+  userLogo,
+  countryLogo,
+  topSearchTitle,
+  topSearch,
+  topBar = true,
+  blogContent,
+  myAccountMenu,
   loginRoute,
   viewBasketRoute,
 }) => {
@@ -31,6 +34,9 @@ const Header: React.FC<HeaderProps> = ({
               <HeaderMain
                 topBarContent={topBarContent}
                 logoUrl={logoUrl}
+                cartLogo={cartLogo}
+                userLogo={userLogo}
+                countryLogo={countryLogo}
                 topSearchTitle={topSearchTitle}
                 topSearch={topSearch}
                 topBar={topBar}

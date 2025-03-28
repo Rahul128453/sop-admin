@@ -27,6 +27,9 @@ type NavItemProps = {
   setSelectedCategory: Dispatch<SetStateAction<string>>;
   loginRoute: string;
   viewBasketRoute: string;
+  cartLogo: string;
+  userLogo: string;
+  countryLogo: string;
 };
 
 const NavItems: React.FC<NavItemProps> = ({
@@ -36,6 +39,9 @@ const NavItems: React.FC<NavItemProps> = ({
   setSelectedCategory,
   loginRoute = "/login",
   viewBasketRoute = "/basket",
+  cartLogo,
+  userLogo,
+  countryLogo,
 }) => {
   const [isNotLoggedIn, setIsNotLoggedIn] = useState(true);
   const [basketData, setBasketData] = useState<BasketValues | null>(null);
@@ -53,13 +59,17 @@ const NavItems: React.FC<NavItemProps> = ({
   if (isForMobileView) {
     return (
       <div className="flex mr-[13px] lg:mr-0 items-center gap-5 lg:hidden">
-        <MobileAccountSidebar myAccountMenu={myAccountMenu} />
+        <MobileAccountSidebar
+          myAccountMenu={myAccountMenu}
+          userLogo={userLogo}
+        />
 
         <Basket
           basketData={basketData}
           setBasketData={setBasketData}
           isSidebarOpen={isSidebarOpen}
           viewBasketRoute={viewBasketRoute}
+          cartLogo={cartLogo}
         />
       </div>
     );
@@ -71,14 +81,14 @@ const NavItems: React.FC<NavItemProps> = ({
         className="hidden lg:flex gap-6 max-md:ml-0 max-md:w-full sm:items-center"
         onMouseEnter={() => {
           setSelectedCategory("");
-          removeOverflowClass()
+          removeOverflowClass();
         }}
       >
         <div className="hidden lg:flex">
           <Image
             loading="lazy"
-            src="/country-icon.svg"
-            alt="country flag"
+            src={countryLogo || ""}
+            alt="Country logo"
             className="box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover"
             height={16.39}
             width={19}
@@ -93,7 +103,7 @@ const NavItems: React.FC<NavItemProps> = ({
               <Image
                 width={24}
                 height={24}
-                src="/user.svg"
+                src={userLogo || ""}
                 className="h-[19px] w-[16.39px]"
                 alt="user icon"
               />
@@ -110,7 +120,7 @@ const NavItems: React.FC<NavItemProps> = ({
                   <Image
                     width={24}
                     height={24}
-                    src="/user.svg"
+                    src={userLogo || ""}
                     alt="user icon"
                     className="h-[19px] w-[16.39px]"
                   />
@@ -130,7 +140,7 @@ const NavItems: React.FC<NavItemProps> = ({
                           <div className="flex items-center gap-3">
                             <Link href={url ?? ""} className="flex space-x-2">
                               <Image
-                                src={icon}
+                                src={icon || ""}
                                 alt={label}
                                 width={24}
                                 height={24}
@@ -168,6 +178,7 @@ const NavItems: React.FC<NavItemProps> = ({
             setBasketData={setBasketData}
             isSidebarOpen={isSidebarOpen}
             viewBasketRoute={viewBasketRoute}
+            cartLogo={cartLogo}
           />
         </div>
       </div>

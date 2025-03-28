@@ -1491,7 +1491,7 @@ var MobileSidebar = ({
       ),
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "mt-[22px] flex w-full justify-between px-2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(logo_default, { src: logoUrl, height: 24, width: 192 }),
+          /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(logo_default, { src: logoUrl || "", height: 24, width: 192 }),
           /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_lucide_react6.X, { onClick: handleClose })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
@@ -1829,7 +1829,8 @@ var import_jsx_runtime21 = require("react/jsx-runtime");
 var BasketListing = ({
   basketData,
   isSidebarOpen,
-  viewBasketRoute
+  viewBasketRoute,
+  cartLogo
 }) => {
   const router = (0, import_navigation3.useRouter)();
   const handleOnBasketClick = () => {
@@ -1848,7 +1849,7 @@ var BasketListing = ({
               {
                 width: 24,
                 height: 24,
-                src: "/cart.svg",
+                src: cartLogo || "",
                 alt: "cart icon",
                 className: "size-[19px]"
               }
@@ -1872,7 +1873,7 @@ var BasketListing = ({
               /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("div", { className: "flex size-16 items-center justify-center rounded-lg", children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
                 import_image7.default,
                 {
-                  src: checkoutItem?.variant?.product?.media?.[0]?.url,
+                  src: checkoutItem?.variant?.product?.media?.[0]?.url || "",
                   alt: checkoutItem?.variant?.product?.media?.[0]?.alt ?? checkoutItem?.variant?.product?.name,
                   className: "size-full object-contain",
                   width: 80,
@@ -2147,7 +2148,8 @@ var Basket = ({
   setBasketData,
   basketData,
   isSidebarOpen,
-  viewBasketRoute
+  viewBasketRoute,
+  cartLogo
 }) => {
   const router = (0, import_navigation4.useRouter)();
   (0, import_react6.useEffect)(() => {
@@ -2203,8 +2205,8 @@ var Basket = ({
           {
             width: 24,
             height: 24,
-            src: "/cart.svg",
-            alt: "cart icon",
+            src: cartLogo || "",
+            alt: "Cart icon",
             className: "size-[19px]"
           }
         )
@@ -2215,7 +2217,8 @@ var Basket = ({
       {
         basketData,
         isSidebarOpen,
-        viewBasketRoute
+        viewBasketRoute,
+        cartLogo
       }
     )
   ] });
@@ -2229,7 +2232,8 @@ var import_link7 = __toESM(require("next/link"), 1);
 var import_react7 = require("react");
 var import_jsx_runtime23 = require("react/jsx-runtime");
 var MobileAccountSidebar = ({
-  myAccountMenu
+  myAccountMenu,
+  userLogo
 }) => {
   const [isOpen, setIsOpen] = (0, import_react7.useState)(false);
   const [isNotLoggedIn, setIsNotLoggedIn] = (0, import_react7.useState)(true);
@@ -2247,7 +2251,7 @@ var MobileAccountSidebar = ({
       {
         width: 24,
         height: 24,
-        src: "/user.svg",
+        src: userLogo || "",
         alt: "user icon",
         className: "h-[19px] w-[16.39px]"
       }
@@ -2256,7 +2260,7 @@ var MobileAccountSidebar = ({
       {
         width: 24,
         height: 24,
-        src: "/user.svg",
+        src: userLogo || "",
         alt: "user icon",
         className: "h-[19px] w-[16.39px]"
       }
@@ -2279,7 +2283,15 @@ var MobileAccountSidebar = ({
               {
                 className: "flex items-center gap-2 border-b py-6",
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_image9.default, { src: option.icon, alt: "icon", width: 20, height: 20 }),
+                  /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
+                    import_image9.default,
+                    {
+                      src: option.icon || "",
+                      alt: "icon",
+                      width: 20,
+                      height: 20
+                    }
+                  ),
                   /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { children: option.label })
                 ]
               },
@@ -2313,7 +2325,10 @@ var NavItems = ({
   isForMobileView,
   setSelectedCategory,
   loginRoute = "/login",
-  viewBasketRoute = "/basket"
+  viewBasketRoute = "/basket",
+  cartLogo,
+  userLogo,
+  countryLogo
 }) => {
   const [isNotLoggedIn, setIsNotLoggedIn] = (0, import_react8.useState)(true);
   const [basketData, setBasketData] = (0, import_react8.useState)(null);
@@ -2326,14 +2341,21 @@ var NavItems = ({
   }, [logout]);
   if (isForMobileView) {
     return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("div", { className: "flex mr-[13px] lg:mr-0 items-center gap-5 lg:hidden", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(MobileAccountSidebar_default, { myAccountMenu }),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
+        MobileAccountSidebar_default,
+        {
+          myAccountMenu,
+          userLogo
+        }
+      ),
       /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
         Basket_default,
         {
           basketData,
           setBasketData,
           isSidebarOpen,
-          viewBasketRoute
+          viewBasketRoute,
+          cartLogo
         }
       )
     ] });
@@ -2351,8 +2373,8 @@ var NavItems = ({
           import_image10.default,
           {
             loading: "lazy",
-            src: "/country-icon.svg",
-            alt: "country flag",
+            src: countryLogo || "",
+            alt: "Country logo",
             className: "box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover",
             height: 16.39,
             width: 19
@@ -2368,7 +2390,7 @@ var NavItems = ({
               {
                 width: 24,
                 height: 24,
-                src: "/user.svg",
+                src: userLogo || "",
                 className: "h-[19px] w-[16.39px]",
                 alt: "user icon"
               }
@@ -2389,7 +2411,7 @@ var NavItems = ({
                   {
                     width: 24,
                     height: 24,
-                    src: "/user.svg",
+                    src: userLogo || "",
                     alt: "user icon",
                     className: "h-[19px] w-[16.39px]"
                   }
@@ -2405,7 +2427,7 @@ var NavItems = ({
                       /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
                         import_image10.default,
                         {
-                          src: icon,
+                          src: icon || "",
                           alt: label,
                           width: 24,
                           height: 24
@@ -2438,7 +2460,8 @@ var NavItems = ({
             basketData,
             setBasketData,
             isSidebarOpen,
-            viewBasketRoute
+            viewBasketRoute,
+            cartLogo
           }
         ) })
       ]
@@ -3028,6 +3051,9 @@ import_sdk.builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var Header2 = ({
   topBarContent,
   logoUrl,
+  cartLogo,
+  userLogo,
+  countryLogo,
   topSearchTitle,
   topSearch,
   topBar = true,
@@ -3157,7 +3183,10 @@ var Header2 = ({
                           viewBasketRoute,
                           setSelectedCategory,
                           isSidebarOpen: true,
-                          myAccountMenu
+                          myAccountMenu,
+                          cartLogo,
+                          userLogo,
+                          countryLogo
                         }
                       )
                     ] }),
@@ -3193,7 +3222,10 @@ var Header2 = ({
                           viewBasketRoute,
                           setSelectedCategory,
                           isSidebarOpen: true,
-                          myAccountMenu
+                          myAccountMenu,
+                          cartLogo,
+                          userLogo,
+                          countryLogo
                         }
                       )
                     ] })
@@ -3242,6 +3274,9 @@ var import_jsx_runtime30 = require("react/jsx-runtime");
 var Header3 = ({
   topBarContent,
   logoUrl,
+  cartLogo,
+  userLogo,
+  countryLogo,
   topSearchTitle,
   topSearch,
   topBar = true,
@@ -3257,6 +3292,9 @@ var Header3 = ({
       {
         topBarContent,
         logoUrl,
+        cartLogo,
+        userLogo,
+        countryLogo,
         topSearchTitle,
         topSearch,
         topBar,
@@ -3374,6 +3412,27 @@ var HeaderConfig = {
     {
       name: "logoUrl",
       friendlyName: "Header Logo",
+      type: "file",
+      allowedFileTypes: ["jpeg", "png", "webp", "svg"],
+      required: true
+    },
+    {
+      name: "cartLogo",
+      friendlyName: "Cart icon",
+      type: "file",
+      allowedFileTypes: ["jpeg", "png", "webp", "svg"],
+      required: true
+    },
+    {
+      name: "userLogo",
+      friendlyName: "User logo icon",
+      type: "file",
+      allowedFileTypes: ["jpeg", "png", "webp", "svg"],
+      required: true
+    },
+    {
+      name: "countryLogo",
+      friendlyName: "Country logo icon",
       type: "file",
       allowedFileTypes: ["jpeg", "png", "webp", "svg"],
       required: true

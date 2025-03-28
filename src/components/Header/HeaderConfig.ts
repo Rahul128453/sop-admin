@@ -110,6 +110,27 @@ export const HeaderConfig: Component = {
       required: true,
     },
     {
+      name: "cartLogo",
+      friendlyName: "Cart icon",
+      type: "file",
+      allowedFileTypes: ["jpeg", "png", "webp", "svg"],
+      required: true,
+    },
+    {
+      name: "userLogo",
+      friendlyName: "User logo icon",
+      type: "file",
+      allowedFileTypes: ["jpeg", "png", "webp", "svg"],
+      required: true,
+    },
+    {
+      name: "countryLogo",
+      friendlyName: "Country logo icon",
+      type: "file",
+      allowedFileTypes: ["jpeg", "png", "webp", "svg"],
+      required: true,
+    },
+    {
       name: "topSearchTitle",
       friendlyName: "Top search title",
       defaultValue: "Top searches on Simple",

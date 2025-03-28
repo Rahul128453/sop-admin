@@ -82,7 +82,7 @@ const MobileSidebar = ({
       )}
     >
       <div className="mt-[22px] flex w-full justify-between px-2">
-        <Logo src={logoUrl} height={24} width={192} />
+        <Logo src={logoUrl || ""} height={24} width={192} />
         <X onClick={handleClose} />
       </div>
       <div

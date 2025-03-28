@@ -19,6 +19,9 @@ export interface HeaderProps {
     shouldShowOnMobile: boolean;
   }[];
   logoUrl: string;
+  cartLogo: string;
+  userLogo: string;
+  countryLogo: string;
   topSearchTitle: string;
   topSearch: TopSearchProps[];
   topBar: boolean;
@@ -31,7 +34,6 @@ export interface HeaderProps {
     blogSubTitle: string;
     blogLink: string;
   };
-  loginRoute: string
-  viewBasketRoute: string
-
+  loginRoute: string;
+  viewBasketRoute: string;
 }

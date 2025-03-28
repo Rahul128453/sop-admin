@@ -11,10 +11,12 @@ const BasketListing = ({
   basketData,
   isSidebarOpen,
   viewBasketRoute,
+  cartLogo,
 }: {
   basketData: BasketValues;
   isSidebarOpen: boolean;
   viewBasketRoute: string;
+  cartLogo: string;
 }) => {
   const router = useRouter();
 
@@ -34,8 +36,8 @@ const BasketListing = ({
             <Image
               width={24}
               height={24}
-              src="/cart.svg"
-              alt="cart icon"
+              src={cartLogo || ""}
+              alt="Cart icon"
               className="size-[19px]"
             />
             {!!basketData?.checkoutItems?.length && (
@@ -60,7 +62,7 @@ const BasketListing = ({
               >
                 <div className="flex size-16 items-center justify-center rounded-lg">
                   <Image
-                    src={checkoutItem?.variant?.product?.media?.[0]?.url}
+                    src={checkoutItem?.variant?.product?.media?.[0]?.url || ""}
                     alt={
                       checkoutItem?.variant?.product?.media?.[0]?.alt ??
                       checkoutItem?.variant?.product?.name

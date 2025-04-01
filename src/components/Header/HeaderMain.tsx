@@ -22,6 +22,9 @@ builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
 const Header: React.FC<HeaderProps> = ({
   topBarContent,
   logoUrl,
+  cartLogo,
+  userLogo,
+  countryLogo,
   topSearchTitle,
   topSearch,
   topBar = true,
@@ -112,7 +115,7 @@ const Header: React.FC<HeaderProps> = ({
 
       <div
         onMouseLeave={() => {
-          removeOverflowClass()
+          removeOverflowClass();
           setSelectedCategory("");
         }}
         className="container relative flex flex-col"
@@ -149,6 +152,9 @@ const Header: React.FC<HeaderProps> = ({
               setSelectedCategory={setSelectedCategory}
               isSidebarOpen={true}
               myAccountMenu={myAccountMenu}
+              cartLogo={cartLogo}
+              userLogo={userLogo}
+              countryLogo={countryLogo}
             />
           </div>
           <div className="mt-4 flex lg:hidden">
@@ -178,6 +184,9 @@ const Header: React.FC<HeaderProps> = ({
               setSelectedCategory={setSelectedCategory}
               isSidebarOpen={true}
               myAccountMenu={myAccountMenu}
+              cartLogo={cartLogo}
+              userLogo={userLogo}
+              countryLogo={countryLogo}
             />
           </div>
         </div>
@@ -194,7 +203,6 @@ const Header: React.FC<HeaderProps> = ({
           conditionsAssociateWithCategory={conditionsAssociateWithCategory}
           blogContent={blogContent}
         />
-
       </div>
       <div
         className={cn(

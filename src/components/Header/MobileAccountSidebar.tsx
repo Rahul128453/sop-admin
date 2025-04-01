@@ -10,8 +10,10 @@ import { useAuth } from "../context/AuthContext";
 
 const MobileAccountSidebar = ({
   myAccountMenu,
+  userLogo,
 }: {
   myAccountMenu: MyAccountMenuType[];
+  userLogo: string;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isNotLoggedIn, setIsNotLoggedIn] = useState(true);
@@ -34,7 +36,7 @@ const MobileAccountSidebar = ({
           <Image
             width={24}
             height={24}
-            src="/user.svg"
+            src={userLogo || ""}
             alt="user icon"
             className="h-[19px] w-[16.39px]"
           />
@@ -44,7 +46,7 @@ const MobileAccountSidebar = ({
           <Image
             width={24}
             height={24}
-            src="/user.svg"
+            src={userLogo || ""}
             alt="user icon"
             className="h-[19px] w-[16.39px]"
           />
@@ -69,7 +71,12 @@ const MobileAccountSidebar = ({
                 key={option.label}
                 className="flex items-center gap-2 border-b py-6"
               >
-                <Image src={option.icon} alt="icon" width={20} height={20} />
+                <Image
+                  src={option.icon || ""}
+                  alt="icon"
+                  width={20}
+                  height={20}
+                />
                 <p>{option.label}</p>
               </li>
             ))}

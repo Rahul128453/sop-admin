@@ -21,11 +21,13 @@ const Basket = ({
   basketData,
   isSidebarOpen,
   viewBasketRoute,
+  cartLogo,
 }: {
   setBasketData: (data: BasketValues | null) => void;
   basketData: BasketValues | null;
   isSidebarOpen: boolean;
   viewBasketRoute: string;
+  cartLogo: string;
 }) => {
   const router = useRouter();
 
@@ -89,8 +91,8 @@ const Basket = ({
           <Image
             width={24}
             height={24}
-            src="/cart.svg"
-            alt="cart icon"
+            src={cartLogo || ""}
+            alt="Cart icon"
             className="size-[19px]"
           />
         </span>
@@ -102,6 +104,7 @@ const Basket = ({
           basketData={basketData as BasketValues}
           isSidebarOpen={isSidebarOpen}
           viewBasketRoute={viewBasketRoute}
+          cartLogo={cartLogo}
         />
       )}
     </div>

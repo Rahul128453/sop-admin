@@ -77,6 +77,15 @@ export const FooterConfig: Component = {
           defaultValue: "Answer to be provided here.",
           required: true,
         },
+        {
+          name: "height",
+          friendlyName: "Height",
+          type: "enum",
+          defaultValue: "Full",
+          helperText:
+            "Define the size of the certificate icon within the list.",
+          enum: ["Full", "Medium", "Small"],
+        },
       ],
     },
     {

@@ -1,6 +1,6 @@
 {
   "name": "@bikash-webwizard/soh-shared-ui",
-  "version": "0.1.16",
+  "version": "0.1.18",
   "description": "A reusable UI package for the SOH repository, providing customizable and modular Header and Footer components with built-in support for Next.js, TypeScript, and TailwindCSS.",
   "private": false,
   "files": [

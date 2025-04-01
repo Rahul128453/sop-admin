@@ -40,6 +40,7 @@ interface FooterProps {
     certificates: {
         imageSrc: string;
         imageAlt: string;
+        height: "Full" | "Medium" | "Small";
     }[];
     paymentIcons: {
         imageSrc: string;
@@ -70,6 +71,9 @@ interface HeaderProps {
         shouldShowOnMobile: boolean;
     }[];
     logoUrl: string;
+    cartLogo: string;
+    userLogo: string;
+    countryLogo: string;
     topSearchTitle: string;
     topSearch: TopSearchProps[];
     topBar: boolean;

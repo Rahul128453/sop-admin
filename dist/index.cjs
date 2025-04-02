@@ -3439,21 +3439,24 @@ var HeaderConfig = {
       friendlyName: "Cart icon",
       type: "file",
       allowedFileTypes: ["jpeg", "png", "webp", "svg"],
-      required: true
+      required: true,
+      defaultValue: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2Fd046df90589b4646935d9bbf7e507827"
     },
     {
       name: "userLogo",
       friendlyName: "User logo icon",
       type: "file",
       allowedFileTypes: ["jpeg", "png", "webp", "svg"],
-      required: true
+      required: true,
+      defaultValue: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2F0bc623fade2b4024a72c5b16ae1dfb7b"
     },
     {
       name: "countryLogo",
       friendlyName: "Country logo icon",
       type: "file",
       allowedFileTypes: ["jpeg", "png", "webp", "svg"],
-      required: true
+      required: true,
+      defaultValue: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2Fb44f5b942a45406db6b06998380cba1c"
     },
     {
       name: "topSearchTitle",

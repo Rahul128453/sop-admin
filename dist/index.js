@@ -394,6 +394,9 @@ var getInputSpacing = ({
 var removeOverflowClass = () => {
   document.body.classList.remove("overflow-hidden");
 };
+var addOverflowClass = () => {
+  document.body.classList.add("overflow-hidden");
+};
 
 // src/components/context/AuthContext.tsx
 import { jsx } from "react/jsx-runtime";
@@ -1267,12 +1270,11 @@ var FooterConfig = {
 
 // src/components/Header/HeaderMain.tsx
 import { builder } from "@builder.io/sdk";
-import Image12 from "next/image";
+import Image11 from "next/image";
 import { useMemo, useState as useState8 } from "react";
 
 // src/components/Header/CategoriesSection.tsx
 import { ArrowRight } from "lucide-react";
-import Link3 from "next/link";
 import { Fragment as Fragment3, jsx as jsx15, jsxs as jsxs10 } from "react/jsx-runtime";
 var CategoriesSection = ({
   categories,
@@ -1294,22 +1296,27 @@ var CategoriesSection = ({
       },
       c.name
     )) }),
-    /* @__PURE__ */ jsx15("ul", { className: "hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ jsx15("li", { className: "leading-heading3 text-pure-black tracking-heading1", children: /* @__PURE__ */ jsx15(
-      Link3,
+    /* @__PURE__ */ jsx15("ul", { className: "hidden p-0 list-none lg:flex lg:gap-6 xl:gap-8", children: categories.map((category) => /* @__PURE__ */ jsx15(
+      "li",
       {
-        href: `/${category?.slug}`,
-        onClick: () => removeOverflowClass(),
-        className: cn(
-          "whitespace-nowrap",
-          selectedCategory === category.name ? "text-red-600" : ""
-        ),
-        onMouseOver: () => {
-          setSelectedCategory(category?.name);
-          document.body.classList.add("overflow-hidden");
-        },
-        children: category?.name
-      }
-    ) }, category.name)) })
+        className: "leading-heading3 text-pure-black tracking-heading1",
+        children: /* @__PURE__ */ jsx15(
+          "span",
+          {
+            className: cn(
+              "whitespace-nowrap cursor-pointer",
+              selectedCategory === category.name ? "text-red-600" : ""
+            ),
+            onMouseOver: () => {
+              setSelectedCategory(category?.name);
+              addOverflowClass();
+            },
+            children: category?.name
+          }
+        )
+      },
+      category.name
+    )) })
   ] });
 };
 var CategoriesSection_default = CategoriesSection;
@@ -1317,7 +1324,7 @@ var CategoriesSection_default = CategoriesSection;
 // src/components/Header/CategoryPage.tsx
 import { ArrowRight as ArrowRight2 } from "lucide-react";
 import Image5 from "next/image";
-import Link4 from "next/link";
+import Link3 from "next/link";
 import { Fragment as Fragment4, jsx as jsx16, jsxs as jsxs11 } from "react/jsx-runtime";
 var COLUMN_MAX_COUNT = 6;
 var CategoryPage = ({
@@ -1325,7 +1332,6 @@ var CategoryPage = ({
   conditionsAssociateWithCategory,
   blogContent
 }) => {
-  const Treatments = ["Mounjaro", "Wegovy", "Saxenda"];
   const subcategories = conditionsAssociateWithCategory?.[selectedCategory] || [];
   const isGeneralCategory = selectedCategory?.toLowerCase()?.includes("general");
   return /* @__PURE__ */ jsx16(
@@ -1342,7 +1348,7 @@ var CategoryPage = ({
             0,
             Math.ceil(subcategories.length / 2)
           ) : subcategories).map((item, index) => /* @__PURE__ */ jsx16("li", { className: " list-none py-[6.5px]", children: /* @__PURE__ */ jsx16(
-            Link4,
+            Link3,
             {
               href: `${getAUTreatmentUrl(item)}`,
               onClick: () => removeOverflowClass(),
@@ -1358,7 +1364,7 @@ var CategoryPage = ({
             {
               className: "cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600 tracking-heading1",
               children: /* @__PURE__ */ jsx16(
-                Link4,
+                Link3,
                 {
                   href: `${getAUTreatmentUrl(item)}`,
                   children: item
@@ -1368,17 +1374,7 @@ var CategoryPage = ({
             index
           )) })
         ] }),
-        /* @__PURE__ */ jsxs11("div", { className: "hidden lg:block", children: [
-          /* @__PURE__ */ jsx16("h2", { className: "mb-3 text-lg font-norma tracking-heading4l leading-[25.2px] text-font-quarter", children: "Popular Treatments" }),
-          /* @__PURE__ */ jsx16("ul", { className: "space-y-0.5 pl-0", children: Treatments.map((treatment, index) => /* @__PURE__ */ jsx16(
-            "li",
-            {
-              className: "flex tracking-heading1 list-none items-center gap-2 py-[6.5px] leading-heading3 text-pure-black",
-              children: /* @__PURE__ */ jsx16("span", { children: treatment })
-            },
-            index
-          )) })
-        ] }),
+        /* @__PURE__ */ jsx16("div", { className: "hidden lg:block" }),
         !isGeneralCategory && /* @__PURE__ */ jsxs11("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
           /* @__PURE__ */ jsx16("div", { className: "test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3", children: blogContent?.blogTopic }),
           /* @__PURE__ */ jsxs11("div", { className: "flex flex-col gap-2", children: [
@@ -1386,7 +1382,7 @@ var CategoryPage = ({
             /* @__PURE__ */ jsxs11("p", { className: "flex items-center gap-3 text-lg leading-[25.2px] text-pure-black", children: [
               "6 min read",
               " ",
-              /* @__PURE__ */ jsx16(Link4, { href: blogContent?.blogLink || "#", children: /* @__PURE__ */ jsx16("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx16(ArrowRight2, { size: 12 }) }) })
+              /* @__PURE__ */ jsx16(Link3, { href: blogContent?.blogLink || "#", children: /* @__PURE__ */ jsx16("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx16(ArrowRight2, { size: 12 }) }) })
             ] })
           ] }),
           blogContent?.blogImage && /* @__PURE__ */ jsx16(
@@ -1408,10 +1404,10 @@ var CategoryPage_default = CategoryPage;
 
 // src/components/Header/logo.tsx
 import Image6 from "next/image";
-import Link5 from "next/link";
+import Link4 from "next/link";
 import { jsx as jsx17 } from "react/jsx-runtime";
 var Logo = ({ src, height, width }) => {
-  return /* @__PURE__ */ jsx17("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx17(Link5, { href: "/", onClick: () => removeOverflowClass(), children: src && /* @__PURE__ */ jsx17(
+  return /* @__PURE__ */ jsx17("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx17(Link4, { href: "/", onClick: () => removeOverflowClass(), children: src && /* @__PURE__ */ jsx17(
     Image6,
     {
       loading: "lazy",
@@ -1427,12 +1423,11 @@ var logo_default = Logo;
 
 // src/components/Header/MobileSidebar.tsx
 import { ArrowRight as ArrowRight3, ChevronLeft, X as X2 } from "lucide-react";
-import Link6 from "next/link";
+import Link5 from "next/link";
 import { useState as useState3 } from "react";
 import { jsx as jsx18, jsxs as jsxs12 } from "react/jsx-runtime";
 var listHeadingClassName = "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter tracking-heading1";
 var listItemClassName = "border-grey-new-200 flex w-full items-center justify-between border-b";
-var treatments = ["Mounjaro", "Wegovy", "Saxenda"];
 var MobileSidebar = ({
   isSidebarOpen,
   logoUrl,
@@ -1453,23 +1448,6 @@ var MobileSidebar = ({
     setSelectedCategory("");
     removeOverflowClass();
   };
-  const popularTreatments = (
-    // TODO: Updated when we implemented popular treatments
-    /* @__PURE__ */ jsxs12("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: [
-      /* @__PURE__ */ jsx18("p", { className: listHeadingClassName, children: "Popular treatments" }),
-      treatments.map((p) => /* @__PURE__ */ jsxs12("li", { className: cn(listItemClassName, "py-[13.5px]"), children: [
-        /* @__PURE__ */ jsx18(
-          Link6,
-          {
-            href: "/",
-            className: "text-base leading-[20.8px] text-pure-black tracking-heading1",
-            children: p
-          }
-        ),
-        /* @__PURE__ */ jsx18("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx18(ArrowRight3, { size: 14 }) })
-      ] }, p))
-    ] })
-  );
   return /* @__PURE__ */ jsxs12(
     "div",
     {
@@ -1489,33 +1467,31 @@ var MobileSidebar = ({
               "grow overflow-auto px-2",
               !selectedCategory ? "mt-[52px]" : "mt-[28px]"
             ),
-            children: selectedCategory ? /* @__PURE__ */ jsxs12("div", { className: "flex flex-col gap-6", children: [
-              /* @__PURE__ */ jsxs12("ul", { className: "flex list-none flex-col p-0 lg:hidden", children: [
-                /* @__PURE__ */ jsx18("p", { className: listHeadingClassName, children: selectedCategory }),
-                conditions.map((sc) => /* @__PURE__ */ jsxs12("li", { className: cn(listItemClassName, "pb-4 pt-6"), children: [
-                  /* @__PURE__ */ jsx18(
-                    Link6,
-                    {
-                      href: getAUTreatmentUrl(sc),
-                      className: "text-base tracking-heading1 leading-[20.8px] text-pure-black",
-                      children: sc
-                    }
-                  ),
-                  /* @__PURE__ */ jsx18("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx18(ArrowRight3, { size: 14 }) })
-                ] }, sc)),
-                !conditions?.length && /* @__PURE__ */ jsx18(
-                  "li",
+            children: selectedCategory ? /* @__PURE__ */ jsx18("div", { className: "flex flex-col gap-6", children: /* @__PURE__ */ jsxs12("ul", { className: "flex list-none flex-col p-0 lg:hidden", children: [
+              /* @__PURE__ */ jsx18("p", { className: listHeadingClassName, children: selectedCategory }),
+              conditions.map((sc) => /* @__PURE__ */ jsxs12("li", { className: cn(listItemClassName, "pb-4 pt-6"), children: [
+                /* @__PURE__ */ jsx18(
+                  Link5,
                   {
-                    className: cn(
-                      listItemClassName,
-                      "pb-4 pt-6 text-base leading-[20.8px] text-pure-black"
-                    ),
-                    children: "No Conditions available."
+                    href: getAUTreatmentUrl(sc),
+                    onClick: () => removeOverflowClass(),
+                    className: "text-base tracking-heading1 leading-[20.8px] text-pure-black",
+                    children: sc
                   }
-                )
-              ] }),
-              popularTreatments
-            ] }) : /* @__PURE__ */ jsx18(
+                ),
+                /* @__PURE__ */ jsx18("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx18(ArrowRight3, { size: 14 }) })
+              ] }, sc)),
+              !conditions?.length && /* @__PURE__ */ jsx18(
+                "li",
+                {
+                  className: cn(
+                    listItemClassName,
+                    "pb-4 pt-6 text-base leading-[20.8px] text-pure-black"
+                  ),
+                  children: "No Conditions available."
+                }
+              )
+            ] }) }) : /* @__PURE__ */ jsx18(
               CategoriesSection_default,
               {
                 categories,
@@ -1545,7 +1521,7 @@ var MobileSidebar_default = MobileSidebar;
 // src/components/Header/NavItems.tsx
 import { LogOut as LogOut2 } from "lucide-react";
 import Image10 from "next/image";
-import Link8 from "next/link";
+import Link7 from "next/link";
 import {
   useCallback as useCallback2,
   useEffect as useEffect8,
@@ -2129,10 +2105,6 @@ var ProductSearchDocument = gql`
   }
 }
     `;
-function useProductSearchQuery(baseOptions) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery(ProductSearchDocument, options);
-}
 
 // src/components/Header/Basket.tsx
 import { jsx as jsx22, jsxs as jsxs16 } from "react/jsx-runtime";
@@ -2220,7 +2192,7 @@ var Basket_default = Basket;
 // src/components/Header/MobileAccountSidebar.tsx
 import { LogOut, X as X3 } from "lucide-react";
 import Image9 from "next/image";
-import Link7 from "next/link";
+import Link6 from "next/link";
 import { useEffect as useEffect7, useState as useState4 } from "react";
 import { Fragment as Fragment6, jsx as jsx23, jsxs as jsxs17 } from "react/jsx-runtime";
 var MobileAccountSidebar = ({
@@ -2238,7 +2210,7 @@ var MobileAccountSidebar = ({
     logout();
   };
   return /* @__PURE__ */ jsxs17(Fragment6, { children: [
-    isNotLoggedIn ? /* @__PURE__ */ jsx23(Link7, { href: "/login", children: /* @__PURE__ */ jsx23(
+    isNotLoggedIn ? /* @__PURE__ */ jsx23(Link6, { href: "/login", children: /* @__PURE__ */ jsx23(
       Image9,
       {
         width: 24,
@@ -2373,7 +2345,7 @@ var NavItems = ({
           }
         ) }),
         /* @__PURE__ */ jsx24("div", { className: "relative box-border h-auto shrink-0", children: isNotLoggedIn ? /* @__PURE__ */ jsx24(
-          Link8,
+          Link7,
           {
             href: loginRoute,
             className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
@@ -2415,7 +2387,7 @@ var NavItems = ({
               myAccountMenu?.map(
                 ({ icon, label, url, showBadge, showDivider, badgeNumber }, index) => /* @__PURE__ */ jsxs18("li", { children: [
                   /* @__PURE__ */ jsxs18("div", { className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100", children: [
-                    /* @__PURE__ */ jsx24("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxs18(Link8, { href: url ?? "", className: "flex space-x-2", children: [
+                    /* @__PURE__ */ jsx24("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxs18(Link7, { href: url ?? "", className: "flex space-x-2", children: [
                       /* @__PURE__ */ jsx24(
                         Image10,
                         {
@@ -2465,21 +2437,13 @@ var NavItems_default = NavItems;
 // src/components/Header/SearchModal.tsx
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
-import Image11 from "next/image";
-import Link9 from "next/link";
+import Link8 from "next/link";
 import { usePathname as usePathname2, useRouter as useRouter4 } from "next/navigation";
 import {
   useCallback as useCallback3,
   useEffect as useEffect9,
   useState as useState7
 } from "react";
-
-// src/lib/types.ts
-var StockBadgeValue = {
-  available: "Available",
-  back_soon: "Back soon",
-  running_low: "Running low"
-};
 
 // src/components/ui/dialog.tsx
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -2814,16 +2778,6 @@ Input.displayName = "Input";
 
 // src/components/Header/SearchModal.tsx
 import { Fragment as Fragment8, jsx as jsx28, jsxs as jsxs21 } from "react/jsx-runtime";
-var getBgColor = (status) => {
-  if (status === StockBadgeValue.available) {
-    return "bg-green-500";
-  } else if (status === StockBadgeValue.back_soon) {
-    return "bg-grey-old-500";
-  } else if (status === StockBadgeValue.running_low) {
-    return "bg-red-600";
-  }
-  return "";
-};
 var SearchModal = ({
   topSearchTitle,
   topSearches,
@@ -2855,11 +2809,6 @@ var SearchModal = ({
   };
   const { data: autoSuggestData, loading: autoSuggestLoading } = useAutoSuggestQuery({
     variables: { search: debouncedSearchValue },
-    skip: !debouncedSearchValue
-    // Skip query if no debounced search value
-  });
-  const { data: productSearchData, loading: productSearchDataLoading } = useProductSearchQuery({
-    variables: { first: 10, search: debouncedSearchValue },
     skip: !debouncedSearchValue
     // Skip query if no debounced search value
   });
@@ -2898,7 +2847,11 @@ var SearchModal = ({
     },
     [searchValue, router, pathname]
   );
-  const isNoResults = isEmpty(autoSuggestData?.autoSuggest) && !productSearchDataLoading && !autoSuggestLoading && isEmpty(productSearchData?.productSearch?.edges) && !isEmpty(debouncedSearchValue);
+  const isNoResults = isEmpty(autoSuggestData?.autoSuggest) && // TODO: commented code as part of this FC-1230 ticket
+  // !productSearchDataLoading &&
+  !autoSuggestLoading && // TODO: commented code as part of this FC-1230 ticket
+  // isEmpty(productSearchData?.productSearch?.edges) &&
+  !isEmpty(debouncedSearchValue);
   return /* @__PURE__ */ jsxs21(Fragment8, { children: [
     /* @__PURE__ */ jsxs21(
       Button,
@@ -2947,10 +2900,12 @@ var SearchModal = ({
             ] }),
             /* @__PURE__ */ jsx28("hr", { className: "mb-10 block h-0.5 bg-pure-black/10 lg:hidden" }),
             /* @__PURE__ */ jsxs21("div", { className: "px-4 lg:px-0", children: [
-              isEmpty(autoSuggestData?.autoSuggest) && isEmpty(productSearchData?.productSearch?.edges) && (!isNoResults ? /* @__PURE__ */ jsxs21("div", { className: "mb-2 flex flex-col gap-3", children: [
+              isEmpty(autoSuggestData?.autoSuggest) && // TODO: commented code as part of this FC-1230 ticket
+              // isEmpty(productSearchData?.productSearch?.edges) &&
+              (!isNoResults ? /* @__PURE__ */ jsxs21("div", { className: "mb-2 flex flex-col gap-3", children: [
                 /* @__PURE__ */ jsx28("p", { className: "text-[15px] leading-desc1 text-pure-black opacity-70", children: topSearchTitle }),
                 /* @__PURE__ */ jsx28("div", { className: "flex flex-wrap gap-2", children: topSearches?.map((data) => /* @__PURE__ */ jsxs21(
-                  Link9,
+                  Link8,
                   {
                     className: "flex cursor-pointer items-center gap-1 rounded-[100px] border border-[#E8DFD7] px-4 py-[6.5px] text-[15px] font-normal leading-sm text-pure-black",
                     href: data.url,
@@ -2969,7 +2924,7 @@ var SearchModal = ({
               !isEmpty(autoSuggestData?.autoSuggest) && /* @__PURE__ */ jsxs21("div", { className: "flex flex-col", children: [
                 /* @__PURE__ */ jsx28("p", { className: "py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70", children: "Suggested searches" }),
                 autoSuggestData?.autoSuggest?.map((data, index) => /* @__PURE__ */ jsx28(
-                  Link9,
+                  Link8,
                   {
                     href: getAUProductUrl("", data?.text || ""),
                     className: "py-[6.5px] text-base font-normal leading-heading3",
@@ -2980,57 +2935,6 @@ var SearchModal = ({
                   },
                   `${data?.text}_${index}`
                 ))
-              ] }),
-              !isEmpty(productSearchData?.productSearch?.edges) && /* @__PURE__ */ jsxs21("div", { children: [
-                /* @__PURE__ */ jsx28("p", { className: "py-[11px] text-xs-plus leading-[22.1px] text-pure-black lg:py-[9px]", children: "Suggested products" }),
-                /* @__PURE__ */ jsx28("div", { className: "flex flex-col", children: productSearchData?.productSearch?.edges.map((data) => /* @__PURE__ */ jsxs21(
-                  Link9,
-                  {
-                    href: getAUProductUrl(
-                      data.node.productName || "",
-                      data.node.conditionName || ""
-                    ),
-                    className: "flex h-[88px] w-full cursor-pointer items-center justify-between py-1",
-                    children: [
-                      /* @__PURE__ */ jsxs21("div", { className: "flex items-center gap-3", children: [
-                        /* @__PURE__ */ jsx28(
-                          Image11,
-                          {
-                            src: data?.node?.image && data.node.image !== null ? data.node.image : "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2Fb5238974f3ce4d25bb6c1d277bff1a7d",
-                            alt: data?.node?.productName || "",
-                            width: 80,
-                            height: 80,
-                            objectFit: "cover",
-                            className: "size-20 rounded-2xl"
-                          }
-                        ),
-                        /* @__PURE__ */ jsxs21("div", { className: "flex flex-col", children: [
-                          /* @__PURE__ */ jsx28("p", { className: "text-base leading-heading3 text-pure-black", children: data?.node?.productName || "" }),
-                          /* @__PURE__ */ jsxs21("p", { className: "text-base leading-heading3 text-pure-black opacity-70", children: [
-                            "From $",
-                            data?.node?.pricePerDose,
-                            " per dose"
-                          ] })
-                        ] })
-                      ] }),
-                      /* @__PURE__ */ jsxs21("div", { className: "flex items-center gap-[5px] rounded-lg border border-pure-black px-[17px] py-[7px]", children: [
-                        /* @__PURE__ */ jsx28(
-                          "span",
-                          {
-                            className: cn(
-                              "size-[9px] rounded-full",
-                              getBgColor(
-                                StockBadgeValue[data?.node?.stockStatus]
-                              )
-                            )
-                          }
-                        ),
-                        /* @__PURE__ */ jsx28("p", { className: "text-xs-plus leading-[22.1px] text-pure-black", children: StockBadgeValue[data?.node?.stockStatus] })
-                      ] })
-                    ]
-                  },
-                  `${data?.node?.productName}_${data?.node?.conditionName}`
-                )) })
               ] })
             ] })
           ] })
@@ -3061,6 +2965,11 @@ var Header2 = ({
   const [isSidebarOpen, setSidebarOpen] = useState8(false);
   const [selectedCategory, setSelectedCategory] = useState8("");
   const toggleSidebar = () => {
+    if (isSidebarOpen) {
+      removeOverflowClass();
+    } else {
+      addOverflowClass();
+    }
     setSidebarOpen(!isSidebarOpen);
   };
   const { data } = useGetHeaderCategoriesQuery({
@@ -3114,7 +3023,7 @@ var Header2 = ({
                 ),
                 children: [
                   /* @__PURE__ */ jsx29(
-                    Image12,
+                    Image11,
                     {
                       loading: "lazy",
                       height: 18,
@@ -3158,7 +3067,7 @@ var Header2 = ({
                             "aria-label": "Toggle menu 1",
                             variant: "textGrey",
                             children: /* @__PURE__ */ jsx29(
-                              Image12,
+                              Image11,
                               {
                                 src: "/hamburger.svg",
                                 alt: "hamburger menu icon",

@@ -32,9 +32,9 @@ const FooterMain: React.FC<FooterProps> = ({
                   loading="lazy"
                   src={logoUrl || ""}
                   alt="Company logo"
-                  className="box-border aspect-[3.58] h-12 min-h-5 w-[240px] min-w-5 shrink-0 overflow-hidden object-contain object-left"
-                  width={205}
-                  height={48}
+                  className="box-border aspect-[3.58] h-[22.16px] lg:h-[30px] w-[91.48px] lg:w-[120px] shrink-0 overflow-hidden object-contain object-left"
+                  width={90}
+                  height={30}
                 />
               )}
               {!!socialMedias?.length && (

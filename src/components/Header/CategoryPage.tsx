@@ -26,8 +26,6 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
   conditionsAssociateWithCategory,
   blogContent,
 }) => {
-  const Treatments = ["Mounjaro", "Wegovy", "Saxenda"];
-
   const subcategories =
     conditionsAssociateWithCategory?.[selectedCategory] || [];
 
@@ -105,9 +103,9 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
           </div>
         )}
 
-        {/* TODO: Currently it's static */}
         <div className="hidden lg:block">
-          <h2 className="mb-3 text-lg font-norma tracking-heading4l leading-[25.2px] text-font-quarter">
+          {/* TODO: commented code as part of this FC-1230 ticket */}
+          {/* <h2 className="mb-3 text-lg font-norma tracking-heading4l leading-[25.2px] text-font-quarter">
             Popular Treatments
           </h2>
           <ul className="space-y-0.5 pl-0">
@@ -119,7 +117,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                 <span>{treatment}</span>
               </li>
             ))}
-          </ul>
+          </ul> */}
         </div>
 
         {!isGeneralCategory && (

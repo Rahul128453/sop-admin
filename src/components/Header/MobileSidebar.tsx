@@ -20,7 +20,8 @@ const listHeadingClassName =
 const listItemClassName =
   "border-grey-new-200 flex w-full items-center justify-between border-b";
 
-const treatments = ["Mounjaro", "Wegovy", "Saxenda"];
+// TODO: commented code as part of this FC-1230 ticket
+// const treatments = ["Mounjaro", "Wegovy", "Saxenda"];
 
 const MobileSidebar = ({
   isSidebarOpen,
@@ -52,27 +53,29 @@ const MobileSidebar = ({
     removeOverflowClass();
   };
 
-  const popularTreatments = (
-    // TODO: Updated when we implemented popular treatments
-    <ul className="flex list-none flex-col gap-[5px] p-0 lg:hidden">
-      <p className={listHeadingClassName}>Popular treatments</p>
-      {treatments.map((p) => (
-        <li key={p} className={cn(listItemClassName, "py-[13.5px]")}>
-          <Link
-            // TODO: Updated when we implemented popular treatments
-            // href={`${getAUProductUrl(p.name, selectedCondition)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
-            href={"/"}
-            className="text-base leading-[20.8px] text-pure-black tracking-heading1"
-          >
-            {p}
-          </Link>
-          <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
-            <ArrowRight size={14} />
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
+  // TODO: commented code as part of this FC-1230 ticket
+  // const popularTreatments = (
+  //   // TODO: Updated when we implemented popular treatments
+  //   <ul className="flex list-none flex-col gap-[5px] p-0 lg:hidden">
+  //     <p className={listHeadingClassName}>Popular treatments</p>
+  //     {treatments.map((p) => (
+  //       <li key={p} className={cn(listItemClassName, "py-[13.5px]")}>
+  //         <Link
+  //           // TODO: Updated when we implemented popular treatments
+  //           // href={`${getAUProductUrl(p.name, selectedCondition)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+  //           href={"/"}
+  //           onClick={() => removeOverflowClass()}
+  //           className="text-base leading-[20.8px] text-pure-black tracking-heading1"
+  //         >
+  //           {p}
+  //         </Link>
+  //         <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
+  //           <ArrowRight size={14} />
+  //         </div>
+  //       </li>
+  //     ))}
+  //   </ul>
+  // );
 
   return (
     <div
@@ -100,6 +103,7 @@ const MobileSidebar = ({
                 <li key={sc} className={cn(listItemClassName, "pb-4 pt-6")}>
                   <Link
                     href={getAUTreatmentUrl(sc)}
+                    onClick={() => removeOverflowClass()}
                     className="text-base tracking-heading1 leading-[20.8px] text-pure-black"
                   >
                     {sc}
@@ -120,7 +124,8 @@ const MobileSidebar = ({
                 </li>
               )}
             </ul>
-            {popularTreatments}
+            {/* TODO: commented code as part of this FC-1230 ticket */}
+            {/* {popularTreatments} */}
           </div>
         ) : (
           <CategoriesSection

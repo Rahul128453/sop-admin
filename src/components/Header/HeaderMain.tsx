@@ -3,7 +3,7 @@ import { builder } from "@builder.io/sdk";
 import Image from "next/image";
 import React, { useMemo, useState } from "react";
 
-import { cn, removeOverflowClass } from "@/lib/utils";
+import { addOverflowClass, cn, removeOverflowClass } from "@/lib/utils";
 
 import CategoriesSection from "./CategoriesSection";
 import CategoryPage from "./CategoryPage";
@@ -36,6 +36,11 @@ const Header: React.FC<HeaderProps> = ({
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const toggleSidebar = () => {
+    if (isSidebarOpen) {
+      removeOverflowClass();
+    } else {
+      addOverflowClass();
+    }
     setSidebarOpen(!isSidebarOpen);
   };
 

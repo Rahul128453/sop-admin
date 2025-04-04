@@ -1,6 +1,5 @@
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
@@ -13,27 +12,13 @@ import {
 } from "react";
 
 import { Button } from "@/components/ui/button";
-import { StockBadgeValue } from "@/lib/types";
+// TODO: commented code as part of this FC-1230 ticket
 import { cn, getAUProductUrl, isEmpty, removeOverflowClass } from "@/lib/utils";
 
 import type { TopSearchProps } from "./SearchBar";
-import {
-  useAutoSuggestQuery,
-  useProductSearchQuery,
-} from "../../../saleor/api";
+import { useAutoSuggestQuery } from "../../../saleor/api";
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
-
-const getBgColor = (status: string) => {
-  if (status === StockBadgeValue.available) {
-    return "bg-green-500";
-  } else if (status === StockBadgeValue.back_soon) {
-    return "bg-grey-old-500";
-  } else if (status === StockBadgeValue.running_low) {
-    return "bg-red-600";
-  }
-  return "";
-};
 
 const SearchModal = ({
   topSearchTitle,
@@ -44,6 +29,17 @@ const SearchModal = ({
   topSearches: TopSearchProps[];
   setSelectedCategory: Dispatch<SetStateAction<string>>;
 }) => {
+  // TODO: commented code as part of this FC-1230 ticket
+  // const getBgColor = (status: string) => {
+  //   if (status === StockBadgeValue.available) {
+  //     return "bg-green-500";
+  //   } else if (status === StockBadgeValue.back_soon) {
+  //     return "bg-grey-old-500";
+  //   } else if (status === StockBadgeValue.running_low) {
+  //     return "bg-red-600";
+  //   }
+  //   return "";
+  // };
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -80,11 +76,12 @@ const SearchModal = ({
     });
 
   // Product search query
-  const { data: productSearchData, loading: productSearchDataLoading } =
-    useProductSearchQuery({
-      variables: { first: 10, search: debouncedSearchValue },
-      skip: !debouncedSearchValue, // Skip query if no debounced search value
-    });
+  // TODO: commented code as part of this FC-1230 ticket
+  // const { data: productSearchData, loading: productSearchDataLoading } =
+  //   useProductSearchQuery({
+  //     variables: { first: 10, search: debouncedSearchValue },
+  //     skip: !debouncedSearchValue, // Skip query if no debounced search value
+  //   });
 
   useEffect(() => {
     if (!open) {
@@ -129,9 +126,11 @@ const SearchModal = ({
 
   const isNoResults =
     isEmpty(autoSuggestData?.autoSuggest) &&
-    !productSearchDataLoading &&
+    // TODO: commented code as part of this FC-1230 ticket
+    // !productSearchDataLoading &&
     !autoSuggestLoading &&
-    isEmpty(productSearchData?.productSearch?.edges) &&
+    // TODO: commented code as part of this FC-1230 ticket
+    // isEmpty(productSearchData?.productSearch?.edges) &&
     !isEmpty(debouncedSearchValue);
 
   return (
@@ -175,7 +174,8 @@ const SearchModal = ({
             <hr className="mb-10 block h-0.5 bg-pure-black/10 lg:hidden" />
             <div className="px-4 lg:px-0">
               {isEmpty(autoSuggestData?.autoSuggest) &&
-                isEmpty(productSearchData?.productSearch?.edges) &&
+                // TODO: commented code as part of this FC-1230 ticket
+                // isEmpty(productSearchData?.productSearch?.edges) &&
                 (!isNoResults ? (
                   <div className="mb-2 flex flex-col gap-3">
                     <p className="text-[15px] leading-desc1 text-pure-black opacity-70">
@@ -218,6 +218,8 @@ const SearchModal = ({
                   ))}
                 </div>
               )}
+              {/* TODO: commented code as part of this FC-1230 ticket  */}
+              {/*
               {!isEmpty(productSearchData?.productSearch?.edges) && (
                 <div>
                   <p className="py-[11px] text-xs-plus leading-[22.1px] text-pure-black lg:py-[9px]">
@@ -280,7 +282,7 @@ const SearchModal = ({
                     ))}
                   </div>
                 </div>
-              )}
+              )} */}
             </div>
           </div>
         </DialogContent>

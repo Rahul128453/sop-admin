@@ -1883,10 +1883,16 @@ var BasketListing = ({
                   " ",
                   isNaN(checkoutItem?.variant?.packSize) ? `(${checkoutItem?.variant?.packSize})` : ""
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "text-sm font-semibold", children: formatCurrency(
-                  checkoutItem?.undiscountedTotalPrice?.amount,
-                  checkoutItem?.undiscountedTotalPrice?.currency
-                ) })
+                /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "flex gap-1.5", children: [
+                  checkoutItem?.undiscountedTotalPrice?.net?.amount !== checkoutItem?.totalPrice?.net?.amount && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "text-xs-plus font-semibold line-through !text-button-disabled-text", children: formatCurrency(
+                    checkoutItem?.undiscountedTotalPrice?.net?.amount,
+                    checkoutItem?.undiscountedTotalPrice?.net?.currency
+                  ) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "text-xs-plus font-semibold", children: formatCurrency(
+                    checkoutItem?.totalPrice?.net?.amount,
+                    checkoutItem?.totalPrice?.net?.currency
+                  ) })
+                ] })
               ] })
             ]
           },
@@ -1968,8 +1974,16 @@ var CheckoutsDocument = import_client3.gql`
             }
             assessmentSubmissionId
             undiscountedTotalPrice {
-              amount
-              currency
+              net {
+                amount
+                currency
+              }
+            }
+            totalPrice {
+              net {
+                amount
+                currency
+              }
             }
             purchaseType
             assessmentFormId
@@ -2039,8 +2053,10 @@ var CustomCheckoutDocument = import_client3.gql`
       }
       assessmentSubmissionId
       undiscountedTotalPrice {
-        amount
-        currency
+        net {
+          amount
+          currency
+        }
       }
       purchaseType
       assessmentFormId

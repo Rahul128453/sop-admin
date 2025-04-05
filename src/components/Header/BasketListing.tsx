@@ -83,12 +83,23 @@ const BasketListing = ({
                       ? `(${checkoutItem?.variant?.packSize})`
                       : ""}
                   </p>
-                  <p className="text-sm font-semibold">
-                    {formatCurrency(
-                      checkoutItem?.undiscountedTotalPrice?.amount,
-                      checkoutItem?.undiscountedTotalPrice?.currency
+                  <div className="flex gap-1.5">
+                    {checkoutItem?.undiscountedTotalPrice?.net?.amount !==
+                      checkoutItem?.totalPrice?.net?.amount && (
+                      <p className="text-xs-plus font-semibold line-through !text-button-disabled-text">
+                        {formatCurrency(
+                          checkoutItem?.undiscountedTotalPrice?.net?.amount,
+                          checkoutItem?.undiscountedTotalPrice?.net?.currency
+                        )}
+                      </p>
                     )}
-                  </p>
+                    <p className="text-xs-plus font-semibold">
+                      {formatCurrency(
+                        checkoutItem?.totalPrice?.net?.amount,
+                        checkoutItem?.totalPrice?.net?.currency
+                      )}
+                    </p>
+                  </div>
                 </div>
               </div>
             ))}

@@ -34,7 +34,8 @@ export type CheckoutItemType = {
     };
   };
   assessmentSubmissionId: string;
-  undiscountedTotalPrice: AmountType;
+  undiscountedTotalPrice: SubtotalPriceType;
+  totalPrice: SubtotalPriceType;
   purchaseType: PurchaseTypeEnum;
   assessmentFormId: string;
 };

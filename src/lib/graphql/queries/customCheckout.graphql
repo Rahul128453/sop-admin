@@ -27,8 +27,10 @@ query customCheckout($checkoutId: ID!) {
       }
       assessmentSubmissionId
       undiscountedTotalPrice {
-        amount
-        currency
+        net {
+          amount
+          currency
+        }
       }
       purchaseType
       assessmentFormId

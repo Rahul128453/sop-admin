@@ -32,8 +32,16 @@ query checkouts($first: Int!) {
             }
             assessmentSubmissionId
             undiscountedTotalPrice {
-              amount
-              currency
+              net {
+                amount
+                currency
+              }
+            }
+            totalPrice {
+              net {
+                amount
+                currency
+              }
             }
             purchaseType
             assessmentFormId

@@ -32,7 +32,20 @@ const formatUrl = (url: string) => {
 };
 
 export const getAUTreatmentUrl = (condition: string) => {
-  return formatUrl(`/${condition}`);
+  const rawPath = `/${formatUrl(condition)}`;
+
+  // Only strip /users in client-side (where window is defined)
+  if (typeof window !== "undefined") {
+    const basePath = "/users";
+    const currentPath = window.location.pathname;
+
+    // If we're in a /users route and returning a raw path, we want to avoid re-entering /users
+    if (currentPath.startsWith(basePath)) {
+      return rawPath;
+    }
+  }
+
+  return rawPath;
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

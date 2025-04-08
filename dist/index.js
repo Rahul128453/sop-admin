@@ -26,6 +26,7 @@ function styleInject(css, { insertAt } = {}) {
 styleInject('@tailwind base;\n@tailwind components;\n@tailwind utilities;\nhtml {\n  scroll-behavior: smooth;\n}\n.pr-do-not-use-dbff-a-179hcsm {\n  display: none;\n}\ndiv.pr-do-not-use-baee-a-1bhhqx0 {\n  justify-content: start !important;\n}\n.pr-do-not-use-adfb-a-fgur50 {\n  margin-top: 15px;\n}\ndiv.pr-do-not-use-baee-a-x7t9kj {\n  width: 150px;\n}\n@layer utilities {\n  .text-balance {\n    text-wrap: balance;\n  }\n  .no-scrollbar::-webkit-scrollbar {\n    display: none;\n  }\n  .no-scrollbar {\n    -ms-overflow-style: none;\n    scrollbar-width: none;\n  }\n}\n@layer base {\n  :root {\n    --background: 0 0% 100%;\n    --foreground: 240 10% 3.9%;\n    --card: 0 0% 100%;\n    --card-foreground: 240 10% 3.9%;\n    --popover: 0 0% 100%;\n    --popover-foreground: 240 10% 3.9%;\n    --primary: 240 5.9% 10%;\n    --primary-foreground: 0 0% 98%;\n    --secondary: 240 4.8% 95.9%;\n    --secondary-foreground: 240 5.9% 10%;\n    --muted: 240 4.8% 95.9%;\n    --muted-foreground: 240 3.8% 46.1%;\n    --accent: 240 4.8% 95.9%;\n    --accent-foreground: 240 5.9% 10%;\n    --destructive: 0 84.2% 60.2%;\n    --destructive-foreground: 0 0% 98%;\n    --border: 240 5.9% 90%;\n    --input: 240 5.9% 90%;\n    --ring: 240 10% 3.9%;\n    --chart-1: 12 76% 61%;\n    --chart-2: 173 58% 39%;\n    --chart-3: 197 37% 24%;\n    --chart-4: 43 74% 66%;\n    --chart-5: 27 87% 67%;\n    --radius: 0.5rem;\n  }\n  .dark {\n    --background: 240 10% 3.9%;\n    --foreground: 0 0% 98%;\n    --card: 240 10% 3.9%;\n    --card-foreground: 0 0% 98%;\n    --popover: 240 10% 3.9%;\n    --popover-foreground: 0 0% 98%;\n    --primary: 0 0% 98%;\n    --primary-foreground: 240 5.9% 10%;\n    --secondary: 240 3.7% 15.9%;\n    --secondary-foreground: 0 0% 98%;\n    --muted: 240 3.7% 15.9%;\n    --muted-foreground: 240 5% 64.9%;\n    --accent: 240 3.7% 15.9%;\n    --accent-foreground: 0 0% 98%;\n    --destructive: 0 62.8% 30.6%;\n    --destructive-foreground: 0 0% 98%;\n    --border: 240 3.7% 15.9%;\n    --input: 240 3.7% 15.9%;\n    --ring: 240 4.9% 83.9%;\n    --chart-1: 220 70% 50%;\n    --chart-2: 160 60% 45%;\n    --chart-3: 30 80% 55%;\n    --chart-4: 280 65% 60%;\n    --chart-5: 340 75% 55%;\n  }\n  *,\n  *::before,\n  *::after {\n    @apply box-border;\n  }\n  body {\n    @apply m-0 p-0;\n  }\n  .gradient-div:after {\n    @apply absolute inset-x-0 top-1/2 h-[325px] rounded-full blur-[170px];\n    content: "";\n    background: -moz-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, rgba(44, 106, 239, 0.3)), color-stop(100%, rgba(125, 185, 232, 0)));\n    background: -webkit-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -o-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -ms-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background:\n      radial-gradient(\n        ellipse at center,\n        rgba(44, 106, 239, 0.3) 0%,\n        rgba(125, 185, 232, 0) 100%);\n    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#4d2c6aef", endColorstr="#007db9e8", GradientType=1);\n  }\n  ol,\n  ul,\n  menu {\n    list-style: initial;\n    margin: initial;\n    padding: revert;\n  }\n  ol {\n    list-style: auto;\n  }\n}\ndiv.pac-container {\n  display: flex;\n  flex-direction: column;\n  background-color: #ffffff;\n  padding: 4px;\n  gap: 2px;\n  border-radius: 12px;\n  border: none;\n  box-shadow:\n    0px 8px 40px 0px #0000000a,\n    0px 2px 5px 0px #0000000d,\n    0px 0px 2px 0px #00000026;\n}\ndiv.pac-container:after {\n  content: none !important;\n}\ndiv.pac-item {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  text-align: left;\n  background-color: #ffffff;\n  padding: 10px 16px;\n  border-radius: 8px;\n  border: none;\n  font-size: 16px !important;\n  font-family: "DM Sans", sans-serif !important;\n  width: 100%;\n}\ndiv.pac-item-query,\ndiv.pac-item span {\n  font-size: 16px !important;\n  font-weight: 400 !important;\n  font-family: "DM Sans", sans-serif !important;\n}\ndiv.pac-item:hover {\n  background-color: #f2f4f7 !important;\n  text-decoration: underline !important;\n}\ndiv.pac-item::after {\n  content: "+";\n  font-size: 20px;\n  opacity: 0;\n  transition: opacity 0.2s ease-in-out;\n  position: absolute;\n  right: 16px;\n}\ndiv.pac-item:hover::after {\n  opacity: 1;\n}\n.pac-icon,\n.pac-icon-marker {\n  display: none !important;\n}\n');
 
 // src/components/context/AuthContext.tsx
+import { useRouter } from "next/navigation";
 import {
   createContext,
   useCallback,
@@ -416,6 +417,7 @@ var AuthProvider = ({
 }) => {
   const [user, setUser] = useState2(null);
   const [loading, setLoading] = useState2(true);
+  const router = useRouter();
   useEffect2(() => {
     const initializeUserData = async () => {
       try {
@@ -452,6 +454,7 @@ var AuthProvider = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
+      router.push("/login");
       toast({
         title: "Successfully logged out",
         description: "You have been signed out of your account.",
@@ -464,7 +467,7 @@ var AuthProvider = ({
         variant: "destructive"
       });
     }
-  }, [user]);
+  }, [router, user?.id]);
   return /* @__PURE__ */ jsx(AuthContext.Provider, { value: { user, loading, logout, setUser }, children });
 };
 var useAuth = () => {
@@ -598,10 +601,10 @@ function Toaster() {
 }
 
 // src/hooks/useActivityTracker.ts
-import { useRouter } from "next/navigation";
+import { useRouter as useRouter2 } from "next/navigation";
 import { useEffect as useEffect3 } from "react";
 var useActivityTracker = () => {
-  const router = useRouter();
+  const router = useRouter2();
   const { logout } = useAuth();
   useEffect3(() => {
     const updateLastActivity = () => {
@@ -1705,12 +1708,12 @@ var DropdownMenuComponent = ({
 
 // src/components/Header/Basket.tsx
 import Image8 from "next/image";
-import { useRouter as useRouter3 } from "next/navigation";
+import { useRouter as useRouter4 } from "next/navigation";
 import { useEffect as useEffect7 } from "react";
 
 // src/components/Header/BasketListing.tsx
 import Image7 from "next/image";
-import { useRouter as useRouter2 } from "next/navigation";
+import { useRouter as useRouter3 } from "next/navigation";
 
 // src/components/ui/button.tsx
 import { Slot } from "@radix-ui/react-slot";
@@ -1834,7 +1837,7 @@ var BasketListing = ({
   viewBasketRoute,
   cartLogo
 }) => {
-  const router = useRouter2();
+  const router = useRouter3();
   const handleOnBasketClick = () => {
     router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
   };
@@ -2167,7 +2170,7 @@ var Basket = ({
   viewBasketRoute,
   cartLogo
 }) => {
-  const router = useRouter3();
+  const router = useRouter4();
   useEffect7(() => {
     const getBasketData = async () => {
       try {
@@ -2495,7 +2498,7 @@ var NavItems_default = NavItems;
 // src/components/Header/SearchModal.tsx
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
-import { usePathname as usePathname2, useRouter as useRouter4 } from "next/navigation";
+import { usePathname as usePathname2, useRouter as useRouter5 } from "next/navigation";
 import {
   useCallback as useCallback3,
   useEffect as useEffect10,
@@ -2840,7 +2843,7 @@ var SearchModal = ({
   topSearches,
   setSelectedCategory
 }) => {
-  const router = useRouter4();
+  const router = useRouter5();
   const pathname = usePathname2();
   const [open, setOpen] = useState8(false);
   const [searchValue, setSearchValue] = useState8("");

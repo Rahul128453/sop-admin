@@ -166,7 +166,15 @@ var formatUrl = (url) => {
   return url?.toLowerCase()?.replaceAll(" ", "-");
 };
 var getAUTreatmentUrl = (condition) => {
-  return formatUrl(`/${condition}`);
+  const rawPath = `/${formatUrl(condition)}`;
+  if (typeof window !== "undefined") {
+    const basePath = "/users";
+    const currentPath = window.location.pathname;
+    if (currentPath.startsWith(basePath)) {
+      return rawPath;
+    }
+  }
+  return rawPath;
 };
 var isEmpty = (val) => {
   if (val === void 0 || val === null || val === "" || val == 0 || val?.length === 0) {
@@ -1348,9 +1356,9 @@ var CategoryPage = ({
             0,
             Math.ceil(subcategories.length / 2)
           ) : subcategories).map((item, index) => /* @__PURE__ */ jsx16("li", { className: " list-none py-[6.5px]", children: /* @__PURE__ */ jsx16(
-            Link3,
+            "a",
             {
-              href: `${getAUTreatmentUrl(item)}`,
+              href: getAUTreatmentUrl(item),
               onClick: () => removeOverflowClass(),
               className: "hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1",
               children: item
@@ -1364,9 +1372,11 @@ var CategoryPage = ({
             {
               className: "cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600 tracking-heading1",
               children: /* @__PURE__ */ jsx16(
-                Link3,
+                "a",
                 {
-                  href: `${getAUTreatmentUrl(item)}`,
+                  href: getAUTreatmentUrl(item),
+                  onClick: () => removeOverflowClass(),
+                  className: "hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1",
                   children: item
                 }
               )

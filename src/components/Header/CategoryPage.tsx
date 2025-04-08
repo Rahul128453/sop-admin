@@ -59,13 +59,13 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                     : subcategories
                   ).map((item, index) => (
                     <li key={index} className=" list-none py-[6.5px]">
-                      <Link
-                        href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+                      <a
+                        href={getAUTreatmentUrl(item)}
                         onClick={() => removeOverflowClass()}
                         className="hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1"
                       >
                         {item}
-                      </Link>
+                      </a>
                     </li>
                   ))
                 ) : (
@@ -92,11 +92,13 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                       key={index}
                       className="cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600 tracking-heading1"
                     >
-                      <Link
-                        href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+                      <a
+                        href={getAUTreatmentUrl(item)}
+                        onClick={() => removeOverflowClass()}
+                        className="hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1"
                       >
                         {item}
-                      </Link>
+                      </a>
                     </li>
                   ))}
             </ul>

@@ -929,8 +929,6 @@ function LinkComponent({
     }
   }, []);
   if (baseOrigin) {
-    console.log(" baseOrigin---->", baseOrigin);
-    console.log(" baseOrigin---->", props.href);
     return /* @__PURE__ */ jsx10(
       "a",
       {

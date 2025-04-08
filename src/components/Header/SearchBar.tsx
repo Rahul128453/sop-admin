@@ -3,11 +3,11 @@
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
 import React, { useCallback, useState } from "react";
 
+import Link from "@/components/LinkComponent/linkComponent";
 import { Input } from "@/components/ui/input";
 import { type StockBadgeType, StockBadgeValue } from "@/lib/types";
 import { cn, getAUProductUrl, isEmpty } from "@/lib/utils";
@@ -114,7 +114,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
     (e: KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
         router.push(
-          `/browse/q-${encodeURIComponent(
+          `${window.location.origin}/browse/q-${encodeURIComponent(
             searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
           )}`
         );
@@ -255,6 +255,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
                             height={40}
                             objectFit="cover"
                             className="relative size-8"
+                            priority
                           />
                         </div>
                         <div className="flex flex-col">

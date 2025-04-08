@@ -1,6 +1,5 @@
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { KeyboardEvent } from "react";
 import {
@@ -11,6 +10,7 @@ import {
   useState,
 } from "react";
 
+import Link from "@/components/LinkComponent/linkComponent";
 import { Button } from "@/components/ui/button";
 // TODO: commented code as part of this FC-1230 ticket
 import { cn, getAUProductUrl, isEmpty, removeOverflowClass } from "@/lib/utils";
@@ -115,7 +115,7 @@ const SearchModal = ({
         const url = `/browse/q-${encodeURIComponent(
           searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
         )}`;
-        router.push(url);
+        router.push(`${window.location.origin}/${url}`);
         if (pathname === url) {
           setOpen(false);
         }
@@ -247,6 +247,7 @@ const SearchModal = ({
                             height={80}
                             objectFit="cover"
                             className="size-20 rounded-2xl"
+                            priority
                           />
                           <div className="flex flex-col">
                             <p className="text-base leading-heading3 text-pure-black">

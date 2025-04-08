@@ -1,7 +1,8 @@
 import { ChevronRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import React from "react";
+
+import Link from "@/components/LinkComponent/linkComponent";
 
 interface ContentSectionProps {
   textForAdviceSupportSection: string;
@@ -23,6 +24,7 @@ const ContentSection: React.FC<ContentSectionProps> = ({
               "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2F6c019ee1fdb14c1fb4bb59c0a78af768"
             }
             alt={"image"}
+            priority
           />
         </div>
         <Link

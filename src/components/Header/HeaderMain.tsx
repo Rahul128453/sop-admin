@@ -103,12 +103,12 @@ const Header: React.FC<HeaderProps> = ({
               )}
             >
               <Image
-                loading="lazy"
                 height={18}
                 width={18}
                 src={content.topImageUrl || ""}
                 alt="info icon"
                 className="shrink-0"
+                priority
               />
               <p className="text-xs-plus leading-[22.1px] text-white">
                 {content.topLabel}
@@ -145,6 +145,7 @@ const Header: React.FC<HeaderProps> = ({
                   className="h-[13px] w-[15px]"
                   height={13}
                   width={15}
+                  priority
                 />
               </Button>
               <Logo src={logoUrl} height={24} width={192} />

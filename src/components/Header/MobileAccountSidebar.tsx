@@ -1,8 +1,8 @@
 import { LogOut, X } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import Link from "@/components/LinkComponent/linkComponent";
 import { cn, isEmpty } from "@/lib/utils";
 
 import type { MyAccountMenuType } from "./types";
@@ -39,6 +39,7 @@ const MobileAccountSidebar = ({
             src={userLogo || ""}
             alt="user icon"
             className="h-[19px] w-[16.39px]"
+            priority
           />
         </Link>
       ) : (
@@ -49,6 +50,7 @@ const MobileAccountSidebar = ({
             src={userLogo || ""}
             alt="user icon"
             className="h-[19px] w-[16.39px]"
+            priority
           />
         </button>
       )}
@@ -76,6 +78,7 @@ const MobileAccountSidebar = ({
                   alt="icon"
                   width={20}
                   height={20}
+                  priority
                 />
                 <p>{option.label}</p>
               </li>

@@ -2,7 +2,6 @@
 
 import { LogOut } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import React, {
   type Dispatch,
   type SetStateAction,
@@ -11,6 +10,7 @@ import React, {
   useState,
 } from "react";
 
+import Link from "@/components/LinkComponent/linkComponent";
 import { DropdownMenuComponent } from "@/components/ui/dropdown-menu";
 import { cn, isEmpty, removeOverflowClass } from "@/lib/utils";
 
@@ -86,12 +86,12 @@ const NavItems: React.FC<NavItemProps> = ({
       >
         <div className="hidden lg:flex">
           <Image
-            loading="lazy"
             src={countryLogo || ""}
             alt="Country logo"
             className="box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover"
             height={16.39}
             width={19}
+            priority
           />
         </div>
         <div className="relative box-border h-auto shrink-0">
@@ -106,6 +106,7 @@ const NavItems: React.FC<NavItemProps> = ({
                 src={userLogo || ""}
                 className="h-[19px] w-[16.39px]"
                 alt="user icon"
+                priority
               />
             </Link>
           ) : (
@@ -123,6 +124,7 @@ const NavItems: React.FC<NavItemProps> = ({
                     src={userLogo || ""}
                     alt="user icon"
                     className="h-[19px] w-[16.39px]"
+                    priority
                   />
                 </span>
               }
@@ -144,6 +146,7 @@ const NavItems: React.FC<NavItemProps> = ({
                                 alt={label}
                                 width={24}
                                 height={24}
+                                priority
                               />
                               <span className="text-grey-old-700">{label}</span>
                             </Link>

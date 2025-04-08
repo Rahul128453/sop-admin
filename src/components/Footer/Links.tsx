@@ -1,14 +1,14 @@
-import Link from "next/link";
 import React from "react";
 
 import AccordionComponent from "@/components/Footer/AccordionComponent";
+import Link from "@/components/LinkComponent/linkComponent";
 
 export interface LinkDatProps {
   linksData: [
     {
       headline: string;
       links: { url: string; title: string }[];
-    }
+    },
   ];
 }
 

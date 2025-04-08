@@ -1868,7 +1868,7 @@ var BasketListing = ({
                   isNaN(checkoutItem?.variant?.packSize) ? `(${checkoutItem?.variant?.packSize})` : ""
                 ] }),
                 /* @__PURE__ */ jsxs15("div", { className: "flex gap-1.5", children: [
-                  checkoutItem?.undiscountedTotalPrice?.net?.amount !== checkoutItem?.totalPrice?.net?.amount && /* @__PURE__ */ jsx21("p", { className: "text-xs-plus font-semibold line-through !text-button-disabled-text", children: formatCurrency(
+                  checkoutItem?.undiscountedTotalPrice?.net?.amount > checkoutItem?.totalPrice?.net?.amount && /* @__PURE__ */ jsx21("p", { className: "text-xs-plus font-semibold line-through !text-button-disabled-text", children: formatCurrency(
                     checkoutItem?.undiscountedTotalPrice?.net?.amount,
                     checkoutItem?.undiscountedTotalPrice?.net?.currency
                   ) }),
@@ -3173,7 +3173,7 @@ var Header2 = ({
                   categories: categoriesData
                 }
               ),
-              /* @__PURE__ */ jsx29(
+              selectedCategory && /* @__PURE__ */ jsx29(
                 CategoryPage_default,
                 {
                   selectedCategory,

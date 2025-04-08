@@ -28,7 +28,6 @@ const Certificate: React.FC<CertificateProps> = ({ certificates }) => {
           >
             {icon?.imageSrc && (
               <Image
-                loading="lazy"
                 src={icon?.imageSrc || ""}
                 alt={icon?.imageAlt || ""}
                 className={cn(
@@ -39,6 +38,7 @@ const Certificate: React.FC<CertificateProps> = ({ certificates }) => {
                 )}
                 height={24}
                 width={100}
+                priority
               />
             )}
           </div>

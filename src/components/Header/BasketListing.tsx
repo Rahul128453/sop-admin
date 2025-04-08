@@ -21,7 +21,7 @@ const BasketListing = ({
   const router = useRouter();
 
   const handleOnBasketClick = () => {
-    router.push(viewBasketRoute ?? "/basket");
+    router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
   };
 
   return (
@@ -39,6 +39,7 @@ const BasketListing = ({
               src={cartLogo || ""}
               alt="Cart icon"
               className="size-[19px]"
+              priority
             />
             {!!basketData?.checkoutItems?.length && (
               <span className="absolute right-1 top-1 rounded-full bg-red-600 size-3 flex justify-center items-center text-[6.86px] leading-[0.84] tracking-heading2 text-white border-[1.03px] border-white">
@@ -70,6 +71,7 @@ const BasketListing = ({
                     className="size-full object-contain"
                     width={80}
                     height={80}
+                    priority
                   />
                 </div>
                 <div className="flex-1">

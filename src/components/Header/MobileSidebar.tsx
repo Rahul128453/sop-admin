@@ -1,8 +1,8 @@
 import { ArrowRight, ChevronLeft, X } from "lucide-react";
-import Link from "next/link";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
 
+import Link from "@/components/LinkComponent/linkComponent";
 import {
   cn,
   // TODO: Updated when we implemented popular treatments

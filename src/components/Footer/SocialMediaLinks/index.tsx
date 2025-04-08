@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
 
+import Link from "@/components/LinkComponent/linkComponent";
 import { cn } from "@/lib/utils";
 
 interface SocialMediaLinksProps {
@@ -45,6 +45,7 @@ const SocialMediaLinks = ({
                   height={height}
                   alt={socialMedia?.mediaName}
                   src={socialMedia?.imageSrc}
+                  priority
                 />
               )}
             </div>

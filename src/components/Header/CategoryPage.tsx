@@ -1,8 +1,8 @@
 "use client";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 
+import Link from "@/components/LinkComponent/linkComponent";
 import { cn, getAUTreatmentUrl, removeOverflowClass } from "@/lib/utils";
 
 type CategoryPageProps = {
@@ -59,13 +59,13 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                     : subcategories
                   ).map((item, index) => (
                     <li key={index} className=" list-none py-[6.5px]">
-                      <a
-                        href={getAUTreatmentUrl(item)}
+                      <Link
+                        href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
                         onClick={() => removeOverflowClass()}
                         className="hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1"
                       >
                         {item}
-                      </a>
+                      </Link>
                     </li>
                   ))
                 ) : (
@@ -92,13 +92,11 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                       key={index}
                       className="cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600 tracking-heading1"
                     >
-                      <a
-                        href={getAUTreatmentUrl(item)}
-                        onClick={() => removeOverflowClass()}
-                        className="hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1"
+                      <Link
+                        href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
                       >
                         {item}
-                      </a>
+                      </Link>
                     </li>
                   ))}
             </ul>
@@ -147,6 +145,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                 className="h-[212px] w-[312px] rounded-2.5xl object-cover"
                 width={312}
                 height={212}
+                priority
               />
             )}
           </div>

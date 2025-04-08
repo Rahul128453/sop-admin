@@ -76,7 +76,7 @@ const Basket = ({
   }, [setBasketData]);
 
   const handleOnBasketClick = () => {
-    router.push(viewBasketRoute ?? "/basket");
+    router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
   };
 
   return (
@@ -94,6 +94,7 @@ const Basket = ({
             src={cartLogo || ""}
             alt="Cart icon"
             className="size-[19px]"
+            priority
           />
         </span>
       )}

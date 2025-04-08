@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import React, {
   createContext,
   useCallback,
@@ -27,6 +28,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [user, setUser] = useState<UserDetails | null>(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   // Load user data from cookies on mount
   useEffect(() => {
@@ -69,6 +71,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
+      router.push("/login");
       toast({
         title: "Successfully logged out",
         description: "You have been signed out of your account.",
@@ -81,7 +84,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         variant: "destructive",
       });
     }
-  }, [user]);
+  }, [router, user?.id]);
 
   return (
     <AuthContext.Provider value={{ user, loading, logout, setUser }}>

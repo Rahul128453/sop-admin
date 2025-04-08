@@ -202,12 +202,14 @@ const Header: React.FC<HeaderProps> = ({
           conditionsAssociateWithCategory={conditionsAssociateWithCategory}
           categories={categoriesData}
         />
-        <CategoryPage
-          selectedCategory={selectedCategory}
-          setSelectedCategory={setSelectedCategory}
-          conditionsAssociateWithCategory={conditionsAssociateWithCategory}
-          blogContent={blogContent}
-        />
+        {selectedCategory && (
+          <CategoryPage
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+            conditionsAssociateWithCategory={conditionsAssociateWithCategory}
+            blogContent={blogContent}
+          />
+        )}
       </div>
       <div
         className={cn(

@@ -84,7 +84,7 @@ const BasketListing = ({
                       : ""}
                   </p>
                   <div className="flex gap-1.5">
-                    {checkoutItem?.undiscountedTotalPrice?.net?.amount !==
+                    {checkoutItem?.undiscountedTotalPrice?.net?.amount >
                       checkoutItem?.totalPrice?.net?.amount && (
                       <p className="text-xs-plus font-semibold line-through !text-button-disabled-text">
                         {formatCurrency(

@@ -1884,7 +1884,7 @@ var BasketListing = ({
                   isNaN(checkoutItem?.variant?.packSize) ? `(${checkoutItem?.variant?.packSize})` : ""
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "flex gap-1.5", children: [
-                  checkoutItem?.undiscountedTotalPrice?.net?.amount !== checkoutItem?.totalPrice?.net?.amount && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "text-xs-plus font-semibold line-through !text-button-disabled-text", children: formatCurrency(
+                  checkoutItem?.undiscountedTotalPrice?.net?.amount > checkoutItem?.totalPrice?.net?.amount && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "text-xs-plus font-semibold line-through !text-button-disabled-text", children: formatCurrency(
                     checkoutItem?.undiscountedTotalPrice?.net?.amount,
                     checkoutItem?.undiscountedTotalPrice?.net?.currency
                   ) }),
@@ -3185,7 +3185,7 @@ var Header2 = ({
                   categories: categoriesData
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+              selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                 CategoryPage_default,
                 {
                   selectedCategory,

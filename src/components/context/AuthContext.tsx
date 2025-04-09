@@ -71,7 +71,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
-      router.push("/login");
+      router.push(`${window.location.origin}/login`);
       toast({
         title: "Successfully logged out",
         description: "You have been signed out of your account.",

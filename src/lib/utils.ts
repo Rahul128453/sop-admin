@@ -15,6 +15,7 @@ import type {
   APIErrorResponse,
   APIResponse,
   Cookie,
+  FetchRequestAPIType,
   InputSpacing,
 } from "./types";
 import type { CheckoutsQuery, CustomCheckoutQuery } from "../../saleor/api";
@@ -65,7 +66,7 @@ export const isEmpty = (val: any) => {
   return false;
 };
 
-export const buildApiUrl = (endpoint: string, authFor: string) => {
+export const buildApiUrl = (endpoint: string, authFor: FetchRequestAPIType) => {
   const baseUrl =
     authFor === "auth"
       ? process.env.NEXT_PUBLIC_AUTH_API_BASE_URL
@@ -97,12 +98,32 @@ export const handleGetCookie = async (cookieName?: string) => {
   }
 };
 
-const shouldRefreshToken = (error: APIErrorResponse): boolean => {
-  return (
-    error.statusCode === 403 &&
-    !HAS_API_REFRESH_TOKEN_CHANGED &&
-    Boolean(handleGetCookie("refreshToken"))
-  );
+export const TOKEN_REFRESH_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+const shouldRefreshToken = async (
+  error: APIErrorResponse
+): Promise<boolean> => {
+  if (HAS_API_REFRESH_TOKEN_CHANGED) return false;
+
+  const token = await handleGetCookie("token");
+  const refreshToken = await handleGetCookie("refreshToken");
+
+  if (!token?.value || !refreshToken?.value) return false;
+
+  const lastRefresh = await handleGetCookie("lastTokenRefresh");
+  const now = Date.now();
+
+  if (lastRefresh?.value) {
+    const lastRefreshTime = Number(lastRefresh.value);
+    if (
+      !isNaN(lastRefreshTime) &&
+      now - lastRefreshTime < TOKEN_REFRESH_COOLDOWN_MS
+    ) {
+      return false;
+    }
+  }
+
+  return error.statusCode === 401;
 };
 
 export const handleSetCookie = async (cookieToSet: Cookie) => {
@@ -124,19 +145,21 @@ const handleTokenRefresh = async <T>(
   method: string,
   body: object | null,
   headers: Record<string, string>,
-  authFor: string
+  authFor: FetchRequestAPIType
 ): Promise<FetchResponse<T>> => {
   HAS_API_REFRESH_TOKEN_CHANGED = true;
 
   try {
     // Call the token refresh API
+    const refreshTokenValue = (await handleGetCookie("refreshToken"))?.value;
+
     const generateTokenResponse = await fetchRequest<
       APIResponse<GenerateTokenResponse>
     >(
       "auth/generate-token",
       "POST",
       {
-        refresh_token: await handleGetCookie("refreshToken"),
+        refresh_token: refreshTokenValue,
       },
       "auth"
     );
@@ -150,30 +173,34 @@ const handleTokenRefresh = async <T>(
       !refreshTokenData?.data?.access_token ||
       !refreshTokenData?.data?.refresh_token
     ) {
-      handleSessionExpiration();
+      await handleSessionExpiration();
       throw new Error("Token refresh failed");
     }
 
     // Update tokens in Cookies
-    handleSetCookie({
+    await handleSetCookie({
       name: "token",
-      value: refreshTokenData?.data?.access_token,
+      value: refreshTokenData.data.access_token,
     });
-    handleSetCookie({
+    await handleSetCookie({
       name: "refreshToken",
-      value: refreshTokenData?.data?.refresh_token,
+      value: refreshTokenData.data.refresh_token,
+    });
+    await handleSetCookie({
+      name: "tokenRefreshedAt",
+      value: String(Date.now()),
     });
     // Retry the original request with updated headers
     const retryHeaders = {
       ...headers,
-      Authorization: `Bearer ${refreshTokenData?.data?.access_token}`,
+      Authorization: `Bearer ${refreshTokenData.data.access_token}`,
     };
     return await fetchRequest<T>(endPoint, method, body, authFor, retryHeaders);
   } catch (error) {
     handleSessionExpiration();
     throw error;
   } finally {
-    HAS_API_REFRESH_TOKEN_CHANGED = false; // Reset the flag
+    HAS_API_REFRESH_TOKEN_CHANGED = false;
   }
 };
 
@@ -188,8 +215,8 @@ export const handleDeleteCookie = async () => {
 };
 
 // Handle session expiration logic
-const handleSessionExpiration = () => {
-  handleDeleteCookie();
+const handleSessionExpiration = async () => {
+  await handleDeleteCookie();
   localStorage.removeItem("lastActivity");
   toast({
     title: "Session Expired",
@@ -205,8 +232,11 @@ export const fetchRequest = async <T>(
   endPoint: string,
   method: string,
   body: object | null = null,
-  authFor: string,
-  headers: Record<string, string> = { "Content-Type": "application/json" }
+  authFor: FetchRequestAPIType,
+  headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "x-api-key": process.env.NEXT_PUBLIC_API_KEY ?? "",
+  }
 ): Promise<FetchResponse<T>> => {
   const url = buildApiUrl(endPoint, authFor);
   const token = await handleGetCookie("token");
@@ -243,7 +273,7 @@ export const fetchRequest = async <T>(
     const err = error as APIErrorResponse;
 
     // Handle 401 Unauthorized errors and refresh token logic
-    if (shouldRefreshToken(err)) {
+    if (await shouldRefreshToken(err)) {
       return await handleTokenRefresh<T>(
         endPoint,
         method,
@@ -271,6 +301,7 @@ export const getFormattedBasketForNotLoggedIn = (
     taxLabel: data?.customCheckout?.taxLabel ?? "",
   };
 };
+
 export const getFormattedBasketForLoggedIn = (
   data: CheckoutsQuery
 ): BasketValues => {

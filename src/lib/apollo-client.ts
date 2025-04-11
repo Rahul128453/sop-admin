@@ -3,6 +3,7 @@ import {
   ApolloLink,
   HttpLink,
   InMemoryCache,
+  Observable,
 } from "@apollo/client";
 
 import { handleGetCookie } from "./utils";
@@ -18,8 +19,8 @@ const httpLink = new HttpLink({
   credentials: "same-origin",
 });
 
-export function getLocalToken() {
-  return handleGetCookie("token");
+export async function getLocalToken() {
+  return await handleGetCookie("token");
 }
 
 export function getSessionToken() {
@@ -27,27 +28,41 @@ export function getSessionToken() {
 }
 
 const authMiddleware = new ApolloLink((operation, forward) => {
-  const auth: { authorization?: string | null } = {};
+  return new Observable((observer) => {
+    (async () => {
+      const authHeaders: Record<string, string> = {};
+      let token: string | null = null;
 
-  operation.setContext(async ({ headers = {} }) => {
-    if (typeof window !== "undefined") {
-      if (await getLocalToken()) {
-        auth["authorization"] = `Bearer ${getLocalToken()}`;
+      if (typeof window !== "undefined") {
+        const isRemoteAccess = sessionStorage.getItem("isRemoteAccess");
+        if (isRemoteAccess === "true") {
+          token = getSessionToken();
+        } else {
+          const localToken = await getLocalToken();
+          token = localToken?.value ?? null;
+        }
+
+        if (token) {
+          authHeaders["authorization"] = `Bearer ${token}`;
+        }
       }
-      const isRemoteAccess = sessionStorage.getItem("isRemoteAccess");
-      if (isRemoteAccess === "true" && getSessionToken()) {
-        auth["authorization"] = `Bearer ${getSessionToken()}`;
-      }
-    }
-    return {
-      headers: {
-        ...headers,
-        ...auth,
-      },
-    };
+
+      operation.setContext(({ headers = {} }) => ({
+        headers: {
+          ...headers,
+          ...authHeaders,
+        },
+      }));
+
+      const subscriber = forward(operation).subscribe({
+        next: observer.next.bind(observer),
+        error: observer.error.bind(observer),
+        complete: observer.complete.bind(observer),
+      });
+
+      return () => subscriber.unsubscribe();
+    })();
   });
-
-  return forward(operation).map((response) => response);
 });
 
 export const client = new ApolloClient({

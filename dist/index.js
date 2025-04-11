@@ -207,8 +207,21 @@ var handleGetCookie = async (cookieName) => {
     return error;
   }
 };
-var shouldRefreshToken = (error) => {
-  return error.statusCode === 403 && !HAS_API_REFRESH_TOKEN_CHANGED && Boolean(handleGetCookie("refreshToken"));
+var TOKEN_REFRESH_COOLDOWN_MS = 24 * 60 * 60 * 1e3;
+var shouldRefreshToken = async (error) => {
+  if (HAS_API_REFRESH_TOKEN_CHANGED) return false;
+  const token = await handleGetCookie("token");
+  const refreshToken = await handleGetCookie("refreshToken");
+  if (!token?.value || !refreshToken?.value) return false;
+  const lastRefresh = await handleGetCookie("lastTokenRefresh");
+  const now = Date.now();
+  if (lastRefresh?.value) {
+    const lastRefreshTime = Number(lastRefresh.value);
+    if (!isNaN(lastRefreshTime) && now - lastRefreshTime < TOKEN_REFRESH_COOLDOWN_MS) {
+      return false;
+    }
+  }
+  return error.statusCode === 401;
 };
 var handleSetCookie = async (cookieToSet) => {
   try {
@@ -226,30 +239,35 @@ var handleSetCookie = async (cookieToSet) => {
 var handleTokenRefresh = async (endPoint, method, body, headers, authFor) => {
   HAS_API_REFRESH_TOKEN_CHANGED = true;
   try {
+    const refreshTokenValue = (await handleGetCookie("refreshToken"))?.value;
     const generateTokenResponse = await fetchRequest(
       "auth/generate-token",
       "POST",
       {
-        refresh_token: await handleGetCookie("refreshToken")
+        refresh_token: refreshTokenValue
       },
       "auth"
     );
     const { data: refreshTokenData, success: refreshTokenSuccess } = generateTokenResponse || {};
     if (!refreshTokenSuccess || !refreshTokenData?.data?.access_token || !refreshTokenData?.data?.refresh_token) {
-      handleSessionExpiration();
+      await handleSessionExpiration();
       throw new Error("Token refresh failed");
     }
-    handleSetCookie({
+    await handleSetCookie({
       name: "token",
-      value: refreshTokenData?.data?.access_token
+      value: refreshTokenData.data.access_token
     });
-    handleSetCookie({
+    await handleSetCookie({
       name: "refreshToken",
-      value: refreshTokenData?.data?.refresh_token
+      value: refreshTokenData.data.refresh_token
+    });
+    await handleSetCookie({
+      name: "tokenRefreshedAt",
+      value: String(Date.now())
     });
     const retryHeaders = {
       ...headers,
-      Authorization: `Bearer ${refreshTokenData?.data?.access_token}`
+      Authorization: `Bearer ${refreshTokenData.data.access_token}`
     };
     return await fetchRequest(endPoint, method, body, authFor, retryHeaders);
   } catch (error) {
@@ -268,8 +286,8 @@ var handleDeleteCookie = async () => {
     return error;
   }
 };
-var handleSessionExpiration = () => {
-  handleDeleteCookie();
+var handleSessionExpiration = async () => {
+  await handleDeleteCookie();
   localStorage.removeItem("lastActivity");
   toast({
     title: "Session Expired",
@@ -278,7 +296,10 @@ var handleSessionExpiration = () => {
   });
 };
 var HAS_API_REFRESH_TOKEN_CHANGED = false;
-var fetchRequest = async (endPoint, method, body = null, authFor, headers = { "Content-Type": "application/json" }) => {
+var fetchRequest = async (endPoint, method, body = null, authFor, headers = {
+  "Content-Type": "application/json",
+  "x-api-key": process.env.NEXT_PUBLIC_API_KEY ?? ""
+}) => {
   const url = buildApiUrl(endPoint, authFor);
   const token = await handleGetCookie("token");
   if (!isEmpty(token.value)) {
@@ -305,7 +326,7 @@ var fetchRequest = async (endPoint, method, body = null, authFor, headers = { "C
     return { data, success: true };
   } catch (error) {
     const err = error;
-    if (shouldRefreshToken(err)) {
+    if (await shouldRefreshToken(err)) {
       return await handleTokenRefresh(
         endPoint,
         method,
@@ -644,7 +665,8 @@ import {
   ApolloClient,
   ApolloLink,
   HttpLink,
-  InMemoryCache
+  InMemoryCache,
+  Observable
 } from "@apollo/client";
 var BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 if (!BASE_URL) {
@@ -654,32 +676,43 @@ var httpLink = new HttpLink({
   uri: `${BASE_URL}/graphql/`,
   credentials: "same-origin"
 });
-function getLocalToken() {
-  return handleGetCookie("token");
+async function getLocalToken() {
+  return await handleGetCookie("token");
 }
 function getSessionToken() {
   return typeof window !== "undefined" ? sessionStorage.getItem("token") : null;
 }
 var authMiddleware = new ApolloLink((operation, forward) => {
-  const auth = {};
-  operation.setContext(async ({ headers = {} }) => {
-    if (typeof window !== "undefined") {
-      if (await getLocalToken()) {
-        auth["authorization"] = `Bearer ${getLocalToken()}`;
+  return new Observable((observer) => {
+    (async () => {
+      const authHeaders = {};
+      let token = null;
+      if (typeof window !== "undefined") {
+        const isRemoteAccess = sessionStorage.getItem("isRemoteAccess");
+        if (isRemoteAccess === "true") {
+          token = getSessionToken();
+        } else {
+          const localToken = await getLocalToken();
+          token = localToken?.value ?? null;
+        }
+        if (token) {
+          authHeaders["authorization"] = `Bearer ${token}`;
+        }
       }
-      const isRemoteAccess = sessionStorage.getItem("isRemoteAccess");
-      if (isRemoteAccess === "true" && getSessionToken()) {
-        auth["authorization"] = `Bearer ${getSessionToken()}`;
-      }
-    }
-    return {
-      headers: {
-        ...headers,
-        ...auth
-      }
-    };
+      operation.setContext(({ headers = {} }) => ({
+        headers: {
+          ...headers,
+          ...authHeaders
+        }
+      }));
+      const subscriber = forward(operation).subscribe({
+        next: observer.next.bind(observer),
+        error: observer.error.bind(observer),
+        complete: observer.complete.bind(observer)
+      });
+      return () => subscriber.unsubscribe();
+    })();
   });
-  return forward(operation).map((response) => response);
 });
 var client = new ApolloClient({
   uri: `${BASE_URL}/graphql/`,

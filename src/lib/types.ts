@@ -35,15 +35,16 @@ export const StockBadgeValue = {
 };
 
 export type InputSpacing = {
-	type: HTMLInputTypeAttribute | undefined;
-	fieldDescription: boolean;
-	fieldValidated: boolean;
-	IconRight: React.ElementType | undefined;
-	IconLeft: React.ElementType | undefined;
+  type: HTMLInputTypeAttribute | undefined;
+  fieldDescription: boolean;
+  fieldValidated: boolean;
+  IconRight: React.ElementType | undefined;
+  IconLeft: React.ElementType | undefined;
 };
-
 
 export type Options = {
-	get<T = string | boolean | undefined>(key: string): T; // Default to 'string | undefined' but allow overriding
-	set<T>(key: string, value: T): void;
+  get<T = string | boolean | undefined>(key: string): T; // Default to 'string | undefined' but allow overriding
+  set<T>(key: string, value: T): void;
 };
+
+export type FetchRequestAPIType = "auth" | "user";

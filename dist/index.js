@@ -773,17 +773,22 @@ var EXCLUDED_PATHS = [
   "/"
 ];
 var RedirectRoute = ({ children }) => {
-  const pathname = usePathname();
+  const pathnameFromHook = usePathname();
   const { user, loading } = useAuth();
   useEffect5(() => {
-    if (loading) return;
-    if (!user && !EXCLUDED_PATHS.includes(pathname)) {
-      handleSetCookie({
-        name: "redirectPath",
-        value: pathname
-      });
+    const setRedirectPath = async () => {
+      const currentPath = typeof window !== "undefined" ? window.location.pathname : pathnameFromHook;
+      if (!user && !EXCLUDED_PATHS.includes(currentPath)) {
+        await handleSetCookie({
+          name: "redirectPath",
+          value: encodeURI(currentPath)
+        });
+      }
+    };
+    if (!loading) {
+      setRedirectPath();
     }
-  }, [loading, pathname, user]);
+  }, [loading, pathnameFromHook, user]);
   return /* @__PURE__ */ jsx6(Fragment, { children });
 };
 var RedirectRoute_default = RedirectRoute;

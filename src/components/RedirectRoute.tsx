@@ -26,18 +26,28 @@ const EXCLUDED_PATHS = [
 ];
 
 const RedirectRoute: React.FC<RedirectRouteProps> = ({ children }) => {
-  const pathname = usePathname();
+  const pathnameFromHook = usePathname();
   const { user, loading } = useAuth();
 
   useEffect(() => {
-    if (loading) return;
-    if (!user && !EXCLUDED_PATHS.includes(pathname)) {
-      handleSetCookie({
-        name: "redirectPath",
-        value: pathname,
-      });
+    const setRedirectPath = async () => {
+      const currentPath =
+        typeof window !== "undefined"
+          ? window.location.pathname
+          : pathnameFromHook;
+
+      if (!user && !EXCLUDED_PATHS.includes(currentPath)) {
+        await handleSetCookie({
+          name: "redirectPath",
+          value: encodeURI(currentPath),
+        });
+      }
+    };
+
+    if (!loading) {
+      setRedirectPath();
     }
-  }, [loading, pathname, user]);
+  }, [loading, pathnameFromHook, user]);
 
   return <>{children}</>;
 };

@@ -802,17 +802,22 @@ var EXCLUDED_PATHS = [
   "/"
 ];
 var RedirectRoute = ({ children }) => {
-  const pathname = (0, import_navigation3.usePathname)();
+  const pathnameFromHook = (0, import_navigation3.usePathname)();
   const { user, loading } = useAuth();
   (0, import_react4.useEffect)(() => {
-    if (loading) return;
-    if (!user && !EXCLUDED_PATHS.includes(pathname)) {
-      handleSetCookie({
-        name: "redirectPath",
-        value: pathname
-      });
+    const setRedirectPath = async () => {
+      const currentPath = typeof window !== "undefined" ? window.location.pathname : pathnameFromHook;
+      if (!user && !EXCLUDED_PATHS.includes(currentPath)) {
+        await handleSetCookie({
+          name: "redirectPath",
+          value: encodeURI(currentPath)
+        });
+      }
+    };
+    if (!loading) {
+      setRedirectPath();
     }
-  }, [loading, pathname, user]);
+  }, [loading, pathnameFromHook, user]);
   return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_jsx_runtime6.Fragment, { children });
 };
 var RedirectRoute_default = RedirectRoute;

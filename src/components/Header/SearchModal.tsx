@@ -13,7 +13,7 @@ import {
 import Link from "@/components/LinkComponent/linkComponent";
 import { Button } from "@/components/ui/button";
 // TODO: commented code as part of this FC-1230 ticket
-import { cn, getAUProductUrl, isEmpty, removeOverflowClass } from "@/lib/utils";
+import { getAUProductUrl, isEmpty, removeOverflowClass } from "@/lib/utils";
 
 import type { TopSearchProps } from "./SearchBar";
 import { useAutoSuggestQuery } from "../../../saleor/api";
@@ -91,24 +91,6 @@ const SearchModal = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  const highlightText = (text: string, searchValue: string) => {
-    if (!searchValue) return text;
-
-    const regex = new RegExp(`(${searchValue})`, "i");
-    const parts = text.split(regex);
-
-    return parts.map((part) => (
-      <span
-        key={part}
-        className={cn(
-          part.toLowerCase() !== searchValue.toLowerCase() ? "font-bold" : ""
-        )}
-      >
-        {part}
-      </span>
-    ));
-  };
-
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
@@ -146,10 +128,10 @@ const SearchModal = ({
         <Search className="mr-[5px]" />
         Search
       </Button>
-      <Dialog open={open}>
+      <Dialog open={open} onOpenChange={(val) => setOpen(val)}>
         <DialogTitle className="sr-only">Search</DialogTitle>
         <DialogContent
-          className="max-w-screen h-dvh max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen sm:top-[64px] sm:max-h-[70dvh] sm:translate-y-0 sm:rounded-[32px] lg:h-fit lg:max-w-lg"
+          className="max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:h-fit lg:max-w-[743px]"
           onInteractOutside={() => {
             setOpen(false);
           }}
@@ -158,6 +140,7 @@ const SearchModal = ({
             <div className="relative mb-4 max-lg:m-4 lg:mb-6 lg:p-0">
               <div className="absolute left-4 top-1/2 z-30 size-6 -translate-y-1/2 text-pure-black lg:size-6">
                 <ArrowLeft
+                  strokeWidth={1.3}
                   className="cursor-pointer"
                   size={24}
                   onClick={() => setOpen(false)}
@@ -165,6 +148,7 @@ const SearchModal = ({
               </div>
               <Input
                 placeholder="Search"
+                hideCheckmark
                 value={searchValue}
                 onChange={handleInputChange}
                 onKeyDown={handleKeyDown}
@@ -178,7 +162,7 @@ const SearchModal = ({
                 // isEmpty(productSearchData?.productSearch?.edges) &&
                 (!isNoResults ? (
                   <div className="mb-2 flex flex-col gap-3">
-                    <p className="text-[15px] leading-desc1 text-pure-black opacity-70">
+                    <p className="text-base text-pure-black leading-[1.6] tracking-heading2 lg:leading-[1.7] lg:tracking-heading1">
                       {topSearchTitle}
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -208,12 +192,9 @@ const SearchModal = ({
                     <Link
                       href={getAUProductUrl("", data?.text || "")}
                       key={`${data?.text}_${index}`}
-                      className="py-[6.5px] text-base font-normal leading-heading3"
+                      className="py-[6.5px] text-base font-normal leading-[1.7] text-pure-black tracking-heading1"
                     >
-                      {highlightText(
-                        data?.text || "No suggestion text available",
-                        debouncedSearchValue
-                      )}
+                      {data?.text || "No suggestion text available"}
                     </Link>
                   ))}
                 </div>

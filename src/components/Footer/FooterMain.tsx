@@ -56,9 +56,12 @@ const FooterMain: React.FC<FooterProps> = ({
                 {!!phone && (
                   <p className="flex items-center gap-2">
                     <Phone size={18} />{" "}
-                    <span className="text-base leading-[1.3] text-dark-900">
+                    <a
+                      href={`tel:${phone}`}
+                      className="text-base leading-[1.3] text-dark-900"
+                    >
                       {phone}
-                    </span>
+                    </a>
                   </p>
                 )}
               </div>

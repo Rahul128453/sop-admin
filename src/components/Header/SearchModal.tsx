@@ -7,6 +7,7 @@ import {
   type SetStateAction,
   useCallback,
   useEffect,
+  useMemo,
   useState,
 } from "react";
 
@@ -46,17 +47,15 @@ const SearchModal = ({
   const [searchValue, setSearchValue] = useState("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState("");
 
-  const debouncedFunction = debounce(
-    (value: string, callback: (trimmedValue: string) => void) => {
-      callback(value);
-    },
-    300
+  const debouncedFunction = useMemo(
+    () => debounce(setDebouncedSearchValue, 700),
+    []
   );
 
   const handleSearchDebounced = useCallback(
     (value: string) => {
       if (value.length > 2 || !value?.length) {
-        debouncedFunction(value, setDebouncedSearchValue);
+        debouncedFunction(value);
       }
     },
     [debouncedFunction]
@@ -90,6 +89,12 @@ const SearchModal = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  useEffect(() => {
+    return () => {
+      debouncedFunction.cancel();
+    };
+  }, [debouncedFunction]);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {

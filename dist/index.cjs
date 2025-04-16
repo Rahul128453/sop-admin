@@ -790,15 +790,15 @@ var import_navigation3 = require("next/navigation");
 var import_react4 = require("react");
 var import_jsx_runtime6 = require("react/jsx-runtime");
 var EXCLUDED_PATHS = [
-  "/login",
-  "/forgot-password",
-  "/check-email",
-  "/reset-password",
-  "/account-suspended",
-  "/account-reinstated",
-  "/expire-link",
-  "/success-email",
-  "/register",
+  "/login/",
+  "/forgot-password/",
+  "/check-email/",
+  "/reset-password/",
+  "/account-suspended/",
+  "/account-reinstated/",
+  "/expire-link/",
+  "/success-email/",
+  "/register/",
   "/"
 ];
 var RedirectRoute = ({ children }) => {
@@ -1165,7 +1165,14 @@ var FooterMain = ({
             !!phone && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("p", { className: "flex items-center gap-2", children: [
               /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_lucide_react3.Phone, { size: 18 }),
               " ",
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "text-base leading-[1.3] text-dark-900", children: phone })
+              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+                "a",
+                {
+                  href: `tel:${phone}`,
+                  className: "text-base leading-[1.3] text-dark-900",
+                  children: phone
+                }
+              )
             ] })
           ] }),
           !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
@@ -2908,16 +2915,14 @@ var SearchModal = ({
   const [open, setOpen] = (0, import_react10.useState)(false);
   const [searchValue, setSearchValue] = (0, import_react10.useState)("");
   const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react10.useState)("");
-  const debouncedFunction = (0, import_lodash.debounce)(
-    (value, callback) => {
-      callback(value);
-    },
-    300
+  const debouncedFunction = (0, import_react10.useMemo)(
+    () => (0, import_lodash.debounce)(setDebouncedSearchValue, 700),
+    []
   );
   const handleSearchDebounced = (0, import_react10.useCallback)(
     (value) => {
       if (value.length > 2 || !value?.length) {
-        debouncedFunction(value, setDebouncedSearchValue);
+        debouncedFunction(value);
       }
     },
     [debouncedFunction]
@@ -2938,6 +2943,11 @@ var SearchModal = ({
       handleSearchDebounced("");
     }
   }, [open]);
+  (0, import_react10.useEffect)(() => {
+    return () => {
+      debouncedFunction.cancel();
+    };
+  }, [debouncedFunction]);
   const handleKeyDown = (0, import_react10.useCallback)(
     (e) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
@@ -3524,14 +3534,14 @@ var HeaderConfig = {
     {
       name: "loginRoute",
       friendlyName: "Route to redirect to login page",
-      defaultValue: "/login",
+      defaultValue: "/login/",
       type: "string",
       required: false
     },
     {
       name: "viewBasketRoute",
       friendlyName: "Route to redirect to basket page when clicking on View Basket button",
-      defaultValue: "/basket",
+      defaultValue: "/basket/",
       type: "string",
       required: false
     }

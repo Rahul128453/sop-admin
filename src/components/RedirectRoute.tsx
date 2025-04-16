@@ -13,15 +13,15 @@ interface RedirectRouteProps {
 }
 
 const EXCLUDED_PATHS = [
-  "/login",
-  "/forgot-password",
-  "/check-email",
-  "/reset-password",
-  "/account-suspended",
-  "/account-reinstated",
-  "/expire-link",
-  "/success-email",
-  "/register",
+  "/login/",
+  "/forgot-password/",
+  "/check-email/",
+  "/reset-password/",
+  "/account-suspended/",
+  "/account-reinstated/",
+  "/expire-link/",
+  "/success-email/",
+  "/register/",
   "/",
 ];
 

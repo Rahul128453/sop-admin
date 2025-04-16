@@ -210,7 +210,7 @@ export const HeaderConfig: Component = {
     {
       name: "loginRoute",
       friendlyName: "Route to redirect to login page",
-      defaultValue: "/login",
+      defaultValue: "/login/",
       type: "string",
       required: false,
     },
@@ -218,7 +218,7 @@ export const HeaderConfig: Component = {
       name: "viewBasketRoute",
       friendlyName:
         "Route to redirect to basket page when clicking on View Basket button",
-      defaultValue: "/basket",
+      defaultValue: "/basket/",
       type: "string",
       required: false,
     },

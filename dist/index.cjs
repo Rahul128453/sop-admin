@@ -2732,11 +2732,12 @@ var Input = React10.forwardRef(
     showError = true,
     wrapperClassName,
     helperText,
+    hideCheckmark = false,
     ...props
   }, ref) => {
     const [passwordVisible, setPasswordVisible] = React10.useState(false);
     const [isBlur, setIsBlur] = React10.useState(false);
-    const fieldValidated = !Boolean(error) && Boolean(props.value) && isBlur && type !== "password" && type !== "search";
+    const fieldValidated = !Boolean(error) && Boolean(props.value) && isBlur && type !== "password" && type !== "search" && !hideCheckmark;
     const hasFieldDescription = fieldDescription !== "" && fieldDescription ? true : false;
     const handleVisibilityChange = () => {
       setPasswordVisible(!passwordVisible);
@@ -2937,21 +2938,6 @@ var SearchModal = ({
       handleSearchDebounced("");
     }
   }, [open]);
-  const highlightText = (text, searchValue2) => {
-    if (!searchValue2) return text;
-    const regex = new RegExp(`(${searchValue2})`, "i");
-    const parts = text.split(regex);
-    return parts.map((part) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-      "span",
-      {
-        className: cn(
-          part.toLowerCase() !== searchValue2.toLowerCase() ? "font-bold" : ""
-        ),
-        children: part
-      },
-      part
-    ));
-  };
   const handleKeyDown = (0, import_react10.useCallback)(
     (e) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
@@ -2987,12 +2973,12 @@ var SearchModal = ({
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Dialog, { open, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Dialog, { open, onOpenChange: (val) => setOpen(val), children: [
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(DialogTitle, { className: "sr-only", children: "Search" }),
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         DialogContent,
         {
-          className: "max-w-screen h-dvh max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen sm:top-[64px] sm:max-h-[70dvh] sm:translate-y-0 sm:rounded-[32px] lg:h-fit lg:max-w-lg",
+          className: "max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:h-fit lg:max-w-[743px]",
           onInteractOutside: () => {
             setOpen(false);
           },
@@ -3001,6 +2987,7 @@ var SearchModal = ({
               /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "absolute left-4 top-1/2 z-30 size-6 -translate-y-1/2 text-pure-black lg:size-6", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                 import_lucide_react12.ArrowLeft,
                 {
+                  strokeWidth: 1.3,
                   className: "cursor-pointer",
                   size: 24,
                   onClick: () => setOpen(false)
@@ -3010,6 +2997,7 @@ var SearchModal = ({
                 Input,
                 {
                   placeholder: "Search",
+                  hideCheckmark: true,
                   value: searchValue,
                   onChange: handleInputChange,
                   onKeyDown: handleKeyDown,
@@ -3022,7 +3010,7 @@ var SearchModal = ({
               isEmpty(autoSuggestData?.autoSuggest) && // TODO: commented code as part of this FC-1230 ticket
               // isEmpty(productSearchData?.productSearch?.edges) &&
               (!isNoResults ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "mb-2 flex flex-col gap-3", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "text-[15px] leading-desc1 text-pure-black opacity-70", children: topSearchTitle }),
+                /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "text-base text-pure-black leading-[1.6] tracking-heading2 lg:leading-[1.7] lg:tracking-heading1", children: topSearchTitle }),
                 /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "flex flex-wrap gap-2", children: topSearches?.map((data) => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
                   LinkComponent,
                   {
@@ -3046,11 +3034,8 @@ var SearchModal = ({
                   LinkComponent,
                   {
                     href: getAUProductUrl("", data?.text || ""),
-                    className: "py-[6.5px] text-base font-normal leading-heading3",
-                    children: highlightText(
-                      data?.text || "No suggestion text available",
-                      debouncedSearchValue
-                    )
+                    className: "py-[6.5px] text-base font-normal leading-[1.7] text-pure-black tracking-heading1",
+                    children: data?.text || "No suggestion text available"
                   },
                   `${data?.text}_${index}`
                 ))

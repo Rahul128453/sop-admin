@@ -427,6 +427,7 @@ var removeOverflowClass = () => {
 var addOverflowClass = () => {
   document.body.classList.add("overflow-hidden");
 };
+var normalizePath = (path) => path.replace(/\/+$/, "") || "/";
 
 // src/components/context/AuthContext.tsx
 import { jsx } from "react/jsx-runtime";
@@ -761,15 +762,15 @@ import { usePathname } from "next/navigation";
 import { useEffect as useEffect5 } from "react";
 import { Fragment, jsx as jsx6 } from "react/jsx-runtime";
 var EXCLUDED_PATHS = [
-  "/login/",
-  "/forgot-password/",
-  "/check-email/",
-  "/reset-password/",
-  "/account-suspended/",
-  "/account-reinstated/",
-  "/expire-link/",
-  "/success-email/",
-  "/register/",
+  "/login",
+  "/forgot-password",
+  "/check-email",
+  "/reset-password",
+  "/account-suspended",
+  "/account-reinstated",
+  "/expire-link",
+  "/success-email",
+  "/register",
   "/"
 ];
 var RedirectRoute = ({ children }) => {
@@ -777,7 +778,8 @@ var RedirectRoute = ({ children }) => {
   const { user, loading } = useAuth();
   useEffect5(() => {
     const setRedirectPath = async () => {
-      const currentPath = typeof window !== "undefined" ? window.location.pathname : pathnameFromHook;
+      const rawPath = typeof window !== "undefined" ? window.location.pathname : pathnameFromHook;
+      const currentPath = normalizePath(rawPath);
       if (!user && !EXCLUDED_PATHS.includes(currentPath)) {
         await handleSetCookie({
           name: "redirectPath",

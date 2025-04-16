@@ -397,3 +397,5 @@ export const removeOverflowClass = () => {
 export const addOverflowClass = () => {
   document.body.classList.add("overflow-hidden");
 };
+
+export const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";

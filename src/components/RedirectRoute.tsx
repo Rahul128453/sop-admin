@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import React from "react";
 
-import { handleSetCookie } from "@/lib/utils";
+import { handleSetCookie, normalizePath } from "@/lib/utils";
 
 import { useAuth } from "./context/AuthContext";
 
@@ -13,15 +13,15 @@ interface RedirectRouteProps {
 }
 
 const EXCLUDED_PATHS = [
-  "/login/",
-  "/forgot-password/",
-  "/check-email/",
-  "/reset-password/",
-  "/account-suspended/",
-  "/account-reinstated/",
-  "/expire-link/",
-  "/success-email/",
-  "/register/",
+  "/login",
+  "/forgot-password",
+  "/check-email",
+  "/reset-password",
+  "/account-suspended",
+  "/account-reinstated",
+  "/expire-link",
+  "/success-email",
+  "/register",
   "/",
 ];
 
@@ -31,10 +31,12 @@ const RedirectRoute: React.FC<RedirectRouteProps> = ({ children }) => {
 
   useEffect(() => {
     const setRedirectPath = async () => {
-      const currentPath =
+      const rawPath =
         typeof window !== "undefined"
           ? window.location.pathname
           : pathnameFromHook;
+
+      const currentPath = normalizePath(rawPath);
 
       if (!user && !EXCLUDED_PATHS.includes(currentPath)) {
         await handleSetCookie({

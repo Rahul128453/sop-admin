@@ -45,6 +45,7 @@ export interface InputProps
   error?: string;
   wrapperClassName?: string;
   showError?: boolean;
+  hideCheckmark?: boolean;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -66,6 +67,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       showError = true,
       wrapperClassName,
       helperText,
+      hideCheckmark = false,
       ...props
     },
     ref
@@ -80,7 +82,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       Boolean(props.value) &&
       isBlur &&
       type !== "password" &&
-      type !== "search";
+      type !== "search" &&
+      !hideCheckmark;
 
     const hasFieldDescription =
       fieldDescription !== "" && fieldDescription ? true : false;

@@ -59,8 +59,8 @@ export default function Home() {
             showBadge: false,
           },
         ]}
-        loginRoute="/login" // By default if your route is "/login", you don't need to pass this prop
-        viewBasketRoute="/basket" // By default if your route is "/basket", you don't need to pass this prop
+        loginRoute="/login/" // By default if your route is "/login/", you don't need to pass this prop
+        viewBasketRoute="/basket/" // By default if your route is "/basket/", you don't need to pass this prop
       />
 
       {/* Your page content here */}

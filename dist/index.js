@@ -761,15 +761,15 @@ import { usePathname } from "next/navigation";
 import { useEffect as useEffect5 } from "react";
 import { Fragment, jsx as jsx6 } from "react/jsx-runtime";
 var EXCLUDED_PATHS = [
-  "/login",
-  "/forgot-password",
-  "/check-email",
-  "/reset-password",
-  "/account-suspended",
-  "/account-reinstated",
-  "/expire-link",
-  "/success-email",
-  "/register",
+  "/login/",
+  "/forgot-password/",
+  "/check-email/",
+  "/reset-password/",
+  "/account-suspended/",
+  "/account-reinstated/",
+  "/expire-link/",
+  "/success-email/",
+  "/register/",
   "/"
 ];
 var RedirectRoute = ({ children }) => {
@@ -1136,7 +1136,14 @@ var FooterMain = ({
             !!phone && /* @__PURE__ */ jsxs8("p", { className: "flex items-center gap-2", children: [
               /* @__PURE__ */ jsx14(Phone, { size: 18 }),
               " ",
-              /* @__PURE__ */ jsx14("span", { className: "text-base leading-[1.3] text-dark-900", children: phone })
+              /* @__PURE__ */ jsx14(
+                "a",
+                {
+                  href: `tel:${phone}`,
+                  className: "text-base leading-[1.3] text-dark-900",
+                  children: phone
+                }
+              )
             ] })
           ] }),
           !!socialMedias?.length && /* @__PURE__ */ jsx14(
@@ -1349,7 +1356,7 @@ var FooterConfig = {
 // src/components/Header/HeaderMain.tsx
 import { builder } from "@builder.io/sdk";
 import Image11 from "next/image";
-import { useMemo, useState as useState9 } from "react";
+import { useMemo as useMemo2, useState as useState9 } from "react";
 
 // src/components/Header/CategoriesSection.tsx
 import { ArrowRight } from "lucide-react";
@@ -2540,6 +2547,7 @@ import { usePathname as usePathname2, useRouter as useRouter5 } from "next/navig
 import {
   useCallback as useCallback3,
   useEffect as useEffect10,
+  useMemo,
   useState as useState8
 } from "react";
 
@@ -2886,16 +2894,14 @@ var SearchModal = ({
   const [open, setOpen] = useState8(false);
   const [searchValue, setSearchValue] = useState8("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState8("");
-  const debouncedFunction = debounce(
-    (value, callback) => {
-      callback(value);
-    },
-    300
+  const debouncedFunction = useMemo(
+    () => debounce(setDebouncedSearchValue, 700),
+    []
   );
   const handleSearchDebounced = useCallback3(
     (value) => {
       if (value.length > 2 || !value?.length) {
-        debouncedFunction(value, setDebouncedSearchValue);
+        debouncedFunction(value);
       }
     },
     [debouncedFunction]
@@ -2916,6 +2922,11 @@ var SearchModal = ({
       handleSearchDebounced("");
     }
   }, [open]);
+  useEffect10(() => {
+    return () => {
+      debouncedFunction.cancel();
+    };
+  }, [debouncedFunction]);
   const highlightText = (text, searchValue2) => {
     if (!searchValue2) return text;
     const regex = new RegExp(`(${searchValue2})`, "i");
@@ -3073,7 +3084,7 @@ var Header2 = ({
   const { data } = useGetHeaderCategoriesQuery({
     variables: { first: 4, firstConditionsCount: 50 }
   });
-  const categoriesData = useMemo(() => {
+  const categoriesData = useMemo2(() => {
     if (data?.customCategories?.edges) {
       return data.customCategories.edges.map((edge) => ({
         name: edge.node.name,
@@ -3082,7 +3093,7 @@ var Header2 = ({
     }
     return [];
   }, [data]);
-  const conditionsAssociateWithCategory = useMemo(() => {
+  const conditionsAssociateWithCategory = useMemo2(() => {
     const categoriesData2 = {};
     data?.customCategories?.edges.forEach(({ node }) => {
       const categoryName = node.name;
@@ -3518,14 +3529,14 @@ var HeaderConfig = {
     {
       name: "loginRoute",
       friendlyName: "Route to redirect to login page",
-      defaultValue: "/login",
+      defaultValue: "/login/",
       type: "string",
       required: false
     },
     {
       name: "viewBasketRoute",
       friendlyName: "Route to redirect to basket page when clicking on View Basket button",
-      defaultValue: "/basket",
+      defaultValue: "/basket/",
       type: "string",
       required: false
     }

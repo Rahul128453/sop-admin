@@ -157,7 +157,7 @@ function useToast() {
 // src/lib/utils.ts
 import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
-function cn2(...inputs) {
+function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
 var getAUProductUrl = (drug, condition) => {
@@ -387,37 +387,37 @@ var getInputSpacing = ({
     passwordClass: ""
   };
   if (IconLeft) {
-    variantStyles.iconLeftClass = cn2("left-4 top-[1.05rem]");
-    variantStyles.iconLeftInputClass = cn2("pl-12");
+    variantStyles.iconLeftClass = cn("left-4 top-[1.05rem]");
+    variantStyles.iconLeftInputClass = cn("pl-12");
   }
   if (fieldValidated) {
-    variantStyles.iconRightInputClass = cn2("pr-12");
+    variantStyles.iconRightInputClass = cn("pr-12");
   }
   if (IconRight || type === "password") {
     if (fieldDescription) {
-      variantStyles.iconRightInputClass = cn2("pr-[4.5rem]");
-      variantStyles.fieldDescriptionClass = cn2("right-12");
+      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
+      variantStyles.fieldDescriptionClass = cn("right-12");
     } else {
-      variantStyles.iconRightInputClass = cn2("pr-[3.25rem]");
+      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
     }
-    variantStyles.iconRightClass = cn2("right-4 top-[1.05rem]");
+    variantStyles.iconRightClass = cn("right-4 top-[1.05rem]");
   }
   if (type === "password") {
     if (fieldValidated) {
-      variantStyles.iconRightInputClass = cn2("pr-[4.5rem]");
-      variantStyles.passwordClass = cn2("right-12 top-[1.05rem]");
+      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
+      variantStyles.passwordClass = cn("right-12 top-[1.05rem]");
     } else {
-      variantStyles.iconRightInputClass = cn2("pr-[3.25rem]");
-      variantStyles.passwordClass = cn2("right-4 top-[1.05rem]");
+      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
+      variantStyles.passwordClass = cn("right-4 top-[1.05rem]");
     }
     if (fieldDescription) {
-      variantStyles.iconRightInputClass = cn2("pr-[4.5rem]");
+      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
     } else {
-      variantStyles.iconRightInputClass = cn2("pr-[3.25rem]");
+      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
     }
   }
   if (fieldDescription && !IconRight && type !== "password") {
-    variantStyles.iconRightInputClass = cn2("pr-10");
+    variantStyles.iconRightInputClass = cn("pr-10");
   }
   return variantStyles;
 };
@@ -510,7 +510,7 @@ var ToastViewport = React3.forwardRef(({ className, ...props }, ref) => /* @__PU
   ToastPrimitives.Viewport,
   {
     ref,
-    className: cn2(
+    className: cn(
       "fixed z-[100] flex max-h-screen w-full flex-col-reverse p-4",
       "bottom-0 right-0 sm:bottom-auto sm:top-0 sm:flex-col md:max-w-[420px]",
       className
@@ -539,7 +539,7 @@ var Toast = React3.forwardRef(({ className, variant, children, ...props }, ref) 
     ToastPrimitives.Root,
     {
       ref,
-      className: cn2(toastVariants({ variant }), className),
+      className: cn(toastVariants({ variant }), className),
       ...props,
       children: [
         children,
@@ -553,7 +553,7 @@ var ToastAction = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE
   ToastPrimitives.Action,
   {
     ref,
-    className: cn2(
+    className: cn(
       "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
       className
     ),
@@ -565,7 +565,7 @@ var ToastClose = React3.forwardRef(({ className, variant, ...props }, ref) => /*
   ToastPrimitives.Close,
   {
     ref,
-    className: cn2(
+    className: cn(
       "absolute right-2 top-2 rounded-md p-1 transition-opacity focus:outline-none focus:ring-2",
       variant === "default" ? "text-black hover:text-black focus:ring-gray-300" : "text-white hover:text-white focus:ring-white",
       className
@@ -579,7 +579,7 @@ var ToastTitle = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE_
   ToastPrimitives.Title,
   {
     ref,
-    className: cn2(
+    className: cn(
       "text-sm font-semibold",
       className,
       "max-w-full overflow-hidden whitespace-normal break-words"
@@ -592,7 +592,7 @@ var ToastDescription = React3.forwardRef(({ className, ...props }, ref) => /* @_
   ToastPrimitives.Description,
   {
     ref,
-    className: cn2(
+    className: cn(
       "text-sm opacity-90",
       className,
       "max-w-full overflow-hidden whitespace-normal break-words"
@@ -804,7 +804,7 @@ var Certificate = ({ certificates }) => {
   return /* @__PURE__ */ jsx7("div", { className: "flex h-7 items-center gap-4", children: certificates && certificates.length > 0 && certificates.map((icon, index) => /* @__PURE__ */ jsx7(
     "div",
     {
-      className: cn2(
+      className: cn(
         "flex flex-col items-center max-md:ml-0 max-md:w-auto",
         icon.height === "Full" && "h-9",
         icon.height === "Medium" && "h-6",
@@ -815,7 +815,7 @@ var Certificate = ({ certificates }) => {
         {
           src: icon?.imageSrc || "",
           alt: icon?.imageAlt || "",
-          className: cn2(
+          className: cn(
             "box-border aspect-auto min-h-3 w-full min-w-5 shrink-0 overflow-hidden object-contain",
             icon.height === "Full" && "h-9",
             icon.height === "Medium" && "h-6",
@@ -845,7 +845,7 @@ var AccordionItem = React4.forwardRef(({ className, ...props }, ref) => /* @__PU
   AccordionPrimitive.Item,
   {
     ref,
-    className: cn2("border-t border-gray-200", className),
+    className: cn("border-t border-gray-200", className),
     ...props
   }
 ));
@@ -862,7 +862,7 @@ var AccordionTrigger = React4.forwardRef(
       AccordionPrimitive.Trigger,
       {
         ref,
-        className: cn2(
+        className: cn(
           "flex flex-1 items-center justify-between py-4 text-base font-medium leading-base text-grey-old-900 transition-all md:text-xl md:leading-[28px] text-left",
           className,
           isAccordionIconDefault ? "[&[data-state=open]>svg]:rotate-180" : "[&[data-state=closed]>#minusicon]:hidden [&[data-state=open]>#plusicon]:hidden"
@@ -906,7 +906,7 @@ var AccordionContent = React4.forwardRef(({ className, children, ...props }, ref
     ref,
     className: "overflow-hidden text-sm font-normal leading-sm text-grey-600 transition-all md:text-base md:leading-base",
     ...props,
-    children: /* @__PURE__ */ jsx8("div", { className: cn2("pb-4 pt-0", className), children })
+    children: /* @__PURE__ */ jsx8("div", { className: cn("pb-4 pt-0", className), children })
   }
 ));
 AccordionContent.displayName = AccordionPrimitive.Content.displayName;
@@ -922,7 +922,7 @@ function AccordionComponent({
       AccordionItem,
       {
         value: `accordion-item-${index}`,
-        className: cn2(
+        className: cn(
           "mb-3.5 h-full border-b border-t-0 border-b-grey-200",
           index === accordionItems.length - 1 ? "mb-0" : ""
         ),
@@ -1056,7 +1056,7 @@ var SocialMediaLinks = ({
   height = 24,
   isNameVisible = false
 }) => {
-  return /* @__PURE__ */ jsx13("div", { className: cn2("flex gap-3", wrapperClassName), children: socialMedias?.map((socialMedia, index) => /* @__PURE__ */ jsx13(
+  return /* @__PURE__ */ jsx13("div", { className: cn("flex gap-3", wrapperClassName), children: socialMedias?.map((socialMedia, index) => /* @__PURE__ */ jsx13(
     LinkComponent,
     {
       href: socialMedia?.mediaUrl || "#",
@@ -1066,7 +1066,7 @@ var SocialMediaLinks = ({
         /* @__PURE__ */ jsx13(
           "div",
           {
-            className: cn2(
+            className: cn(
               "flex size-12 items-center justify-center rounded-full bg-blue-200",
               className || ""
             ),
@@ -1388,7 +1388,7 @@ var CategoriesSection = ({
         children: /* @__PURE__ */ jsx16(
           "span",
           {
-            className: cn2(
+            className: cn(
               "whitespace-nowrap cursor-pointer",
               selectedCategory === category.name ? "text-red-600" : ""
             ),
@@ -1421,7 +1421,7 @@ var CategoryPage = ({
   return /* @__PURE__ */ jsx17(
     "div",
     {
-      className: cn2(
+      className: cn(
         "absolute inset-x-8 xl:inset-x-10 top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
         selectedCategory ? "h-auto max-h-screen opacity-100 z-50" : "max-h-0 h-0 py-0 opacity-0 -z-30"
       ),
@@ -1534,7 +1534,7 @@ var MobileSidebar = ({
   return /* @__PURE__ */ jsxs12(
     "div",
     {
-      className: cn2(
+      className: cn(
         "fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col overflow-y-auto bg-grey-200 px-4 py-6 transition-all duration-300",
         isSidebarOpen ? "translate-x-0" : "-translate-x-full"
       ),
@@ -1546,13 +1546,13 @@ var MobileSidebar = ({
         /* @__PURE__ */ jsx19(
           "div",
           {
-            className: cn2(
+            className: cn(
               "grow overflow-auto px-2",
               !selectedCategory ? "mt-[52px]" : "mt-[28px]"
             ),
             children: selectedCategory ? /* @__PURE__ */ jsx19("div", { className: "flex flex-col gap-6", children: /* @__PURE__ */ jsxs12("ul", { className: "flex list-none flex-col p-0 lg:hidden", children: [
               /* @__PURE__ */ jsx19("p", { className: listHeadingClassName, children: selectedCategory }),
-              conditions.map((sc) => /* @__PURE__ */ jsxs12("li", { className: cn2(listItemClassName, "pb-4 pt-6"), children: [
+              conditions.map((sc) => /* @__PURE__ */ jsxs12("li", { className: cn(listItemClassName, "pb-4 pt-6"), children: [
                 /* @__PURE__ */ jsx19(
                   LinkComponent,
                   {
@@ -1567,7 +1567,7 @@ var MobileSidebar = ({
               !conditions?.length && /* @__PURE__ */ jsx19(
                 "li",
                 {
-                  className: cn2(
+                  className: cn(
                     listItemClassName,
                     "pb-4 pt-6 text-base leading-[20.8px] text-pure-black"
                   ),
@@ -1621,7 +1621,7 @@ var DropdownMenuSubTrigger = React5.forwardRef(({ className, inset, children, ..
   DropdownMenuPrimitive.SubTrigger,
   {
     ref,
-    className: cn2(
+    className: cn(
       "flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent data-[state=open]:bg-accent [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
       inset && "pl-8",
       className
@@ -1638,7 +1638,7 @@ var DropdownMenuSubContent = React5.forwardRef(({ className, ...props }, ref) =>
   DropdownMenuPrimitive.SubContent,
   {
     ref,
-    className: cn2(
+    className: cn(
       "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
       className
     ),
@@ -1651,7 +1651,7 @@ var DropdownMenuContent = React5.forwardRef(({ className, sideOffset = 4, ...pro
   {
     ref,
     sideOffset,
-    className: cn2(
+    className: cn(
       "z-50 min-w-[8rem] overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
       className
     ),
@@ -1663,7 +1663,7 @@ var DropdownMenuItem = React5.forwardRef(({ className, inset, ...props }, ref) =
   DropdownMenuPrimitive.Item,
   {
     ref,
-    className: cn2(
+    className: cn(
       "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
       inset && "pl-8",
       className
@@ -1676,7 +1676,7 @@ var DropdownMenuCheckboxItem = React5.forwardRef(({ className, children, checked
   DropdownMenuPrimitive.CheckboxItem,
   {
     ref,
-    className: cn2(
+    className: cn(
       "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     ),
@@ -1693,7 +1693,7 @@ var DropdownMenuRadioItem = React5.forwardRef(({ className, children, ...props }
   DropdownMenuPrimitive.RadioItem,
   {
     ref,
-    className: cn2(
+    className: cn(
       "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none transition-colors focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     ),
@@ -1709,7 +1709,7 @@ var DropdownMenuLabel = React5.forwardRef(({ className, inset, ...props }, ref) 
   DropdownMenuPrimitive.Label,
   {
     ref,
-    className: cn2(
+    className: cn(
       "px-2 py-1.5 text-sm font-semibold",
       inset && "pl-8",
       className
@@ -1722,7 +1722,7 @@ var DropdownMenuSeparator = React5.forwardRef(({ className, ...props }, ref) => 
   DropdownMenuPrimitive.Separator,
   {
     ref,
-    className: cn2("-mx-1 my-1 h-px bg-muted", className),
+    className: cn("-mx-1 my-1 h-px bg-muted", className),
     ...props
   }
 ));
@@ -1734,7 +1734,7 @@ var DropdownMenuShortcut = ({
   return /* @__PURE__ */ jsx20(
     "span",
     {
-      className: cn2("ml-auto text-xs tracking-widest opacity-60", className),
+      className: cn("ml-auto text-xs tracking-widest opacity-60", className),
       ...props
     }
   );
@@ -1823,7 +1823,7 @@ var Button = React6.forwardRef(
     return /* @__PURE__ */ jsx21(
       Comp,
       {
-        className: cn2(
+        className: cn(
           buttonVariants({
             variant,
             size,
@@ -2334,7 +2334,7 @@ var MobileAccountSidebar = ({
     /* @__PURE__ */ jsxs17(
       "div",
       {
-        className: cn2(
+        className: cn(
           "fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col items-start bg-white p-6 transition-all duration-300",
           isOpen ? "translate-x-0" : "-translate-x-full"
         ),
@@ -2470,7 +2470,7 @@ var NavItems = ({
             title: /* @__PURE__ */ jsx25(
               "span",
               {
-                className: cn2(
+                className: cn(
                   "hidden cursor-pointer h-[19px] flex-col items-center gap-1.5 sm:rounded-full lg:flex lg:flex-row",
                   isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
                 ),
@@ -2562,7 +2562,7 @@ var DialogOverlay = React8.forwardRef(({ className, ...props }, ref) => /* @__PU
   DialogPrimitive.Overlay,
   {
     ref,
-    className: cn2(
+    className: cn(
       "fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className
     ),
@@ -2578,12 +2578,12 @@ var DialogContent = React8.forwardRef(
     overlayHidden = false,
     ...props
   }, ref) => /* @__PURE__ */ jsxs19(DialogPortal, { children: [
-    /* @__PURE__ */ jsx26(DialogOverlay, { className: cn2(overlayHidden ? "hidden" : "") }),
+    /* @__PURE__ */ jsx26(DialogOverlay, { className: cn(overlayHidden ? "hidden" : "") }),
     /* @__PURE__ */ jsxs19(
       DialogPrimitive.Content,
       {
         ref,
-        className: cn2(
+        className: cn(
           "fixed left-1/2 z-50 grid h-[396px] w-full max-w-lg -translate-x-1/2 transform bg-background shadow-lg duration-200 sm:h-fit",
           // Bottom on mobile, centered on desktop
           overlayHidden ? "p-0" : "",
@@ -2615,7 +2615,7 @@ var DialogHeader = ({
 }) => /* @__PURE__ */ jsx26(
   "div",
   {
-    className: cn2("flex gap-y-1 text-center sm:text-left", className),
+    className: cn("flex gap-y-1 text-center sm:text-left", className),
     ...props
   }
 );
@@ -2626,7 +2626,7 @@ var DialogFooter = ({
 }) => /* @__PURE__ */ jsx26(
   "div",
   {
-    className: cn2(
+    className: cn(
       "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
       className
     ),
@@ -2638,7 +2638,7 @@ var DialogTitle = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE
   DialogPrimitive.Title,
   {
     ref,
-    className: cn2(
+    className: cn(
       "text-lg font-semibold leading-none tracking-tight",
       className
     ),
@@ -2650,7 +2650,7 @@ var DialogDescription = React8.forwardRef(({ className, ...props }, ref) => /* @
   DialogPrimitive.Description,
   {
     ref,
-    className: cn2("mb-0 text-sm text-muted-foreground sm:mb-3", className),
+    className: cn("mb-0 text-sm text-muted-foreground sm:mb-3", className),
     ...props
   }
 ));
@@ -2674,7 +2674,7 @@ var Label2 = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */
   LabelPrimitive.Root,
   {
     ref,
-    className: cn2(labelVariants(), className),
+    className: cn(labelVariants(), className),
     ...props
   }
 ));
@@ -2753,7 +2753,7 @@ var Input = React10.forwardRef(
     return /* @__PURE__ */ jsxs20(
       "div",
       {
-        className: cn2(
+        className: cn(
           "flex w-full flex-col",
           Boolean(label) ? "gap-2" : "",
           wrapperClassName
@@ -2764,7 +2764,7 @@ var Input = React10.forwardRef(
               Label2,
               {
                 htmlFor: id,
-                className: cn2(
+                className: cn(
                   "text-pure-black",
                   size === "small" ? "text-sm leading-sm" : "md:loading-base text-sm leading-sm md:text-base"
                 ),
@@ -2778,7 +2778,7 @@ var Input = React10.forwardRef(
               IconLeft,
               {
                 color: "#98A2B3",
-                className: cn2(
+                className: cn(
                   "absolute size-5",
                   getInputSpacing({
                     type,
@@ -2795,7 +2795,7 @@ var Input = React10.forwardRef(
               {
                 type: type === "password" ? passwordVisible ? "text" : "password" : void 0,
                 id,
-                className: cn2(
+                className: cn(
                   inputVariants({ variant, size, className }),
                   getInputSpacing({
                     type,
@@ -2823,7 +2823,7 @@ var Input = React10.forwardRef(
               IconRight,
               {
                 color: "#98A2B3",
-                className: cn2(
+                className: cn(
                   "absolute size-5",
                   getInputSpacing({
                     type,
@@ -2842,7 +2842,7 @@ var Input = React10.forwardRef(
             type === "password" ? /* @__PURE__ */ jsx28(
               "button",
               {
-                className: cn2(
+                className: cn(
                   "absolute",
                   getInputSpacing({
                     type,
@@ -2860,7 +2860,7 @@ var Input = React10.forwardRef(
             hasFieldDescription ? /* @__PURE__ */ jsx28(
               "button",
               {
-                className: cn2(
+                className: cn(
                   "absolute right-4 top-[1.30rem]",
                   getInputSpacing({
                     type,
@@ -2928,21 +2928,6 @@ var SearchModal = ({
       debouncedFunction.cancel();
     };
   }, [debouncedFunction]);
-  const highlightText = (text, searchValue2) => {
-    if (!searchValue2) return text;
-    const regex = new RegExp(`(${searchValue2})`, "i");
-    const parts = text.split(regex);
-    return parts.map((part) => /* @__PURE__ */ jsx29(
-      "span",
-      {
-        className: cn(
-          part.toLowerCase() !== searchValue2.toLowerCase() ? "font-bold" : ""
-        ),
-        children: part
-      },
-      part
-    ));
-  };
   const handleKeyDown = useCallback3(
     (e) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
@@ -3110,7 +3095,7 @@ var Header2 = ({
   return /* @__PURE__ */ jsxs22(
     "header",
     {
-      className: cn2(
+      className: cn(
         "relative box-border flex h-auto shrink-0 flex-col gap-5 bg-transparent",
         topBarVisible ? "" : "mt-6"
       ),
@@ -3119,14 +3104,14 @@ var Header2 = ({
         topBarVisible && /* @__PURE__ */ jsx30(
           "div",
           {
-            className: cn2(
+            className: cn(
               "flex flex-col gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
               topBarContent.every((s) => !s.shouldShowOnMobile) ? "max-lg:hidden" : ""
             ),
             children: topBarContent?.map((content) => /* @__PURE__ */ jsxs22(
               "div",
               {
-                className: cn2(
+                className: cn(
                   "flex items-center gap-2",
                   content.shouldShowOnMobile ? "" : "hidden lg:flex"
                 ),
@@ -3161,7 +3146,7 @@ var Header2 = ({
               /* @__PURE__ */ jsxs22(
                 "div",
                 {
-                  className: cn2(
+                  className: cn(
                     "relative block items-center justify-between rounded-2.5xl duration-0 bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
                     selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : ""
                   ),
@@ -3272,7 +3257,7 @@ var Header2 = ({
         /* @__PURE__ */ jsx30(
           "div",
           {
-            className: cn2(
+            className: cn(
               "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black duration-300 lg:block",
               selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30"
             )

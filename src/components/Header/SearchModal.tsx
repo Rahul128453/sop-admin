@@ -96,24 +96,6 @@ const SearchModal = ({
     };
   }, [debouncedFunction]);
 
-  const highlightText = (text: string, searchValue: string) => {
-    if (!searchValue) return text;
-
-    const regex = new RegExp(`(${searchValue})`, "i");
-    const parts = text.split(regex);
-
-    return parts.map((part) => (
-      <span
-        key={part}
-        className={cn(
-          part.toLowerCase() !== searchValue.toLowerCase() ? "font-bold" : ""
-        )}
-      >
-        {part}
-      </span>
-    ));
-  };
-
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {

@@ -2184,33 +2184,6 @@ var CustomCheckoutDocument = import_client3.gql`
   }
 }
     `;
-var GetHeaderCategoriesDocument = import_client3.gql`
-    query getHeaderCategories($first: Int!, $firstConditionsCount: Int!) {
-  customCategories(first: $first) {
-    edges {
-      node {
-        id
-        name
-        globalCategoryId
-        slug
-        conditions(first: $firstConditionsCount) {
-          edges {
-            node {
-              name
-              id
-              slug
-            }
-          }
-        }
-      }
-    }
-  }
-}
-    `;
-function useGetHeaderCategoriesQuery(baseOptions) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery(GetHeaderCategoriesDocument, options);
-}
 var ProductSearchDocument = import_client3.gql`
     query ProductSearch($search: String!, $first: Int!) {
   productSearch(first: $first, search: $search) {
@@ -3081,6 +3054,7 @@ var Header2 = ({
 }) => {
   const [isSidebarOpen, setSidebarOpen] = (0, import_react11.useState)(false);
   const [selectedCategory, setSelectedCategory] = (0, import_react11.useState)("");
+  const [groupedData, setGroupedData] = (0, import_react11.useState)([]);
   const toggleSidebar = () => {
     if (isSidebarOpen) {
       removeOverflowClass();
@@ -3089,31 +3063,60 @@ var Header2 = ({
     }
     setSidebarOpen(!isSidebarOpen);
   };
-  const { data } = useGetHeaderCategoriesQuery({
-    variables: { first: 4, firstConditionsCount: 50 }
-  });
-  const categoriesData = (0, import_react11.useMemo)(() => {
-    if (data?.customCategories?.edges) {
-      return data.customCategories.edges.map((edge) => ({
-        name: edge.node.name,
-        slug: edge.node.slug
-      }));
-    }
-    return [];
-  }, [data]);
-  const conditionsAssociateWithCategory = (0, import_react11.useMemo)(() => {
-    const categoriesData2 = {};
-    data?.customCategories?.edges.forEach(({ node }) => {
-      const categoryName = node.name;
-      const conditions = node.conditions?.edges?.map((condition) => condition.node.name) || [];
-      if (categoriesData2[categoryName]) {
-        categoriesData2[categoryName].push(...conditions);
-      } else {
-        categoriesData2[categoryName] = conditions;
+  (0, import_react11.useEffect)(() => {
+    const fetchBuilderConditions = async () => {
+      try {
+        const builderResults = await import_sdk.builder.getAll("url-mapping-model-pim", {
+          enrich: true,
+          cache: false,
+          limit: 100,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase()
+            }
+          }
+        });
+        const grouped = {};
+        builderResults.forEach((item) => {
+          const data = item.data;
+          const categoryName = data?.categoryName ?? "Uncategorized";
+          const categoryId = data?.categoryId ?? "";
+          const condition = {
+            id: data?.dataId ?? "",
+            name: data?.name ?? "",
+            slug: data?.url ?? ""
+          };
+          if (!grouped[categoryName]) {
+            grouped[categoryName] = {
+              categoryName,
+              categoryId,
+              conditions: []
+            };
+          }
+          grouped[categoryName].conditions.push(condition);
+        });
+        setGroupedData(Object.values(grouped));
+      } catch {
+        return null;
       }
+    };
+    fetchBuilderConditions();
+  }, []);
+  const categoriesData = (0, import_react11.useMemo)(() => {
+    return groupedData.map(({ categoryName, categoryId }) => ({
+      name: categoryName,
+      slug: categoryId
+    }));
+  }, [groupedData]);
+  const conditionsAssociateWithCategory = (0, import_react11.useMemo)(() => {
+    const result = {};
+    groupedData.forEach(({ categoryName, conditions }) => {
+      result[categoryName] = conditions.map((c) => c.name);
     });
-    return categoriesData2;
-  }, [data?.customCategories]);
+    return result;
+  }, [groupedData]);
   const topBarVisible = topBar && !!topBarContent?.length;
   return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
     "header",

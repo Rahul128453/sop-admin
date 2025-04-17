@@ -1354,7 +1354,7 @@ var FooterConfig = {
 // src/components/Header/HeaderMain.tsx
 import { builder } from "@builder.io/sdk";
 import Image11 from "next/image";
-import { useMemo as useMemo2, useState as useState9 } from "react";
+import { useEffect as useEffect11, useMemo as useMemo2, useState as useState9 } from "react";
 
 // src/components/Header/CategoriesSection.tsx
 import { ArrowRight } from "lucide-react";
@@ -2159,33 +2159,6 @@ var CustomCheckoutDocument = gql`
   }
 }
     `;
-var GetHeaderCategoriesDocument = gql`
-    query getHeaderCategories($first: Int!, $firstConditionsCount: Int!) {
-  customCategories(first: $first) {
-    edges {
-      node {
-        id
-        name
-        globalCategoryId
-        slug
-        conditions(first: $firstConditionsCount) {
-          edges {
-            node {
-              name
-              id
-              slug
-            }
-          }
-        }
-      }
-    }
-  }
-}
-    `;
-function useGetHeaderCategoriesQuery(baseOptions) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery(GetHeaderCategoriesDocument, options);
-}
 var ProductSearchDocument = gql`
     query ProductSearch($search: String!, $first: Int!) {
   productSearch(first: $first, search: $search) {
@@ -3061,6 +3034,7 @@ var Header2 = ({
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState9(false);
   const [selectedCategory, setSelectedCategory] = useState9("");
+  const [groupedData, setGroupedData] = useState9([]);
   const toggleSidebar = () => {
     if (isSidebarOpen) {
       removeOverflowClass();
@@ -3069,31 +3043,60 @@ var Header2 = ({
     }
     setSidebarOpen(!isSidebarOpen);
   };
-  const { data } = useGetHeaderCategoriesQuery({
-    variables: { first: 4, firstConditionsCount: 50 }
-  });
-  const categoriesData = useMemo2(() => {
-    if (data?.customCategories?.edges) {
-      return data.customCategories.edges.map((edge) => ({
-        name: edge.node.name,
-        slug: edge.node.slug
-      }));
-    }
-    return [];
-  }, [data]);
-  const conditionsAssociateWithCategory = useMemo2(() => {
-    const categoriesData2 = {};
-    data?.customCategories?.edges.forEach(({ node }) => {
-      const categoryName = node.name;
-      const conditions = node.conditions?.edges?.map((condition) => condition.node.name) || [];
-      if (categoriesData2[categoryName]) {
-        categoriesData2[categoryName].push(...conditions);
-      } else {
-        categoriesData2[categoryName] = conditions;
+  useEffect11(() => {
+    const fetchBuilderConditions = async () => {
+      try {
+        const builderResults = await builder.getAll("url-mapping-model-pim", {
+          enrich: true,
+          cache: false,
+          limit: 100,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase()
+            }
+          }
+        });
+        const grouped = {};
+        builderResults.forEach((item) => {
+          const data = item.data;
+          const categoryName = data?.categoryName ?? "Uncategorized";
+          const categoryId = data?.categoryId ?? "";
+          const condition = {
+            id: data?.dataId ?? "",
+            name: data?.name ?? "",
+            slug: data?.url ?? ""
+          };
+          if (!grouped[categoryName]) {
+            grouped[categoryName] = {
+              categoryName,
+              categoryId,
+              conditions: []
+            };
+          }
+          grouped[categoryName].conditions.push(condition);
+        });
+        setGroupedData(Object.values(grouped));
+      } catch {
+        return null;
       }
+    };
+    fetchBuilderConditions();
+  }, []);
+  const categoriesData = useMemo2(() => {
+    return groupedData.map(({ categoryName, categoryId }) => ({
+      name: categoryName,
+      slug: categoryId
+    }));
+  }, [groupedData]);
+  const conditionsAssociateWithCategory = useMemo2(() => {
+    const result = {};
+    groupedData.forEach(({ categoryName, conditions }) => {
+      result[categoryName] = conditions.map((c) => c.name);
     });
-    return categoriesData2;
-  }, [data?.customCategories]);
+    return result;
+  }, [groupedData]);
   const topBarVisible = topBar && !!topBarContent?.length;
   return /* @__PURE__ */ jsxs22(
     "header",

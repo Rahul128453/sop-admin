@@ -196,7 +196,7 @@ var buildApiUrl = (endpoint, authFor) => {
 var handleGetCookie = async (cookieName) => {
   try {
     const res = await fetch(
-      `/api/cookie${cookieName ? "?cookieName=" + cookieName : ""}`,
+      `/api/cookie/${cookieName ? "?cookieName=" + cookieName : ""}`,
       {
         method: "GET"
       }
@@ -225,7 +225,7 @@ var shouldRefreshToken = async (error) => {
 };
 var handleSetCookie = async (cookieToSet) => {
   try {
-    await fetch("/api/cookie", {
+    await fetch("/api/cookie/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -279,7 +279,7 @@ var handleTokenRefresh = async (endPoint, method, body, headers, authFor) => {
 };
 var handleDeleteCookie = async () => {
   try {
-    await fetch("/api/cookie", {
+    await fetch("/api/cookie/", {
       method: "DELETE"
     });
   } catch (error) {

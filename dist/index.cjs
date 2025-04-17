@@ -853,8 +853,7 @@ var Certificate = ({ certificates }) => {
             icon.height === "Small" && "h-4"
           ),
           height: 24,
-          width: 100,
-          priority: true
+          width: 100
         }
       )
     },
@@ -1066,8 +1065,7 @@ var PaymentIcons = ({ paymentIcons }) => {
           className: "!relative box-border aspect-auto h-4 min-h-3 w-auto shrink-0 overflow-hidden",
           fill: true,
           objectFit: "contain",
-          objectPosition: "relative",
-          priority: true
+          objectPosition: "relative"
         }
       )
     },
@@ -1107,8 +1105,7 @@ var SocialMediaLinks = ({
                 width,
                 height,
                 alt: socialMedia?.mediaName,
-                src: socialMedia?.imageSrc,
-                priority: true
+                src: socialMedia?.imageSrc
               }
             )
           }
@@ -1147,8 +1144,7 @@ var FooterMain = ({
                 alt: "Company logo",
                 className: "box-border aspect-[3.58] h-[22.16px] lg:h-[30px] w-[91.48px] lg:w-[120px] shrink-0 overflow-hidden object-contain object-left",
                 width: 90,
-                height: 30,
-                priority: true
+                height: 30
               }
             ),
             !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
@@ -2955,7 +2951,7 @@ var SearchModal = ({
       if (e.key === "Enter" && !isEmpty(searchValue)) {
         const url = `/browse/q-${encodeURIComponent(
           searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
-        )}`;
+        )}/`;
         router.push(`${window.location.origin}/${url}`);
         if (pathname === url) {
           setOpen(false);
@@ -3046,6 +3042,11 @@ var SearchModal = ({
                   LinkComponent,
                   {
                     href: getAUProductUrl("", data?.text || ""),
+                    onClick: () => {
+                      if (pathname === getAUProductUrl("", data?.text || "")) {
+                        setOpen(false);
+                      }
+                    },
                     className: "py-[6.5px] text-base font-normal leading-[1.7] text-pure-black tracking-heading1",
                     children: data?.text || "No suggestion text available"
                   },

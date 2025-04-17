@@ -38,7 +38,6 @@ const Certificate: React.FC<CertificateProps> = ({ certificates }) => {
                 )}
                 height={24}
                 width={100}
-                priority
               />
             )}
           </div>

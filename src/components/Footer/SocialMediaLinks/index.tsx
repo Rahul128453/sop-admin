@@ -45,7 +45,6 @@ const SocialMediaLinks = ({
                   height={height}
                   alt={socialMedia?.mediaName}
                   src={socialMedia?.imageSrc}
-                  priority
                 />
               )}
             </div>

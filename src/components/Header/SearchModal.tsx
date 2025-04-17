@@ -101,7 +101,7 @@ const SearchModal = ({
       if (e.key === "Enter" && !isEmpty(searchValue)) {
         const url = `/browse/q-${encodeURIComponent(
           searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
-        )}`;
+        )}/`;
         router.push(`${window.location.origin}/${url}`);
         if (pathname === url) {
           setOpen(false);
@@ -196,6 +196,13 @@ const SearchModal = ({
                   {autoSuggestData?.autoSuggest?.map((data, index) => (
                     <Link
                       href={getAUProductUrl("", data?.text || "")}
+                      onClick={() => {
+                        if (
+                          pathname === getAUProductUrl("", data?.text || "")
+                        ) {
+                          setOpen(false);
+                        }
+                      }}
                       key={`${data?.text}_${index}`}
                       className="py-[6.5px] text-base font-normal leading-[1.7] text-pure-black tracking-heading1"
                     >

@@ -86,7 +86,7 @@ interface FetchResponse<T> {
 export const handleGetCookie = async (cookieName?: string) => {
   try {
     const res = await fetch(
-      `/api/cookie${cookieName ? "?cookieName=" + cookieName : ""}`,
+      `/api/cookie/${cookieName ? "?cookieName=" + cookieName : ""}`,
       {
         method: "GET",
       }
@@ -128,7 +128,7 @@ const shouldRefreshToken = async (
 
 export const handleSetCookie = async (cookieToSet: Cookie) => {
   try {
-    await fetch("/api/cookie", {
+    await fetch("/api/cookie/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -206,7 +206,7 @@ const handleTokenRefresh = async <T>(
 
 export const handleDeleteCookie = async () => {
   try {
-    await fetch("/api/cookie", {
+    await fetch("/api/cookie/", {
       method: "DELETE",
     });
   } catch (error) {

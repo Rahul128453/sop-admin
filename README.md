@@ -129,7 +129,7 @@ npm run build
 
 ### Folder Structure
 
-```
+``` 
 global_modules/
 │── src/
 │   ├── components/

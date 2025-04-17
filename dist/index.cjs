@@ -2382,7 +2382,7 @@ var MobileAccountSidebar = ({
                       priority: true
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("p", { children: option.label })
+                  /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LinkComponent, { href: option.url, children: option.label })
                 ]
               },
               option.label

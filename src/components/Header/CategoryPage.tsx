@@ -94,6 +94,8 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                     >
                       <Link
                         href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+                        onClick={() => removeOverflowClass()}
+                        className="hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1"
                       >
                         {item}
                       </Link>

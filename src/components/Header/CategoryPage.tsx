@@ -40,7 +40,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
       className={cn(
         "absolute inset-x-8 xl:inset-x-10 top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
         selectedCategory
-          ? "h-auto max-h-screen opacity-100 z-50"
+          ? "h-auto max-h-screen opacity-100 z-50 max-w-[1200px]"
           : "max-h-0 h-0 py-0 opacity-0 -z-30"
       )}
     >

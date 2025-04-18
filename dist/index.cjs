@@ -1134,7 +1134,7 @@ var FooterMain = ({
     {
       className: "mx-auto container px-0",
       "aria-label": "Footer",
-      children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "px-6 lg:px-20 bg-white flex flex-col gap-10 md:gap-2  rounded-[30px] py-8 lg:py-10 lg:mb-6 !mx-6", children: [
+      children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "px-6 lg:px-20 bg-white flex flex-col gap-10 md:gap-2  rounded-[30px] py-8 lg:py-10 lg:mb-6 mx-0 lg:mx-6", children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex w-full flex-col justify-between gap-8 md:flex-row", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex w-full flex-col gap-10 md:gap-4", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex w-full items-center justify-between", children: [
             logoUrl && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
@@ -1478,6 +1478,8 @@ var CategoryPage = ({
                 LinkComponent,
                 {
                   href: `${getAUTreatmentUrl(item)}`,
+                  onClick: () => removeOverflowClass(),
+                  className: "hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1",
                   children: item
                 }
               )
@@ -3193,7 +3195,7 @@ var Header2 = ({
               removeOverflowClass();
               setSelectedCategory("");
             },
-            className: "container relative flex flex-col lg:px-[200px]",
+            className: "container relative flex flex-col lg:px-36 2xl:px-[200px]",
             children: [
               /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
                 "div",

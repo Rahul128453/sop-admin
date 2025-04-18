@@ -1112,7 +1112,7 @@ var FooterMain = ({
               Image4,
               {
                 src: logoUrl || "",
-                alt: "Company logo",
+                alt: "Simple Online Doctor Logo",
                 className: "box-border aspect-[3.58] h-[22.16px] lg:h-[30px] w-[91.48px] lg:w-[120px] shrink-0 overflow-hidden object-contain object-left",
                 width: 90,
                 height: 30
@@ -1493,7 +1493,7 @@ var Logo = ({ src, height, width }) => {
     Image6,
     {
       src,
-      alt: "Company Logo",
+      alt: "Simple Online Doctor Logo",
       className: "mb-auto box-border shrink-0 overflow-hidden w-fit h-[18.47px] lg:w-24 object-fill lg:h-[22.16px]",
       height,
       width,
@@ -2204,6 +2204,8 @@ var Basket = ({
             query: CustomCheckoutDocument,
             fetchPolicy: "no-cache"
           });
+          const assessmentSubmissionId = data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
+          await handleSetCookie({ name: "assessment_id", value: assessmentSubmissionId });
           setBasketData(getFormattedBasketForNotLoggedIn(data));
         } else {
           setBasketData(null);

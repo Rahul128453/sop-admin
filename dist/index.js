@@ -1421,7 +1421,7 @@ var CategoryPage = ({
     {
       className: cn(
         "absolute inset-x-8 xl:inset-x-10 top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
-        selectedCategory ? "h-auto max-h-screen opacity-100 z-50" : "max-h-0 h-0 py-0 opacity-0 -z-30"
+        selectedCategory ? "h-auto max-h-screen opacity-100 z-50 max-w-[1200px]" : "max-h-0 h-0 py-0 opacity-0 -z-30"
       ),
       children: /* @__PURE__ */ jsxs11("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
         /* @__PURE__ */ jsx17("div", { className: "hidden lg:block", children: selectedCategory && /* @__PURE__ */ jsxs11(Fragment4, { children: [
@@ -3061,7 +3061,7 @@ var Header2 = ({
   viewBasketRoute
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState9(false);
-  const [selectedCategory, setSelectedCategory] = useState9("");
+  const [selectedCategory, setSelectedCategory] = useState9("test");
   const [groupedData, setGroupedData] = useState9([]);
   const toggleSidebar = () => {
     if (isSidebarOpen) {

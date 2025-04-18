@@ -98,7 +98,7 @@ const SearchModal = ({
             data: {
               type: "condition",
               env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase(),
-              name: { $regex: formattedSearchStr },
+              name: { $regex: formattedSearchStr, $options: "i" },
             },
           },
         });

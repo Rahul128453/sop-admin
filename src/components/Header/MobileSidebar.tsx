@@ -33,7 +33,9 @@ const MobileSidebar = ({
   isSidebarOpen: boolean;
   logoUrl: string;
   categories: { name: string; slug: string }[];
-  conditionsAssociateWithCategory: { [key: string]: string[] };
+  conditionsAssociateWithCategory: {
+    [key: string]: { name: string; url: string }[];
+  };
   setOpen: Dispatch<SetStateAction<boolean>>;
 }) => {
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -100,13 +102,16 @@ const MobileSidebar = ({
               <p className={listHeadingClassName}>{selectedCategory}</p>
 
               {conditions.map((sc) => (
-                <li key={sc} className={cn(listItemClassName, "pb-4 pt-6")}>
+                <li
+                  key={sc?.url}
+                  className={cn(listItemClassName, "pb-4 pt-6")}
+                >
                   <Link
-                    href={getAUTreatmentUrl(sc)}
+                    href={getAUTreatmentUrl(sc?.url)}
                     onClick={() => removeOverflowClass()}
                     className="text-base tracking-heading1 leading-[20.8px] text-pure-black"
                   >
-                    {sc}
+                    {sc?.name}
                   </Link>
                   <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
                     <ArrowRight size={14} />

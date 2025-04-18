@@ -1432,10 +1432,10 @@ var CategoryPage = ({
           ) : subcategories).map((item, index) => /* @__PURE__ */ jsx17("li", { className: " list-none py-[6.5px]", children: /* @__PURE__ */ jsx17(
             LinkComponent,
             {
-              href: `${getAUTreatmentUrl(item)}`,
+              href: `${getAUTreatmentUrl(item?.url)}`,
               onClick: () => removeOverflowClass(),
               className: "hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1",
-              children: item
+              children: item?.name
             }
           ) }, index)) : /* @__PURE__ */ jsx17("li", { className: "list-none text-grey-old-500", children: "No conditions available." }) })
         ] }) }),
@@ -1448,10 +1448,10 @@ var CategoryPage = ({
               children: /* @__PURE__ */ jsx17(
                 LinkComponent,
                 {
-                  href: `${getAUTreatmentUrl(item)}`,
+                  href: `${getAUTreatmentUrl(item?.url)}`,
                   onClick: () => removeOverflowClass(),
                   className: "hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1",
-                  children: item
+                  children: item?.name
                 }
               )
             },
@@ -1552,18 +1552,25 @@ var MobileSidebar = ({
             ),
             children: selectedCategory ? /* @__PURE__ */ jsx19("div", { className: "flex flex-col gap-6", children: /* @__PURE__ */ jsxs12("ul", { className: "flex list-none flex-col p-0 lg:hidden", children: [
               /* @__PURE__ */ jsx19("p", { className: listHeadingClassName, children: selectedCategory }),
-              conditions.map((sc) => /* @__PURE__ */ jsxs12("li", { className: cn(listItemClassName, "pb-4 pt-6"), children: [
-                /* @__PURE__ */ jsx19(
-                  LinkComponent,
-                  {
-                    href: getAUTreatmentUrl(sc),
-                    onClick: () => removeOverflowClass(),
-                    className: "text-base tracking-heading1 leading-[20.8px] text-pure-black",
-                    children: sc
-                  }
-                ),
-                /* @__PURE__ */ jsx19("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx19(ArrowRight3, { size: 14 }) })
-              ] }, sc)),
+              conditions.map((sc) => /* @__PURE__ */ jsxs12(
+                "li",
+                {
+                  className: cn(listItemClassName, "pb-4 pt-6"),
+                  children: [
+                    /* @__PURE__ */ jsx19(
+                      LinkComponent,
+                      {
+                        href: getAUTreatmentUrl(sc?.url),
+                        onClick: () => removeOverflowClass(),
+                        className: "text-base tracking-heading1 leading-[20.8px] text-pure-black",
+                        children: sc?.name
+                      }
+                    ),
+                    /* @__PURE__ */ jsx19("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx19(ArrowRight3, { size: 14 }) })
+                  ]
+                },
+                sc?.url
+              )),
               !conditions?.length && /* @__PURE__ */ jsx19(
                 "li",
                 {
@@ -2900,7 +2907,7 @@ var SearchModal = ({
             data: {
               type: "condition",
               env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase(),
-              name: { $regex: formattedSearchStr }
+              name: { $regex: formattedSearchStr, $options: "i" }
             }
           }
         });
@@ -3096,16 +3103,24 @@ var Header2 = ({
             name: data?.name ?? "",
             slug: data?.url ?? ""
           };
+          const sortingKey = data?.sortingKey ?? null;
           if (!grouped[categoryName]) {
             grouped[categoryName] = {
               categoryName,
               categoryId,
-              conditions: []
+              conditions: [],
+              categorySortingNumber: sortingKey
             };
+          }
+          if (sortingKey !== null && (grouped[categoryName].categorySortingNumber === void 0 || grouped[categoryName].categorySortingNumber === null)) {
+            grouped[categoryName].categorySortingNumber = sortingKey;
           }
           grouped[categoryName].conditions.push(condition);
         });
-        setGroupedData(Object.values(grouped));
+        const sortedGrouped = Object.values(grouped).sort(
+          (a, b) => (a.categorySortingNumber ?? 999) - (b.categorySortingNumber ?? 999)
+        );
+        setGroupedData(Object.values(sortedGrouped));
       } catch {
         return null;
       }
@@ -3121,7 +3136,10 @@ var Header2 = ({
   const conditionsAssociateWithCategory = useMemo2(() => {
     const result = {};
     groupedData.forEach(({ categoryName, conditions }) => {
-      result[categoryName] = conditions.map((c) => c.name);
+      result[categoryName] = conditions.map((c) => ({
+        name: c.name,
+        url: c.slug
+      }));
     });
     return result;
   }, [groupedData]);

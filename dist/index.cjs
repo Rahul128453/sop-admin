@@ -1011,7 +1011,7 @@ function LinkComponent({
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_link.default, { ...props, className, onClick, children });
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_link.default, { ...props, prefetch: false, className, onClick, children });
 }
 
 // src/components/Footer/Links.tsx

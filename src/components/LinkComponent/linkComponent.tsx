@@ -40,7 +40,7 @@ export default function LinkComponent({
   }
 
   return (
-    <Link {...props} className={className} onClick={onClick}>
+    <Link {...props} prefetch={false} className={className} onClick={onClick}>
       {children}
     </Link>
   );

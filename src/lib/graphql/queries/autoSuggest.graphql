@@ -1,5 +1,0 @@
-query autoSuggest($search: String!) {
-  autoSuggest(search: $search) {
-    text
-  }
-}

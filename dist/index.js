@@ -1106,9 +1106,9 @@ var FooterMain = ({
   return /* @__PURE__ */ jsx14(
     "footer",
     {
-      className: "md:mx-6 rounded-[30px] bg-white py-8 lg:py-10 lg:mb-6",
+      className: "mx-auto container px-0",
       "aria-label": "Footer",
-      children: /* @__PURE__ */ jsxs8("div", { className: "container px-6 lg:px-20 flex max-w-screen-2xl flex-col gap-10 md:gap-2", children: [
+      children: /* @__PURE__ */ jsxs8("div", { className: "px-6 lg:px-20 bg-white flex flex-col gap-10 md:gap-2  rounded-[30px] py-8 lg:py-10 lg:mb-6 !mx-6", children: [
         /* @__PURE__ */ jsx14("div", { className: "flex w-full flex-col justify-between gap-8 md:flex-row", children: /* @__PURE__ */ jsxs8("div", { className: "flex w-full flex-col gap-10 md:gap-4", children: [
           /* @__PURE__ */ jsxs8("div", { className: "flex w-full items-center justify-between", children: [
             logoUrl && /* @__PURE__ */ jsx14(
@@ -3143,7 +3143,7 @@ var Header2 = ({
               removeOverflowClass();
               setSelectedCategory("");
             },
-            className: "container relative flex flex-col",
+            className: "container relative flex flex-col lg:px-[200px]",
             children: [
               /* @__PURE__ */ jsxs22(
                 "div",

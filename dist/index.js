@@ -982,7 +982,7 @@ function LinkComponent({
       }
     );
   }
-  return /* @__PURE__ */ jsx10(Link, { ...props, className, onClick, children });
+  return /* @__PURE__ */ jsx10(Link, { ...props, prefetch: false, className, onClick, children });
 }
 
 // src/components/Footer/Links.tsx

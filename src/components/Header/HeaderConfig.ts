@@ -39,16 +39,15 @@ export const HeaderConfig: Component = {
           friendlyName: "Is it visible on mobile?",
           defaultValue: "Free next day delivery on orders over £35",
           type: "boolean",
-          required: true,
         },
       ],
       onChange: function (options: Options) {
-        if ((options.get("topBarContent") as Array<Object>)?.length > 3) {
+        if ((options.get("topBarContent") as Array<Object>)?.length > 4) {
           options.set(
             "topBarContent",
-            (options.get("topBarContent") as Array<Object>)?.slice(0, 3)
+            (options.get("topBarContent") as Array<Object>)?.slice(0, 4)
           );
-          alert("You can add a maximum of 3 items");
+          alert("You can add a maximum of 4 items");
         }
       },
     },

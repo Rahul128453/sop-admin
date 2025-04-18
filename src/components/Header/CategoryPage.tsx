@@ -8,7 +8,9 @@ import { cn, getAUTreatmentUrl, removeOverflowClass } from "@/lib/utils";
 type CategoryPageProps = {
   selectedCategory: string;
   setSelectedCategory: React.Dispatch<React.SetStateAction<string>>;
-  conditionsAssociateWithCategory: { [key: string]: string[] };
+  conditionsAssociateWithCategory: {
+    [key: string]: { name: string; url: string }[];
+  };
   blogContent?: {
     blogTopic: string;
     blogImage: string;
@@ -60,11 +62,11 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                   ).map((item, index) => (
                     <li key={index} className=" list-none py-[6.5px]">
                       <Link
-                        href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+                        href={`${getAUTreatmentUrl(item?.url)}`}
                         onClick={() => removeOverflowClass()}
                         className="hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1"
                       >
-                        {item}
+                        {item?.name}
                       </Link>
                     </li>
                   ))
@@ -93,11 +95,11 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                       className="cursor-pointer list-none py-[6.5px] text-base leading-heading3 text-pure-black hover:text-red-600 tracking-heading1"
                     >
                       <Link
-                        href={`${getAUTreatmentUrl(item)}`} // TODO : finalizing url once we get the confirm url how we need to redirect
+                        href={`${getAUTreatmentUrl(item?.url)}`}
                         onClick={() => removeOverflowClass()}
                         className="hover:text-red-600 text-pure-black text-base leading-heading3 tracking-heading1"
                       >
-                        {item}
+                        {item?.name}
                       </Link>
                     </li>
                   ))}

@@ -71,19 +71,34 @@ const Header: React.FC<HeaderProps> = ({
             name: data?.name ?? "",
             slug: data?.url ?? "",
           };
+          const sortingKey = data?.sortingKey ?? null;
 
           if (!grouped[categoryName]) {
             grouped[categoryName] = {
               categoryName,
               categoryId,
               conditions: [],
+              categorySortingNumber: sortingKey,
             };
+          }
+
+          // If the category already exists but sorting is still undefined, update it
+          if (
+            sortingKey !== null &&
+            (grouped[categoryName].categorySortingNumber === undefined ||
+              grouped[categoryName].categorySortingNumber === null)
+          ) {
+            grouped[categoryName].categorySortingNumber = sortingKey;
           }
 
           grouped[categoryName].conditions.push(condition);
         });
+        const sortedGrouped = Object.values(grouped).sort(
+          (a, b) =>
+            (a.categorySortingNumber ?? 999) - (b.categorySortingNumber ?? 999)
+        );
 
-        setGroupedData(Object.values(grouped));
+        setGroupedData(Object.values(sortedGrouped));
       } catch {
         return null;
       }
@@ -100,10 +115,13 @@ const Header: React.FC<HeaderProps> = ({
   }, [groupedData]);
 
   const conditionsAssociateWithCategory = useMemo(() => {
-    const result: Record<string, string[]> = {};
+    const result: Record<string, { name: string; url: string }[]> = {};
 
     groupedData.forEach(({ categoryName, conditions }) => {
-      result[categoryName] = conditions.map((c) => c.name);
+      result[categoryName] = conditions.map((c) => ({
+        name: c.name,
+        url: c.slug,
+      }));
     });
 
     return result;

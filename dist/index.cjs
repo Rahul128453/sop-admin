@@ -1450,7 +1450,7 @@ var CategoryPage = ({
     {
       className: cn(
         "absolute inset-x-8 xl:inset-x-10 top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
-        selectedCategory ? "h-auto max-h-screen opacity-100 z-50 max-w-[1200px]" : "max-h-0 h-0 py-0 opacity-0 -z-30"
+        selectedCategory ? "h-auto max-h-screen opacity-100 z-50 max-w-[1200px] mx-auto" : "max-h-0 h-0 py-0 opacity-0 -z-30"
       ),
       children: /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
         /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "hidden lg:block", children: selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)(import_jsx_runtime17.Fragment, { children: [
@@ -3088,7 +3088,7 @@ var Header2 = ({
   viewBasketRoute
 }) => {
   const [isSidebarOpen, setSidebarOpen] = (0, import_react11.useState)(false);
-  const [selectedCategory, setSelectedCategory] = (0, import_react11.useState)("");
+  const [selectedCategory, setSelectedCategory] = (0, import_react11.useState)("test");
   const [groupedData, setGroupedData] = (0, import_react11.useState)([]);
   const toggleSidebar = () => {
     if (isSidebarOpen) {

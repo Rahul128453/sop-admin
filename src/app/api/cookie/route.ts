@@ -71,6 +71,10 @@ export async function DELETE() {
     ...COOKIE_CONFIG,
     maxAge: 0,
   });
+    cookieStore.set("assessment_id", "", {
+    ...COOKIE_CONFIG,
+    maxAge: 0,
+  });
 
   return new Response(JSON.stringify({ message: "Cookie Deleted" }), {
     status: 200,

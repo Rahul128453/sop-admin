@@ -17,7 +17,7 @@ const Logo: React.FC<LogoProps> = ({ src, height, width }) => {
         {src && (
           <Image
             src={src}
-            alt="Company Logo"
+            alt="Simple Online Doctor Logo"
             className="mb-auto box-border shrink-0 overflow-hidden w-fit h-[18.47px] lg:w-24 object-fill lg:h-[22.16px]"
             height={height}
             width={width}

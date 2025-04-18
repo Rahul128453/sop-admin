@@ -123,7 +123,7 @@ const Header: React.FC<HeaderProps> = ({
       {topBarVisible && (
         <div
           className={cn(
-            "flex flex-col gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
+            "flex flex-col !h-10 max-h-10 gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
             topBarContent.every((s) => !s.shouldShowOnMobile)
               ? "max-lg:hidden"
               : ""
@@ -249,8 +249,11 @@ const Header: React.FC<HeaderProps> = ({
       </div>
       <div
         className={cn(
-          "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black duration-300 lg:block",
-          selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30"
+          "fixed z-40 hidden w-full bg-black duration-300 lg:block",
+          selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30",
+          topBarVisible
+            ? "top-[128px] h-[calc(100vh-128px)]"
+            : "top-[88px] h-[calc(100vh-88px)]"
         )}
       />
     </header>

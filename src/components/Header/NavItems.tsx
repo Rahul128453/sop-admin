@@ -98,7 +98,7 @@ const NavItems: React.FC<NavItemProps> = ({
           {isNotLoggedIn ? (
             <Link
               href={loginRoute}
-              className={`flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`}
+              className={`flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600`}
             >
               <Image
                 width={24}
@@ -112,7 +112,7 @@ const NavItems: React.FC<NavItemProps> = ({
           ) : (
             <DropdownMenuComponent
               title={
-                <span
+                <button
                   className={cn(
                     "hidden cursor-pointer h-[19px] flex-col items-center gap-1.5 sm:rounded-full lg:flex lg:flex-row",
                     isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
@@ -126,7 +126,7 @@ const NavItems: React.FC<NavItemProps> = ({
                     className="h-[19px] w-[16.39px]"
                     priority
                   />
-                </span>
+                </button>
               }
               width="w-56"
             >

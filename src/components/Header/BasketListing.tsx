@@ -28,7 +28,7 @@ const BasketListing = ({
     <div className="relative box-border h-auto shrink-0">
       <DropdownMenuComponent
         title={
-          <span
+          <button
             className={`relative flex cursor-pointer flex-col items-center p-2 lg:flex-row ${
               isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
             }`}
@@ -46,7 +46,7 @@ const BasketListing = ({
                 {basketData.checkoutItems.length}
               </span>
             )}
-          </span>
+          </button>
         }
         width={"w-auto"}
       >
@@ -61,18 +61,22 @@ const BasketListing = ({
                 key={checkoutItem?.id}
                 className="flex items-center space-x-4 rounded-lg border p-2"
               >
-                <div className="flex size-16 items-center justify-center rounded-lg">
-                  <Image
-                    src={checkoutItem?.variant?.product?.media?.[0]?.url || ""}
-                    alt={
-                      checkoutItem?.variant?.product?.media?.[0]?.alt ??
-                      checkoutItem?.variant?.product?.name
-                    }
-                    className="size-full object-contain"
-                    width={80}
-                    height={80}
-                    priority
-                  />
+                <div className="flex size-16 items-center justify-center rounded-lg bg-pure-tertiary">
+                  {checkoutItem?.variant?.product?.media?.[0]?.url && (
+                    <Image
+                      src={
+                        checkoutItem?.variant?.product?.media?.[0]?.url || ""
+                      }
+                      alt={
+                        checkoutItem?.variant?.product?.media?.[0]?.alt ??
+                        checkoutItem?.variant?.product?.name
+                      }
+                      className="size-full object-contain"
+                      width={80}
+                      height={80}
+                      priority
+                    />
+                  )}
                 </div>
                 <div className="flex-1">
                   <h3 className="text-sm font-medium">

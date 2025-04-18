@@ -64436,7 +64436,7 @@
       {
         "kind": "OBJECT",
         "name": "ForgeSubscriptionFrequencyCreate",
-        "description": "Creates a new subscription frequency. \n\nRequires one of the following permissions: CREATE_SUBSCRIPTION_FREQUENCY.",
+        "description": "Creates a new subscription frequency. \n\nRequires one of the following permissions: CREATE_CANCELLATION_REASON.",
         "isOneOf": null,
         "fields": [
           {
@@ -64508,7 +64508,7 @@
       {
         "kind": "OBJECT",
         "name": "ForgeSubscriptionFrequencyDelete",
-        "description": "Deletes a subscription frequency. \n\nRequires one of the following permissions: DELETE_SUBSCRIPTION_FREQUENCY.",
+        "description": "Deletes a subscription frequency. \n\nRequires one of the following permissions: DELETE_CANCELLATION_REASON.",
         "isOneOf": null,
         "fields": [
           {
@@ -64660,7 +64660,7 @@
       {
         "kind": "OBJECT",
         "name": "ForgeSubscriptionFrequencyUpdate",
-        "description": "Updates an existing subscription frequency. \n\nRequires one of the following permissions: UPDATE_SUBSCRIPTION_FREQUENCY.",
+        "description": "Updates an existing subscription frequency. \n\nRequires one of the following permissions: UPDATE_CANCELLATION_REASON.",
         "isOneOf": null,
         "fields": [
           {
@@ -91854,7 +91854,7 @@
           },
           {
             "name": "forgeSubscriptionFrequencyCreate",
-            "description": "Creates a new subscription frequency. \n\nRequires one of the following permissions: CREATE_SUBSCRIPTION_FREQUENCY.",
+            "description": "Creates a new subscription frequency. \n\nRequires one of the following permissions: CREATE_CANCELLATION_REASON.",
             "args": [
               {
                 "name": "input",
@@ -91883,7 +91883,7 @@
           },
           {
             "name": "forgeSubscriptionFrequencyDelete",
-            "description": "Deletes a subscription frequency. \n\nRequires one of the following permissions: DELETE_SUBSCRIPTION_FREQUENCY.",
+            "description": "Deletes a subscription frequency. \n\nRequires one of the following permissions: DELETE_CANCELLATION_REASON.",
             "args": [
               {
                 "name": "id",
@@ -91912,7 +91912,7 @@
           },
           {
             "name": "forgeSubscriptionFrequencyUpdate",
-            "description": "Updates an existing subscription frequency. \n\nRequires one of the following permissions: UPDATE_SUBSCRIPTION_FREQUENCY.",
+            "description": "Updates an existing subscription frequency. \n\nRequires one of the following permissions: UPDATE_CANCELLATION_REASON.",
             "args": [
               {
                 "name": "id",
@@ -124396,12 +124396,6 @@
             "deprecationReason": null
           },
           {
-            "name": "CREATE_SUBSCRIPTION_FREQUENCY",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
             "name": "CREATE_VOUCHER_CODE",
             "description": null,
             "isDeprecated": false,
@@ -124439,12 +124433,6 @@
           },
           {
             "name": "DELETE_SUBSCRIPTION",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "DELETE_SUBSCRIPTION_FREQUENCY",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null
@@ -124715,12 +124703,6 @@
           },
           {
             "name": "UPDATE_SUBSCRIPTION",
-            "description": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "UPDATE_SUBSCRIPTION_FREQUENCY",
             "description": null,
             "isDeprecated": false,
             "deprecationReason": null

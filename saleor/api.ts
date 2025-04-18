@@ -13778,7 +13778,7 @@ export type ForgeSubscriptionFrequencyCountableEdge = {
 /**
  * Creates a new subscription frequency.
  *
- * Requires one of the following permissions: CREATE_SUBSCRIPTION_FREQUENCY.
+ * Requires one of the following permissions: CREATE_CANCELLATION_REASON.
  */
 export type ForgeSubscriptionFrequencyCreate = {
   __typename?: 'ForgeSubscriptionFrequencyCreate';
@@ -13791,7 +13791,7 @@ export type ForgeSubscriptionFrequencyCreate = {
 /**
  * Deletes a subscription frequency.
  *
- * Requires one of the following permissions: DELETE_SUBSCRIPTION_FREQUENCY.
+ * Requires one of the following permissions: DELETE_CANCELLATION_REASON.
  */
 export type ForgeSubscriptionFrequencyDelete = {
   __typename?: 'ForgeSubscriptionFrequencyDelete';
@@ -13818,7 +13818,7 @@ export enum ForgeSubscriptionFrequencyUnitsEnum {
 /**
  * Updates an existing subscription frequency.
  *
- * Requires one of the following permissions: UPDATE_SUBSCRIPTION_FREQUENCY.
+ * Requires one of the following permissions: UPDATE_CANCELLATION_REASON.
  */
 export type ForgeSubscriptionFrequencyUpdate = {
   __typename?: 'ForgeSubscriptionFrequencyUpdate';
@@ -19091,19 +19091,19 @@ export type Mutation = {
   /**
    * Creates a new subscription frequency.
    *
-   * Requires one of the following permissions: CREATE_SUBSCRIPTION_FREQUENCY.
+   * Requires one of the following permissions: CREATE_CANCELLATION_REASON.
    */
   forgeSubscriptionFrequencyCreate?: Maybe<ForgeSubscriptionFrequencyCreate>;
   /**
    * Deletes a subscription frequency.
    *
-   * Requires one of the following permissions: DELETE_SUBSCRIPTION_FREQUENCY.
+   * Requires one of the following permissions: DELETE_CANCELLATION_REASON.
    */
   forgeSubscriptionFrequencyDelete?: Maybe<ForgeSubscriptionFrequencyDelete>;
   /**
    * Updates an existing subscription frequency.
    *
-   * Requires one of the following permissions: UPDATE_SUBSCRIPTION_FREQUENCY.
+   * Requires one of the following permissions: UPDATE_CANCELLATION_REASON.
    */
   forgeSubscriptionFrequencyUpdate?: Maybe<ForgeSubscriptionFrequencyUpdate>;
   /**
@@ -27956,7 +27956,6 @@ export enum PermissionEnum {
   CreateCondition = 'CREATE_CONDITION',
   CreateProducts = 'CREATE_PRODUCTS',
   CreateSubscription = 'CREATE_SUBSCRIPTION',
-  CreateSubscriptionFrequency = 'CREATE_SUBSCRIPTION_FREQUENCY',
   CreateVoucherCode = 'CREATE_VOUCHER_CODE',
   DeleteCancellationReason = 'DELETE_CANCELLATION_REASON',
   DeleteCategory = 'DELETE_CATEGORY',
@@ -27964,7 +27963,6 @@ export enum PermissionEnum {
   DeleteCondition = 'DELETE_CONDITION',
   DeleteProducts = 'DELETE_PRODUCTS',
   DeleteSubscription = 'DELETE_SUBSCRIPTION',
-  DeleteSubscriptionFrequency = 'DELETE_SUBSCRIPTION_FREQUENCY',
   DeleteVoucherCode = 'DELETE_VOUCHER_CODE',
   EditPharmacyLabel = 'EDIT_PHARMACY_LABEL',
   HandleCheckouts = 'HANDLE_CHECKOUTS',
@@ -28010,7 +28008,6 @@ export enum PermissionEnum {
   UpdateCondition = 'UPDATE_CONDITION',
   UpdateProducts = 'UPDATE_PRODUCTS',
   UpdateSubscription = 'UPDATE_SUBSCRIPTION',
-  UpdateSubscriptionFrequency = 'UPDATE_SUBSCRIPTION_FREQUENCY',
   UpdateVoucherCode = 'UPDATE_VOUCHER_CODE',
   ViewAllCategory = 'VIEW_ALL_CATEGORY',
   ViewAllCollection = 'VIEW_ALL_COLLECTION',
@@ -42924,13 +42921,6 @@ export type _Service = {
   sdl?: Maybe<Scalars['String']['output']>;
 };
 
-export type AutoSuggestQueryVariables = Exact<{
-  search: Scalars['String']['input'];
-}>;
-
-
-export type AutoSuggestQuery = { __typename?: 'Query', autoSuggest?: Array<{ __typename?: 'AutoSuggest', text?: string | null } | null> | null };
-
 export type CategoriesQueryVariables = Exact<{
   first: Scalars['Int']['input'];
 }>;
@@ -42961,46 +42951,6 @@ export type ProductSearchQueryVariables = Exact<{
 export type ProductSearchQuery = { __typename?: 'Query', productSearch?: { __typename?: 'ProductSearchCountableConnection', edges: Array<{ __typename?: 'ProductSearchCountableEdge', node: { __typename?: 'ProductSearch', id: string, image?: string | null, pricePerDose?: string | null, productName?: string | null, stockStatus?: string | null, conditionName?: string | null, categoryName?: string | null } }> } | null };
 
 
-export const AutoSuggestDocument = gql`
-    query autoSuggest($search: String!) {
-  autoSuggest(search: $search) {
-    text
-  }
-}
-    `;
-
-/**
- * __useAutoSuggestQuery__
- *
- * To run a query within a React component, call `useAutoSuggestQuery` and pass it any options that fit your needs.
- * When your component renders, `useAutoSuggestQuery` returns an object from Apollo Client that contains loading, error, and data properties
- * you can use to render your UI.
- *
- * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
- *
- * @example
- * const { data, loading, error } = useAutoSuggestQuery({
- *   variables: {
- *      search: // value for 'search'
- *   },
- * });
- */
-export function useAutoSuggestQuery(baseOptions: Apollo.QueryHookOptions<AutoSuggestQuery, AutoSuggestQueryVariables> & ({ variables: AutoSuggestQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
-        const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<AutoSuggestQuery, AutoSuggestQueryVariables>(AutoSuggestDocument, options);
-      }
-export function useAutoSuggestLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<AutoSuggestQuery, AutoSuggestQueryVariables>) {
-          const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<AutoSuggestQuery, AutoSuggestQueryVariables>(AutoSuggestDocument, options);
-        }
-export function useAutoSuggestSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<AutoSuggestQuery, AutoSuggestQueryVariables>) {
-          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<AutoSuggestQuery, AutoSuggestQueryVariables>(AutoSuggestDocument, options);
-        }
-export type AutoSuggestQueryHookResult = ReturnType<typeof useAutoSuggestQuery>;
-export type AutoSuggestLazyQueryHookResult = ReturnType<typeof useAutoSuggestLazyQuery>;
-export type AutoSuggestSuspenseQueryHookResult = ReturnType<typeof useAutoSuggestSuspenseQuery>;
-export type AutoSuggestQueryResult = Apollo.QueryResult<AutoSuggestQuery, AutoSuggestQueryVariables>;
 export const CategoriesDocument = gql`
     query categories($first: Int!) {
   categories(first: $first) {

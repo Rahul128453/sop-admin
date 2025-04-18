@@ -1352,7 +1352,7 @@ var FooterConfig = {
 };
 
 // src/components/Header/HeaderMain.tsx
-import { builder } from "@builder.io/sdk";
+import { builder as builder2 } from "@builder.io/sdk";
 import Image11 from "next/image";
 import { useEffect as useEffect11, useMemo as useMemo2, useState as useState9 } from "react";
 
@@ -1971,18 +1971,6 @@ var BasketListing_default = BasketListing;
 // saleor/api.ts
 import { gql } from "@apollo/client";
 import * as Apollo from "@apollo/client";
-var defaultOptions = {};
-var AutoSuggestDocument = gql`
-    query autoSuggest($search: String!) {
-  autoSuggest(search: $search) {
-    text
-  }
-}
-    `;
-function useAutoSuggestQuery(baseOptions) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery(AutoSuggestDocument, options);
-}
 var CategoriesDocument = gql`
     query categories($first: Int!) {
   categories(first: $first) {
@@ -2512,6 +2500,7 @@ var NavItems = ({
 var NavItems_default = NavItems;
 
 // src/components/Header/SearchModal.tsx
+import { builder } from "@builder.io/sdk";
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import { usePathname as usePathname2, useRouter as useRouter5 } from "next/navigation";
@@ -2856,6 +2845,7 @@ Input.displayName = "Input";
 
 // src/components/Header/SearchModal.tsx
 import { Fragment as Fragment8, jsx as jsx29, jsxs as jsxs21 } from "react/jsx-runtime";
+builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var SearchModal = ({
   topSearchTitle,
   topSearches,
@@ -2866,6 +2856,10 @@ var SearchModal = ({
   const [open, setOpen] = useState8(false);
   const [searchValue, setSearchValue] = useState8("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState8("");
+  const [autoSuggestData, setAutoSuggestData] = useState8(
+    []
+  );
+  const [autoSuggestLoading, setAutoSuggestLoading] = useState8(false);
   const debouncedFunction = useMemo(
     () => debounce(setDebouncedSearchValue, 700),
     []
@@ -2883,11 +2877,41 @@ var SearchModal = ({
     setSearchValue(value);
     handleSearchDebounced(value);
   };
-  const { data: autoSuggestData, loading: autoSuggestLoading } = useAutoSuggestQuery({
-    variables: { search: debouncedSearchValue },
-    skip: !debouncedSearchValue
-    // Skip query if no debounced search value
-  });
+  useEffect10(() => {
+    const fetchSuggestions = async () => {
+      if (!debouncedSearchValue) {
+        setAutoSuggestData([]);
+        return;
+      }
+      setAutoSuggestLoading(true);
+      const formattedSearchStr = debouncedSearchValue.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+      try {
+        const modelName = "url-mapping-model-pim";
+        const builderResults = await builder.getAll(modelName, {
+          enrich: true,
+          limit: 30,
+          cache: false,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase(),
+              name: { $regex: formattedSearchStr }
+            }
+          }
+        });
+        const mapped = builderResults.map((item) => ({
+          text: item.data?.name ?? ""
+        }));
+        setAutoSuggestData(mapped);
+      } catch {
+        return null;
+      } finally {
+        setAutoSuggestLoading(false);
+      }
+    };
+    fetchSuggestions();
+  }, [debouncedSearchValue]);
   useEffect10(() => {
     if (!open) {
       setSearchValue("");
@@ -2913,7 +2937,7 @@ var SearchModal = ({
     },
     [searchValue, router, pathname]
   );
-  const isNoResults = isEmpty(autoSuggestData?.autoSuggest) && // TODO: commented code as part of this FC-1230 ticket
+  const isNoResults = isEmpty(autoSuggestData) && // TODO: commented code as part of this FC-1230 ticket
   // !productSearchDataLoading &&
   !autoSuggestLoading && // TODO: commented code as part of this FC-1230 ticket
   // isEmpty(productSearchData?.productSearch?.edges) &&
@@ -2968,7 +2992,7 @@ var SearchModal = ({
             ] }),
             /* @__PURE__ */ jsx29("hr", { className: "mb-10 block h-0.5 bg-pure-black/10 lg:hidden" }),
             /* @__PURE__ */ jsxs21("div", { className: "px-4 lg:px-0", children: [
-              isEmpty(autoSuggestData?.autoSuggest) && // TODO: commented code as part of this FC-1230 ticket
+              isEmpty(autoSuggestData) && // TODO: commented code as part of this FC-1230 ticket
               // isEmpty(productSearchData?.productSearch?.edges) &&
               (!isNoResults ? /* @__PURE__ */ jsxs21("div", { className: "mb-2 flex flex-col gap-3", children: [
                 /* @__PURE__ */ jsx29("p", { className: "text-base text-pure-black leading-[1.6] tracking-heading2 lg:leading-[1.7] lg:tracking-heading1", children: topSearchTitle }),
@@ -2989,9 +3013,9 @@ var SearchModal = ({
                 debouncedSearchValue,
                 '"'
               ] })),
-              !isEmpty(autoSuggestData?.autoSuggest) && /* @__PURE__ */ jsxs21("div", { className: "flex flex-col", children: [
+              !isEmpty(autoSuggestData) && /* @__PURE__ */ jsxs21("div", { className: "flex flex-col", children: [
                 /* @__PURE__ */ jsx29("p", { className: "py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70", children: "Suggested searches" }),
-                autoSuggestData?.autoSuggest?.map((data, index) => /* @__PURE__ */ jsx29(
+                autoSuggestData?.map((data, index) => /* @__PURE__ */ jsx29(
                   LinkComponent,
                   {
                     href: getAUProductUrl("", data?.text || ""),
@@ -3017,7 +3041,7 @@ var SearchModal_default = SearchModal;
 
 // src/components/Header/HeaderMain.tsx
 import { jsx as jsx30, jsxs as jsxs22 } from "react/jsx-runtime";
-builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
+builder2.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var Header2 = ({
   topBarContent,
   logoUrl,
@@ -3046,7 +3070,7 @@ var Header2 = ({
   useEffect11(() => {
     const fetchBuilderConditions = async () => {
       try {
-        const builderResults = await builder.getAll("url-mapping-model-pim", {
+        const builderResults = await builder2.getAll("url-mapping-model-pim", {
           enrich: true,
           cache: false,
           limit: 100,

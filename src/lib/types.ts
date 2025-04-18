@@ -60,3 +60,8 @@ export type GroupedCategory = {
   categoryId: string;
   conditions: BuilderCondition[];
 };
+
+export type TopSearchProps = {
+  label: string;
+  url: string;
+};

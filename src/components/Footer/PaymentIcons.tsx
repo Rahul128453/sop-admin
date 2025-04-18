@@ -26,7 +26,6 @@ const PaymentIcons: React.FC<PaymentIconsProps> = ({ paymentIcons }) => {
                 fill
                 objectFit="contain"
                 objectPosition="relative"
-                priority
               />
             )}
           </div>

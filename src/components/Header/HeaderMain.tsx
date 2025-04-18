@@ -1,8 +1,9 @@
 "use client";
 import { builder } from "@builder.io/sdk";
 import Image from "next/image";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
+import type { BuilderCondition, GroupedCategory } from "@/lib/types";
 import { addOverflowClass, cn, removeOverflowClass } from "@/lib/utils";
 
 import CategoriesSection from "./CategoriesSection";
@@ -12,10 +13,7 @@ import MobileSidebar from "./MobileSidebar";
 import NavItems from "./NavItems";
 import SearchModal from "./SearchModal";
 import type { HeaderProps } from "./types";
-import { useGetHeaderCategoriesQuery } from "../../../saleor/api";
 import { Button } from "../ui/button";
-
-type CategoriesData = Record<string, string[]>;
 
 builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
 
@@ -35,6 +33,8 @@ const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [groupedData, setGroupedData] = useState<GroupedCategory[]>([]);
+
   const toggleSidebar = () => {
     if (isSidebarOpen) {
       removeOverflowClass();
@@ -44,35 +44,70 @@ const Header: React.FC<HeaderProps> = ({
     setSidebarOpen(!isSidebarOpen);
   };
 
-  const { data } = useGetHeaderCategoriesQuery({
-    variables: { first: 4, firstConditionsCount: 50 },
-  });
+  useEffect(() => {
+    const fetchBuilderConditions = async () => {
+      try {
+        const builderResults = await builder.getAll("url-mapping-model-pim", {
+          enrich: true,
+          cache: false,
+          limit: 100,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase(),
+            },
+          },
+        });
+
+        const grouped: Record<string, GroupedCategory> = {};
+
+        builderResults.forEach((item) => {
+          const data = item.data;
+          const categoryName = data?.categoryName ?? "Uncategorized";
+          const categoryId = data?.categoryId ?? "";
+          const condition: BuilderCondition = {
+            id: data?.dataId ?? "",
+            name: data?.name ?? "",
+            slug: data?.url ?? "",
+          };
+
+          if (!grouped[categoryName]) {
+            grouped[categoryName] = {
+              categoryName,
+              categoryId,
+              conditions: [],
+            };
+          }
+
+          grouped[categoryName].conditions.push(condition);
+        });
+
+        setGroupedData(Object.values(grouped));
+      } catch {
+        return null;
+      }
+    };
+
+    fetchBuilderConditions();
+  }, []);
 
   const categoriesData = useMemo(() => {
-    if (data?.customCategories?.edges) {
-      return data.customCategories.edges.map((edge) => ({
-        name: edge.node.name,
-        slug: edge.node.slug,
-      }));
-    }
-    return [];
-  }, [data]);
+    return groupedData.map(({ categoryName, categoryId }) => ({
+      name: categoryName,
+      slug: categoryId,
+    }));
+  }, [groupedData]);
 
   const conditionsAssociateWithCategory = useMemo(() => {
-    const categoriesData: CategoriesData = {};
+    const result: Record<string, string[]> = {};
 
-    data?.customCategories?.edges.forEach(({ node }) => {
-      const categoryName = node.name;
-      const conditions =
-        node.conditions?.edges?.map((condition) => condition.node.name) || [];
-      if (categoriesData[categoryName]) {
-        categoriesData[categoryName].push(...conditions);
-      } else {
-        categoriesData[categoryName] = conditions;
-      }
+    groupedData.forEach(({ categoryName, conditions }) => {
+      result[categoryName] = conditions.map((c) => c.name);
     });
-    return categoriesData;
-  }, [data?.customCategories]);
+
+    return result;
+  }, [groupedData]);
 
   const topBarVisible = topBar && !!topBarContent?.length;
 
@@ -88,7 +123,7 @@ const Header: React.FC<HeaderProps> = ({
       {topBarVisible && (
         <div
           className={cn(
-            "flex flex-col gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
+            "flex flex-col !h-10 max-h-10 gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
             topBarContent.every((s) => !s.shouldShowOnMobile)
               ? "max-lg:hidden"
               : ""
@@ -214,8 +249,11 @@ const Header: React.FC<HeaderProps> = ({
       </div>
       <div
         className={cn(
-          "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black duration-300 lg:block",
-          selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30"
+          "fixed z-40 hidden w-full bg-black duration-300 lg:block",
+          selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30",
+          topBarVisible
+            ? "top-[128px] h-[calc(100vh-128px)]"
+            : "top-[88px] h-[calc(100vh-88px)]"
         )}
       />
     </header>

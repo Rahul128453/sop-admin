@@ -63,6 +63,8 @@ const Basket = ({
             query: CustomCheckoutDocument,
             fetchPolicy: "no-cache",
           });
+          const assessmentSubmissionId = data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
+          await handleSetCookie({ name: "assessment_id", value: assessmentSubmissionId })
           setBasketData(getFormattedBasketForNotLoggedIn(data));
         } else {
           setBasketData(null);
@@ -83,9 +85,8 @@ const Basket = ({
     <div className="relative box-border h-auto shrink-0">
       {(!basketData || !basketData?.checkoutItems?.length) && (
         <span
-          className={`flex cursor-pointer flex-col items-center lg:flex-row ${
-            isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
-          }`}
+          className={`flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
+            }`}
           onClick={handleOnBasketClick}
         >
           <Image

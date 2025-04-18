@@ -30,11 +30,10 @@ const FooterMain: React.FC<FooterProps> = ({
               {logoUrl && (
                 <Image
                   src={logoUrl || ""}
-                  alt="Company logo"
+                  alt="Simple Online Doctor Logo"
                   className="box-border aspect-[3.58] h-[22.16px] lg:h-[30px] w-[91.48px] lg:w-[120px] shrink-0 overflow-hidden object-contain object-left"
                   width={90}
                   height={30}
-                  priority
                 />
               )}
               {!!socialMedias?.length && (

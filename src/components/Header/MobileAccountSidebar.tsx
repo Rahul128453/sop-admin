@@ -80,7 +80,7 @@ const MobileAccountSidebar = ({
                   height={20}
                   priority
                 />
-                <p>{option.label}</p>
+                <Link href={option.url}>{option.label}</Link>
               </li>
             ))}
           </ul>

@@ -196,7 +196,7 @@ var buildApiUrl = (endpoint, authFor) => {
 var handleGetCookie = async (cookieName) => {
   try {
     const res = await fetch(
-      `/api/cookie${cookieName ? "?cookieName=" + cookieName : ""}`,
+      `/api/cookie/${cookieName ? "?cookieName=" + cookieName : ""}`,
       {
         method: "GET"
       }
@@ -225,7 +225,7 @@ var shouldRefreshToken = async (error) => {
 };
 var handleSetCookie = async (cookieToSet) => {
   try {
-    await fetch("/api/cookie", {
+    await fetch("/api/cookie/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -279,7 +279,7 @@ var handleTokenRefresh = async (endPoint, method, body, headers, authFor) => {
 };
 var handleDeleteCookie = async () => {
   try {
-    await fetch("/api/cookie", {
+    await fetch("/api/cookie/", {
       method: "DELETE"
     });
   } catch (error) {
@@ -824,8 +824,7 @@ var Certificate = ({ certificates }) => {
             icon.height === "Small" && "h-4"
           ),
           height: 24,
-          width: 100,
-          priority: true
+          width: 100
         }
       )
     },
@@ -983,7 +982,7 @@ function LinkComponent({
       }
     );
   }
-  return /* @__PURE__ */ jsx10(Link, { ...props, className, onClick, children });
+  return /* @__PURE__ */ jsx10(Link, { ...props, prefetch: false, className, onClick, children });
 }
 
 // src/components/Footer/Links.tsx
@@ -1037,8 +1036,7 @@ var PaymentIcons = ({ paymentIcons }) => {
           className: "!relative box-border aspect-auto h-4 min-h-3 w-auto shrink-0 overflow-hidden",
           fill: true,
           objectFit: "contain",
-          objectPosition: "relative",
-          priority: true
+          objectPosition: "relative"
         }
       )
     },
@@ -1078,8 +1076,7 @@ var SocialMediaLinks = ({
                 width,
                 height,
                 alt: socialMedia?.mediaName,
-                src: socialMedia?.imageSrc,
-                priority: true
+                src: socialMedia?.imageSrc
               }
             )
           }
@@ -1115,11 +1112,10 @@ var FooterMain = ({
               Image4,
               {
                 src: logoUrl || "",
-                alt: "Company logo",
+                alt: "Simple Online Doctor Logo",
                 className: "box-border aspect-[3.58] h-[22.16px] lg:h-[30px] w-[91.48px] lg:w-[120px] shrink-0 overflow-hidden object-contain object-left",
                 width: 90,
-                height: 30,
-                priority: true
+                height: 30
               }
             ),
             !!socialMedias?.length && /* @__PURE__ */ jsx14(
@@ -1356,9 +1352,9 @@ var FooterConfig = {
 };
 
 // src/components/Header/HeaderMain.tsx
-import { builder } from "@builder.io/sdk";
+import { builder as builder2 } from "@builder.io/sdk";
 import Image11 from "next/image";
-import { useMemo as useMemo2, useState as useState9 } from "react";
+import { useEffect as useEffect11, useMemo as useMemo2, useState as useState9 } from "react";
 
 // src/components/Header/CategoriesSection.tsx
 import { ArrowRight } from "lucide-react";
@@ -1497,7 +1493,7 @@ var Logo = ({ src, height, width }) => {
     Image6,
     {
       src,
-      alt: "Company Logo",
+      alt: "Simple Online Doctor Logo",
       className: "mb-auto box-border shrink-0 overflow-hidden w-fit h-[18.47px] lg:w-24 object-fill lg:h-[22.16px]",
       height,
       width,
@@ -1975,18 +1971,6 @@ var BasketListing_default = BasketListing;
 // saleor/api.ts
 import { gql } from "@apollo/client";
 import * as Apollo from "@apollo/client";
-var defaultOptions = {};
-var AutoSuggestDocument = gql`
-    query autoSuggest($search: String!) {
-  autoSuggest(search: $search) {
-    text
-  }
-}
-    `;
-function useAutoSuggestQuery(baseOptions) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery(AutoSuggestDocument, options);
-}
 var CategoriesDocument = gql`
     query categories($first: Int!) {
   categories(first: $first) {
@@ -2163,33 +2147,6 @@ var CustomCheckoutDocument = gql`
   }
 }
     `;
-var GetHeaderCategoriesDocument = gql`
-    query getHeaderCategories($first: Int!, $firstConditionsCount: Int!) {
-  customCategories(first: $first) {
-    edges {
-      node {
-        id
-        name
-        globalCategoryId
-        slug
-        conditions(first: $firstConditionsCount) {
-          edges {
-            node {
-              name
-              id
-              slug
-            }
-          }
-        }
-      }
-    }
-  }
-}
-    `;
-function useGetHeaderCategoriesQuery(baseOptions) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery(GetHeaderCategoriesDocument, options);
-}
 var ProductSearchDocument = gql`
     query ProductSearch($search: String!, $first: Int!) {
   productSearch(first: $first, search: $search) {
@@ -2247,6 +2204,8 @@ var Basket = ({
             query: CustomCheckoutDocument,
             fetchPolicy: "no-cache"
           });
+          const assessmentSubmissionId = data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
+          await handleSetCookie({ name: "assessment_id", value: assessmentSubmissionId });
           setBasketData(getFormattedBasketForNotLoggedIn(data));
         } else {
           setBasketData(null);
@@ -2361,7 +2320,7 @@ var MobileAccountSidebar = ({
                       priority: true
                     }
                   ),
-                  /* @__PURE__ */ jsx24("p", { children: option.label })
+                  /* @__PURE__ */ jsx24(LinkComponent, { href: option.url, children: option.label })
                 ]
               },
               option.label
@@ -2543,6 +2502,7 @@ var NavItems = ({
 var NavItems_default = NavItems;
 
 // src/components/Header/SearchModal.tsx
+import { builder } from "@builder.io/sdk";
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import { usePathname as usePathname2, useRouter as useRouter5 } from "next/navigation";
@@ -2887,6 +2847,7 @@ Input.displayName = "Input";
 
 // src/components/Header/SearchModal.tsx
 import { Fragment as Fragment8, jsx as jsx29, jsxs as jsxs21 } from "react/jsx-runtime";
+builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var SearchModal = ({
   topSearchTitle,
   topSearches,
@@ -2897,6 +2858,10 @@ var SearchModal = ({
   const [open, setOpen] = useState8(false);
   const [searchValue, setSearchValue] = useState8("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState8("");
+  const [autoSuggestData, setAutoSuggestData] = useState8(
+    []
+  );
+  const [autoSuggestLoading, setAutoSuggestLoading] = useState8(false);
   const debouncedFunction = useMemo(
     () => debounce(setDebouncedSearchValue, 700),
     []
@@ -2914,11 +2879,41 @@ var SearchModal = ({
     setSearchValue(value);
     handleSearchDebounced(value);
   };
-  const { data: autoSuggestData, loading: autoSuggestLoading } = useAutoSuggestQuery({
-    variables: { search: debouncedSearchValue },
-    skip: !debouncedSearchValue
-    // Skip query if no debounced search value
-  });
+  useEffect10(() => {
+    const fetchSuggestions = async () => {
+      if (!debouncedSearchValue) {
+        setAutoSuggestData([]);
+        return;
+      }
+      setAutoSuggestLoading(true);
+      const formattedSearchStr = debouncedSearchValue.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+      try {
+        const modelName = "url-mapping-model-pim";
+        const builderResults = await builder.getAll(modelName, {
+          enrich: true,
+          limit: 30,
+          cache: false,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase(),
+              name: { $regex: formattedSearchStr }
+            }
+          }
+        });
+        const mapped = builderResults.map((item) => ({
+          text: item.data?.name ?? ""
+        }));
+        setAutoSuggestData(mapped);
+      } catch {
+        return null;
+      } finally {
+        setAutoSuggestLoading(false);
+      }
+    };
+    fetchSuggestions();
+  }, [debouncedSearchValue]);
   useEffect10(() => {
     if (!open) {
       setSearchValue("");
@@ -2935,7 +2930,7 @@ var SearchModal = ({
       if (e.key === "Enter" && !isEmpty(searchValue)) {
         const url = `/browse/q-${encodeURIComponent(
           searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
-        )}`;
+        )}/`;
         router.push(`${window.location.origin}/${url}`);
         if (pathname === url) {
           setOpen(false);
@@ -2944,7 +2939,7 @@ var SearchModal = ({
     },
     [searchValue, router, pathname]
   );
-  const isNoResults = isEmpty(autoSuggestData?.autoSuggest) && // TODO: commented code as part of this FC-1230 ticket
+  const isNoResults = isEmpty(autoSuggestData) && // TODO: commented code as part of this FC-1230 ticket
   // !productSearchDataLoading &&
   !autoSuggestLoading && // TODO: commented code as part of this FC-1230 ticket
   // isEmpty(productSearchData?.productSearch?.edges) &&
@@ -2999,7 +2994,7 @@ var SearchModal = ({
             ] }),
             /* @__PURE__ */ jsx29("hr", { className: "mb-10 block h-0.5 bg-pure-black/10 lg:hidden" }),
             /* @__PURE__ */ jsxs21("div", { className: "px-4 lg:px-0", children: [
-              isEmpty(autoSuggestData?.autoSuggest) && // TODO: commented code as part of this FC-1230 ticket
+              isEmpty(autoSuggestData) && // TODO: commented code as part of this FC-1230 ticket
               // isEmpty(productSearchData?.productSearch?.edges) &&
               (!isNoResults ? /* @__PURE__ */ jsxs21("div", { className: "mb-2 flex flex-col gap-3", children: [
                 /* @__PURE__ */ jsx29("p", { className: "text-base text-pure-black leading-[1.6] tracking-heading2 lg:leading-[1.7] lg:tracking-heading1", children: topSearchTitle }),
@@ -3020,12 +3015,17 @@ var SearchModal = ({
                 debouncedSearchValue,
                 '"'
               ] })),
-              !isEmpty(autoSuggestData?.autoSuggest) && /* @__PURE__ */ jsxs21("div", { className: "flex flex-col", children: [
+              !isEmpty(autoSuggestData) && /* @__PURE__ */ jsxs21("div", { className: "flex flex-col", children: [
                 /* @__PURE__ */ jsx29("p", { className: "py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70", children: "Suggested searches" }),
-                autoSuggestData?.autoSuggest?.map((data, index) => /* @__PURE__ */ jsx29(
+                autoSuggestData?.map((data, index) => /* @__PURE__ */ jsx29(
                   LinkComponent,
                   {
                     href: getAUProductUrl("", data?.text || ""),
+                    onClick: () => {
+                      if (pathname === getAUProductUrl("", data?.text || "")) {
+                        setOpen(false);
+                      }
+                    },
                     className: "py-[6.5px] text-base font-normal leading-[1.7] text-pure-black tracking-heading1",
                     children: data?.text || "No suggestion text available"
                   },
@@ -3043,7 +3043,7 @@ var SearchModal_default = SearchModal;
 
 // src/components/Header/HeaderMain.tsx
 import { jsx as jsx30, jsxs as jsxs22 } from "react/jsx-runtime";
-builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
+builder2.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var Header2 = ({
   topBarContent,
   logoUrl,
@@ -3060,6 +3060,7 @@ var Header2 = ({
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState9(false);
   const [selectedCategory, setSelectedCategory] = useState9("");
+  const [groupedData, setGroupedData] = useState9([]);
   const toggleSidebar = () => {
     if (isSidebarOpen) {
       removeOverflowClass();
@@ -3068,31 +3069,60 @@ var Header2 = ({
     }
     setSidebarOpen(!isSidebarOpen);
   };
-  const { data } = useGetHeaderCategoriesQuery({
-    variables: { first: 4, firstConditionsCount: 50 }
-  });
-  const categoriesData = useMemo2(() => {
-    if (data?.customCategories?.edges) {
-      return data.customCategories.edges.map((edge) => ({
-        name: edge.node.name,
-        slug: edge.node.slug
-      }));
-    }
-    return [];
-  }, [data]);
-  const conditionsAssociateWithCategory = useMemo2(() => {
-    const categoriesData2 = {};
-    data?.customCategories?.edges.forEach(({ node }) => {
-      const categoryName = node.name;
-      const conditions = node.conditions?.edges?.map((condition) => condition.node.name) || [];
-      if (categoriesData2[categoryName]) {
-        categoriesData2[categoryName].push(...conditions);
-      } else {
-        categoriesData2[categoryName] = conditions;
+  useEffect11(() => {
+    const fetchBuilderConditions = async () => {
+      try {
+        const builderResults = await builder2.getAll("url-mapping-model-pim", {
+          enrich: true,
+          cache: false,
+          limit: 100,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase()
+            }
+          }
+        });
+        const grouped = {};
+        builderResults.forEach((item) => {
+          const data = item.data;
+          const categoryName = data?.categoryName ?? "Uncategorized";
+          const categoryId = data?.categoryId ?? "";
+          const condition = {
+            id: data?.dataId ?? "",
+            name: data?.name ?? "",
+            slug: data?.url ?? ""
+          };
+          if (!grouped[categoryName]) {
+            grouped[categoryName] = {
+              categoryName,
+              categoryId,
+              conditions: []
+            };
+          }
+          grouped[categoryName].conditions.push(condition);
+        });
+        setGroupedData(Object.values(grouped));
+      } catch {
+        return null;
       }
+    };
+    fetchBuilderConditions();
+  }, []);
+  const categoriesData = useMemo2(() => {
+    return groupedData.map(({ categoryName, categoryId }) => ({
+      name: categoryName,
+      slug: categoryId
+    }));
+  }, [groupedData]);
+  const conditionsAssociateWithCategory = useMemo2(() => {
+    const result = {};
+    groupedData.forEach(({ categoryName, conditions }) => {
+      result[categoryName] = conditions.map((c) => c.name);
     });
-    return categoriesData2;
-  }, [data?.customCategories]);
+    return result;
+  }, [groupedData]);
   const topBarVisible = topBar && !!topBarContent?.length;
   return /* @__PURE__ */ jsxs22(
     "header",
@@ -3107,7 +3137,7 @@ var Header2 = ({
           "div",
           {
             className: cn(
-              "flex flex-col gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
+              "flex flex-col !h-10 max-h-10 gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
               topBarContent.every((s) => !s.shouldShowOnMobile) ? "max-lg:hidden" : ""
             ),
             children: topBarContent?.map((content) => /* @__PURE__ */ jsxs22(
@@ -3260,8 +3290,9 @@ var Header2 = ({
           "div",
           {
             className: cn(
-              "fixed top-[88px] z-40 hidden h-[calc(100vh-88px)] w-full bg-black duration-300 lg:block",
-              selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30"
+              "fixed z-40 hidden w-full bg-black duration-300 lg:block",
+              selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30",
+              topBarVisible ? "top-[128px] h-[calc(100vh-128px)]" : "top-[88px] h-[calc(100vh-88px)]"
             )
           }
         )
@@ -3347,17 +3378,16 @@ var HeaderConfig = {
           name: "shouldShowOnMobile",
           friendlyName: "Is it visible on mobile?",
           defaultValue: "Free next day delivery on orders over \xA335",
-          type: "boolean",
-          required: true
+          type: "boolean"
         }
       ],
       onChange: function(options) {
-        if (options.get("topBarContent")?.length > 3) {
+        if (options.get("topBarContent")?.length > 4) {
           options.set(
             "topBarContent",
-            options.get("topBarContent")?.slice(0, 3)
+            options.get("topBarContent")?.slice(0, 4)
           );
-          alert("You can add a maximum of 3 items");
+          alert("You can add a maximum of 4 items");
         }
       }
     },

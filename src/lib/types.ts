@@ -48,3 +48,20 @@ export type Options = {
 };
 
 export type FetchRequestAPIType = "auth" | "user";
+
+export type BuilderCondition = {
+  id: string;
+  name: string;
+  slug: string;
+};
+
+export type GroupedCategory = {
+  categoryName: string;
+  categoryId: string;
+  conditions: BuilderCondition[];
+};
+
+export type TopSearchProps = {
+  label: string;
+  url: string;
+};

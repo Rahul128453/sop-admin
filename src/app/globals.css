@@ -222,3 +222,8 @@ div.pac-item:hover::after {
 .pac-icon-marker {
   display: none !important;
 }
+
+button:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 2px #ff3e1d !important;
+}

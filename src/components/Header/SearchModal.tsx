@@ -1,3 +1,4 @@
+import { builder } from "@builder.io/sdk";
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
@@ -14,12 +15,13 @@ import {
 import Link from "@/components/LinkComponent/linkComponent";
 import { Button } from "@/components/ui/button";
 // TODO: commented code as part of this FC-1230 ticket
+import type { TopSearchProps } from "@/lib/types";
 import { getAUProductUrl, isEmpty, removeOverflowClass } from "@/lib/utils";
 
-import type { TopSearchProps } from "./SearchBar";
-import { useAutoSuggestQuery } from "../../../saleor/api";
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
+
+builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
 
 const SearchModal = ({
   topSearchTitle,
@@ -46,6 +48,10 @@ const SearchModal = ({
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState("");
+  const [autoSuggestData, setAutoSuggestData] = useState<{ text: string }[]>(
+    []
+  );
+  const [autoSuggestLoading, setAutoSuggestLoading] = useState(false);
 
   const debouncedFunction = useMemo(
     () => debounce(setDebouncedSearchValue, 700),
@@ -68,11 +74,49 @@ const SearchModal = ({
   };
 
   // Auto-suggest query
-  const { data: autoSuggestData, loading: autoSuggestLoading } =
-    useAutoSuggestQuery({
-      variables: { search: debouncedSearchValue },
-      skip: !debouncedSearchValue, // Skip query if no debounced search value
-    });
+  useEffect(() => {
+    const fetchSuggestions = async () => {
+      if (!debouncedSearchValue) {
+        setAutoSuggestData([]);
+        return;
+      }
+      setAutoSuggestLoading(true);
+
+      const formattedSearchStr = debouncedSearchValue
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+
+      try {
+        const modelName = "url-mapping-model-pim";
+        const builderResults = await builder.getAll(modelName, {
+          enrich: true,
+          limit: 30,
+          cache: false,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase(),
+              name: { $regex: formattedSearchStr },
+            },
+          },
+        });
+
+        const mapped = builderResults.map((item) => ({
+          text: item.data?.name ?? "",
+        }));
+
+        setAutoSuggestData(mapped);
+      } catch {
+        return null;
+      } finally {
+        setAutoSuggestLoading(false);
+      }
+    };
+
+    fetchSuggestions();
+  }, [debouncedSearchValue]);
 
   // Product search query
   // TODO: commented code as part of this FC-1230 ticket
@@ -112,7 +156,7 @@ const SearchModal = ({
   );
 
   const isNoResults =
-    isEmpty(autoSuggestData?.autoSuggest) &&
+    isEmpty(autoSuggestData) &&
     // TODO: commented code as part of this FC-1230 ticket
     // !productSearchDataLoading &&
     !autoSuggestLoading &&
@@ -162,7 +206,7 @@ const SearchModal = ({
             </div>
             <hr className="mb-10 block h-0.5 bg-pure-black/10 lg:hidden" />
             <div className="px-4 lg:px-0">
-              {isEmpty(autoSuggestData?.autoSuggest) &&
+              {isEmpty(autoSuggestData) &&
                 // TODO: commented code as part of this FC-1230 ticket
                 // isEmpty(productSearchData?.productSearch?.edges) &&
                 (!isNoResults ? (
@@ -188,12 +232,12 @@ const SearchModal = ({
                     No results for &quot;{debouncedSearchValue}&quot;
                   </p>
                 ))}
-              {!isEmpty(autoSuggestData?.autoSuggest) && (
+              {!isEmpty(autoSuggestData) && (
                 <div className="flex flex-col">
                   <p className="py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70">
                     Suggested searches
                   </p>
-                  {autoSuggestData?.autoSuggest?.map((data, index) => (
+                  {autoSuggestData?.map((data, index) => (
                     <Link
                       href={getAUProductUrl("", data?.text || "")}
                       onClick={() => {

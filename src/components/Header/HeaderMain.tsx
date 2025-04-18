@@ -1,8 +1,9 @@
 "use client";
 import { builder } from "@builder.io/sdk";
 import Image from "next/image";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
+import type { BuilderCondition, GroupedCategory } from "@/lib/types";
 import { addOverflowClass, cn, removeOverflowClass } from "@/lib/utils";
 
 import CategoriesSection from "./CategoriesSection";
@@ -12,10 +13,7 @@ import MobileSidebar from "./MobileSidebar";
 import NavItems from "./NavItems";
 import SearchModal from "./SearchModal";
 import type { HeaderProps } from "./types";
-import { useGetHeaderCategoriesQuery } from "../../../saleor/api";
 import { Button } from "../ui/button";
-
-type CategoriesData = Record<string, string[]>;
 
 builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
 
@@ -35,6 +33,8 @@ const Header: React.FC<HeaderProps> = ({
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
+  const [groupedData, setGroupedData] = useState<GroupedCategory[]>([]);
+
   const toggleSidebar = () => {
     if (isSidebarOpen) {
       removeOverflowClass();
@@ -44,35 +44,70 @@ const Header: React.FC<HeaderProps> = ({
     setSidebarOpen(!isSidebarOpen);
   };
 
-  const { data } = useGetHeaderCategoriesQuery({
-    variables: { first: 4, firstConditionsCount: 50 },
-  });
+  useEffect(() => {
+    const fetchBuilderConditions = async () => {
+      try {
+        const builderResults = await builder.getAll("url-mapping-model-pim", {
+          enrich: true,
+          cache: false,
+          limit: 100,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase(),
+            },
+          },
+        });
+
+        const grouped: Record<string, GroupedCategory> = {};
+
+        builderResults.forEach((item) => {
+          const data = item.data;
+          const categoryName = data?.categoryName ?? "Uncategorized";
+          const categoryId = data?.categoryId ?? "";
+          const condition: BuilderCondition = {
+            id: data?.dataId ?? "",
+            name: data?.name ?? "",
+            slug: data?.url ?? "",
+          };
+
+          if (!grouped[categoryName]) {
+            grouped[categoryName] = {
+              categoryName,
+              categoryId,
+              conditions: [],
+            };
+          }
+
+          grouped[categoryName].conditions.push(condition);
+        });
+
+        setGroupedData(Object.values(grouped));
+      } catch {
+        return null;
+      }
+    };
+
+    fetchBuilderConditions();
+  }, []);
 
   const categoriesData = useMemo(() => {
-    if (data?.customCategories?.edges) {
-      return data.customCategories.edges.map((edge) => ({
-        name: edge.node.name,
-        slug: edge.node.slug,
-      }));
-    }
-    return [];
-  }, [data]);
+    return groupedData.map(({ categoryName, categoryId }) => ({
+      name: categoryName,
+      slug: categoryId,
+    }));
+  }, [groupedData]);
 
   const conditionsAssociateWithCategory = useMemo(() => {
-    const categoriesData: CategoriesData = {};
+    const result: Record<string, string[]> = {};
 
-    data?.customCategories?.edges.forEach(({ node }) => {
-      const categoryName = node.name;
-      const conditions =
-        node.conditions?.edges?.map((condition) => condition.node.name) || [];
-      if (categoriesData[categoryName]) {
-        categoriesData[categoryName].push(...conditions);
-      } else {
-        categoriesData[categoryName] = conditions;
-      }
+    groupedData.forEach(({ categoryName, conditions }) => {
+      result[categoryName] = conditions.map((c) => c.name);
     });
-    return categoriesData;
-  }, [data?.customCategories]);
+
+    return result;
+  }, [groupedData]);
 
   const topBarVisible = topBar && !!topBarContent?.length;
 

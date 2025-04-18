@@ -1381,7 +1381,7 @@ var FooterConfig = {
 };
 
 // src/components/Header/HeaderMain.tsx
-var import_sdk = require("@builder.io/sdk");
+var import_sdk2 = require("@builder.io/sdk");
 var import_image11 = __toESM(require("next/image"), 1);
 var import_react11 = require("react");
 
@@ -1996,18 +1996,6 @@ var BasketListing_default = BasketListing;
 // saleor/api.ts
 var import_client3 = require("@apollo/client");
 var Apollo = __toESM(require("@apollo/client"), 1);
-var defaultOptions = {};
-var AutoSuggestDocument = import_client3.gql`
-    query autoSuggest($search: String!) {
-  autoSuggest(search: $search) {
-    text
-  }
-}
-    `;
-function useAutoSuggestQuery(baseOptions) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery(AutoSuggestDocument, options);
-}
 var CategoriesDocument = import_client3.gql`
     query categories($first: Int!) {
   categories(first: $first) {
@@ -2184,33 +2172,6 @@ var CustomCheckoutDocument = import_client3.gql`
   }
 }
     `;
-var GetHeaderCategoriesDocument = import_client3.gql`
-    query getHeaderCategories($first: Int!, $firstConditionsCount: Int!) {
-  customCategories(first: $first) {
-    edges {
-      node {
-        id
-        name
-        globalCategoryId
-        slug
-        conditions(first: $firstConditionsCount) {
-          edges {
-            node {
-              name
-              id
-              slug
-            }
-          }
-        }
-      }
-    }
-  }
-}
-    `;
-function useGetHeaderCategoriesQuery(baseOptions) {
-  const options = { ...defaultOptions, ...baseOptions };
-  return Apollo.useQuery(GetHeaderCategoriesDocument, options);
-}
 var ProductSearchDocument = import_client3.gql`
     query ProductSearch($search: String!, $first: Int!) {
   productSearch(first: $first, search: $search) {
@@ -2564,6 +2525,7 @@ var NavItems = ({
 var NavItems_default = NavItems;
 
 // src/components/Header/SearchModal.tsx
+var import_sdk = require("@builder.io/sdk");
 var import_lodash = require("lodash");
 var import_lucide_react12 = require("lucide-react");
 var import_navigation6 = require("next/navigation");
@@ -2903,6 +2865,7 @@ Input.displayName = "Input";
 
 // src/components/Header/SearchModal.tsx
 var import_jsx_runtime29 = require("react/jsx-runtime");
+import_sdk.builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var SearchModal = ({
   topSearchTitle,
   topSearches,
@@ -2913,6 +2876,10 @@ var SearchModal = ({
   const [open, setOpen] = (0, import_react10.useState)(false);
   const [searchValue, setSearchValue] = (0, import_react10.useState)("");
   const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react10.useState)("");
+  const [autoSuggestData, setAutoSuggestData] = (0, import_react10.useState)(
+    []
+  );
+  const [autoSuggestLoading, setAutoSuggestLoading] = (0, import_react10.useState)(false);
   const debouncedFunction = (0, import_react10.useMemo)(
     () => (0, import_lodash.debounce)(setDebouncedSearchValue, 700),
     []
@@ -2930,11 +2897,41 @@ var SearchModal = ({
     setSearchValue(value);
     handleSearchDebounced(value);
   };
-  const { data: autoSuggestData, loading: autoSuggestLoading } = useAutoSuggestQuery({
-    variables: { search: debouncedSearchValue },
-    skip: !debouncedSearchValue
-    // Skip query if no debounced search value
-  });
+  (0, import_react10.useEffect)(() => {
+    const fetchSuggestions = async () => {
+      if (!debouncedSearchValue) {
+        setAutoSuggestData([]);
+        return;
+      }
+      setAutoSuggestLoading(true);
+      const formattedSearchStr = debouncedSearchValue.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+      try {
+        const modelName = "url-mapping-model-pim";
+        const builderResults = await import_sdk.builder.getAll(modelName, {
+          enrich: true,
+          limit: 30,
+          cache: false,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase(),
+              name: { $regex: formattedSearchStr }
+            }
+          }
+        });
+        const mapped = builderResults.map((item) => ({
+          text: item.data?.name ?? ""
+        }));
+        setAutoSuggestData(mapped);
+      } catch {
+        return null;
+      } finally {
+        setAutoSuggestLoading(false);
+      }
+    };
+    fetchSuggestions();
+  }, [debouncedSearchValue]);
   (0, import_react10.useEffect)(() => {
     if (!open) {
       setSearchValue("");
@@ -2960,7 +2957,7 @@ var SearchModal = ({
     },
     [searchValue, router, pathname]
   );
-  const isNoResults = isEmpty(autoSuggestData?.autoSuggest) && // TODO: commented code as part of this FC-1230 ticket
+  const isNoResults = isEmpty(autoSuggestData) && // TODO: commented code as part of this FC-1230 ticket
   // !productSearchDataLoading &&
   !autoSuggestLoading && // TODO: commented code as part of this FC-1230 ticket
   // isEmpty(productSearchData?.productSearch?.edges) &&
@@ -3015,7 +3012,7 @@ var SearchModal = ({
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("hr", { className: "mb-10 block h-0.5 bg-pure-black/10 lg:hidden" }),
             /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "px-4 lg:px-0", children: [
-              isEmpty(autoSuggestData?.autoSuggest) && // TODO: commented code as part of this FC-1230 ticket
+              isEmpty(autoSuggestData) && // TODO: commented code as part of this FC-1230 ticket
               // isEmpty(productSearchData?.productSearch?.edges) &&
               (!isNoResults ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "mb-2 flex flex-col gap-3", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "text-base text-pure-black leading-[1.6] tracking-heading2 lg:leading-[1.7] lg:tracking-heading1", children: topSearchTitle }),
@@ -3036,9 +3033,9 @@ var SearchModal = ({
                 debouncedSearchValue,
                 '"'
               ] })),
-              !isEmpty(autoSuggestData?.autoSuggest) && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "flex flex-col", children: [
+              !isEmpty(autoSuggestData) && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "flex flex-col", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70", children: "Suggested searches" }),
-                autoSuggestData?.autoSuggest?.map((data, index) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+                autoSuggestData?.map((data, index) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                   LinkComponent,
                   {
                     href: getAUProductUrl("", data?.text || ""),
@@ -3064,7 +3061,7 @@ var SearchModal_default = SearchModal;
 
 // src/components/Header/HeaderMain.tsx
 var import_jsx_runtime30 = require("react/jsx-runtime");
-import_sdk.builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
+import_sdk2.builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var Header2 = ({
   topBarContent,
   logoUrl,
@@ -3081,6 +3078,7 @@ var Header2 = ({
 }) => {
   const [isSidebarOpen, setSidebarOpen] = (0, import_react11.useState)(false);
   const [selectedCategory, setSelectedCategory] = (0, import_react11.useState)("");
+  const [groupedData, setGroupedData] = (0, import_react11.useState)([]);
   const toggleSidebar = () => {
     if (isSidebarOpen) {
       removeOverflowClass();
@@ -3089,31 +3087,60 @@ var Header2 = ({
     }
     setSidebarOpen(!isSidebarOpen);
   };
-  const { data } = useGetHeaderCategoriesQuery({
-    variables: { first: 4, firstConditionsCount: 50 }
-  });
-  const categoriesData = (0, import_react11.useMemo)(() => {
-    if (data?.customCategories?.edges) {
-      return data.customCategories.edges.map((edge) => ({
-        name: edge.node.name,
-        slug: edge.node.slug
-      }));
-    }
-    return [];
-  }, [data]);
-  const conditionsAssociateWithCategory = (0, import_react11.useMemo)(() => {
-    const categoriesData2 = {};
-    data?.customCategories?.edges.forEach(({ node }) => {
-      const categoryName = node.name;
-      const conditions = node.conditions?.edges?.map((condition) => condition.node.name) || [];
-      if (categoriesData2[categoryName]) {
-        categoriesData2[categoryName].push(...conditions);
-      } else {
-        categoriesData2[categoryName] = conditions;
+  (0, import_react11.useEffect)(() => {
+    const fetchBuilderConditions = async () => {
+      try {
+        const builderResults = await import_sdk2.builder.getAll("url-mapping-model-pim", {
+          enrich: true,
+          cache: false,
+          limit: 100,
+          query: {
+            published: "published",
+            data: {
+              type: "condition",
+              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase()
+            }
+          }
+        });
+        const grouped = {};
+        builderResults.forEach((item) => {
+          const data = item.data;
+          const categoryName = data?.categoryName ?? "Uncategorized";
+          const categoryId = data?.categoryId ?? "";
+          const condition = {
+            id: data?.dataId ?? "",
+            name: data?.name ?? "",
+            slug: data?.url ?? ""
+          };
+          if (!grouped[categoryName]) {
+            grouped[categoryName] = {
+              categoryName,
+              categoryId,
+              conditions: []
+            };
+          }
+          grouped[categoryName].conditions.push(condition);
+        });
+        setGroupedData(Object.values(grouped));
+      } catch {
+        return null;
       }
+    };
+    fetchBuilderConditions();
+  }, []);
+  const categoriesData = (0, import_react11.useMemo)(() => {
+    return groupedData.map(({ categoryName, categoryId }) => ({
+      name: categoryName,
+      slug: categoryId
+    }));
+  }, [groupedData]);
+  const conditionsAssociateWithCategory = (0, import_react11.useMemo)(() => {
+    const result = {};
+    groupedData.forEach(({ categoryName, conditions }) => {
+      result[categoryName] = conditions.map((c) => c.name);
     });
-    return categoriesData2;
-  }, [data?.customCategories]);
+    return result;
+  }, [groupedData]);
   const topBarVisible = topBar && !!topBarContent?.length;
   return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
     "header",

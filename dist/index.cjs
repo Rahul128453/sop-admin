@@ -3088,7 +3088,7 @@ var Header2 = ({
   viewBasketRoute
 }) => {
   const [isSidebarOpen, setSidebarOpen] = (0, import_react11.useState)(false);
-  const [selectedCategory, setSelectedCategory] = (0, import_react11.useState)("test");
+  const [selectedCategory, setSelectedCategory] = (0, import_react11.useState)("");
   const [groupedData, setGroupedData] = (0, import_react11.useState)([]);
   const toggleSidebar = () => {
     if (isSidebarOpen) {

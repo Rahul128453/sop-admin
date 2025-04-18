@@ -3068,7 +3068,7 @@ var Header2 = ({
   viewBasketRoute
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState9(false);
-  const [selectedCategory, setSelectedCategory] = useState9("test");
+  const [selectedCategory, setSelectedCategory] = useState9("");
   const [groupedData, setGroupedData] = useState9([]);
   const toggleSidebar = () => {
     if (isSidebarOpen) {

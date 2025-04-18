@@ -59,6 +59,7 @@ export type GroupedCategory = {
   categoryName: string;
   categoryId: string;
   conditions: BuilderCondition[];
+  categorySortingNumber: number;
 };
 
 export type TopSearchProps = {

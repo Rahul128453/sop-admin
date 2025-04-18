@@ -84,7 +84,7 @@ const Basket = ({
   return (
     <div className="relative box-border h-auto shrink-0">
       {(!basketData || !basketData?.checkoutItems?.length) && (
-        <span
+        <button
           className={`flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
             }`}
           onClick={handleOnBasketClick}
@@ -97,7 +97,7 @@ const Basket = ({
             className="size-[19px]"
             priority
           />
-        </span>
+        </button>
       )}
 
       {/* Show BasketListing only if we have checkoutItems */}

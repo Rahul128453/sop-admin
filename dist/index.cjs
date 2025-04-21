@@ -1785,7 +1785,7 @@ var DropdownMenuComponent = ({
 
 // src/components/Header/Basket.tsx
 var import_image8 = __toESM(require("next/image"), 1);
-var import_navigation5 = require("next/navigation");
+var import_link2 = __toESM(require("next/link"), 1);
 var import_react7 = require("react");
 
 // src/components/Header/BasketListing.tsx
@@ -2208,7 +2208,6 @@ var Basket = ({
   viewBasketRoute,
   cartLogo
 }) => {
-  const router = (0, import_navigation5.useRouter)();
   (0, import_react7.useEffect)(() => {
     const getBasketData = async () => {
       try {
@@ -2230,6 +2229,8 @@ var Basket = ({
           const newBasketId = data?.customMe?.checkouts?.edges?.[0]?.node?.id;
           if (newBasketId) {
             await handleSetCookie({ name: "basket_id", value: newBasketId });
+          } else {
+            await handleSetCookie({ name: "basket_id", value: "" });
           }
           setBasketData(getFormattedBasketForLoggedIn(data));
         } else if (basketId?.value) {
@@ -2238,27 +2239,34 @@ var Basket = ({
             query: CustomCheckoutDocument,
             fetchPolicy: "no-cache"
           });
-          const assessmentSubmissionId = data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
-          await handleSetCookie({ name: "assessment_id", value: assessmentSubmissionId });
+          const basket_id = data?.customCheckout?.id;
+          if (!basket_id) {
+            await handleSetCookie({ name: "basket_id", value: "" });
+          } else {
+            const assessmentSubmissionId = data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
+            await handleSetCookie({
+              name: "assessment_id",
+              value: assessmentSubmissionId
+            });
+          }
           setBasketData(getFormattedBasketForNotLoggedIn(data));
         } else {
           setBasketData(null);
         }
       } catch {
+        handleSetCookie({ name: "basket_id", value: "" });
         setBasketData(null);
       }
     };
     getBasketData();
   }, [setBasketData]);
-  const handleOnBasketClick = () => {
-    router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
-  };
   return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "relative box-border h-auto shrink-0", children: [
-    (!basketData || !basketData?.checkoutItems?.length) && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-      "button",
+    !basketData?.checkoutItems?.length && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
+      import_link2.default,
       {
+        prefetch: false,
+        href: viewBasketRoute ?? "/basket",
         className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
-        onClick: handleOnBasketClick,
         children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
           import_image8.default,
           {
@@ -2272,7 +2280,7 @@ var Basket = ({
         )
       }
     ),
-    Boolean(basketData && basketData?.checkoutItems?.length) && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
+    Boolean(basketData?.checkoutItems?.length) && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
       BasketListing_default,
       {
         basketData,
@@ -2539,7 +2547,7 @@ var NavItems_default = NavItems;
 var import_sdk = require("@builder.io/sdk");
 var import_lodash = require("lodash");
 var import_lucide_react12 = require("lucide-react");
-var import_navigation6 = require("next/navigation");
+var import_navigation5 = require("next/navigation");
 var import_react10 = require("react");
 
 // src/components/ui/dialog.tsx
@@ -2882,8 +2890,8 @@ var SearchModal = ({
   topSearches,
   setSelectedCategory
 }) => {
-  const router = (0, import_navigation6.useRouter)();
-  const pathname = (0, import_navigation6.usePathname)();
+  const router = (0, import_navigation5.useRouter)();
+  const pathname = (0, import_navigation5.usePathname)();
   const [open, setOpen] = (0, import_react10.useState)(false);
   const [searchValue, setSearchValue] = (0, import_react10.useState)("");
   const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react10.useState)("");

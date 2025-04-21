@@ -1247,7 +1247,7 @@ var FooterConfig = {
           name: "mediaUrl",
           friendlyName: "Url link for redirection",
           type: "text",
-          defaultValue: "Answer to be provided here.",
+          defaultValue: "https://www.example.com",
           required: true
         }
       ]
@@ -1268,7 +1268,7 @@ var FooterConfig = {
           name: "imageAlt",
           friendlyName: "Alternate text for image",
           type: "text",
-          defaultValue: "Answer to be provided here.",
+          defaultValue: "certificate image",
           required: true
         },
         {
@@ -1297,7 +1297,7 @@ var FooterConfig = {
           name: "imageAlt",
           friendlyName: "Alternate text for image",
           type: "text",
-          defaultValue: "Answer to be provided here.",
+          defaultValue: "payment icon",
           required: true
         }
       ]

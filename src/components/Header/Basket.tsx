@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useEffect } from "react";
 
 import client from "@/lib/apollo-client";
@@ -29,8 +29,6 @@ const Basket = ({
   viewBasketRoute: string;
   cartLogo: string;
 }) => {
-  const router = useRouter();
-
   useEffect(() => {
     const getBasketData = async () => {
       try {
@@ -54,6 +52,8 @@ const Basket = ({
           const newBasketId = data?.customMe?.checkouts?.edges?.[0]?.node?.id;
           if (newBasketId) {
             await handleSetCookie({ name: "basket_id", value: newBasketId });
+          } else {
+            await handleSetCookie({ name: "basket_id", value: "" });
           }
 
           setBasketData(getFormattedBasketForLoggedIn(data));
@@ -63,13 +63,23 @@ const Basket = ({
             query: CustomCheckoutDocument,
             fetchPolicy: "no-cache",
           });
-          const assessmentSubmissionId = data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
-          await handleSetCookie({ name: "assessment_id", value: assessmentSubmissionId })
+          const basket_id = data?.customCheckout?.id;
+          if (!basket_id) {
+            await handleSetCookie({ name: "basket_id", value: "" });
+          } else {
+            const assessmentSubmissionId =
+              data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
+            await handleSetCookie({
+              name: "assessment_id",
+              value: assessmentSubmissionId,
+            });
+          }
           setBasketData(getFormattedBasketForNotLoggedIn(data));
         } else {
           setBasketData(null);
         }
       } catch {
+        handleSetCookie({ name: "basket_id", value: "" });
         setBasketData(null);
       }
     };
@@ -77,17 +87,15 @@ const Basket = ({
     getBasketData();
   }, [setBasketData]);
 
-  const handleOnBasketClick = () => {
-    router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
-  };
-
   return (
     <div className="relative box-border h-auto shrink-0">
-      {(!basketData || !basketData?.checkoutItems?.length) && (
-        <button
-          className={`flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
-            }`}
-          onClick={handleOnBasketClick}
+      {!basketData?.checkoutItems?.length && (
+        <Link
+          prefetch={false}
+          href={viewBasketRoute ?? "/basket"}
+          className={`flex cursor-pointer flex-col items-center lg:flex-row ${
+            isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
+          }`}
         >
           <Image
             width={24}
@@ -97,11 +105,11 @@ const Basket = ({
             className="size-[19px]"
             priority
           />
-        </button>
+        </Link>
       )}
 
       {/* Show BasketListing only if we have checkoutItems */}
-      {Boolean(basketData && basketData?.checkoutItems?.length) && (
+      {Boolean(basketData?.checkoutItems?.length) && (
         <BasketListing
           basketData={basketData as BasketValues}
           isSidebarOpen={isSidebarOpen}

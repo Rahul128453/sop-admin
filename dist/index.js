@@ -1760,7 +1760,7 @@ var DropdownMenuComponent = ({
 
 // src/components/Header/Basket.tsx
 import Image8 from "next/image";
-import { useRouter as useRouter4 } from "next/navigation";
+import Link2 from "next/link";
 import { useEffect as useEffect7 } from "react";
 
 // src/components/Header/BasketListing.tsx
@@ -2183,7 +2183,6 @@ var Basket = ({
   viewBasketRoute,
   cartLogo
 }) => {
-  const router = useRouter4();
   useEffect7(() => {
     const getBasketData = async () => {
       try {
@@ -2205,6 +2204,8 @@ var Basket = ({
           const newBasketId = data?.customMe?.checkouts?.edges?.[0]?.node?.id;
           if (newBasketId) {
             await handleSetCookie({ name: "basket_id", value: newBasketId });
+          } else {
+            await handleSetCookie({ name: "basket_id", value: "" });
           }
           setBasketData(getFormattedBasketForLoggedIn(data));
         } else if (basketId?.value) {
@@ -2213,27 +2214,34 @@ var Basket = ({
             query: CustomCheckoutDocument,
             fetchPolicy: "no-cache"
           });
-          const assessmentSubmissionId = data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
-          await handleSetCookie({ name: "assessment_id", value: assessmentSubmissionId });
+          const basket_id = data?.customCheckout?.id;
+          if (!basket_id) {
+            await handleSetCookie({ name: "basket_id", value: "" });
+          } else {
+            const assessmentSubmissionId = data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
+            await handleSetCookie({
+              name: "assessment_id",
+              value: assessmentSubmissionId
+            });
+          }
           setBasketData(getFormattedBasketForNotLoggedIn(data));
         } else {
           setBasketData(null);
         }
       } catch {
+        handleSetCookie({ name: "basket_id", value: "" });
         setBasketData(null);
       }
     };
     getBasketData();
   }, [setBasketData]);
-  const handleOnBasketClick = () => {
-    router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
-  };
   return /* @__PURE__ */ jsxs16("div", { className: "relative box-border h-auto shrink-0", children: [
-    (!basketData || !basketData?.checkoutItems?.length) && /* @__PURE__ */ jsx23(
-      "button",
+    !basketData?.checkoutItems?.length && /* @__PURE__ */ jsx23(
+      Link2,
       {
+        prefetch: false,
+        href: viewBasketRoute ?? "/basket",
         className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
-        onClick: handleOnBasketClick,
         children: /* @__PURE__ */ jsx23(
           Image8,
           {
@@ -2247,7 +2255,7 @@ var Basket = ({
         )
       }
     ),
-    Boolean(basketData && basketData?.checkoutItems?.length) && /* @__PURE__ */ jsx23(
+    Boolean(basketData?.checkoutItems?.length) && /* @__PURE__ */ jsx23(
       BasketListing_default,
       {
         basketData,
@@ -2514,7 +2522,7 @@ var NavItems_default = NavItems;
 import { builder } from "@builder.io/sdk";
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
-import { usePathname as usePathname2, useRouter as useRouter5 } from "next/navigation";
+import { usePathname as usePathname2, useRouter as useRouter4 } from "next/navigation";
 import {
   useCallback as useCallback3,
   useEffect as useEffect10,
@@ -2862,7 +2870,7 @@ var SearchModal = ({
   topSearches,
   setSelectedCategory
 }) => {
-  const router = useRouter5();
+  const router = useRouter4();
   const pathname = usePathname2();
   const [open, setOpen] = useState8(false);
   const [searchValue, setSearchValue] = useState8("");

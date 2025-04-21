@@ -1897,7 +1897,7 @@ var BasketListing = ({
       title: /* @__PURE__ */ jsxs15(
         "button",
         {
-          className: `relative flex cursor-pointer flex-col items-center p-2 lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
+          className: `relative flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
           children: [
             /* @__PURE__ */ jsx22(
               Image7,
@@ -1910,7 +1910,7 @@ var BasketListing = ({
                 priority: true
               }
             ),
-            !!basketData?.checkoutItems?.length && /* @__PURE__ */ jsx22("span", { className: "absolute right-1 top-1 rounded-full bg-red-600 size-3 flex justify-center items-center text-[6.86px] leading-[0.84] tracking-heading2 text-white border-[1.03px] border-white", children: basketData.checkoutItems.length })
+            !!basketData?.checkoutItems?.length && /* @__PURE__ */ jsx22("span", { className: "absolute -right-1 -top-1 rounded-full bg-red-600 size-3 flex justify-center items-center text-[6.86px] leading-[0.84] tracking-heading2 text-white border-[1.03px] border-white", children: basketData.checkoutItems.length })
           ]
         }
       ),

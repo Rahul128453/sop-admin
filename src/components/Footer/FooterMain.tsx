@@ -20,10 +20,10 @@ const FooterMain: React.FC<FooterProps> = ({
 }) => {
   return (
     <footer
-      className="mx-auto container px-0"
+      className="max-w-full w-full  2xl:mx-auto 2xl:w-full 2xl:max-w-screen-2xl lg:px-6"
       aria-label="Footer"
     >
-      <div className="px-6 lg:px-20 bg-white flex flex-col gap-10 md:gap-2  rounded-[30px] py-8 lg:py-10 lg:mb-6 mx-0 lg:mx-6">
+      <div className="px-6 lg:px-20 bg-white flex flex-col gap-10 md:gap-2  rounded-[30px] py-8 lg:py-10 lg:mb-6">
         <div className="flex w-full flex-col justify-between gap-8 md:flex-row">
           <div className="flex w-full flex-col gap-10 md:gap-4">
             <div className="flex w-full items-center justify-between">

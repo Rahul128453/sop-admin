@@ -1101,9 +1101,9 @@ var FooterMain = ({
   return /* @__PURE__ */ jsx14(
     "footer",
     {
-      className: "mx-auto container px-0",
+      className: "max-w-full w-full  2xl:mx-auto 2xl:w-full 2xl:max-w-screen-2xl lg:px-6",
       "aria-label": "Footer",
-      children: /* @__PURE__ */ jsxs8("div", { className: "px-6 lg:px-20 bg-white flex flex-col gap-10 md:gap-2  rounded-[30px] py-8 lg:py-10 lg:mb-6 mx-0 lg:mx-6", children: [
+      children: /* @__PURE__ */ jsxs8("div", { className: "px-6 lg:px-20 bg-white flex flex-col gap-10 md:gap-2  rounded-[30px] py-8 lg:py-10 lg:mb-6", children: [
         /* @__PURE__ */ jsx14("div", { className: "flex w-full flex-col justify-between gap-8 md:flex-row", children: /* @__PURE__ */ jsxs8("div", { className: "flex w-full flex-col gap-10 md:gap-4", children: [
           /* @__PURE__ */ jsxs8("div", { className: "flex w-full items-center justify-between", children: [
             logoUrl && /* @__PURE__ */ jsx14(
@@ -1418,8 +1418,8 @@ var CategoryPage = ({
     "div",
     {
       className: cn(
-        "absolute inset-x-8 xl:inset-x-10 2xl:inset-x-[200px] top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
-        selectedCategory ? "h-auto max-h-screen opacity-100 z-50 mx-auto" : "max-h-0 h-0 py-0 opacity-0 -z-30"
+        "relative top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
+        selectedCategory ? "h-auto max-h-screen opacity-100 z-50" : "max-h-0 h-0 py-0 opacity-0 -z-30"
       ),
       children: /* @__PURE__ */ jsxs11("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
         /* @__PURE__ */ jsx17("div", { className: "hidden lg:block", children: selectedCategory && /* @__PURE__ */ jsxs11(Fragment4, { children: [
@@ -3207,7 +3207,7 @@ var Header2 = ({
               removeOverflowClass();
               setSelectedCategory("");
             },
-            className: "container relative flex flex-col 2xl:px-[200px]",
+            className: "max-w-full w-full  2xl:mx-auto 2xl:w-full 2xl:max-w-screen-2xl lg:px-6 relative flex flex-col px-5",
             children: [
               /* @__PURE__ */ jsxs22(
                 "div",

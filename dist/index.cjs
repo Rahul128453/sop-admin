@@ -67,7 +67,6 @@ function styleInject(css, { insertAt } = {}) {
 styleInject('@tailwind base;\n@tailwind components;\n@tailwind utilities;\nhtml {\n  scroll-behavior: smooth;\n}\n.pr-do-not-use-dbff-a-179hcsm {\n  display: none;\n}\ndiv.pr-do-not-use-baee-a-1bhhqx0 {\n  justify-content: start !important;\n}\n.pr-do-not-use-adfb-a-fgur50 {\n  margin-top: 15px;\n}\ndiv.pr-do-not-use-baee-a-x7t9kj {\n  width: 150px;\n}\n@layer utilities {\n  .text-balance {\n    text-wrap: balance;\n  }\n  .no-scrollbar::-webkit-scrollbar {\n    display: none;\n  }\n  .no-scrollbar {\n    -ms-overflow-style: none;\n    scrollbar-width: none;\n  }\n}\n@layer base {\n  :root {\n    --background: 0 0% 100%;\n    --foreground: 240 10% 3.9%;\n    --card: 0 0% 100%;\n    --card-foreground: 240 10% 3.9%;\n    --popover: 0 0% 100%;\n    --popover-foreground: 240 10% 3.9%;\n    --primary: 240 5.9% 10%;\n    --primary-foreground: 0 0% 98%;\n    --secondary: 240 4.8% 95.9%;\n    --secondary-foreground: 240 5.9% 10%;\n    --muted: 240 4.8% 95.9%;\n    --muted-foreground: 240 3.8% 46.1%;\n    --accent: 240 4.8% 95.9%;\n    --accent-foreground: 240 5.9% 10%;\n    --destructive: 0 84.2% 60.2%;\n    --destructive-foreground: 0 0% 98%;\n    --border: 240 5.9% 90%;\n    --input: 240 5.9% 90%;\n    --ring: 240 10% 3.9%;\n    --chart-1: 12 76% 61%;\n    --chart-2: 173 58% 39%;\n    --chart-3: 197 37% 24%;\n    --chart-4: 43 74% 66%;\n    --chart-5: 27 87% 67%;\n    --radius: 0.5rem;\n  }\n  .dark {\n    --background: 240 10% 3.9%;\n    --foreground: 0 0% 98%;\n    --card: 240 10% 3.9%;\n    --card-foreground: 0 0% 98%;\n    --popover: 240 10% 3.9%;\n    --popover-foreground: 0 0% 98%;\n    --primary: 0 0% 98%;\n    --primary-foreground: 240 5.9% 10%;\n    --secondary: 240 3.7% 15.9%;\n    --secondary-foreground: 0 0% 98%;\n    --muted: 240 3.7% 15.9%;\n    --muted-foreground: 240 5% 64.9%;\n    --accent: 240 3.7% 15.9%;\n    --accent-foreground: 0 0% 98%;\n    --destructive: 0 62.8% 30.6%;\n    --destructive-foreground: 0 0% 98%;\n    --border: 240 3.7% 15.9%;\n    --input: 240 3.7% 15.9%;\n    --ring: 240 4.9% 83.9%;\n    --chart-1: 220 70% 50%;\n    --chart-2: 160 60% 45%;\n    --chart-3: 30 80% 55%;\n    --chart-4: 280 65% 60%;\n    --chart-5: 340 75% 55%;\n  }\n  *,\n  *::before,\n  *::after {\n    @apply box-border;\n  }\n  body {\n    @apply m-0 p-0;\n  }\n  .gradient-div:after {\n    @apply absolute inset-x-0 top-1/2 h-[325px] rounded-full blur-[170px];\n    content: "";\n    background: -moz-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, rgba(44, 106, 239, 0.3)), color-stop(100%, rgba(125, 185, 232, 0)));\n    background: -webkit-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -o-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -ms-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background:\n      radial-gradient(\n        ellipse at center,\n        rgba(44, 106, 239, 0.3) 0%,\n        rgba(125, 185, 232, 0) 100%);\n    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#4d2c6aef", endColorstr="#007db9e8", GradientType=1);\n  }\n  ol,\n  ul,\n  menu {\n    list-style: initial;\n    margin: initial;\n    padding: revert;\n  }\n  ol {\n    list-style: auto;\n  }\n}\ndiv.pac-container {\n  display: flex;\n  flex-direction: column;\n  background-color: #ffffff;\n  padding: 4px;\n  gap: 2px;\n  border-radius: 12px;\n  border: none;\n  box-shadow:\n    0px 8px 40px 0px #0000000a,\n    0px 2px 5px 0px #0000000d,\n    0px 0px 2px 0px #00000026;\n}\ndiv.pac-container:after {\n  content: none !important;\n}\ndiv.pac-item {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  text-align: left;\n  background-color: #ffffff;\n  padding: 10px 16px;\n  border-radius: 8px;\n  border: none;\n  font-size: 16px !important;\n  font-family: "DM Sans", sans-serif !important;\n  width: 100%;\n}\ndiv.pac-item-query,\ndiv.pac-item span {\n  font-size: 16px !important;\n  font-weight: 400 !important;\n  font-family: "DM Sans", sans-serif !important;\n}\ndiv.pac-item:hover {\n  background-color: #f2f4f7 !important;\n  text-decoration: underline !important;\n}\ndiv.pac-item::after {\n  content: "+";\n  font-size: 20px;\n  opacity: 0;\n  transition: opacity 0.2s ease-in-out;\n  position: absolute;\n  right: 16px;\n}\ndiv.pac-item:hover::after {\n  opacity: 1;\n}\n.pac-icon,\n.pac-icon-marker {\n  display: none !important;\n}\nbutton:focus-visible {\n  outline: none !important;\n  box-shadow: 0 0 0 2px #ff3e1d !important;\n}\n');
 
 // src/components/context/AuthContext.tsx
-var import_navigation = require("next/navigation");
 var import_react = require("react");
 
 // src/hooks/use-toast.ts
@@ -474,7 +473,6 @@ var AuthProvider = ({
 }) => {
   const [user, setUser] = (0, import_react.useState)(null);
   const [loading, setLoading] = (0, import_react.useState)(true);
-  const router = (0, import_navigation.useRouter)();
   (0, import_react.useEffect)(() => {
     const initializeUserData = async () => {
       try {
@@ -511,12 +509,12 @@ var AuthProvider = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
-      router.push(`${window.location.origin}/login`);
       toast({
         title: "Successfully logged out",
         description: "You have been signed out of your account.",
         variant: "success"
       });
+      window.location.href = `${window.location.origin}/login`;
     } catch {
       toast({
         title: "Request Failed",
@@ -524,7 +522,7 @@ var AuthProvider = ({
         variant: "destructive"
       });
     }
-  }, [router, user?.id]);
+  }, [user?.id]);
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthContext.Provider, { value: { user, loading, logout, setUser }, children });
 };
 var useAuth = () => {
@@ -658,10 +656,10 @@ function Toaster() {
 }
 
 // src/hooks/useActivityTracker.ts
-var import_navigation2 = require("next/navigation");
+var import_navigation = require("next/navigation");
 var import_react2 = require("react");
 var useActivityTracker = () => {
-  const router = (0, import_navigation2.useRouter)();
+  const router = (0, import_navigation.useRouter)();
   const { logout } = useAuth();
   (0, import_react2.useEffect)(() => {
     const updateLastActivity = () => {
@@ -787,7 +785,7 @@ var MarkerComponent = () => {
 var MarkerComponent_default = MarkerComponent;
 
 // src/components/RedirectRoute.tsx
-var import_navigation3 = require("next/navigation");
+var import_navigation2 = require("next/navigation");
 var import_react4 = require("react");
 var import_jsx_runtime6 = require("react/jsx-runtime");
 var EXCLUDED_PATHS = [
@@ -803,7 +801,7 @@ var EXCLUDED_PATHS = [
   "/"
 ];
 var RedirectRoute = ({ children }) => {
-  const pathnameFromHook = (0, import_navigation3.usePathname)();
+  const pathnameFromHook = (0, import_navigation2.usePathname)();
   const { user, loading } = useAuth();
   (0, import_react4.useEffect)(() => {
     const setRedirectPath = async () => {
@@ -1790,7 +1788,7 @@ var import_react7 = require("react");
 
 // src/components/Header/BasketListing.tsx
 var import_image7 = __toESM(require("next/image"), 1);
-var import_navigation4 = require("next/navigation");
+var import_navigation3 = require("next/navigation");
 
 // src/components/ui/button.tsx
 var import_react_slot = require("@radix-ui/react-slot");
@@ -1914,7 +1912,7 @@ var BasketListing = ({
   viewBasketRoute,
   cartLogo
 }) => {
-  const router = (0, import_navigation4.useRouter)();
+  const router = (0, import_navigation3.useRouter)();
   const handleOnBasketClick = () => {
     router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
   };
@@ -2547,7 +2545,7 @@ var NavItems_default = NavItems;
 var import_sdk = require("@builder.io/sdk");
 var import_lodash = require("lodash");
 var import_lucide_react12 = require("lucide-react");
-var import_navigation5 = require("next/navigation");
+var import_navigation4 = require("next/navigation");
 var import_react10 = require("react");
 
 // src/components/ui/dialog.tsx
@@ -2890,8 +2888,8 @@ var SearchModal = ({
   topSearches,
   setSelectedCategory
 }) => {
-  const router = (0, import_navigation5.useRouter)();
-  const pathname = (0, import_navigation5.usePathname)();
+  const router = (0, import_navigation4.useRouter)();
+  const pathname = (0, import_navigation4.usePathname)();
   const [open, setOpen] = (0, import_react10.useState)(false);
   const [searchValue, setSearchValue] = (0, import_react10.useState)("");
   const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react10.useState)("");

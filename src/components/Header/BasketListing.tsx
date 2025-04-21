@@ -29,7 +29,7 @@ const BasketListing = ({
       <DropdownMenuComponent
         title={
           <button
-            className={`relative flex cursor-pointer flex-col items-center p-2 lg:flex-row ${
+            className={`relative flex cursor-pointer flex-col items-center lg:flex-row ${
               isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
             }`}
           >
@@ -42,7 +42,7 @@ const BasketListing = ({
               priority
             />
             {!!basketData?.checkoutItems?.length && (
-              <span className="absolute right-1 top-1 rounded-full bg-red-600 size-3 flex justify-center items-center text-[6.86px] leading-[0.84] tracking-heading2 text-white border-[1.03px] border-white">
+              <span className="absolute -right-1 -top-1 rounded-full bg-red-600 size-3 flex justify-center items-center text-[6.86px] leading-[0.84] tracking-heading2 text-white border-[1.03px] border-white">
                 {basketData.checkoutItems.length}
               </span>
             )}

@@ -2968,7 +2968,7 @@ var SearchModal = ({
           removeOverflowClass();
           setOpen(true);
         },
-        className: "w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit",
+        className: "w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit hover:border-red-600",
         children: [
           /* @__PURE__ */ jsx29(Search, { className: "mr-[5px]" }),
           "Search"

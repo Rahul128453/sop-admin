@@ -1420,8 +1420,8 @@ var CategoryPage = ({
     "div",
     {
       className: cn(
-        "absolute inset-x-8 xl:inset-x-10 top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
-        selectedCategory ? "h-auto max-h-screen opacity-100 z-50 max-w-[1200px] mx-auto" : "max-h-0 h-0 py-0 opacity-0 -z-30"
+        "absolute inset-x-8 xl:inset-x-10 2xl:inset-x-[200px] top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
+        selectedCategory ? "h-auto max-h-screen opacity-100 z-50 mx-auto" : "max-h-0 h-0 py-0 opacity-0 -z-30"
       ),
       children: /* @__PURE__ */ jsxs11("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
         /* @__PURE__ */ jsx17("div", { className: "hidden lg:block", children: selectedCategory && /* @__PURE__ */ jsxs11(Fragment4, { children: [
@@ -3209,7 +3209,7 @@ var Header2 = ({
               removeOverflowClass();
               setSelectedCategory("");
             },
-            className: "container relative flex flex-col lg:px-36 2xl:px-[200px]",
+            className: "container relative flex flex-col 2xl:px-[200px]",
             children: [
               /* @__PURE__ */ jsxs22(
                 "div",

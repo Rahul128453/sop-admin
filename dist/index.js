@@ -3125,10 +3125,18 @@ var Header2 = ({
           }
           grouped[categoryName].conditions.push(condition);
         });
-        const sortedGrouped = Object.values(grouped).sort(
-          (a, b) => (a.categorySortingNumber ?? 999) - (b.categorySortingNumber ?? 999)
-        );
-        setGroupedData(Object.values(sortedGrouped));
+        const staticOrder = ["Weight Care", "Men's", "Women's", "General"];
+        const sortedGrouped = Object.values(grouped).sort((a, b) => {
+          const indexA = staticOrder.indexOf(a.categoryName);
+          const indexB = staticOrder.indexOf(b.categoryName);
+          if (indexA === -1 && indexB === -1) {
+            return a.categoryName.localeCompare(b.categoryName);
+          }
+          if (indexA === -1) return 1;
+          if (indexB === -1) return -1;
+          return indexA - indexB;
+        });
+        setGroupedData(sortedGrouped);
       } catch {
         return null;
       }

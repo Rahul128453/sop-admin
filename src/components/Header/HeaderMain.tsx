@@ -189,7 +189,7 @@ const Header: React.FC<HeaderProps> = ({
           removeOverflowClass();
           setSelectedCategory("");
         }}
-        className="container relative flex flex-col 2xl:px-[200px]"
+        className="max-w-full w-full  2xl:mx-auto 2xl:w-full 2xl:max-w-screen-2xl lg:px-6 relative flex flex-col px-5"
       >
         <div
           className={cn(

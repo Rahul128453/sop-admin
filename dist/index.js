@@ -1418,7 +1418,7 @@ var CategoryPage = ({
     "div",
     {
       className: cn(
-        "relative top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
+        "absolute inset-x-6 top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
         selectedCategory ? "h-auto max-h-screen opacity-100 z-50" : "max-h-0 h-0 py-0 opacity-0 -z-30"
       ),
       children: /* @__PURE__ */ jsxs11("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
@@ -1550,22 +1550,16 @@ var MobileSidebar = ({
             ),
             children: selectedCategory ? /* @__PURE__ */ jsx19("div", { className: "flex flex-col gap-6", children: /* @__PURE__ */ jsxs12("ul", { className: "flex list-none flex-col p-0 lg:hidden", children: [
               /* @__PURE__ */ jsx19("p", { className: listHeadingClassName, children: selectedCategory }),
-              conditions.map((sc) => /* @__PURE__ */ jsxs12(
-                "li",
+              conditions.map((sc) => /* @__PURE__ */ jsx19(
+                LinkComponent,
                 {
-                  className: cn(listItemClassName, "pb-4 pt-6"),
-                  children: [
-                    /* @__PURE__ */ jsx19(
-                      LinkComponent,
-                      {
-                        href: getAUTreatmentUrl(sc?.url),
-                        onClick: () => removeOverflowClass(),
-                        className: "text-base tracking-heading1 leading-[20.8px] text-pure-black",
-                        children: sc?.name
-                      }
-                    ),
+                  href: getAUTreatmentUrl(sc?.url),
+                  onClick: () => removeOverflowClass(),
+                  className: "border-grey-new-200 w-full border-b pb-4 pt-6",
+                  children: /* @__PURE__ */ jsxs12("li", { className: "flex items-center justify-between text-base tracking-heading1 leading-[20.8px] text-pure-black", children: [
+                    sc?.name,
                     /* @__PURE__ */ jsx19("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx19(ArrowRight3, { size: 14 }) })
-                  ]
+                  ] })
                 },
                 sc?.url
               )),
@@ -3320,7 +3314,7 @@ var Header2 = ({
             ]
           }
         ),
-        /* @__PURE__ */ jsx30(
+        selectedCategory && /* @__PURE__ */ jsx30(
           "div",
           {
             className: cn(

@@ -278,15 +278,17 @@ const Header: React.FC<HeaderProps> = ({
           />
         )}
       </div>
-      <div
-        className={cn(
-          "fixed z-40 hidden w-full bg-black duration-300 lg:block",
-          selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30",
-          topBarVisible
-            ? "top-[128px] h-[calc(100vh-128px)]"
-            : "top-[88px] h-[calc(100vh-88px)]"
-        )}
-      />
+      {selectedCategory && (
+        <div
+          className={cn(
+            "fixed z-40 hidden w-full bg-black duration-300 lg:block",
+            selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30",
+            topBarVisible
+              ? "top-[128px] h-[calc(100vh-128px)]"
+              : "top-[88px] h-[calc(100vh-88px)]"
+          )}
+        />
+      )}
     </header>
   );
 };

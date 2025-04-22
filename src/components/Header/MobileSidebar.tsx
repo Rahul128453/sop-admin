@@ -102,21 +102,19 @@ const MobileSidebar = ({
               <p className={listHeadingClassName}>{selectedCategory}</p>
 
               {conditions.map((sc) => (
-                <li
+                <Link
                   key={sc?.url}
-                  className={cn(listItemClassName, "pb-4 pt-6")}
+                  href={getAUTreatmentUrl(sc?.url)}
+                  onClick={() => removeOverflowClass()}
+                  className="border-grey-new-200 w-full border-b pb-4 pt-6"
                 >
-                  <Link
-                    href={getAUTreatmentUrl(sc?.url)}
-                    onClick={() => removeOverflowClass()}
-                    className="text-base tracking-heading1 leading-[20.8px] text-pure-black"
-                  >
+                  <li className="flex items-center justify-between text-base tracking-heading1 leading-[20.8px] text-pure-black">
                     {sc?.name}
-                  </Link>
-                  <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
-                    <ArrowRight size={14} />
-                  </div>
-                </li>
+                    <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
+                      <ArrowRight size={14} />
+                    </div>
+                  </li>
+                </Link>
               ))}
               {!conditions?.length && (
                 <li

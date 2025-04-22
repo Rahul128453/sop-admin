@@ -2887,9 +2887,7 @@ var SearchModal = ({
   const [open, setOpen] = (0, import_react10.useState)(false);
   const [searchValue, setSearchValue] = (0, import_react10.useState)("");
   const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react10.useState)("");
-  const [autoSuggestData, setAutoSuggestData] = (0, import_react10.useState)(
-    []
-  );
+  const [autoSuggestData, setAutoSuggestData] = (0, import_react10.useState)([]);
   const [autoSuggestLoading, setAutoSuggestLoading] = (0, import_react10.useState)(false);
   const debouncedFunction = (0, import_react10.useMemo)(
     () => (0, import_lodash.debounce)(setDebouncedSearchValue, 700),
@@ -2932,7 +2930,8 @@ var SearchModal = ({
           }
         });
         const mapped = builderResults.map((item) => ({
-          text: item.data?.name ?? ""
+          text: item.data?.name ?? "",
+          url: item.data?.url ?? ""
         }));
         setAutoSuggestData(mapped);
       } catch {
@@ -3049,9 +3048,9 @@ var SearchModal = ({
                 autoSuggestData?.map((data, index) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                   LinkComponent,
                   {
-                    href: getAUProductUrl("", data?.text || ""),
+                    href: getAUProductUrl("", data?.url.trim() || ""),
                     onClick: () => {
-                      if (pathname === getAUProductUrl("", data?.text || "")) {
+                      if (pathname === getAUProductUrl("", data?.url.trim() || "")) {
                         setOpen(false);
                       }
                     },

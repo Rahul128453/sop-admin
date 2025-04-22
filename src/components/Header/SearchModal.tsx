@@ -48,9 +48,12 @@ const SearchModal = ({
   const [open, setOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState("");
-  const [autoSuggestData, setAutoSuggestData] = useState<{ text: string }[]>(
-    []
-  );
+  const [autoSuggestData, setAutoSuggestData] = useState<
+    {
+      url: string;
+      text: string;
+    }[]
+  >([]);
   const [autoSuggestLoading, setAutoSuggestLoading] = useState(false);
 
   const debouncedFunction = useMemo(
@@ -105,6 +108,7 @@ const SearchModal = ({
 
         const mapped = builderResults.map((item) => ({
           text: item.data?.name ?? "",
+          url: item.data?.url ?? "",
         }));
 
         setAutoSuggestData(mapped);
@@ -239,10 +243,11 @@ const SearchModal = ({
                   </p>
                   {autoSuggestData?.map((data, index) => (
                     <Link
-                      href={getAUProductUrl("", data?.text || "")}
+                      href={getAUProductUrl("", data?.url.trim() || "")}
                       onClick={() => {
                         if (
-                          pathname === getAUProductUrl("", data?.text || "")
+                          pathname ===
+                          getAUProductUrl("", data?.url.trim() || "")
                         ) {
                           setOpen(false);
                         }

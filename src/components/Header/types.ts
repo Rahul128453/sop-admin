@@ -26,14 +26,6 @@ export interface HeaderProps {
   topSearch: TopSearchProps[];
   topBar: boolean;
   myAccountMenu: MyAccountMenuType[];
-  blogContent: {
-    blogTopic: string;
-    blogImage: string;
-    blogImageAltText: string;
-    blogTitle: string;
-    blogSubTitle: string;
-    blogLink: string;
-  };
   loginRoute: string;
   viewBasketRoute: string;
 }

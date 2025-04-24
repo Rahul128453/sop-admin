@@ -19,7 +19,6 @@ const Header: React.FC<HeaderProps> = ({
   topSearchTitle,
   topSearch,
   topBar = true,
-  blogContent,
   myAccountMenu,
   loginRoute,
   viewBasketRoute,
@@ -40,7 +39,6 @@ const Header: React.FC<HeaderProps> = ({
                 topSearchTitle={topSearchTitle}
                 topSearch={topSearch}
                 topBar={topBar}
-                blogContent={blogContent}
                 myAccountMenu={myAccountMenu}
                 loginRoute={loginRoute}
                 viewBasketRoute={viewBasketRoute}

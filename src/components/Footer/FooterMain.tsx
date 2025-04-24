@@ -1,5 +1,6 @@
-import { Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 import Certificate from "@/components/Footer/Certificate";
@@ -16,7 +17,7 @@ const FooterMain: React.FC<FooterProps> = ({
   paymentIcons,
   linksData,
   hours,
-  phone,
+  phone, email
 }) => {
   return (
     <footer
@@ -43,7 +44,7 @@ const FooterMain: React.FC<FooterProps> = ({
                 />
               )}
             </div>
-            {(!!phone || !!hours) && (
+            {(!!phone || !!email || !!hours) && (
               <div className="flex flex-col gap-2">
                 {(!!hours || !!phone) && (
                   <p className="flex gap-[7.2px] text-base leading-[1.3]">
@@ -62,6 +63,22 @@ const FooterMain: React.FC<FooterProps> = ({
                       {phone}
                     </a>
                   </p>
+                )}
+                {!!email && (
+                  <>
+                    <p className='flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-900'>
+                      Contact us:
+                    </p>
+                    <Link
+                      href={`mailto:${email}`}
+                      className='flex flex-row items-center gap-2 leading-7'
+                    >
+                      <Mail size={16} />{" "}
+                      <span className='text-base text-grey-900'>
+                        {email}
+                      </span>
+                    </Link>
+                  </>
                 )}
               </div>
             )}

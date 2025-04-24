@@ -1,5 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 import Certificate from "@/components/Footer/Certificate";
@@ -8,7 +9,6 @@ import PaymentIcons from "@/components/Footer/PaymentIcons";
 
 import SocialMediaLinks from "./SocialMediaLinks";
 import type { FooterProps } from "./types";
-import Link from "next/link";
 
 const FooterMain: React.FC<FooterProps> = ({
   logoUrl,

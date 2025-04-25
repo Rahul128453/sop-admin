@@ -825,6 +825,7 @@ var RedirectRoute_default = RedirectRoute;
 // src/components/Footer/FooterMain.tsx
 var import_lucide_react3 = require("lucide-react");
 var import_image4 = __toESM(require("next/image"), 1);
+var import_link2 = __toESM(require("next/link"), 1);
 
 // src/components/Footer/Certificate.tsx
 var import_image = __toESM(require("next/image"), 1);
@@ -1117,7 +1118,6 @@ var SocialMediaLinks = ({
 var SocialMediaLinks_default = SocialMediaLinks;
 
 // src/components/Footer/FooterMain.tsx
-var import_link2 = __toESM(require("next/link"), 1);
 var import_jsx_runtime14 = require("react/jsx-runtime");
 var FooterMain = ({
   logoUrl,
@@ -1173,16 +1173,16 @@ var FooterMain = ({
               )
             ] }),
             !!email && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-900", children: "Contact us:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-dark-700", children: "Contact us:" }),
               /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
                 import_link2.default,
                 {
                   href: `mailto:${email}`,
                   className: "flex flex-row items-center gap-2 leading-7",
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_lucide_react3.Mail, { size: 16 }),
+                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_lucide_react3.Mail, { size: 18, className: "text-dark-700" }),
                     " ",
-                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "text-base text-grey-900", children: email })
+                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "text-base text-dark-900", children: email })
                   ]
                 }
               )

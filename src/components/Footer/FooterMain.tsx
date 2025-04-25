@@ -17,7 +17,8 @@ const FooterMain: React.FC<FooterProps> = ({
   paymentIcons,
   linksData,
   hours,
-  phone, email
+  phone,
+  email,
 }) => {
   return (
     <footer
@@ -66,17 +67,15 @@ const FooterMain: React.FC<FooterProps> = ({
                 )}
                 {!!email && (
                   <>
-                    <p className='flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-900'>
+                    <p className="flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-dark-700">
                       Contact us:
                     </p>
                     <Link
                       href={`mailto:${email}`}
-                      className='flex flex-row items-center gap-2 leading-7'
+                      className="flex flex-row items-center gap-2 leading-7"
                     >
-                      <Mail size={16} />{" "}
-                      <span className='text-base text-grey-900'>
-                        {email}
-                      </span>
+                      <Mail size={18} className="text-dark-700" />{" "}
+                      <span className="text-base text-dark-900">{email}</span>
                     </Link>
                   </>
                 )}

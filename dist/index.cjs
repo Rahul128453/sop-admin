@@ -825,6 +825,7 @@ var RedirectRoute_default = RedirectRoute;
 // src/components/Footer/FooterMain.tsx
 var import_lucide_react3 = require("lucide-react");
 var import_image4 = __toESM(require("next/image"), 1);
+var import_link2 = __toESM(require("next/link"), 1);
 
 // src/components/Footer/Certificate.tsx
 var import_image = __toESM(require("next/image"), 1);
@@ -1125,7 +1126,8 @@ var FooterMain = ({
   paymentIcons,
   linksData,
   hours,
-  phone
+  phone,
+  email
 }) => {
   return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
     "footer",
@@ -1153,7 +1155,7 @@ var FooterMain = ({
               }
             )
           ] }),
-          (!!phone || !!hours) && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex flex-col gap-2", children: [
+          (!!phone || !!email || !!hours) && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex flex-col gap-2", children: [
             (!!hours || !!phone) && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("p", { className: "flex gap-[7.2px] text-base leading-[1.3]", children: [
               !!phone && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "text-dark-700", children: "Call us:" }),
               !!hours && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "text-dark-900", children: hours })
@@ -1167,6 +1169,21 @@ var FooterMain = ({
                   href: `tel:${phone}`,
                   className: "text-base leading-[1.3] text-dark-900",
                   children: phone
+                }
+              )
+            ] }),
+            !!email && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-dark-700", children: "Contact us:" }),
+              /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
+                import_link2.default,
+                {
+                  href: `mailto:${email}`,
+                  className: "flex flex-row items-center gap-2 leading-7",
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_lucide_react3.Mail, { size: 18, className: "text-dark-700" }),
+                    " ",
+                    /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { className: "text-base text-dark-900", children: email })
+                  ]
                 }
               )
             ] })
@@ -1485,22 +1502,27 @@ var CategoryPage = ({
             index
           )) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "hidden lg:block" }),
-        !isGeneralCategory && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3", children: blogContent?.blogTopic }),
+        !isGeneralCategory && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("div", { className: "hidden lg:block" }),
+        blogContent && /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
           /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("div", { className: "flex flex-col gap-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "text-2xl font-normal leading-[30px] text-pure-black", children: blogContent?.blogTitle }),
+            /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "text-2xl font-normal leading-[30px] text-pure-black", children: blogContent?.title }),
             /* @__PURE__ */ (0, import_jsx_runtime17.jsxs)("p", { className: "flex items-center gap-3 text-lg leading-[25.2px] text-pure-black", children: [
-              "6 min read",
+              blogContent?.estimatedReadingTime,
               " ",
-              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(LinkComponent, { href: blogContent?.blogLink || "#", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_lucide_react5.ArrowRight, { size: 12 }) }) })
+              /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+                LinkComponent,
+                {
+                  href: !blogContent?.uri?.startsWith("/") ? `/${blogContent?.uri}` : blogContent?.uri || "#",
+                  children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_lucide_react5.ArrowRight, { size: 12 }) })
+                }
+              )
             ] })
           ] }),
-          blogContent?.blogImage && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
+          blogContent?.image && /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(
             import_image5.default,
             {
-              src: blogContent.blogImage,
-              alt: blogContent.blogImageAltText || "blog image",
+              src: blogContent.image,
+              alt: blogContent.title || "blog image",
               className: "h-[212px] w-[312px] rounded-2.5xl object-cover",
               width: 312,
               height: 212,
@@ -1777,7 +1799,7 @@ var DropdownMenuComponent = ({
 
 // src/components/Header/Basket.tsx
 var import_image8 = __toESM(require("next/image"), 1);
-var import_link2 = __toESM(require("next/link"), 1);
+var import_link3 = __toESM(require("next/link"), 1);
 var import_react7 = require("react");
 
 // src/components/Header/BasketListing.tsx
@@ -2254,7 +2276,7 @@ var Basket = ({
   }, [setBasketData]);
   return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "relative box-border h-auto shrink-0", children: [
     !basketData?.checkoutItems?.length && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-      import_link2.default,
+      import_link3.default,
       {
         prefetch: false,
         href: viewBasketRoute ?? "/basket",
@@ -3081,7 +3103,6 @@ var Header2 = ({
   topSearchTitle,
   topSearch,
   topBar = true,
-  blogContent,
   myAccountMenu,
   loginRoute,
   viewBasketRoute
@@ -3100,18 +3121,29 @@ var Header2 = ({
   (0, import_react11.useEffect)(() => {
     const fetchBuilderConditions = async () => {
       try {
-        const builderResults = await import_sdk2.builder.getAll("url-mapping-model-pim", {
-          enrich: true,
-          cache: false,
-          limit: 100,
-          query: {
-            published: "published",
-            data: {
-              type: "condition",
-              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase()
+        const [builderResults, blogData] = await Promise.all([
+          import_sdk2.builder.getAll("url-mapping-model-pim", {
+            enrich: true,
+            cache: false,
+            limit: 100,
+            query: {
+              published: "published",
+              data: {
+                type: "condition",
+                env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase()
+              }
             }
-          }
-        });
+          }),
+          import_sdk2.builder.getAll("blog-data", {
+            cacheSeconds: 60 * 1,
+            // Seconds * Minutes
+            cachebust: false,
+            cache: true,
+            staleCacheSeconds: 60 * 5,
+            // Seconds * Minutes
+            enrich: true
+          })
+        ]);
         const grouped = {};
         builderResults.forEach((item) => {
           const data = item.data;
@@ -3123,12 +3155,16 @@ var Header2 = ({
             slug: data?.url ?? ""
           };
           const sortingKey = data?.sortingKey ?? null;
+          const blogContent2 = blogData?.find(
+            (f) => f.data?.category?.toLowerCase() === categoryName.toLowerCase()
+          )?.data;
           if (!grouped[categoryName]) {
             grouped[categoryName] = {
               categoryName,
               categoryId,
               conditions: [],
-              categorySortingNumber: sortingKey
+              categorySortingNumber: sortingKey,
+              blogContent: blogContent2
             };
           }
           if (sortingKey !== null && (grouped[categoryName].categorySortingNumber === void 0 || grouped[categoryName].categorySortingNumber === null)) {
@@ -3171,6 +3207,9 @@ var Header2 = ({
     return result;
   }, [groupedData]);
   const topBarVisible = topBar && !!topBarContent?.length;
+  const blogContent = groupedData?.find(
+    (f) => f.categoryName === selectedCategory
+  )?.blogContent;
   return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
     "header",
     {
@@ -3360,7 +3399,6 @@ var Header3 = ({
   topSearchTitle,
   topSearch,
   topBar = true,
-  blogContent,
   myAccountMenu,
   loginRoute,
   viewBasketRoute
@@ -3378,7 +3416,6 @@ var Header3 = ({
         topSearchTitle,
         topSearch,
         topBar,
-        blogContent,
         myAccountMenu,
         loginRoute,
         viewBasketRoute
@@ -3437,56 +3474,6 @@ var HeaderConfig = {
           alert("You can add a maximum of 4 items");
         }
       }
-    },
-    {
-      name: "blogContent",
-      friendlyName: "Blog content",
-      type: "object",
-      required: true,
-      subFields: [
-        {
-          name: "blogTopic",
-          friendlyName: "Blog topic",
-          type: "text",
-          defaultValue: "Weight loss",
-          required: true
-        },
-        {
-          name: "blogImage",
-          friendlyName: "Blog image",
-          type: "file",
-          allowedFileTypes: ["jpeg", "png", "webp", "svg"],
-          required: true
-        },
-        {
-          name: "blogImageAltText",
-          friendlyName: "Blog image alt text",
-          type: "text",
-          defaultValue: "Blog Image",
-          required: true
-        },
-        {
-          name: "blogTitle",
-          friendlyName: "Blog title",
-          type: "text",
-          defaultValue: "What are probiotics?",
-          required: true
-        },
-        {
-          name: "blogSubTitle",
-          friendlyName: "Blog sub title",
-          type: "text",
-          defaultValue: "6 min read",
-          required: true
-        },
-        {
-          name: "blogLink",
-          friendlyName: "Blog link",
-          type: "text",
-          defaultValue: "/blogs",
-          required: true
-        }
-      ]
     },
     {
       name: "logoUrl",

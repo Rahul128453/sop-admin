@@ -794,8 +794,9 @@ var RedirectRoute = ({ children }) => {
 var RedirectRoute_default = RedirectRoute;
 
 // src/components/Footer/FooterMain.tsx
-import { Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Image4 from "next/image";
+import Link2 from "next/link";
 
 // src/components/Footer/Certificate.tsx
 import Image from "next/image";
@@ -1088,7 +1089,7 @@ var SocialMediaLinks = ({
 var SocialMediaLinks_default = SocialMediaLinks;
 
 // src/components/Footer/FooterMain.tsx
-import { jsx as jsx14, jsxs as jsxs8 } from "react/jsx-runtime";
+import { Fragment as Fragment3, jsx as jsx14, jsxs as jsxs8 } from "react/jsx-runtime";
 var FooterMain = ({
   logoUrl,
   socialMedias,
@@ -1096,7 +1097,8 @@ var FooterMain = ({
   paymentIcons,
   linksData,
   hours,
-  phone
+  phone,
+  email
 }) => {
   return /* @__PURE__ */ jsx14(
     "footer",
@@ -1124,7 +1126,7 @@ var FooterMain = ({
               }
             )
           ] }),
-          (!!phone || !!hours) && /* @__PURE__ */ jsxs8("div", { className: "flex flex-col gap-2", children: [
+          (!!phone || !!email || !!hours) && /* @__PURE__ */ jsxs8("div", { className: "flex flex-col gap-2", children: [
             (!!hours || !!phone) && /* @__PURE__ */ jsxs8("p", { className: "flex gap-[7.2px] text-base leading-[1.3]", children: [
               !!phone && /* @__PURE__ */ jsx14("span", { className: "text-dark-700", children: "Call us:" }),
               !!hours && /* @__PURE__ */ jsx14("span", { className: "text-dark-900", children: hours })
@@ -1138,6 +1140,21 @@ var FooterMain = ({
                   href: `tel:${phone}`,
                   className: "text-base leading-[1.3] text-dark-900",
                   children: phone
+                }
+              )
+            ] }),
+            !!email && /* @__PURE__ */ jsxs8(Fragment3, { children: [
+              /* @__PURE__ */ jsx14("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-dark-700", children: "Contact us:" }),
+              /* @__PURE__ */ jsxs8(
+                Link2,
+                {
+                  href: `mailto:${email}`,
+                  className: "flex flex-row items-center gap-2 leading-7",
+                  children: [
+                    /* @__PURE__ */ jsx14(Mail, { size: 18, className: "text-dark-700" }),
+                    " ",
+                    /* @__PURE__ */ jsx14("span", { className: "text-base text-dark-900", children: email })
+                  ]
                 }
               )
             ] })
@@ -1356,13 +1373,13 @@ import { useEffect as useEffect11, useMemo as useMemo2, useState as useState9 } 
 
 // src/components/Header/CategoriesSection.tsx
 import { ArrowRight } from "lucide-react";
-import { Fragment as Fragment3, jsx as jsx16, jsxs as jsxs10 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx16, jsxs as jsxs10 } from "react/jsx-runtime";
 var CategoriesSection = ({
   categories,
   selectedCategory,
   setSelectedCategory
 }) => {
-  return /* @__PURE__ */ jsxs10(Fragment3, { children: [
+  return /* @__PURE__ */ jsxs10(Fragment4, { children: [
     /* @__PURE__ */ jsx16("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: categories?.map((c) => /* @__PURE__ */ jsxs10(
       "li",
       {
@@ -1405,7 +1422,7 @@ var CategoriesSection_default = CategoriesSection;
 // src/components/Header/CategoryPage.tsx
 import { ArrowRight as ArrowRight2 } from "lucide-react";
 import Image5 from "next/image";
-import { Fragment as Fragment4, jsx as jsx17, jsxs as jsxs11 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx17, jsxs as jsxs11 } from "react/jsx-runtime";
 var COLUMN_MAX_COUNT = 6;
 var CategoryPage = ({
   selectedCategory,
@@ -1422,7 +1439,7 @@ var CategoryPage = ({
         selectedCategory ? "h-auto max-h-screen opacity-100 z-50" : "max-h-0 h-0 py-0 opacity-0 -z-30"
       ),
       children: /* @__PURE__ */ jsxs11("div", { className: "lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3", children: [
-        /* @__PURE__ */ jsx17("div", { className: "hidden lg:block", children: selectedCategory && /* @__PURE__ */ jsxs11(Fragment4, { children: [
+        /* @__PURE__ */ jsx17("div", { className: "hidden lg:block", children: selectedCategory && /* @__PURE__ */ jsxs11(Fragment5, { children: [
           /* @__PURE__ */ jsx17("h2", { className: "mb-3 text-lg font-normal leading-[25.2px] text-font-quarter tracking-heading4", children: selectedCategory || "Category" }),
           /* @__PURE__ */ jsx17("ul", { className: "space-y-0.5 pl-0 text-grey-old-700", children: subcategories.length > 0 ? (isGeneralCategory ? subcategories.slice(
             0,
@@ -1456,22 +1473,27 @@ var CategoryPage = ({
             index
           )) })
         ] }),
-        /* @__PURE__ */ jsx17("div", { className: "hidden lg:block" }),
-        !isGeneralCategory && /* @__PURE__ */ jsxs11("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
-          /* @__PURE__ */ jsx17("div", { className: "test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3", children: blogContent?.blogTopic }),
+        !isGeneralCategory && /* @__PURE__ */ jsx17("div", { className: "hidden lg:block" }),
+        blogContent && /* @__PURE__ */ jsxs11("div", { className: "hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex", children: [
           /* @__PURE__ */ jsxs11("div", { className: "flex flex-col gap-2", children: [
-            /* @__PURE__ */ jsx17("p", { className: "text-2xl font-normal leading-[30px] text-pure-black", children: blogContent?.blogTitle }),
+            /* @__PURE__ */ jsx17("p", { className: "text-2xl font-normal leading-[30px] text-pure-black", children: blogContent?.title }),
             /* @__PURE__ */ jsxs11("p", { className: "flex items-center gap-3 text-lg leading-[25.2px] text-pure-black", children: [
-              "6 min read",
+              blogContent?.estimatedReadingTime,
               " ",
-              /* @__PURE__ */ jsx17(LinkComponent, { href: blogContent?.blogLink || "#", children: /* @__PURE__ */ jsx17("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx17(ArrowRight2, { size: 12 }) }) })
+              /* @__PURE__ */ jsx17(
+                LinkComponent,
+                {
+                  href: !blogContent?.uri?.startsWith("/") ? `/${blogContent?.uri}` : blogContent?.uri || "#",
+                  children: /* @__PURE__ */ jsx17("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx17(ArrowRight2, { size: 12 }) })
+                }
+              )
             ] })
           ] }),
-          blogContent?.blogImage && /* @__PURE__ */ jsx17(
+          blogContent?.image && /* @__PURE__ */ jsx17(
             Image5,
             {
-              src: blogContent.blogImage,
-              alt: blogContent.blogImageAltText || "blog image",
+              src: blogContent.image,
+              alt: blogContent.title || "blog image",
               className: "h-[212px] w-[312px] rounded-2.5xl object-cover",
               width: 312,
               height: 212,
@@ -1752,7 +1774,7 @@ var DropdownMenuComponent = ({
 
 // src/components/Header/Basket.tsx
 import Image8 from "next/image";
-import Link2 from "next/link";
+import Link3 from "next/link";
 import { useEffect as useEffect7 } from "react";
 
 // src/components/Header/BasketListing.tsx
@@ -1763,7 +1785,7 @@ import { useRouter as useRouter2 } from "next/navigation";
 import { Slot } from "@radix-ui/react-slot";
 import { cva as cva2 } from "class-variance-authority";
 import * as React6 from "react";
-import { Fragment as Fragment5, jsx as jsx21, jsxs as jsxs14 } from "react/jsx-runtime";
+import { Fragment as Fragment6, jsx as jsx21, jsxs as jsxs14 } from "react/jsx-runtime";
 var buttonVariants = cva2(
   "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:text-grey-300",
   {
@@ -1857,7 +1879,7 @@ var Button = React6.forwardRef(
             }
           ),
           /* @__PURE__ */ jsx21("span", { className: "text-current", children: "Loading" })
-        ] }) : /* @__PURE__ */ jsxs14(Fragment5, { children: [
+        ] }) : /* @__PURE__ */ jsxs14(Fragment6, { children: [
           props.children,
           IconRight && !loading && /* @__PURE__ */ jsx21(
             IconRight,
@@ -2229,7 +2251,7 @@ var Basket = ({
   }, [setBasketData]);
   return /* @__PURE__ */ jsxs16("div", { className: "relative box-border h-auto shrink-0", children: [
     !basketData?.checkoutItems?.length && /* @__PURE__ */ jsx23(
-      Link2,
+      Link3,
       {
         prefetch: false,
         href: viewBasketRoute ?? "/basket",
@@ -2264,7 +2286,7 @@ var Basket_default = Basket;
 import { LogOut, X as X3 } from "lucide-react";
 import Image9 from "next/image";
 import { useEffect as useEffect8, useState as useState5 } from "react";
-import { Fragment as Fragment6, jsx as jsx24, jsxs as jsxs17 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx24, jsxs as jsxs17 } from "react/jsx-runtime";
 var MobileAccountSidebar = ({
   myAccountMenu,
   userLogo
@@ -2279,7 +2301,7 @@ var MobileAccountSidebar = ({
     setIsOpen(false);
     logout();
   };
-  return /* @__PURE__ */ jsxs17(Fragment6, { children: [
+  return /* @__PURE__ */ jsxs17(Fragment7, { children: [
     isNotLoggedIn ? /* @__PURE__ */ jsx24(LinkComponent, { href: "/login", children: /* @__PURE__ */ jsx24(
       Image9,
       {
@@ -2355,7 +2377,7 @@ var MobileAccountSidebar = ({
 var MobileAccountSidebar_default = MobileAccountSidebar;
 
 // src/components/Header/NavItems.tsx
-import { Fragment as Fragment7, jsx as jsx25, jsxs as jsxs18 } from "react/jsx-runtime";
+import { Fragment as Fragment8, jsx as jsx25, jsxs as jsxs18 } from "react/jsx-runtime";
 var NavItems = ({
   isSidebarOpen,
   myAccountMenu,
@@ -2397,7 +2419,7 @@ var NavItems = ({
       )
     ] });
   }
-  return /* @__PURE__ */ jsx25(Fragment7, { children: /* @__PURE__ */ jsxs18(
+  return /* @__PURE__ */ jsx25(Fragment8, { children: /* @__PURE__ */ jsxs18(
     "div",
     {
       className: "hidden lg:flex gap-6 max-md:ml-0 max-md:w-full sm:items-center",
@@ -2855,7 +2877,7 @@ var Input = React10.forwardRef(
 Input.displayName = "Input";
 
 // src/components/Header/SearchModal.tsx
-import { Fragment as Fragment8, jsx as jsx29, jsxs as jsxs21 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx29, jsxs as jsxs21 } from "react/jsx-runtime";
 builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var SearchModal = ({
   topSearchTitle,
@@ -2952,7 +2974,7 @@ var SearchModal = ({
   !autoSuggestLoading && // TODO: commented code as part of this FC-1230 ticket
   // isEmpty(productSearchData?.productSearch?.edges) &&
   !isEmpty(debouncedSearchValue);
-  return /* @__PURE__ */ jsxs21(Fragment8, { children: [
+  return /* @__PURE__ */ jsxs21(Fragment9, { children: [
     /* @__PURE__ */ jsxs21(
       Button,
       {
@@ -3061,7 +3083,6 @@ var Header2 = ({
   topSearchTitle,
   topSearch,
   topBar = true,
-  blogContent,
   myAccountMenu,
   loginRoute,
   viewBasketRoute
@@ -3080,18 +3101,29 @@ var Header2 = ({
   useEffect11(() => {
     const fetchBuilderConditions = async () => {
       try {
-        const builderResults = await builder2.getAll("url-mapping-model-pim", {
-          enrich: true,
-          cache: false,
-          limit: 100,
-          query: {
-            published: "published",
-            data: {
-              type: "condition",
-              env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase()
+        const [builderResults, blogData] = await Promise.all([
+          builder2.getAll("url-mapping-model-pim", {
+            enrich: true,
+            cache: false,
+            limit: 100,
+            query: {
+              published: "published",
+              data: {
+                type: "condition",
+                env: process.env.NEXT_PUBLIC_NODE_ENV?.toUpperCase()
+              }
             }
-          }
-        });
+          }),
+          builder2.getAll("blog-data", {
+            cacheSeconds: 60 * 1,
+            // Seconds * Minutes
+            cachebust: false,
+            cache: true,
+            staleCacheSeconds: 60 * 5,
+            // Seconds * Minutes
+            enrich: true
+          })
+        ]);
         const grouped = {};
         builderResults.forEach((item) => {
           const data = item.data;
@@ -3103,12 +3135,16 @@ var Header2 = ({
             slug: data?.url ?? ""
           };
           const sortingKey = data?.sortingKey ?? null;
+          const blogContent2 = blogData?.find(
+            (f) => f.data?.category?.toLowerCase() === categoryName.toLowerCase()
+          )?.data;
           if (!grouped[categoryName]) {
             grouped[categoryName] = {
               categoryName,
               categoryId,
               conditions: [],
-              categorySortingNumber: sortingKey
+              categorySortingNumber: sortingKey,
+              blogContent: blogContent2
             };
           }
           if (sortingKey !== null && (grouped[categoryName].categorySortingNumber === void 0 || grouped[categoryName].categorySortingNumber === null)) {
@@ -3151,6 +3187,9 @@ var Header2 = ({
     return result;
   }, [groupedData]);
   const topBarVisible = topBar && !!topBarContent?.length;
+  const blogContent = groupedData?.find(
+    (f) => f.categoryName === selectedCategory
+  )?.blogContent;
   return /* @__PURE__ */ jsxs22(
     "header",
     {
@@ -3340,7 +3379,6 @@ var Header3 = ({
   topSearchTitle,
   topSearch,
   topBar = true,
-  blogContent,
   myAccountMenu,
   loginRoute,
   viewBasketRoute
@@ -3358,7 +3396,6 @@ var Header3 = ({
         topSearchTitle,
         topSearch,
         topBar,
-        blogContent,
         myAccountMenu,
         loginRoute,
         viewBasketRoute
@@ -3417,56 +3454,6 @@ var HeaderConfig = {
           alert("You can add a maximum of 4 items");
         }
       }
-    },
-    {
-      name: "blogContent",
-      friendlyName: "Blog content",
-      type: "object",
-      required: true,
-      subFields: [
-        {
-          name: "blogTopic",
-          friendlyName: "Blog topic",
-          type: "text",
-          defaultValue: "Weight loss",
-          required: true
-        },
-        {
-          name: "blogImage",
-          friendlyName: "Blog image",
-          type: "file",
-          allowedFileTypes: ["jpeg", "png", "webp", "svg"],
-          required: true
-        },
-        {
-          name: "blogImageAltText",
-          friendlyName: "Blog image alt text",
-          type: "text",
-          defaultValue: "Blog Image",
-          required: true
-        },
-        {
-          name: "blogTitle",
-          friendlyName: "Blog title",
-          type: "text",
-          defaultValue: "What are probiotics?",
-          required: true
-        },
-        {
-          name: "blogSubTitle",
-          friendlyName: "Blog sub title",
-          type: "text",
-          defaultValue: "6 min read",
-          required: true
-        },
-        {
-          name: "blogLink",
-          friendlyName: "Blog link",
-          type: "text",
-          defaultValue: "/blogs",
-          required: true
-        }
-      ]
     },
     {
       name: "logoUrl",

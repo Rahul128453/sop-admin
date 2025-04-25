@@ -12,12 +12,7 @@ type CategoryPageProps = {
     [key: string]: { name: string; url: string }[];
   };
   blogContent?: {
-    blogTopic: string;
-    blogImage: string;
-    blogImageAltText: string;
-    blogTitle: string;
-    blogSubTitle: string;
-    blogLink: string;
+    [key: string]: string;
   };
 };
 
@@ -41,7 +36,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
         "absolute inset-x-6 top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
         selectedCategory
           ? "h-auto max-h-screen opacity-100 z-50"
-          : "max-h-0 h-0 py-0 opacity-0 -z-30"
+          : "max-h-0 h-0 py-0 opacity-0 -z-30",
       )}
     >
       <div className="lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3">
@@ -56,7 +51,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                   (isGeneralCategory
                     ? subcategories.slice(
                         0,
-                        Math.ceil(subcategories.length / 2)
+                        Math.ceil(subcategories.length / 2),
                       )
                     : subcategories
                   ).map((item, index) => (
@@ -107,9 +102,10 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
           </div>
         )}
 
-        <div className="hidden lg:block">
-          {/* TODO: commented code as part of this FC-1230 ticket */}
-          {/* <h2 className="mb-3 text-lg font-norma tracking-heading4l leading-[25.2px] text-font-quarter">
+        {!isGeneralCategory && (
+          <div className="hidden lg:block">
+            {/* TODO: commented code as part of this FC-1230 ticket */}
+            {/* <h2 className="mb-3 text-lg font-norma tracking-heading4l leading-[25.2px] text-font-quarter">
             Popular Treatments
           </h2>
           <ul className="space-y-0.5 pl-0">
@@ -122,30 +118,37 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
               </li>
             ))}
           </ul> */}
-        </div>
+          </div>
+        )}
 
-        {!isGeneralCategory && (
+        {blogContent && (
           <div className="hidden w-fit flex-col gap-8 rounded-[30px] bg-grey-50 px-6 pb-6 pt-8 lg:flex">
-            <div className="test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3">
+            {/* <div className="test-pure-black w-fit rounded-[150px] bg-warning-100 px-4 py-1 leading-heading3">
               {blogContent?.blogTopic}
-            </div>
+            </div> */}
             <div className="flex flex-col gap-2">
               <p className="text-2xl font-normal leading-[30px] text-pure-black">
-                {blogContent?.blogTitle}
+                {blogContent?.title}
               </p>
               <p className="flex items-center gap-3 text-lg leading-[25.2px] text-pure-black">
-                6 min read{" "}
-                <Link href={blogContent?.blogLink || "#"}>
+                {blogContent?.estimatedReadingTime}{" "}
+                <Link
+                  href={
+                    !blogContent?.uri?.startsWith("/")
+                      ? `/${blogContent?.uri}`
+                      : blogContent?.uri || "#"
+                  }
+                >
                   <span className="flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200">
                     <ArrowRight size={12} />
                   </span>
                 </Link>
               </p>
             </div>
-            {blogContent?.blogImage && (
+            {blogContent?.image && (
               <Image
-                src={blogContent.blogImage}
-                alt={blogContent.blogImageAltText || "blog image"}
+                src={blogContent.image}
+                alt={blogContent.title || "blog image"}
                 className="h-[212px] w-[312px] rounded-2.5xl object-cover"
                 width={312}
                 height={212}

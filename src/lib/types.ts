@@ -60,6 +60,11 @@ export type GroupedCategory = {
   categoryId: string;
   conditions: BuilderCondition[];
   categorySortingNumber: number;
+  blogContent:
+    | {
+        [key: string]: string;
+      }
+    | undefined;
 };
 
 export type TopSearchProps = {

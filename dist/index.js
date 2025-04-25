@@ -796,6 +796,7 @@ var RedirectRoute_default = RedirectRoute;
 // src/components/Footer/FooterMain.tsx
 import { Mail, Phone } from "lucide-react";
 import Image4 from "next/image";
+import Link2 from "next/link";
 
 // src/components/Footer/Certificate.tsx
 import Image from "next/image";
@@ -1088,7 +1089,6 @@ var SocialMediaLinks = ({
 var SocialMediaLinks_default = SocialMediaLinks;
 
 // src/components/Footer/FooterMain.tsx
-import Link2 from "next/link";
 import { Fragment as Fragment3, jsx as jsx14, jsxs as jsxs8 } from "react/jsx-runtime";
 var FooterMain = ({
   logoUrl,
@@ -1144,16 +1144,16 @@ var FooterMain = ({
               )
             ] }),
             !!email && /* @__PURE__ */ jsxs8(Fragment3, { children: [
-              /* @__PURE__ */ jsx14("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-grey-900", children: "Contact us:" }),
+              /* @__PURE__ */ jsx14("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-dark-700", children: "Contact us:" }),
               /* @__PURE__ */ jsxs8(
                 Link2,
                 {
                   href: `mailto:${email}`,
                   className: "flex flex-row items-center gap-2 leading-7",
                   children: [
-                    /* @__PURE__ */ jsx14(Mail, { size: 16 }),
+                    /* @__PURE__ */ jsx14(Mail, { size: 18, className: "text-dark-700" }),
                     " ",
-                    /* @__PURE__ */ jsx14("span", { className: "text-base text-grey-900", children: email })
+                    /* @__PURE__ */ jsx14("span", { className: "text-base text-dark-900", children: email })
                   ]
                 }
               )

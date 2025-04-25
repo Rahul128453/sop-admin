@@ -2,10 +2,12 @@ import { builder } from "@builder.io/sdk";
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import type { KeyboardEvent } from "react";
+import type {
+  Dispatch,
+  KeyboardEvent,
+  SetStateAction
+} from "react";
 import {
-  type Dispatch,
-  type SetStateAction,
   useCallback,
   useEffect,
   useMemo,
@@ -16,7 +18,7 @@ import Link from "@/components/LinkComponent/linkComponent";
 import { Button } from "@/components/ui/button";
 // TODO: commented code as part of this FC-1230 ticket
 import type { TopSearchProps } from "@/lib/types";
-import { getAUProductUrl, isEmpty, removeOverflowClass } from "@/lib/utils";
+import { isEmpty, removeOverflowClass } from "@/lib/utils";
 
 import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
@@ -108,7 +110,7 @@ const SearchModal = ({
 
         const mapped = builderResults.map((item) => ({
           text: item.data?.name ?? "",
-          url: item.data?.url ?? "",
+          url: item.data?.url?.trim() ?? "",
         }));
 
         setAutoSuggestData(mapped);
@@ -243,11 +245,10 @@ const SearchModal = ({
                   </p>
                   {autoSuggestData?.map((data, index) => (
                     <Link
-                      href={getAUProductUrl("", data?.url.trim() || "")}
+                      href={!data?.url?.startsWith("/") ? `/${data?.url}` : data?.url}
                       onClick={() => {
                         if (
-                          pathname ===
-                          getAUProductUrl("", data?.url.trim() || "")
+                          pathname.includes(data?.url)
                         ) {
                           setOpen(false);
                         }

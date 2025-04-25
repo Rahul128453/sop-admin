@@ -159,9 +159,6 @@ import { twMerge } from "tailwind-merge";
 function cn(...inputs) {
   return twMerge(clsx(inputs));
 }
-var getAUProductUrl = (drug, condition) => {
-  return `/${condition}/${drug}`?.toLowerCase()?.replaceAll(" ", "-");
-};
 var formatUrl = (url) => {
   return url?.toLowerCase()?.replaceAll(" ", "-");
 };
@@ -2933,7 +2930,7 @@ var SearchModal = ({
         });
         const mapped = builderResults.map((item) => ({
           text: item.data?.name ?? "",
-          url: item.data?.url ?? ""
+          url: item.data?.url?.trim() ?? ""
         }));
         setAutoSuggestData(mapped);
       } catch {
@@ -3050,9 +3047,9 @@ var SearchModal = ({
                 autoSuggestData?.map((data, index) => /* @__PURE__ */ jsx29(
                   LinkComponent,
                   {
-                    href: getAUProductUrl("", data?.url.trim() || ""),
+                    href: !data?.url?.startsWith("/") ? `/${data?.url}` : data?.url,
                     onClick: () => {
-                      if (pathname === getAUProductUrl("", data?.url.trim() || "")) {
+                      if (pathname.includes(data?.url)) {
                         setOpen(false);
                       }
                     },

@@ -194,9 +194,6 @@ var import_tailwind_merge = require("tailwind-merge");
 function cn(...inputs) {
   return (0, import_tailwind_merge.twMerge)((0, import_clsx.clsx)(inputs));
 }
-var getAUProductUrl = (drug, condition) => {
-  return `/${condition}/${drug}`?.toLowerCase()?.replaceAll(" ", "-");
-};
 var formatUrl = (url) => {
   return url?.toLowerCase()?.replaceAll(" ", "-");
 };
@@ -2953,7 +2950,7 @@ var SearchModal = ({
         });
         const mapped = builderResults.map((item) => ({
           text: item.data?.name ?? "",
-          url: item.data?.url ?? ""
+          url: item.data?.url?.trim() ?? ""
         }));
         setAutoSuggestData(mapped);
       } catch {
@@ -3070,9 +3067,9 @@ var SearchModal = ({
                 autoSuggestData?.map((data, index) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                   LinkComponent,
                   {
-                    href: getAUProductUrl("", data?.url.trim() || ""),
+                    href: !data?.url?.startsWith("/") ? `/${data?.url}` : data?.url,
                     onClick: () => {
-                      if (pathname === getAUProductUrl("", data?.url.trim() || "")) {
+                      if (pathname.includes(data?.url)) {
                         setOpen(false);
                       }
                     },

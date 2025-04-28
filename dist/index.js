@@ -2533,12 +2533,7 @@ import { builder } from "@builder.io/sdk";
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import { usePathname as usePathname2, useRouter as useRouter3 } from "next/navigation";
-import {
-  useCallback as useCallback3,
-  useEffect as useEffect10,
-  useMemo,
-  useState as useState8
-} from "react";
+import { useCallback as useCallback3, useEffect as useEffect10, useMemo, useState as useState8 } from "react";
 
 // src/components/ui/dialog.tsx
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -2991,7 +2986,7 @@ var SearchModal = ({
       /* @__PURE__ */ jsx29(
         DialogContent,
         {
-          className: "max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:h-fit lg:max-w-[743px]",
+          className: "max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:max-w-[743px] !bottom-auto !h-auto",
           onInteractOutside: () => {
             setOpen(false);
           },

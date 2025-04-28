@@ -3011,7 +3011,7 @@ var SearchModal = ({
       /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
         DialogContent,
         {
-          className: "max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:h-fit lg:max-w-[743px]",
+          className: "max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:max-w-[743px] !bottom-auto !h-auto",
           onInteractOutside: () => {
             setOpen(false);
           },

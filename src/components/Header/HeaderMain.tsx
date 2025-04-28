@@ -186,7 +186,7 @@ const Header: React.FC<HeaderProps> = ({
             >
               <Image
                 height={18}
-                width={18}
+                width={16}
                 src={content.topImageUrl || ""}
                 alt="info icon"
                 className="shrink-0"

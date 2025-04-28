@@ -556,7 +556,7 @@ var toastVariants = (0, import_class_variance_authority.cva)(
     variants: {
       variant: {
         default: "border bg-background text-foreground",
-        destructive: "group border-destructive bg-destructive text-destructive-foreground",
+        destructive: "group !border-[#EF4343] !bg-[#EF4343] !text-[#FAFAFA]",
         success: "bg-success-old-600 text-white"
       }
     },
@@ -1542,7 +1542,7 @@ var Logo = ({ src, height, width }) => {
     {
       src,
       alt: "Simple Online Doctor Logo",
-      className: "mb-auto box-border shrink-0 overflow-hidden w-fit h-[18.47px] lg:w-24 object-fill lg:h-[24px]",
+      className: "mb-auto box-border shrink-0 overflow-hidden w-fit h-[18.47px] lg:w-[106px] object-fill lg:h-[40px]",
       height,
       width,
       priority: true

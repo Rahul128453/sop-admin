@@ -101,10 +101,9 @@ const NavItems: React.FC<NavItemProps> = ({
               className={`flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600`}
             >
               <Image
-                width={24}
-                height={24}
+                width={17}
+                height={19}
                 src={userLogo || ""}
-                className="h-[19px] w-[16.39px]"
                 alt="user icon"
                 priority
               />

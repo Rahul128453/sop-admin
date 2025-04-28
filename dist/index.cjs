@@ -1542,7 +1542,7 @@ var Logo = ({ src, height, width }) => {
     {
       src,
       alt: "Simple Online Doctor Logo",
-      className: "mb-auto box-border shrink-0 overflow-hidden w-fit h-[18.47px] lg:w-24 object-fill lg:h-[22.16px]",
+      className: "mb-auto box-border shrink-0 overflow-hidden w-fit h-[18.47px] lg:w-24 object-fill lg:h-[24px]",
       height,
       width,
       priority: true
@@ -2327,11 +2327,11 @@ var MobileAccountSidebar = ({
     isNotLoggedIn ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LinkComponent, { href: "/login", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
       import_image9.default,
       {
-        width: 24,
-        height: 24,
+        width: 17,
+        height: 20,
         src: userLogo || "",
         alt: "user icon",
-        className: "h-[19px] w-[16.39px]",
+        className: "!h-[20px] !w-[17px] aspect-[0.85]",
         priority: true
       }
     ) }) : /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("button", { type: "button", onClick: () => setIsOpen(true), children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(
@@ -2469,10 +2469,9 @@ var NavItems = ({
             children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
               import_image10.default,
               {
-                width: 24,
-                height: 24,
+                width: 17,
+                height: 19,
                 src: userLogo || "",
-                className: "h-[19px] w-[16.39px]",
                 alt: "user icon",
                 priority: true
               }
@@ -3235,7 +3234,7 @@ var Header2 = ({
                     import_image11.default,
                     {
                       height: 18,
-                      width: 18,
+                      width: 16,
                       src: content.topImageUrl || "",
                       alt: "info icon",
                       className: "shrink-0",

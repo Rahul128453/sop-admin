@@ -38,7 +38,7 @@ const MobileAccountSidebar = ({
             height={24}
             src={userLogo || ""}
             alt="user icon"
-            className="h-[19px] w-[16.39px]"
+            className="!h-[20px] !w-[17px] aspect-[0.85]"
             priority
           />
         </Link>

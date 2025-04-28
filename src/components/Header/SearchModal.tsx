@@ -2,17 +2,8 @@ import { builder } from "@builder.io/sdk";
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
-import type {
-  Dispatch,
-  KeyboardEvent,
-  SetStateAction
-} from "react";
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import Link from "@/components/LinkComponent/linkComponent";
 import { Button } from "@/components/ui/button";
@@ -186,7 +177,7 @@ const SearchModal = ({
       <Dialog open={open} onOpenChange={(val) => setOpen(val)}>
         <DialogTitle className="sr-only">Search</DialogTitle>
         <DialogContent
-          className="max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:h-fit lg:max-w-[743px]"
+          className="max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:max-w-[743px] !bottom-auto !h-auto"
           onInteractOutside={() => {
             setOpen(false);
           }}
@@ -245,11 +236,13 @@ const SearchModal = ({
                   </p>
                   {autoSuggestData?.map((data, index) => (
                     <Link
-                      href={!data?.url?.startsWith("/") ? `/${data?.url}` : data?.url}
+                      href={
+                        !data?.url?.startsWith("/")
+                          ? `/${data?.url}`
+                          : data?.url
+                      }
                       onClick={() => {
-                        if (
-                          pathname.includes(data?.url)
-                        ) {
+                        if (pathname.includes(data?.url)) {
                           setOpen(false);
                         }
                       }}

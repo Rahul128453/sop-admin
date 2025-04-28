@@ -18,7 +18,7 @@ const Logo: React.FC<LogoProps> = ({ src, height, width }) => {
           <Image
             src={src}
             alt="Simple Online Doctor Logo"
-            className="mb-auto box-border shrink-0 overflow-hidden w-fit h-[18.47px] lg:w-24 object-fill lg:h-[24px]"
+            className="mb-auto box-border shrink-0 overflow-hidden w-fit h-[18.47px] lg:w-[106px] object-fill lg:h-[40px]"
             height={height}
             width={width}
             priority

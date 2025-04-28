@@ -31,8 +31,7 @@ export const toastVariants = cva(
     variants: {
       variant: {
         default: "border bg-background text-foreground",
-        destructive:
-          "group border-destructive bg-destructive text-destructive-foreground",
+        destructive: "group !border-[#EF4343] !bg-[#EF4343] !text-[#FAFAFA]",
         success: "bg-success-old-600 text-white",
       },
     },

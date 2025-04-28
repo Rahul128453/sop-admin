@@ -3097,6 +3097,7 @@ var Header2 = ({
   cartLogo,
   userLogo,
   countryLogo,
+  hamBurgerLogo,
   topSearchTitle,
   topSearch,
   topBar = true,
@@ -3278,7 +3279,7 @@ var Header2 = ({
                             children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
                               import_image11.default,
                               {
-                                src: "/hamburger.svg",
+                                src: hamBurgerLogo || "",
                                 alt: "hamburger menu icon",
                                 className: "h-[13px] w-[15px]",
                                 height: 13,
@@ -3393,6 +3394,7 @@ var Header3 = ({
   cartLogo,
   userLogo,
   countryLogo,
+  hamBurgerLogo,
   topSearchTitle,
   topSearch,
   topBar = true,
@@ -3410,6 +3412,7 @@ var Header3 = ({
         cartLogo,
         userLogo,
         countryLogo,
+        hamBurgerLogo,
         topSearchTitle,
         topSearch,
         topBar,
@@ -3502,6 +3505,14 @@ var HeaderConfig = {
       allowedFileTypes: ["jpeg", "png", "webp", "svg"],
       required: true,
       defaultValue: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2Fb44f5b942a45406db6b06998380cba1c"
+    },
+    {
+      name: "hamBurgerLogo",
+      friendlyName: "Hamburger icon",
+      type: "file",
+      allowedFileTypes: ["jpeg", "png", "webp", "svg"],
+      required: true,
+      defaultValue: "https://cdn.builder.io/api/v1/image/assets%2F25a09be4714549c0b92da76c94500ea8%2F21f23bfe76664292a06a1034033bf306"
     },
     {
       name: "topSearchTitle",

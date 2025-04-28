@@ -16,6 +16,7 @@ const Header: React.FC<HeaderProps> = ({
   cartLogo,
   userLogo,
   countryLogo,
+  hamBurgerLogo,
   topSearchTitle,
   topSearch,
   topBar = true,
@@ -36,6 +37,7 @@ const Header: React.FC<HeaderProps> = ({
                 cartLogo={cartLogo}
                 userLogo={userLogo}
                 countryLogo={countryLogo}
+                hamBurgerLogo={hamBurgerLogo}
                 topSearchTitle={topSearchTitle}
                 topSearch={topSearch}
                 topBar={topBar}

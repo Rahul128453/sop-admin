@@ -22,6 +22,7 @@ export interface HeaderProps {
   cartLogo: string;
   userLogo: string;
   countryLogo: string;
+  hamBurgerLogo: string;
   topSearchTitle: string;
   topSearch: TopSearchProps[];
   topBar: boolean;

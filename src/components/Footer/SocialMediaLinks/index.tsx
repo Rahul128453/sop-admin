@@ -31,6 +31,7 @@ const SocialMediaLinks = ({
           href={socialMedia?.mediaUrl || "#"}
           target="_blank"
           rel="noopener noreferrer"
+          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
         >
           <div className="flex flex-col items-center justify-center gap-y-1">
             <div

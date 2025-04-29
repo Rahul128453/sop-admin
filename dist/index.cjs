@@ -1030,7 +1030,7 @@ var Links = ({ linksData }) => {
         LinkComponent,
         {
           href: data.url,
-          className: "text-dark-900 hover:text-red-600 text-base font-normal leading-[1.7]",
+          className: "text-dark-900 hover:text-red-600 text-base font-normal leading-[1.7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
           children: data.title
         }
       ) }, index2)) })
@@ -1087,6 +1087,7 @@ var SocialMediaLinks = ({
       href: socialMedia?.mediaUrl || "#",
       target: "_blank",
       rel: "noopener noreferrer",
+      className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
       children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "flex flex-col items-center justify-center gap-y-1", children: [
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
           "div",
@@ -1174,7 +1175,7 @@ var FooterMain = ({
                 import_link2.default,
                 {
                   href: `mailto:${email}`,
-                  className: "flex flex-row items-center gap-2 leading-7",
+                  className: "flex flex-row items-center gap-2 leading-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_lucide_react3.Mail, { size: 18, className: "text-dark-700" }),
                     " ",
@@ -2275,7 +2276,7 @@ var Basket = ({
       {
         prefetch: false,
         href: viewBasketRoute ?? "/basket",
-        className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
+        className: `flex cursor-pointer flex-col items-center lg:flex-row focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
         children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
           import_image8.default,
           {

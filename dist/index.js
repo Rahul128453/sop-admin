@@ -1001,7 +1001,7 @@ var Links = ({ linksData }) => {
         LinkComponent,
         {
           href: data.url,
-          className: "text-dark-900 hover:text-red-600 text-base font-normal leading-[1.7]",
+          className: "text-dark-900 hover:text-red-600 text-base font-normal leading-[1.7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
           children: data.title
         }
       ) }, index2)) })
@@ -1058,6 +1058,7 @@ var SocialMediaLinks = ({
       href: socialMedia?.mediaUrl || "#",
       target: "_blank",
       rel: "noopener noreferrer",
+      className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
       children: /* @__PURE__ */ jsxs7("div", { className: "flex flex-col items-center justify-center gap-y-1", children: [
         /* @__PURE__ */ jsx13(
           "div",
@@ -1145,7 +1146,7 @@ var FooterMain = ({
                 Link2,
                 {
                   href: `mailto:${email}`,
-                  className: "flex flex-row items-center gap-2 leading-7",
+                  className: "flex flex-row items-center gap-2 leading-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
                   children: [
                     /* @__PURE__ */ jsx14(Mail, { size: 18, className: "text-dark-700" }),
                     " ",
@@ -2250,7 +2251,7 @@ var Basket = ({
       {
         prefetch: false,
         href: viewBasketRoute ?? "/basket",
-        className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
+        className: `flex cursor-pointer flex-col items-center lg:flex-row focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
         children: /* @__PURE__ */ jsx23(
           Image8,
           {

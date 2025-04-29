@@ -1515,17 +1515,25 @@ var CategoryPage_default = CategoryPage;
 import Image6 from "next/image";
 import { jsx as jsx18 } from "react/jsx-runtime";
 var Logo = ({ src, height, width }) => {
-  return /* @__PURE__ */ jsx18("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx18(LinkComponent, { href: "/", onClick: () => removeOverflowClass(), className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600", children: src && /* @__PURE__ */ jsx18(
-    Image6,
+  return /* @__PURE__ */ jsx18("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx18(
+    LinkComponent,
     {
-      src,
-      alt: "Simple Online Doctor Logo",
-      className: "mb-auto box-border shrink-0 overflow-hidden w-fit h-8 lg:w-[106px] object-fill lg:h-[40px]",
-      height,
-      width,
-      priority: true
+      href: "/",
+      onClick: () => removeOverflowClass(),
+      className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
+      children: src && /* @__PURE__ */ jsx18(
+        Image6,
+        {
+          src,
+          alt: "Simple Online Doctor Logo",
+          className: "mb-auto box-border shrink-0 overflow-hidden w-auto h-8 lg:w-[106px] object-fill lg:h-[40px]",
+          height,
+          width,
+          priority: true
+        }
+      )
     }
-  ) }) });
+  ) });
 };
 var logo_default = Logo;
 

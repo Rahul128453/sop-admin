@@ -1544,17 +1544,25 @@ var CategoryPage_default = CategoryPage;
 var import_image6 = __toESM(require("next/image"), 1);
 var import_jsx_runtime18 = require("react/jsx-runtime");
 var Logo = ({ src, height, width }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(LinkComponent, { href: "/", onClick: () => removeOverflowClass(), className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600", children: src && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
-    import_image6.default,
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+    LinkComponent,
     {
-      src,
-      alt: "Simple Online Doctor Logo",
-      className: "mb-auto box-border shrink-0 overflow-hidden w-fit h-8 lg:w-[106px] object-fill lg:h-[40px]",
-      height,
-      width,
-      priority: true
+      href: "/",
+      onClick: () => removeOverflowClass(),
+      className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
+      children: src && /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(
+        import_image6.default,
+        {
+          src,
+          alt: "Simple Online Doctor Logo",
+          className: "mb-auto box-border shrink-0 overflow-hidden w-auto h-8 lg:w-[106px] object-fill lg:h-[40px]",
+          height,
+          width,
+          priority: true
+        }
+      )
     }
-  ) }) });
+  ) });
 };
 var logo_default = Logo;
 

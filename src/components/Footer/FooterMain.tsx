@@ -39,10 +39,11 @@ const FooterMain: React.FC<FooterProps> = ({
                 />
               )}
               {!!socialMedias?.length && (
+                <div className="hidden md:flex">
                 <SocialMediaLinks
                   socialMedias={socialMedias}
-                  className="hidden md:flex"
                 />
+                </div>
               )}
             </div>
             {(!!phone || !!email || !!hours) && (
@@ -72,7 +73,7 @@ const FooterMain: React.FC<FooterProps> = ({
                     </p>
                     <Link
                       href={`mailto:${email}`}
-                      className="flex flex-row items-center gap-2 leading-7"
+                      className="flex flex-row items-center gap-2 leading-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                     >
                       <Mail size={18} className="text-dark-700" />{" "}
                       <span className="text-base text-dark-900">{email}</span>
@@ -82,10 +83,11 @@ const FooterMain: React.FC<FooterProps> = ({
               </div>
             )}
             {!!socialMedias?.length && (
+              <div className="flex md:hidden">
               <SocialMediaLinks
                 socialMedias={socialMedias}
-                className="flex md:hidden"
               />
+              </div>
             )}
           </div>
         </div>

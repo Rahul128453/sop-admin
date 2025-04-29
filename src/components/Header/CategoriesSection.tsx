@@ -24,6 +24,7 @@ const CategoriesSection = ({
           >
             <button
               onClick={() => setSelectedCategory(c.name)}
+              onFocus={() => setSelectedCategory("")}
               onKeyDown={(e) => {
                 if (e.key === "Enter") setSelectedCategory(c.name);
               }}
@@ -45,6 +46,7 @@ const CategoriesSection = ({
           >
             <button
               onClick={() => setSelectedCategory(category.name)}
+              onFocus={() => setSelectedCategory("")}
               onKeyDown={(e) => {
                 if (e.key === "Enter") setSelectedCategory(category.name);
               }}

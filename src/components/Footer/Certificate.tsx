@@ -13,7 +13,7 @@ interface CertificateProps {
 
 const Certificate: React.FC<CertificateProps> = ({ certificates }) => {
   return (
-    <div className="flex h-7 items-center gap-4">
+    <div className="flex h-7 items-center gap-5">
       {certificates &&
         certificates.length > 0 &&
         certificates.map((icon, index) => (
@@ -21,7 +21,7 @@ const Certificate: React.FC<CertificateProps> = ({ certificates }) => {
             key={index}
             className={cn(
               "flex flex-col items-center max-md:ml-0 max-md:w-auto",
-              icon.height === "Full" && "h-9",
+              icon.height === "Full" && "h-8",
               icon.height === "Medium" && "h-6",
               icon.height === "Small" && "h-4"
             )}

@@ -799,12 +799,12 @@ import Link2 from "next/link";
 import Image from "next/image";
 import { jsx as jsx7 } from "react/jsx-runtime";
 var Certificate = ({ certificates }) => {
-  return /* @__PURE__ */ jsx7("div", { className: "flex h-7 items-center gap-4", children: certificates && certificates.length > 0 && certificates.map((icon, index) => /* @__PURE__ */ jsx7(
+  return /* @__PURE__ */ jsx7("div", { className: "flex h-7 items-center gap-5", children: certificates && certificates.length > 0 && certificates.map((icon, index) => /* @__PURE__ */ jsx7(
     "div",
     {
       className: cn(
         "flex flex-col items-center max-md:ml-0 max-md:w-auto",
-        icon.height === "Full" && "h-9",
+        icon.height === "Full" && "h-8",
         icon.height === "Medium" && "h-6",
         icon.height === "Small" && "h-4"
       ),
@@ -1023,7 +1023,7 @@ var PaymentIcons = ({ paymentIcons }) => {
   return /* @__PURE__ */ jsx12("div", { className: "flex justify-start gap-3 sm:justify-end", children: paymentIcons && paymentIcons.length > 0 && paymentIcons.map((icon, index) => /* @__PURE__ */ jsx12(
     "div",
     {
-      className: "flex h-6 w-[34px] flex-col rounded border border-grey-200 p-1 max-md:ml-0",
+      className: `flex h-6 w-8 flex-col rounded border border-grey-200 ${index === 0 ? "" : "p-1"} max-md:ml-0`,
       children: icon.imageSrc && /* @__PURE__ */ jsx12(
         Image2,
         {
@@ -1165,7 +1165,7 @@ var FooterMain = ({
         ] }) }),
         !!linksData?.length && /* @__PURE__ */ jsx14(Links_default, { linksData }),
         /* @__PURE__ */ jsx14("hr", { className: "hidden my-4 h-px bg-dark-200 sm:flex" }),
-        (!!certificates?.length || !!paymentIcons?.length) && /* @__PURE__ */ jsxs8("div", { className: "flex max-h-none flex-col items-start justify-between gap-[37.35px] md:gap-8 md:flex-row lg:max-h-6", children: [
+        (!!certificates?.length || !!paymentIcons?.length) && /* @__PURE__ */ jsxs8("div", { className: "flex max-h-none flex-col items-center justify-between gap-6 md:gap-8 md:flex-row lg:max-h-6", children: [
           /* @__PURE__ */ jsx14(Certificate_default, { certificates }),
           /* @__PURE__ */ jsx14(PaymentIcons_default, { paymentIcons })
         ] })

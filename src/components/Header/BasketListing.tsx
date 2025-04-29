@@ -21,7 +21,7 @@ const BasketListing = ({
   const router = useRouter();
 
   const handleOnBasketClick = () => {
-    router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
+    router.push(`${viewBasketRoute ?? "/basket"}`);
   };
 
   return (

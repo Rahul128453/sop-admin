@@ -1024,7 +1024,7 @@ var PaymentIcons = ({ paymentIcons }) => {
     "div",
     {
       className: `flex h-6 w-8 flex-col rounded border border-grey-200 ${index === 0 ? "" : "p-1"} max-md:ml-0`,
-      children: icon.imageSrc && /* @__PURE__ */ jsx12(
+      children: icon?.imageSrc && /* @__PURE__ */ jsx12(
         Image2,
         {
           src: icon.imageSrc,

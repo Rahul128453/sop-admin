@@ -84,10 +84,7 @@ const NavItems: React.FC<NavItemProps> = ({
           removeOverflowClass();
         }}
       >
-        <div
-          tabIndex={0}
-          className="hidden lg:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-full"
-        >
+        <button className="hidden lg:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-full">
           <Image
             src={countryLogo || ""}
             alt="Country logo"
@@ -96,7 +93,7 @@ const NavItems: React.FC<NavItemProps> = ({
             width={19}
             priority
           />
-        </div>
+        </button>
         <div className="relative box-border h-auto shrink-0">
           {isNotLoggedIn ? (
             <Link

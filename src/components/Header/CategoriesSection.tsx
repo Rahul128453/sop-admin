@@ -45,9 +45,7 @@ const CategoriesSection = ({
             key={category.name}
             className="leading-heading3 text-pure-black tracking-heading1"
           >
-            <span
-              role="button"
-              tabIndex={0}
+            <button
               onClick={() => setSelectedCategory(category.name)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") setSelectedCategory(category.name);
@@ -62,7 +60,7 @@ const CategoriesSection = ({
               )}
             >
               {category?.name}
-            </span>
+            </button>
           </li>
         ))}
       </ul>

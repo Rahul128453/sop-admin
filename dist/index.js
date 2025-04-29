@@ -471,11 +471,6 @@ var AuthProvider = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
-      toast({
-        title: "Successfully logged out",
-        description: "You have been signed out of your account.",
-        variant: "success"
-      });
       window.location.href = `${window.location.origin}/login`;
     } catch {
       toast({
@@ -1404,10 +1399,8 @@ var CategoriesSection = ({
       {
         className: "leading-heading3 text-pure-black tracking-heading1",
         children: /* @__PURE__ */ jsx16(
-          "span",
+          "button",
           {
-            role: "button",
-            tabIndex: 0,
             onClick: () => setSelectedCategory(category.name),
             onKeyDown: (e) => {
               if (e.key === "Enter") setSelectedCategory(category.name);
@@ -1916,7 +1909,7 @@ var BasketListing = ({
 }) => {
   const router = useRouter2();
   const handleOnBasketClick = () => {
-    router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
+    router.push(`${viewBasketRoute ?? "/basket"}`);
   };
   return /* @__PURE__ */ jsx22("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ jsx22(
     DropdownMenuComponent,
@@ -2439,24 +2432,17 @@ var NavItems = ({
         removeOverflowClass();
       },
       children: [
-        /* @__PURE__ */ jsx25(
-          "div",
+        /* @__PURE__ */ jsx25("button", { className: "hidden lg:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-full", children: /* @__PURE__ */ jsx25(
+          Image10,
           {
-            tabIndex: 0,
-            className: "hidden lg:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-full",
-            children: /* @__PURE__ */ jsx25(
-              Image10,
-              {
-                src: countryLogo || "",
-                alt: "Country logo",
-                className: "box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover",
-                height: 16.39,
-                width: 19,
-                priority: true
-              }
-            )
+            src: countryLogo || "",
+            alt: "Country logo",
+            className: "box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover",
+            height: 16.39,
+            width: 19,
+            priority: true
           }
-        ),
+        ) }),
         /* @__PURE__ */ jsx25("div", { className: "relative box-border h-auto shrink-0", children: isNotLoggedIn ? /* @__PURE__ */ jsx25(
           LinkComponent,
           {

@@ -69,11 +69,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
-      toast({
-        title: "Successfully logged out",
-        description: "You have been signed out of your account.",
-        variant: "success",
-      });
       window.location.href = `${window.location.origin}/login`;
     } catch {
       toast({

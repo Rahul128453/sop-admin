@@ -94,7 +94,7 @@ const FooterMain: React.FC<FooterProps> = ({
         {!!linksData?.length && <Links linksData={linksData} />}
         <hr className="hidden my-4 h-px bg-dark-200 sm:flex" />
         {(!!certificates?.length || !!paymentIcons?.length) && (
-          <div className="flex max-h-none flex-col items-start justify-between gap-[37.35px] md:gap-8 md:flex-row lg:max-h-6">
+          <div className="flex max-h-none flex-col items-center justify-between gap-6 md:gap-8 md:flex-row lg:max-h-6">
             <Certificate certificates={certificates} />
             <PaymentIcons paymentIcons={paymentIcons} />
           </div>

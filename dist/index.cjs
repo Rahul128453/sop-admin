@@ -823,12 +823,12 @@ var import_link2 = __toESM(require("next/link"), 1);
 var import_image = __toESM(require("next/image"), 1);
 var import_jsx_runtime7 = require("react/jsx-runtime");
 var Certificate = ({ certificates }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "flex h-7 items-center gap-4", children: certificates && certificates.length > 0 && certificates.map((icon, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "flex h-7 items-center gap-5", children: certificates && certificates.length > 0 && certificates.map((icon, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
     "div",
     {
       className: cn(
         "flex flex-col items-center max-md:ml-0 max-md:w-auto",
-        icon.height === "Full" && "h-9",
+        icon.height === "Full" && "h-8",
         icon.height === "Medium" && "h-6",
         icon.height === "Small" && "h-4"
       ),
@@ -1047,8 +1047,8 @@ var PaymentIcons = ({ paymentIcons }) => {
   return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "flex justify-start gap-3 sm:justify-end", children: paymentIcons && paymentIcons.length > 0 && paymentIcons.map((icon, index) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
     "div",
     {
-      className: "flex h-6 w-[34px] flex-col rounded border border-grey-200 p-1 max-md:ml-0",
-      children: icon.imageSrc && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+      className: `flex h-6 w-8 flex-col rounded border border-grey-200 ${index === 0 ? "" : "p-1"} max-md:ml-0`,
+      children: icon?.imageSrc && /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
         import_image2.default,
         {
           src: icon.imageSrc,
@@ -1189,7 +1189,7 @@ var FooterMain = ({
         ] }) }),
         !!linksData?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Links_default, { linksData }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("hr", { className: "hidden my-4 h-px bg-dark-200 sm:flex" }),
-        (!!certificates?.length || !!paymentIcons?.length) && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex max-h-none flex-col items-start justify-between gap-[37.35px] md:gap-8 md:flex-row lg:max-h-6", children: [
+        (!!certificates?.length || !!paymentIcons?.length) && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex max-h-none flex-col items-center justify-between gap-6 md:gap-8 md:flex-row lg:max-h-6", children: [
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Certificate_default, { certificates }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(PaymentIcons_default, { paymentIcons })
         ] })

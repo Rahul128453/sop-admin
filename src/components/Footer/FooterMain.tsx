@@ -39,10 +39,11 @@ const FooterMain: React.FC<FooterProps> = ({
                 />
               )}
               {!!socialMedias?.length && (
+                <div className="hidden md:flex">
                 <SocialMediaLinks
                   socialMedias={socialMedias}
-                  className="hidden md:flex"
                 />
+                </div>
               )}
             </div>
             {(!!phone || !!email || !!hours) && (
@@ -82,10 +83,11 @@ const FooterMain: React.FC<FooterProps> = ({
               </div>
             )}
             {!!socialMedias?.length && (
+              <div className="flex md:hidden">
               <SocialMediaLinks
                 socialMedias={socialMedias}
-                className="flex md:hidden"
               />
+              </div>
             )}
           </div>
         </div>

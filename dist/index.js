@@ -1115,13 +1115,12 @@ var FooterMain = ({
                 height: 30
               }
             ),
-            !!socialMedias?.length && /* @__PURE__ */ jsx14(
+            !!socialMedias?.length && /* @__PURE__ */ jsx14("div", { className: "hidden md:flex", children: /* @__PURE__ */ jsx14(
               SocialMediaLinks_default,
               {
-                socialMedias,
-                className: "hidden md:flex"
+                socialMedias
               }
-            )
+            ) })
           ] }),
           (!!phone || !!email || !!hours) && /* @__PURE__ */ jsxs8("div", { className: "flex flex-col gap-2", children: [
             (!!hours || !!phone) && /* @__PURE__ */ jsxs8("p", { className: "flex gap-[7.2px] text-base leading-[1.3]", children: [
@@ -1156,13 +1155,12 @@ var FooterMain = ({
               )
             ] })
           ] }),
-          !!socialMedias?.length && /* @__PURE__ */ jsx14(
+          !!socialMedias?.length && /* @__PURE__ */ jsx14("div", { className: "flex md:hidden", children: /* @__PURE__ */ jsx14(
             SocialMediaLinks_default,
             {
-              socialMedias,
-              className: "flex md:hidden"
+              socialMedias
             }
-          )
+          ) })
         ] }) }),
         !!linksData?.length && /* @__PURE__ */ jsx14(Links_default, { linksData }),
         /* @__PURE__ */ jsx14("hr", { className: "hidden my-4 h-px bg-dark-200 sm:flex" }),

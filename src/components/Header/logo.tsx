@@ -13,12 +13,16 @@ interface LogoProps {
 const Logo: React.FC<LogoProps> = ({ src, height, width }) => {
   return (
     <div className="block flex-col max-md:ml-0 lg:flex">
-      <Link href={"/"} onClick={() => removeOverflowClass()} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600">
+      <Link
+        href={"/"}
+        onClick={() => removeOverflowClass()}
+        className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+      >
         {src && (
           <Image
             src={src}
             alt="Simple Online Doctor Logo"
-            className="mb-auto box-border shrink-0 overflow-hidden w-fit h-8 lg:w-[106px] object-fill lg:h-[40px]"
+            className="mb-auto box-border shrink-0 overflow-hidden w-auto h-8 lg:w-[106px] object-fill lg:h-[40px]"
             height={height}
             width={width}
             priority

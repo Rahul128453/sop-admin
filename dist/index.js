@@ -471,11 +471,6 @@ var AuthProvider = ({
       await handleDeleteCookie();
       localStorage.removeItem("authUser");
       localStorage.removeItem("lastActivity");
-      toast({
-        title: "Successfully logged out",
-        description: "You have been signed out of your account.",
-        variant: "success"
-      });
       window.location.href = `${window.location.origin}/login`;
     } catch {
       toast({
@@ -1380,11 +1375,19 @@ var CategoriesSection = ({
       "li",
       {
         className: "flex w-full items-center justify-between border-b border-grey-new-200 pb-4 pt-6",
-        onClick: () => {
-          setSelectedCategory(c.name);
-        },
         children: [
-          /* @__PURE__ */ jsx16("p", { className: "text-base leading-heading3 text-pure-black tracking-heading1", children: c.name }),
+          /* @__PURE__ */ jsx16(
+            "button",
+            {
+              onClick: () => setSelectedCategory(c.name),
+              onFocus: () => setSelectedCategory(""),
+              onKeyDown: (e) => {
+                if (e.key === "Enter") setSelectedCategory(c.name);
+              },
+              className: "text-base leading-heading3 text-pure-black tracking-heading1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 cursor-pointer",
+              children: c.name
+            }
+          ),
           /* @__PURE__ */ jsx16("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx16(ArrowRight, { size: 14 }) })
         ]
       },
@@ -1395,16 +1398,21 @@ var CategoriesSection = ({
       {
         className: "leading-heading3 text-pure-black tracking-heading1",
         children: /* @__PURE__ */ jsx16(
-          "span",
+          "button",
           {
-            className: cn(
-              "whitespace-nowrap cursor-pointer",
-              selectedCategory === category.name ? "text-red-600" : ""
-            ),
+            onClick: () => setSelectedCategory(category.name),
+            onFocus: () => setSelectedCategory(""),
+            onKeyDown: (e) => {
+              if (e.key === "Enter") setSelectedCategory(category.name);
+            },
             onMouseOver: () => {
               setSelectedCategory(category?.name);
               addOverflowClass();
             },
+            className: cn(
+              "whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
+              selectedCategory === category.name ? "text-red-600" : ""
+            ),
             children: category?.name
           }
         )
@@ -1507,17 +1515,25 @@ var CategoryPage_default = CategoryPage;
 import Image6 from "next/image";
 import { jsx as jsx18 } from "react/jsx-runtime";
 var Logo = ({ src, height, width }) => {
-  return /* @__PURE__ */ jsx18("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx18(LinkComponent, { href: "/", onClick: () => removeOverflowClass(), className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600", children: src && /* @__PURE__ */ jsx18(
-    Image6,
+  return /* @__PURE__ */ jsx18("div", { className: "block flex-col max-md:ml-0 lg:flex", children: /* @__PURE__ */ jsx18(
+    LinkComponent,
     {
-      src,
-      alt: "Simple Online Doctor Logo",
-      className: "mb-auto box-border shrink-0 overflow-hidden w-fit h-8 lg:w-[106px] object-fill lg:h-[40px]",
-      height,
-      width,
-      priority: true
+      href: "/",
+      onClick: () => removeOverflowClass(),
+      className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
+      children: src && /* @__PURE__ */ jsx18(
+        Image6,
+        {
+          src,
+          alt: "Simple Online Doctor Logo",
+          className: "mb-auto box-border shrink-0 overflow-hidden w-auto h-8 lg:w-[106px] object-fill lg:h-[40px]",
+          height,
+          width,
+          priority: true
+        }
+      )
     }
-  ) }) });
+  ) });
 };
 var logo_default = Logo;
 
@@ -1901,7 +1917,7 @@ var BasketListing = ({
 }) => {
   const router = useRouter2();
   const handleOnBasketClick = () => {
-    router.push(`${window.location.origin}/${viewBasketRoute ?? "/basket"}`);
+    router.push(`${viewBasketRoute ?? "/basket"}`);
   };
   return /* @__PURE__ */ jsx22("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ jsx22(
     DropdownMenuComponent,
@@ -2424,7 +2440,7 @@ var NavItems = ({
         removeOverflowClass();
       },
       children: [
-        /* @__PURE__ */ jsx25("div", { className: "hidden lg:flex", children: /* @__PURE__ */ jsx25(
+        /* @__PURE__ */ jsx25("button", { className: "hidden lg:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-full", children: /* @__PURE__ */ jsx25(
           Image10,
           {
             src: countryLogo || "",
@@ -2973,6 +2989,7 @@ var SearchModal = ({
           removeOverflowClass();
           setOpen(true);
         },
+        onFocus: () => setSelectedCategory(""),
         className: "w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit hover:border-red-600",
         children: [
           /* @__PURE__ */ jsx29(Search, { className: "mr-[5px]" }),

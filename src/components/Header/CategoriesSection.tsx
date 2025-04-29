@@ -9,7 +9,6 @@ interface Props {
   selectedCategory: string;
   setSelectedCategory: Dispatch<SetStateAction<string>>;
 }
-
 const CategoriesSection = ({
   categories,
   selectedCategory,
@@ -22,11 +21,16 @@ const CategoriesSection = ({
           <li
             key={c.name}
             className="flex w-full items-center justify-between border-b border-grey-new-200 pb-4 pt-6"
-            onClick={() => {
-              setSelectedCategory(c.name);
-            }}
           >
-            <p className="text-base leading-heading3 text-pure-black tracking-heading1">
+            <p
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelectedCategory(c.name)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") setSelectedCategory(c.name);
+              }}
+              className="text-base leading-heading3 text-pure-black tracking-heading1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 cursor-pointer"
+            >
               {c.name}
             </p>
             <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
@@ -42,37 +46,27 @@ const CategoriesSection = ({
             className="leading-heading3 text-pure-black tracking-heading1"
           >
             <span
-              className={cn(
-                "whitespace-nowrap cursor-pointer",
-                selectedCategory === category.name ? "text-red-600" : ""
-              )}
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelectedCategory(category.name)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") setSelectedCategory(category.name);
+              }}
               onMouseOver={() => {
                 setSelectedCategory(category?.name);
                 addOverflowClass();
               }}
+              className={cn(
+                "whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
+                selectedCategory === category.name ? "text-red-600" : ""
+              )}
             >
               {category?.name}
             </span>
-            {/* TODO: commented code as part of this FC-1230 ticket */}
-            {/* <Link
-              href={`/${category?.slug}`}
-              onClick={() => removeOverflowClass()}
-              className={cn(
-                "whitespace-nowrap",
-                selectedCategory === category.name ? "text-red-600" : ""
-              )}
-              onMouseOver={() => {
-                setSelectedCategory(category?.name);
-                addOverflowClass();
-              }}
-            >
-              {category?.name}
-            </Link> */}
           </li>
         ))}
       </ul>
     </>
   );
 };
-
 export default CategoriesSection;

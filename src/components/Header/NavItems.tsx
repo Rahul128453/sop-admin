@@ -84,7 +84,10 @@ const NavItems: React.FC<NavItemProps> = ({
           removeOverflowClass();
         }}
       >
-        <div className="hidden lg:flex">
+        <div
+          tabIndex={0}
+          className="hidden lg:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-full"
+        >
           <Image
             src={countryLogo || ""}
             alt="Country logo"

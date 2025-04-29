@@ -1380,11 +1380,20 @@ var CategoriesSection = ({
       "li",
       {
         className: "flex w-full items-center justify-between border-b border-grey-new-200 pb-4 pt-6",
-        onClick: () => {
-          setSelectedCategory(c.name);
-        },
         children: [
-          /* @__PURE__ */ jsx16("p", { className: "text-base leading-heading3 text-pure-black tracking-heading1", children: c.name }),
+          /* @__PURE__ */ jsx16(
+            "p",
+            {
+              role: "button",
+              tabIndex: 0,
+              onClick: () => setSelectedCategory(c.name),
+              onKeyDown: (e) => {
+                if (e.key === "Enter") setSelectedCategory(c.name);
+              },
+              className: "text-base leading-heading3 text-pure-black tracking-heading1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 cursor-pointer",
+              children: c.name
+            }
+          ),
           /* @__PURE__ */ jsx16("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx16(ArrowRight, { size: 14 }) })
         ]
       },
@@ -1397,14 +1406,20 @@ var CategoriesSection = ({
         children: /* @__PURE__ */ jsx16(
           "span",
           {
-            className: cn(
-              "whitespace-nowrap cursor-pointer",
-              selectedCategory === category.name ? "text-red-600" : ""
-            ),
+            role: "button",
+            tabIndex: 0,
+            onClick: () => setSelectedCategory(category.name),
+            onKeyDown: (e) => {
+              if (e.key === "Enter") setSelectedCategory(category.name);
+            },
             onMouseOver: () => {
               setSelectedCategory(category?.name);
               addOverflowClass();
             },
+            className: cn(
+              "whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
+              selectedCategory === category.name ? "text-red-600" : ""
+            ),
             children: category?.name
           }
         )
@@ -2424,17 +2439,24 @@ var NavItems = ({
         removeOverflowClass();
       },
       children: [
-        /* @__PURE__ */ jsx25("div", { className: "hidden lg:flex", children: /* @__PURE__ */ jsx25(
-          Image10,
+        /* @__PURE__ */ jsx25(
+          "div",
           {
-            src: countryLogo || "",
-            alt: "Country logo",
-            className: "box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover",
-            height: 16.39,
-            width: 19,
-            priority: true
+            tabIndex: 0,
+            className: "hidden lg:flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 rounded-full",
+            children: /* @__PURE__ */ jsx25(
+              Image10,
+              {
+                src: countryLogo || "",
+                alt: "Country logo",
+                className: "box-border aspect-square size-[19px] min-h-5 min-w-5 shrink-0 overflow-hidden object-cover",
+                height: 16.39,
+                width: 19,
+                priority: true
+              }
+            )
           }
-        ) }),
+        ),
         /* @__PURE__ */ jsx25("div", { className: "relative box-border h-auto shrink-0", children: isNotLoggedIn ? /* @__PURE__ */ jsx25(
           LinkComponent,
           {

@@ -51,7 +51,7 @@ const Links: React.FC<LinkDatProps> = ({ linksData }) => {
                     <li key={index} className="list-none">
                       <Link
                         href={data.url}
-                        className="text-dark-900 hover:text-red-600 text-base font-normal leading-[1.7]"
+                        className="text-dark-900 hover:text-red-600 text-base font-normal leading-[1.7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                       >
                         {data.title}
                       </Link>

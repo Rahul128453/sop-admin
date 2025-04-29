@@ -1030,7 +1030,7 @@ var Links = ({ linksData }) => {
         LinkComponent,
         {
           href: data.url,
-          className: "text-dark-900 hover:text-red-600 text-base font-normal leading-[1.7]",
+          className: "text-dark-900 hover:text-red-600 text-base font-normal leading-[1.7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
           children: data.title
         }
       ) }, index2)) })
@@ -1087,6 +1087,7 @@ var SocialMediaLinks = ({
       href: socialMedia?.mediaUrl || "#",
       target: "_blank",
       rel: "noopener noreferrer",
+      className: "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
       children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "flex flex-col items-center justify-center gap-y-1", children: [
         /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
           "div",
@@ -1144,13 +1145,12 @@ var FooterMain = ({
                 height: 30
               }
             ),
-            !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+            !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "hidden md:flex", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
               SocialMediaLinks_default,
               {
-                socialMedias,
-                className: "hidden md:flex"
+                socialMedias
               }
-            )
+            ) })
           ] }),
           (!!phone || !!email || !!hours) && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex flex-col gap-2", children: [
             (!!hours || !!phone) && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("p", { className: "flex gap-[7.2px] text-base leading-[1.3]", children: [
@@ -1175,7 +1175,7 @@ var FooterMain = ({
                 import_link2.default,
                 {
                   href: `mailto:${email}`,
-                  className: "flex flex-row items-center gap-2 leading-7",
+                  className: "flex flex-row items-center gap-2 leading-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_lucide_react3.Mail, { size: 18, className: "text-dark-700" }),
                     " ",
@@ -1185,13 +1185,12 @@ var FooterMain = ({
               )
             ] })
           ] }),
-          !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
+          !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex md:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
             SocialMediaLinks_default,
             {
-              socialMedias,
-              className: "flex md:hidden"
+              socialMedias
             }
-          )
+          ) })
         ] }) }),
         !!linksData?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Links_default, { linksData }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("hr", { className: "hidden my-4 h-px bg-dark-200 sm:flex" }),
@@ -2277,7 +2276,7 @@ var Basket = ({
       {
         prefetch: false,
         href: viewBasketRoute ?? "/basket",
-        className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
+        className: `flex cursor-pointer flex-col items-center lg:flex-row focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
         children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
           import_image8.default,
           {

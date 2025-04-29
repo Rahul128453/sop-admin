@@ -22,9 +22,7 @@ const CategoriesSection = ({
             key={c.name}
             className="flex w-full items-center justify-between border-b border-grey-new-200 pb-4 pt-6"
           >
-            <p
-              role="button"
-              tabIndex={0}
+            <button
               onClick={() => setSelectedCategory(c.name)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") setSelectedCategory(c.name);
@@ -32,7 +30,7 @@ const CategoriesSection = ({
               className="text-base leading-heading3 text-pure-black tracking-heading1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 cursor-pointer"
             >
               {c.name}
-            </p>
+            </button>
             <div className="flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200">
               <ArrowRight size={14} />
             </div>

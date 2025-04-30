@@ -1371,25 +1371,25 @@ var CategoriesSection = ({
   setSelectedCategory
 }) => {
   return /* @__PURE__ */ jsxs10(Fragment4, { children: [
-    /* @__PURE__ */ jsx16("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: categories?.map((c) => /* @__PURE__ */ jsxs10(
+    /* @__PURE__ */ jsx16("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: categories?.map((c) => /* @__PURE__ */ jsx16(
       "li",
       {
-        className: "flex w-full items-center justify-between border-b border-grey-new-200 pb-4 pt-6",
-        children: [
-          /* @__PURE__ */ jsx16(
-            "button",
-            {
-              onClick: () => setSelectedCategory(c.name),
-              onFocus: () => setSelectedCategory(""),
-              onKeyDown: (e) => {
-                if (e.key === "Enter") setSelectedCategory(c.name);
-              },
-              className: "text-base leading-heading3 text-pure-black tracking-heading1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 cursor-pointer",
-              children: c.name
-            }
-          ),
-          /* @__PURE__ */ jsx16("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx16(ArrowRight, { size: 14 }) })
-        ]
+        className: "w-full border-b border-grey-new-200 pb-4 pt-6",
+        children: /* @__PURE__ */ jsxs10(
+          "button",
+          {
+            onClick: () => setSelectedCategory(c.name),
+            onFocus: () => setSelectedCategory(""),
+            onKeyDown: (e) => {
+              if (e.key === "Enter") setSelectedCategory(c.name);
+            },
+            className: "flex w-full items-center justify-between text-base leading-heading3 text-pure-black tracking-heading1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 cursor-pointer",
+            children: [
+              c.name,
+              /* @__PURE__ */ jsx16("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ jsx16(ArrowRight, { size: 14 }) })
+            ]
+          }
+        )
       },
       c.name
     )) }),

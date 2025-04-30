@@ -1400,25 +1400,25 @@ var CategoriesSection = ({
   setSelectedCategory
 }) => {
   return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: categories?.map((c) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("ul", { className: "flex list-none flex-col gap-[5px] p-0 lg:hidden", children: categories?.map((c) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
       "li",
       {
-        className: "flex w-full items-center justify-between border-b border-grey-new-200 pb-4 pt-6",
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(
-            "button",
-            {
-              onClick: () => setSelectedCategory(c.name),
-              onFocus: () => setSelectedCategory(""),
-              onKeyDown: (e) => {
-                if (e.key === "Enter") setSelectedCategory(c.name);
-              },
-              className: "text-base leading-heading3 text-pure-black tracking-heading1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 cursor-pointer",
-              children: c.name
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_lucide_react4.ArrowRight, { size: 14 }) })
-        ]
+        className: "w-full border-b border-grey-new-200 pb-4 pt-6",
+        children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(
+          "button",
+          {
+            onClick: () => setSelectedCategory(c.name),
+            onFocus: () => setSelectedCategory(""),
+            onKeyDown: (e) => {
+              if (e.key === "Enter") setSelectedCategory(c.name);
+            },
+            className: "flex w-full items-center justify-between text-base leading-heading3 text-pure-black tracking-heading1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 cursor-pointer",
+            children: [
+              c.name,
+              /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "flex h-6 w-[34px] items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_lucide_react4.ArrowRight, { size: 14 }) })
+            ]
+          }
+        )
       },
       c.name
     )) }),

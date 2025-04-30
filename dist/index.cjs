@@ -1517,6 +1517,7 @@ var CategoryPage = ({
                 LinkComponent,
                 {
                   href: !blogContent?.uri?.startsWith("/") ? `/${blogContent?.uri}` : blogContent?.uri || "#",
+                  onClick: () => removeOverflowClass(),
                   children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("span", { className: "flex h-8 w-10 items-center justify-center rounded-[32px] bg-blue-200", children: /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_lucide_react5.ArrowRight, { size: 12 }) })
                 }
               )
@@ -1527,7 +1528,7 @@ var CategoryPage = ({
             {
               src: blogContent.image,
               alt: blogContent.title || "blog image",
-              className: "h-[212px] w-[312px] rounded-2.5xl object-cover",
+              className: "h-[212px] w-full rounded-2.5xl object-cover",
               width: 312,
               height: 212,
               priority: true

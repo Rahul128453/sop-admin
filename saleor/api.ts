@@ -1638,6 +1638,8 @@ export type ArchivedOrder = {
    * @deprecated Use `shippingMethods`, this field will be removed in 4.0
    */
   availableShippingMethods?: Maybe<Array<ShippingMethod>>;
+  /** Order id of BC. */
+  bcOrderId?: Maybe<Scalars['String']['output']>;
   /** Billing address. The full data can be access for orders created in Saleor 3.2 and later, for other orders requires one of the following permissions: MANAGE_ORDERS, OWNER. */
   billingAddress?: Maybe<Address>;
   /** Check if admin can add/remove items from order or not. */
@@ -1786,6 +1788,8 @@ export type ArchivedOrder = {
   paymentStatusDisplay: Scalars['String']['output'];
   /** List of payments for the order. */
   payments: Array<Payment>;
+  /** Forge prescriber user */
+  prescriberUser?: Maybe<CustomUser>;
   /** URL to which user should be redirected after order is placed. */
   redirectUrl?: Maybe<Scalars['String']['output']>;
   /** Resent orders linked to this order. */
@@ -1981,6 +1985,12 @@ export type ArchivedOrder = {
   voucherDiscount?: Maybe<Money>;
   /** Weight of the order. */
   weight: Weight;
+};
+
+
+/** Represents an archived order in the shop. */
+export type ArchivedOrderLinkedOrdersArgs = {
+  sortBy?: InputMaybe<ForgeOrderSortingInput>;
 };
 
 export type ArchivedOrderCountableConnection = {
@@ -3545,6 +3555,58 @@ export type AutoSuggest = Node & {
   text?: Maybe<Scalars['String']['output']>;
   /** Type of the suggestion: Condition, Product, or Category. */
   textType?: Maybe<Scalars['String']['output']>;
+};
+
+export type BcSyncAuditCountableConnection = {
+  __typename?: 'BCSyncAuditCountableConnection';
+  edges: Array<BcSyncAuditCountableEdge>;
+  /** Pagination data for this connection. */
+  pageInfo: PageInfo;
+  /** A total count of items in the collection. */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+export type BcSyncAuditCountableEdge = {
+  __typename?: 'BCSyncAuditCountableEdge';
+  /** A cursor for use in pagination. */
+  cursor: Scalars['String']['output'];
+  /** The item at the end of the edge. */
+  node: BcSyncAuditType;
+};
+
+export type BcSyncAuditFilterInput = {
+  dateRange?: InputMaybe<Scalars['String']['input']>;
+  eventName?: InputMaybe<Array<EventNameEnum>>;
+  eventStatus?: InputMaybe<Array<EventStatusEnum>>;
+  search?: InputMaybe<Scalars['String']['input']>;
+  user?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** Represents an entry in the audit log. */
+export type BcSyncAuditType = Node & {
+  __typename?: 'BCSyncAuditType';
+  /** The date and time when the audit log entry was created. */
+  createdAt: Scalars['DateTime']['output'];
+  /** A structured error object or message explaining why the event failed, if applicable. */
+  errorReason?: Maybe<Scalars['JSONString']['output']>;
+  /** The type of event or action that was performed (e.g., CREATED, UPDATED, DELETED). */
+  eventName?: Maybe<EventNameEnum>;
+  /** Detailed payload of the event. */
+  eventPayloadObj?: Maybe<Scalars['JSONString']['output']>;
+  /** The current status of the event. */
+  eventStatus?: Maybe<EventStatusEnum>;
+  /** Unique identifier for the bc audit log entry. */
+  id: Scalars['ID']['output'];
+  /** The timestamp when the last retry attempt was made for this event. */
+  lastRetryAt: Scalars['DateTime']['output'];
+  /** A brief description of the error encountered during the last retry attempt, if any. */
+  lastRetryError?: Maybe<Scalars['String']['output']>;
+  /** The number of retry attempts made to process this event. */
+  noRetries?: Maybe<Scalars['String']['output']>;
+  /** The unique identifier of the order or object affected by the event. */
+  orderNumber?: Maybe<Scalars['String']['output']>;
+  /** The response payload returned when the event was successfully processed. */
+  successResponse?: Maybe<Scalars['JSONString']['output']>;
 };
 
 export type BulkAttributeValueInput = {
@@ -6561,6 +6623,8 @@ export type CollectionWhereInput = {
 /** Represents a condition for the store's product selection or filtering. */
 export type Condition = Node & ObjectWithMetadata & {
   __typename?: 'Condition';
+  /** Condition id of BC. */
+  bcConditionId?: Maybe<Scalars['String']['output']>;
   /** List of categories the condition belongs to. */
   categories?: Maybe<Array<Maybe<CustomCategory>>>;
   /** Channel given to retrieve this condition. Also used by federation gateway to resolve this object in a federated query. */
@@ -7425,6 +7489,8 @@ export type CustomCategory = Node & ObjectWithMetadata & {
   ancestors?: Maybe<CategoryCountableConnection>;
   /** Background image of the category. */
   backgroundImage?: Maybe<Image>;
+  /** Category id of BC. */
+  bcCategoryId?: Maybe<Scalars['String']['output']>;
   /** List of children of the category. */
   children?: Maybe<CustomCategoryCountableConnection>;
   /** List of the shop's conditions. */
@@ -9484,6 +9550,8 @@ export type CustomProductVariant = Node & ObjectWithMetadata & {
   __typename?: 'CustomProductVariant';
   /** List of attributes assigned to this variant. */
   attributes: Array<SelectedAttribute>;
+  /** Product id of BC. */
+  bcProductId?: Maybe<Scalars['String']['output']>;
   /** Channel given to retrieve this product variant. Also used by federation gateway to resolve this object in a federated query. */
   channel?: Maybe<Scalars['String']['output']>;
   /**
@@ -9603,12 +9671,8 @@ export type CustomProductVariant = Node & ObjectWithMetadata & {
   snomedId: Scalars['String']['output'];
   /** Stock status of the product variant. */
   stockStatus?: Maybe<Scalars['String']['output']>;
-  /**
-   * Stocks for the product variant.
-   *
-   * Requires one of the following permissions: MANAGE_PRODUCTS, MANAGE_ORDERS.
-   */
-  stocks?: Maybe<Array<Stock>>;
+  /** Stocks for the product variant. */
+  stocks?: Maybe<Array<ForgeStock>>;
   /** Strength of the medication. */
   strength?: Maybe<Scalars['String']['output']>;
   /** Unit of the medication strength. */
@@ -11358,6 +11422,25 @@ export enum EventDeliveryStatusEnum {
   Success = 'SUCCESS'
 }
 
+export enum EventNameEnum {
+  CancelOrder = 'CANCEL_ORDER',
+  CreateCategory = 'CREATE_CATEGORY',
+  CreateCondition = 'CREATE_CONDITION',
+  CreateOrder = 'CREATE_ORDER',
+  CreateProduct = 'CREATE_PRODUCT',
+  GetInvoice = 'GET_INVOICE',
+  GetShippingMethod = 'GET_SHIPPING_METHOD',
+  UpdateCategory = 'UPDATE_CATEGORY',
+  UpdateCondition = 'UPDATE_CONDITION',
+  UpdateOrder = 'UPDATE_ORDER',
+  UpdateProduct = 'UPDATE_PRODUCT'
+}
+
+export enum EventStatusEnum {
+  Failure = 'FAILURE',
+  Success = 'SUCCESS'
+}
+
 export enum EventTypeEnum {
   ForgotPassword = 'FORGOT_PASSWORD',
   Login = 'LOGIN',
@@ -11898,6 +11981,16 @@ export type ForgeCheckoutCustomerAttach = {
   errors: Array<CheckoutError>;
 };
 
+/** Detach shipping/delivery method from the existing checkout. */
+export type ForgeCheckoutDeliveryDetailDetach = {
+  __typename?: 'ForgeCheckoutDeliveryDetailDetach';
+  /** An updated checkout. */
+  checkout?: Maybe<Checkout>;
+  /** @deprecated This field will be removed in Saleor 4.0. Use `errors` field instead. */
+  checkoutErrors: Array<CheckoutError>;
+  errors: Array<CheckoutError>;
+};
+
 /**
  * Updates the delivery method (shipping method) of the checkout.
  *
@@ -12165,6 +12258,8 @@ export type ForgeOrder = Node & ObjectWithMetadata & {
    * @deprecated Use `shippingMethods`, this field will be removed in 4.0
    */
   availableShippingMethods?: Maybe<Array<ShippingMethod>>;
+  /** Order id of BC. */
+  bcOrderId?: Maybe<Scalars['String']['output']>;
   /** Billing address. The full data can be access for orders created in Saleor 3.2 and later, for other orders requires one of the following permissions: MANAGE_ORDERS, OWNER. */
   billingAddress?: Maybe<Address>;
   /** Check if admin can add/remove items from order or not. */
@@ -12329,6 +12424,8 @@ export type ForgeOrder = Node & ObjectWithMetadata & {
   paymentStatusDisplay: Scalars['String']['output'];
   /** List of payments for the order. */
   payments: Array<Payment>;
+  /** Forge prescriber user */
+  prescriberUser?: Maybe<CustomUser>;
   /** List of private metadata items. Requires staff permissions to access. */
   privateMetadata: Array<MetadataItem>;
   /**
@@ -12540,6 +12637,12 @@ export type ForgeOrder = Node & ObjectWithMetadata & {
   voucherDiscount?: Maybe<Money>;
   /** Weight of the order. */
   weight: Weight;
+};
+
+
+/** Represents an order in the shop. */
+export type ForgeOrderLinkedOrdersArgs = {
+  sortBy?: InputMaybe<ForgeOrderSortingInput>;
 };
 
 
@@ -12916,6 +13019,16 @@ export type ForgeOrderMarkAsPaid = {
   orderErrors: Array<OrderError>;
 };
 
+/** Updates an order patient status. */
+export type ForgeOrderPatientStatusUpdate = {
+  __typename?: 'ForgeOrderPatientStatusUpdate';
+  errors: Array<OrderError>;
+  /** Forge order. */
+  order?: Maybe<ForgeOrder>;
+  /** @deprecated This field will be removed in Saleor 4.0. Use `errors` field instead. */
+  orderErrors: Array<OrderError>;
+};
+
 export type ForgeOrderQueueCounts = {
   __typename?: 'ForgeOrderQueueCounts';
   /** Fulfillment queue statistics. */
@@ -12995,7 +13108,7 @@ export type ForgeOrderSortingInput = {
  *
  * Added in Saleor 3.20.
  *
- * Requires one of the following permissions: CANCEL_SUBSCRIPTIONS.
+ * Requires one of the following permissions: AUTHENTICATED_USER.
  */
 export type ForgeOrderSubscriptionCancel = {
   __typename?: 'ForgeOrderSubscriptionCancel';
@@ -13011,7 +13124,7 @@ export type ForgeOrderSubscriptionCancel = {
  *
  * Added in Saleor 3.20.
  *
- * Requires one of the following permissions: MANAGE_ORDERS.
+ * Requires one of the following permissions: CHANGE_ORDER_STATUS.
  */
 export type ForgeOrderSubscriptionModifyAddons = {
   __typename?: 'ForgeOrderSubscriptionModifyAddons';
@@ -13033,6 +13146,8 @@ export type ForgeOrderSubscriptionModifyAddonsInput = {
  * Pause or resume all subscriptions on an order at once. When pausing, you can specify a date until which the subscriptions should remain paused. NOTE: When action is PAUSE, the pause_until parameter is required.
  *
  * Added in Saleor 3.20.
+ *
+ * Requires one of the following permissions: AUTHENTICATED_USER.
  */
 export type ForgeOrderSubscriptionPauseResume = {
   __typename?: 'ForgeOrderSubscriptionPauseResume';
@@ -13050,7 +13165,7 @@ export type ForgeOrderSubscriptionPauseResume = {
  *
  * Added in Saleor 3.20.
  *
- * Requires one of the following permissions: SKIP_SUBSCRIPTION_REFILLS.
+ * Requires one of the following permissions: AUTHENTICATED_USER.
  */
 export type ForgeOrderSubscriptionSkipRefill = {
   __typename?: 'ForgeOrderSubscriptionSkipRefill';
@@ -13066,7 +13181,7 @@ export type ForgeOrderSubscriptionSkipRefill = {
  *
  * Added in Saleor 3.20.
  *
- * Requires one of the following permissions: UPDATE_SUBSCRIPTION.
+ * Requires one of the following permissions: AUTHENTICATED_USER.
  */
 export type ForgeOrderSubscriptionUpdate = {
   __typename?: 'ForgeOrderSubscriptionUpdate';
@@ -13228,6 +13343,16 @@ export enum ForgePaymentMethodEnum {
   OverThePhone = 'OVER_THE_PHONE',
   PaymentLink = 'PAYMENT_LINK'
 }
+
+/** Check payment intent status */
+export type ForgePaymentStatusCheck = {
+  __typename?: 'ForgePaymentStatusCheck';
+  errors: Array<PaymentError>;
+  /** Payment is succeeded. */
+  isSucceeded?: Maybe<Scalars['Boolean']['output']>;
+  /** @deprecated This field will be removed in Saleor 4.0. Use `errors` field instead. */
+  paymentErrors: Array<PaymentError>;
+};
 
 export type ForgeProductRestrictionsWhitelistCountableConnection = {
   __typename?: 'ForgeProductRestrictionsWhitelistCountableConnection';
@@ -13448,6 +13573,23 @@ export type ForgeStatusCount = {
   displayName?: Maybe<Scalars['String']['output']>;
   /** The order status code. */
   status?: Maybe<Scalars['String']['output']>;
+};
+
+/** Represents stock. */
+export type ForgeStock = Node & {
+  __typename?: 'ForgeStock';
+  /** The ID of the product. */
+  id: Scalars['ID']['output'];
+  /** Information about the product variant. */
+  productVariant: CustomProductVariant;
+  /** Quantity of a product in the warehouse's possession, including the allocated stock that is waiting for shipment. */
+  quantity: Scalars['Int']['output'];
+  /** Quantity allocated for orders. */
+  quantityAllocated: Scalars['Int']['output'];
+  /** Quantity reserved for checkouts. */
+  quantityReserved: Scalars['Int']['output'];
+  /** The warehouse associated with the stock. */
+  warehouse: Warehouse;
 };
 
 /** Represents a Forge Subscription */
@@ -14040,13 +14182,13 @@ export type ForgeVoucher = Node & ObjectWithMetadata & {
   /**
    * List of collections this voucher applies to.
    *
-   * Requires one of the following permissions: MANAGE_DISCOUNTS.
+   * Requires one of the following permissions: VIEW_ALL_VOUCHER_CODE.
    */
   collections?: Maybe<CustomCollectionCountableConnection>;
   /**
    * List of products this voucher applies to.
    *
-   * Requires one of the following permissions: MANAGE_DISCOUNTS.
+   * Requires one of the following permissions: VIEW_ALL_VOUCHER_CODE.
    */
   conditions?: Maybe<ConditionCountableConnection>;
   /** List of countries available for the shipping voucher. */
@@ -14122,19 +14264,19 @@ export type ForgeVoucher = Node & ObjectWithMetadata & {
   /**
    * List of products this voucher applies to.
    *
-   * Requires one of the following permissions: MANAGE_DISCOUNTS.
+   * Requires one of the following permissions: VIEW_ALL_VOUCHER_CODE.
    */
   products?: Maybe<CustomProductCountableConnection>;
   /**
    * List of service charges this voucher applies to.
    *
-   * Requires one of the following permissions: MANAGE_DISCOUNTS.
+   * Requires one of the following permissions: VIEW_ALL_VOUCHER_CODE.
    */
   serviceCharges?: Maybe<ServiceChargesCountableConnection>;
   /**
    * List of shipping methods this voucher applies to.
    *
-   * Requires one of the following permissions: MANAGE_DISCOUNTS.
+   * Requires one of the following permissions: VIEW_ALL_VOUCHER_CODE.
    */
   shippingMethods?: Maybe<ForgeShippingMethodCountableConnection>;
   /**
@@ -14170,7 +14312,7 @@ export type ForgeVoucher = Node & ObjectWithMetadata & {
    *
    * Added in Saleor 3.1.
    *
-   * Requires one of the following permissions: MANAGE_DISCOUNTS.
+   * Requires one of the following permissions: VIEW_ALL_VOUCHER_CODE.
    */
   variants?: Maybe<CustomProductVariantCountableConnection>;
 };
@@ -14481,6 +14623,7 @@ export type ForgeVoucherSortingInput = {
 };
 
 export enum ForgeVoucherStatusEnum {
+  Disabled = 'DISABLED',
   Expired = 'EXPIRED',
   Live = 'LIVE'
 }
@@ -18908,6 +19051,8 @@ export type Mutation = {
    * - CHECKOUT_UPDATED (async): A checkout was updated.
    */
   forgeCheckoutCustomerAttach?: Maybe<ForgeCheckoutCustomerAttach>;
+  /** Detach shipping/delivery method from the existing checkout. */
+  forgeCheckoutDeliveryDetailDetach?: Maybe<ForgeCheckoutDeliveryDetailDetach>;
   /**
    * Updates the delivery method (shipping method) of the checkout.
    *
@@ -18992,6 +19137,8 @@ export type Mutation = {
    * Requires one of the following permissions: CHANGE_ORDER_STATUS.
    */
   forgeOrderMarkAsPaid?: Maybe<ForgeOrderMarkAsPaid>;
+  /** Updates an order patient status. */
+  forgeOrderPatientStatusUpdate?: Maybe<ForgeOrderPatientStatusUpdate>;
   /**
    * Creates a resend for the order.
    *
@@ -19003,7 +19150,7 @@ export type Mutation = {
    *
    * Added in Saleor 3.20.
    *
-   * Requires one of the following permissions: CANCEL_SUBSCRIPTIONS.
+   * Requires one of the following permissions: AUTHENTICATED_USER.
    */
   forgeOrderSubscriptionCancel?: Maybe<ForgeOrderSubscriptionCancel>;
   /**
@@ -19011,13 +19158,15 @@ export type Mutation = {
    *
    * Added in Saleor 3.20.
    *
-   * Requires one of the following permissions: MANAGE_ORDERS.
+   * Requires one of the following permissions: CHANGE_ORDER_STATUS.
    */
   forgeOrderSubscriptionModifyAddons?: Maybe<ForgeOrderSubscriptionModifyAddons>;
   /**
    * Pause or resume all subscriptions on an order at once. When pausing, you can specify a date until which the subscriptions should remain paused. NOTE: When action is PAUSE, the pause_until parameter is required.
    *
    * Added in Saleor 3.20.
+   *
+   * Requires one of the following permissions: AUTHENTICATED_USER.
    */
   forgeOrderSubscriptionPauseResume?: Maybe<ForgeOrderSubscriptionPauseResume>;
   /**
@@ -19025,7 +19174,7 @@ export type Mutation = {
    *
    * Added in Saleor 3.20.
    *
-   * Requires one of the following permissions: SKIP_SUBSCRIPTION_REFILLS.
+   * Requires one of the following permissions: AUTHENTICATED_USER.
    */
   forgeOrderSubscriptionSkipRefill?: Maybe<ForgeOrderSubscriptionSkipRefill>;
   /**
@@ -19033,7 +19182,7 @@ export type Mutation = {
    *
    * Added in Saleor 3.20.
    *
-   * Requires one of the following permissions: UPDATE_SUBSCRIPTION.
+   * Requires one of the following permissions: AUTHENTICATED_USER.
    */
   forgeOrderSubscriptionUpdate?: Maybe<ForgeOrderSubscriptionUpdate>;
   /**
@@ -19048,6 +19197,8 @@ export type Mutation = {
    * Requires one of the following permissions: VIEW_ORDER_DETAILS.
    */
   forgePaymentLinkSend?: Maybe<ForgePaymentLinkSend>;
+  /** Check payment intent status */
+  forgePaymentStatusCheck?: Maybe<ForgePaymentStatusCheck>;
   /** Validate the data on qualifier screen. */
   forgeQualifier?: Maybe<ForgeQualifier>;
   /**
@@ -20726,7 +20877,7 @@ export type Mutation = {
   /**
    * User product table columns update.
    *
-   * Requires one of the following permissions: MANAGE_PRODUCTS.
+   * Requires one of the following permissions: VIEW_ALL_PRODUCTS.
    */
   userViewSettingUpdate?: Maybe<UserViewSettingUpdate>;
   /**
@@ -21768,6 +21919,11 @@ export type MutationForgeCheckoutCustomerAttachArgs = {
 };
 
 
+export type MutationForgeCheckoutDeliveryDetailDetachArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type MutationForgeCheckoutDeliveryMethodUpdateArgs = {
   deliveryMethodId?: InputMaybe<Scalars['ID']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
@@ -21853,6 +22009,12 @@ export type MutationForgeOrderMarkAsPaidArgs = {
 };
 
 
+export type MutationForgeOrderPatientStatusUpdateArgs = {
+  id: Scalars['ID']['input'];
+  operationalStatus: PatientOperationalStatusEnum;
+};
+
+
 export type MutationForgeOrderResendArgs = {
   deliveryAddress?: InputMaybe<ForgeAddressInput>;
   id: Scalars['ID']['input'];
@@ -21902,6 +22064,11 @@ export type MutationForgePaymentLinkSendArgs = {
   amount: Scalars['PositiveDecimal']['input'];
   orderId: Scalars['ID']['input'];
   paymentReason: Scalars['String']['input'];
+};
+
+
+export type MutationForgePaymentStatusCheckArgs = {
+  paymentIntentId: Scalars['String']['input'];
 };
 
 
@@ -26017,6 +26184,8 @@ export type OrderSubscriptionSharedDataType = Node & {
   currentStatus?: Maybe<OperationalStatus>;
   /** The timestamp when the current_status was last updated. */
   currentStatusDate?: Maybe<Scalars['DateTime']['output']>;
+  /** The display value for the current operational status. */
+  currentStatusValue?: Maybe<Scalars['String']['output']>;
   /** Current subscription variant configuration for this subscription. */
   currentSubscriptionVariant?: Maybe<ForgeSubscriptionVariant>;
   /** Current titration step for step-up subscriptions. */
@@ -26976,6 +27145,12 @@ export type PasswordChange = {
   /** A user instance with a new password. */
   user?: Maybe<User>;
 };
+
+export enum PatientOperationalStatusEnum {
+  PatientRespondedPct = 'PATIENT_RESPONDED_PCT',
+  PatientRespondedPh = 'PATIENT_RESPONDED_PH',
+  PatientRespondedPr = 'PATIENT_RESPONDED_PR'
+}
 
 export enum PatientOrderStatus {
   AppointmentBooked = 'APPOINTMENT_BOOKED',
@@ -33087,6 +33262,8 @@ export type Query = {
   exportFiles?: Maybe<ExportFileCountableConnection>;
   /** List of audit log entries. */
   forgeAuditLogs?: Maybe<AuditLogCountableConnection>;
+  /** List of audit log entries. */
+  forgeBcSyncAudits?: Maybe<BcSyncAuditCountableConnection>;
   forgeCheckAssessmentEligibility?: Maybe<CheckAssessmentEligibilityResult>;
   /** Look up an order by ID or external reference. */
   forgeOrder?: Maybe<ForgeOrder>;
@@ -33099,7 +33276,7 @@ export type Query = {
   /**
    * Get upcoming refill dates for a subscription order.
    *
-   * Requires one of the following permissions: MANAGE_ORDERS, MANAGE_CARE_PLANS.
+   * Requires one of the following permissions: AUTHENTICATED_USER.
    */
   forgeOrderUpcomingRefillDates?: Maybe<Array<Maybe<Scalars['Date']['output']>>>;
   /** List of orders. */
@@ -33114,17 +33291,9 @@ export type Query = {
   forgeSubscription?: Maybe<ForgeSubscription>;
   /** Look up a subscription cancellation reason by ID. */
   forgeSubscriptionCancellationReason?: Maybe<ForgeSubscriptionCancellationReason>;
-  /**
-   * List of subscription cancellation reasons.
-   *
-   * Requires one of the following permissions: MANAGE_SETTINGS.
-   */
+  /** List of subscription cancellation reasons. */
   forgeSubscriptionCancellationReasons?: Maybe<ForgeSubscriptionCancellationReasonCountableConnection>;
-  /**
-   * List of subscription frequencies.
-   *
-   * Requires one of the following permissions: MANAGE_SETTINGS.
-   */
+  /** List of subscription frequencies. */
   forgeSubscriptionFrequencies?: Maybe<ForgeSubscriptionFrequencyCountableConnection>;
   /** Look up a subscription frequency by ID. */
   forgeSubscriptionFrequency?: Maybe<ForgeSubscriptionFrequency>;
@@ -33133,13 +33302,13 @@ export type Query = {
   /**
    * Look up a voucher by ID.
    *
-   * Requires one of the following permissions: MANAGE_DISCOUNTS.
+   * Requires one of the following permissions: VIEW_ALL_VOUCHER_CODE.
    */
   forgeVoucher?: Maybe<ForgeVoucher>;
   /**
    * List of the shop's vouchers.
    *
-   * Requires one of the following permissions: MANAGE_DISCOUNTS.
+   * Requires one of the following permissions: VIEW_ALL_VOUCHER_CODE.
    */
   forgeVouchers?: Maybe<ForgeVoucherCountableConnection>;
   /**
@@ -33840,6 +34009,16 @@ export type QueryForgeAuditLogsArgs = {
   after?: InputMaybe<Scalars['String']['input']>;
   before?: InputMaybe<Scalars['String']['input']>;
   filter?: InputMaybe<AuditLogFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type QueryForgeBcSyncAuditsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<BcSyncAuditFilterInput>;
   first?: InputMaybe<Scalars['Int']['input']>;
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
@@ -40163,7 +40342,7 @@ export type UserViewSettingType = {
 /**
  * User product table columns update.
  *
- * Requires one of the following permissions: MANAGE_PRODUCTS.
+ * Requires one of the following permissions: VIEW_ALL_PRODUCTS.
  */
 export type UserViewSettingUpdate = {
   __typename?: 'UserViewSettingUpdate';
@@ -43760,13 +43939,14 @@ export type AppUpdatedFieldPolicy = {
 	recipient?: FieldPolicy<any> | FieldReadFunction<any>,
 	version?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type ArchivedOrderKeySpecifier = ('actions' | 'assessmentData' | 'authorizeStatus' | 'availableCollectionPoints' | 'availableShippingMethods' | 'billingAddress' | 'canAddDeleteItems' | 'canFinalize' | 'canResend' | 'channel' | 'chargeStatus' | 'checkoutId' | 'collectionPointName' | 'created' | 'customerNote' | 'deliveryMethod' | 'discount' | 'discountName' | 'discounts' | 'displayGrossPrices' | 'errors' | 'events' | 'externalReference' | 'forgeAdditionalPayments' | 'forgeInvoices' | 'forgeLastAdditionalPaymentCaptured' | 'forgeLastOriginalPaymentCaptured' | 'forgeOrderActions' | 'forgeOrderEvents' | 'forgeOriginalPaymentRefunded' | 'forgePaymentStatus' | 'fulfillments' | 'giftCards' | 'grantedRefunds' | 'id' | 'invoices' | 'isPaid' | 'isShippingRequired' | 'languageCode' | 'languageCodeEnum' | 'lastDispatchedOrder' | 'lastOperationalStatusUpdatedAt' | 'lastOrderDispatchedAt' | 'lines' | 'linkedOrders' | 'number' | 'operationalStatus' | 'operationalStatusValue' | 'orderTrackingNumber' | 'orderType' | 'origin' | 'original' | 'patientOrderStatus' | 'patientOrderStatusValue' | 'patientStatusTimeline' | 'paymentStatus' | 'paymentStatusDisplay' | 'payments' | 'redirectUrl' | 'resendOrders' | 'serviceCharges' | 'shippingAddress' | 'shippingMethod' | 'shippingMethodName' | 'shippingMethods' | 'shippingPrice' | 'shippingTaxClass' | 'shippingTaxClassMetadata' | 'shippingTaxClassName' | 'shippingTaxClassPrivateMetadata' | 'shippingTaxRate' | 'status' | 'statusDisplay' | 'subscriptionSharedData' | 'subtotal' | 'taxExemption' | 'taxLabel' | 'token' | 'total' | 'totalAuthorizePending' | 'totalAuthorized' | 'totalBalance' | 'totalCancelPending' | 'totalCanceled' | 'totalCaptured' | 'totalChargePending' | 'totalCharged' | 'totalGrantedRefund' | 'totalRefundPending' | 'totalRefunded' | 'totalRemainingGrant' | 'trackingClientId' | 'transactions' | 'translatedDiscountName' | 'undiscountedShippingPrice' | 'undiscountedTotal' | 'updatedAt' | 'user' | 'userEmail' | 'voucher' | 'voucherCode' | 'voucherDiscount' | 'weight' | ArchivedOrderKeySpecifier)[];
+export type ArchivedOrderKeySpecifier = ('actions' | 'assessmentData' | 'authorizeStatus' | 'availableCollectionPoints' | 'availableShippingMethods' | 'bcOrderId' | 'billingAddress' | 'canAddDeleteItems' | 'canFinalize' | 'canResend' | 'channel' | 'chargeStatus' | 'checkoutId' | 'collectionPointName' | 'created' | 'customerNote' | 'deliveryMethod' | 'discount' | 'discountName' | 'discounts' | 'displayGrossPrices' | 'errors' | 'events' | 'externalReference' | 'forgeAdditionalPayments' | 'forgeInvoices' | 'forgeLastAdditionalPaymentCaptured' | 'forgeLastOriginalPaymentCaptured' | 'forgeOrderActions' | 'forgeOrderEvents' | 'forgeOriginalPaymentRefunded' | 'forgePaymentStatus' | 'fulfillments' | 'giftCards' | 'grantedRefunds' | 'id' | 'invoices' | 'isPaid' | 'isShippingRequired' | 'languageCode' | 'languageCodeEnum' | 'lastDispatchedOrder' | 'lastOperationalStatusUpdatedAt' | 'lastOrderDispatchedAt' | 'lines' | 'linkedOrders' | 'number' | 'operationalStatus' | 'operationalStatusValue' | 'orderTrackingNumber' | 'orderType' | 'origin' | 'original' | 'patientOrderStatus' | 'patientOrderStatusValue' | 'patientStatusTimeline' | 'paymentStatus' | 'paymentStatusDisplay' | 'payments' | 'prescriberUser' | 'redirectUrl' | 'resendOrders' | 'serviceCharges' | 'shippingAddress' | 'shippingMethod' | 'shippingMethodName' | 'shippingMethods' | 'shippingPrice' | 'shippingTaxClass' | 'shippingTaxClassMetadata' | 'shippingTaxClassName' | 'shippingTaxClassPrivateMetadata' | 'shippingTaxRate' | 'status' | 'statusDisplay' | 'subscriptionSharedData' | 'subtotal' | 'taxExemption' | 'taxLabel' | 'token' | 'total' | 'totalAuthorizePending' | 'totalAuthorized' | 'totalBalance' | 'totalCancelPending' | 'totalCanceled' | 'totalCaptured' | 'totalChargePending' | 'totalCharged' | 'totalGrantedRefund' | 'totalRefundPending' | 'totalRefunded' | 'totalRemainingGrant' | 'trackingClientId' | 'transactions' | 'translatedDiscountName' | 'undiscountedShippingPrice' | 'undiscountedTotal' | 'updatedAt' | 'user' | 'userEmail' | 'voucher' | 'voucherCode' | 'voucherDiscount' | 'weight' | ArchivedOrderKeySpecifier)[];
 export type ArchivedOrderFieldPolicy = {
 	actions?: FieldPolicy<any> | FieldReadFunction<any>,
 	assessmentData?: FieldPolicy<any> | FieldReadFunction<any>,
 	authorizeStatus?: FieldPolicy<any> | FieldReadFunction<any>,
 	availableCollectionPoints?: FieldPolicy<any> | FieldReadFunction<any>,
 	availableShippingMethods?: FieldPolicy<any> | FieldReadFunction<any>,
+	bcOrderId?: FieldPolicy<any> | FieldReadFunction<any>,
 	billingAddress?: FieldPolicy<any> | FieldReadFunction<any>,
 	canAddDeleteItems?: FieldPolicy<any> | FieldReadFunction<any>,
 	canFinalize?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -43820,6 +44000,7 @@ export type ArchivedOrderFieldPolicy = {
 	paymentStatus?: FieldPolicy<any> | FieldReadFunction<any>,
 	paymentStatusDisplay?: FieldPolicy<any> | FieldReadFunction<any>,
 	payments?: FieldPolicy<any> | FieldReadFunction<any>,
+	prescriberUser?: FieldPolicy<any> | FieldReadFunction<any>,
 	redirectUrl?: FieldPolicy<any> | FieldReadFunction<any>,
 	resendOrders?: FieldPolicy<any> | FieldReadFunction<any>,
 	serviceCharges?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -44259,6 +44440,31 @@ export type AutoSuggestFieldPolicy = {
 	image?: FieldPolicy<any> | FieldReadFunction<any>,
 	text?: FieldPolicy<any> | FieldReadFunction<any>,
 	textType?: FieldPolicy<any> | FieldReadFunction<any>
+};
+export type BCSyncAuditCountableConnectionKeySpecifier = ('edges' | 'pageInfo' | 'totalCount' | BCSyncAuditCountableConnectionKeySpecifier)[];
+export type BCSyncAuditCountableConnectionFieldPolicy = {
+	edges?: FieldPolicy<any> | FieldReadFunction<any>,
+	pageInfo?: FieldPolicy<any> | FieldReadFunction<any>,
+	totalCount?: FieldPolicy<any> | FieldReadFunction<any>
+};
+export type BCSyncAuditCountableEdgeKeySpecifier = ('cursor' | 'node' | BCSyncAuditCountableEdgeKeySpecifier)[];
+export type BCSyncAuditCountableEdgeFieldPolicy = {
+	cursor?: FieldPolicy<any> | FieldReadFunction<any>,
+	node?: FieldPolicy<any> | FieldReadFunction<any>
+};
+export type BCSyncAuditTypeKeySpecifier = ('createdAt' | 'errorReason' | 'eventName' | 'eventPayloadObj' | 'eventStatus' | 'id' | 'lastRetryAt' | 'lastRetryError' | 'noRetries' | 'orderNumber' | 'successResponse' | BCSyncAuditTypeKeySpecifier)[];
+export type BCSyncAuditTypeFieldPolicy = {
+	createdAt?: FieldPolicy<any> | FieldReadFunction<any>,
+	errorReason?: FieldPolicy<any> | FieldReadFunction<any>,
+	eventName?: FieldPolicy<any> | FieldReadFunction<any>,
+	eventPayloadObj?: FieldPolicy<any> | FieldReadFunction<any>,
+	eventStatus?: FieldPolicy<any> | FieldReadFunction<any>,
+	id?: FieldPolicy<any> | FieldReadFunction<any>,
+	lastRetryAt?: FieldPolicy<any> | FieldReadFunction<any>,
+	lastRetryError?: FieldPolicy<any> | FieldReadFunction<any>,
+	noRetries?: FieldPolicy<any> | FieldReadFunction<any>,
+	orderNumber?: FieldPolicy<any> | FieldReadFunction<any>,
+	successResponse?: FieldPolicy<any> | FieldReadFunction<any>
 };
 export type BulkProductErrorKeySpecifier = ('attributes' | 'channels' | 'code' | 'field' | 'index' | 'message' | 'values' | 'warehouses' | BulkProductErrorKeySpecifier)[];
 export type BulkProductErrorFieldPolicy = {
@@ -44969,8 +45175,9 @@ export type CollectionUpdatedFieldPolicy = {
 	recipient?: FieldPolicy<any> | FieldReadFunction<any>,
 	version?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type ConditionKeySpecifier = ('categories' | 'channel' | 'description' | 'globalConditionId' | 'id' | 'image' | 'imageAlt' | 'metadata' | 'metafield' | 'metafields' | 'name' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'products' | 'requiresQualifierCheck' | 'seoDescription' | 'seoTitle' | 'slug' | 'trackingEnabled' | 'translation' | ConditionKeySpecifier)[];
+export type ConditionKeySpecifier = ('bcConditionId' | 'categories' | 'channel' | 'description' | 'globalConditionId' | 'id' | 'image' | 'imageAlt' | 'metadata' | 'metafield' | 'metafields' | 'name' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'products' | 'requiresQualifierCheck' | 'seoDescription' | 'seoTitle' | 'slug' | 'trackingEnabled' | 'translation' | ConditionKeySpecifier)[];
 export type ConditionFieldPolicy = {
+	bcConditionId?: FieldPolicy<any> | FieldReadFunction<any>,
 	categories?: FieldPolicy<any> | FieldReadFunction<any>,
 	channel?: FieldPolicy<any> | FieldReadFunction<any>,
 	description?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -45133,10 +45340,11 @@ export type CustomAccountRegisterFieldPolicy = {
 	token?: FieldPolicy<any> | FieldReadFunction<any>,
 	user?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type CustomCategoryKeySpecifier = ('ancestors' | 'backgroundImage' | 'children' | 'conditions' | 'description' | 'descriptionJson' | 'globalCategoryId' | 'id' | 'level' | 'metadata' | 'metafield' | 'metafields' | 'name' | 'parent' | 'popularTreatments' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'products' | 'seoDescription' | 'seoTitle' | 'slug' | 'translation' | 'updatedAt' | CustomCategoryKeySpecifier)[];
+export type CustomCategoryKeySpecifier = ('ancestors' | 'backgroundImage' | 'bcCategoryId' | 'children' | 'conditions' | 'description' | 'descriptionJson' | 'globalCategoryId' | 'id' | 'level' | 'metadata' | 'metafield' | 'metafields' | 'name' | 'parent' | 'popularTreatments' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'products' | 'seoDescription' | 'seoTitle' | 'slug' | 'translation' | 'updatedAt' | CustomCategoryKeySpecifier)[];
 export type CustomCategoryFieldPolicy = {
 	ancestors?: FieldPolicy<any> | FieldReadFunction<any>,
 	backgroundImage?: FieldPolicy<any> | FieldReadFunction<any>,
+	bcCategoryId?: FieldPolicy<any> | FieldReadFunction<any>,
 	children?: FieldPolicy<any> | FieldReadFunction<any>,
 	conditions?: FieldPolicy<any> | FieldReadFunction<any>,
 	description?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -45497,9 +45705,10 @@ export type CustomProductUpdateFieldPolicy = {
 	product?: FieldPolicy<any> | FieldReadFunction<any>,
 	productErrors?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type CustomProductVariantKeySpecifier = ('attributes' | 'channel' | 'channelListings' | 'created' | 'digitalContent' | 'externalReference' | 'globalVariantId' | 'gtinId' | 'id' | 'images' | 'margin' | 'media' | 'medicationName' | 'metadata' | 'metafield' | 'metafields' | 'name' | 'numberOfLables' | 'packSize' | 'preorder' | 'pricePerDose' | 'pricing' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'product' | 'qty' | 'qtyMeasurementUnit' | 'quantityAvailable' | 'quantityLimitPerCustomer' | 'quantityOrdered' | 'revenue' | 'sku' | 'snomedId' | 'stockStatus' | 'stocks' | 'strength' | 'strengthMeasurementUnit' | 'subscriptions' | 'thresholdQuantity' | 'trackInventory' | 'translation' | 'treatmentDuration' | 'updatedAt' | 'weight' | CustomProductVariantKeySpecifier)[];
+export type CustomProductVariantKeySpecifier = ('attributes' | 'bcProductId' | 'channel' | 'channelListings' | 'created' | 'digitalContent' | 'externalReference' | 'globalVariantId' | 'gtinId' | 'id' | 'images' | 'margin' | 'media' | 'medicationName' | 'metadata' | 'metafield' | 'metafields' | 'name' | 'numberOfLables' | 'packSize' | 'preorder' | 'pricePerDose' | 'pricing' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'product' | 'qty' | 'qtyMeasurementUnit' | 'quantityAvailable' | 'quantityLimitPerCustomer' | 'quantityOrdered' | 'revenue' | 'sku' | 'snomedId' | 'stockStatus' | 'stocks' | 'strength' | 'strengthMeasurementUnit' | 'subscriptions' | 'thresholdQuantity' | 'trackInventory' | 'translation' | 'treatmentDuration' | 'updatedAt' | 'weight' | CustomProductVariantKeySpecifier)[];
 export type CustomProductVariantFieldPolicy = {
 	attributes?: FieldPolicy<any> | FieldReadFunction<any>,
+	bcProductId?: FieldPolicy<any> | FieldReadFunction<any>,
 	channel?: FieldPolicy<any> | FieldReadFunction<any>,
 	channelListings?: FieldPolicy<any> | FieldReadFunction<any>,
 	created?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -46111,6 +46320,12 @@ export type ForgeCheckoutCustomerAttachFieldPolicy = {
 	checkoutErrors?: FieldPolicy<any> | FieldReadFunction<any>,
 	errors?: FieldPolicy<any> | FieldReadFunction<any>
 };
+export type ForgeCheckoutDeliveryDetailDetachKeySpecifier = ('checkout' | 'checkoutErrors' | 'errors' | ForgeCheckoutDeliveryDetailDetachKeySpecifier)[];
+export type ForgeCheckoutDeliveryDetailDetachFieldPolicy = {
+	checkout?: FieldPolicy<any> | FieldReadFunction<any>,
+	checkoutErrors?: FieldPolicy<any> | FieldReadFunction<any>,
+	errors?: FieldPolicy<any> | FieldReadFunction<any>
+};
 export type ForgeCheckoutDeliveryMethodUpdateKeySpecifier = ('checkout' | 'errors' | ForgeCheckoutDeliveryMethodUpdateKeySpecifier)[];
 export type ForgeCheckoutDeliveryMethodUpdateFieldPolicy = {
 	checkout?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -46189,13 +46404,14 @@ export type ForgeOneTimeOrderApproveFieldPolicy = {
 	order?: FieldPolicy<any> | FieldReadFunction<any>,
 	orderErrors?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type ForgeOrderKeySpecifier = ('actions' | 'assessmentData' | 'authorizeStatus' | 'availableCollectionPoints' | 'availableShippingMethods' | 'billingAddress' | 'canAddDeleteItems' | 'canFinalize' | 'canResend' | 'channel' | 'chargeStatus' | 'checkoutId' | 'collectionPointName' | 'created' | 'customerNote' | 'deliveryMethod' | 'discount' | 'discountName' | 'discounts' | 'displayGrossPrices' | 'errors' | 'events' | 'externalReference' | 'forgeAdditionalPayments' | 'forgeInvoices' | 'forgeLastAdditionalPaymentCaptured' | 'forgeLastOriginalPaymentCaptured' | 'forgeOrderActions' | 'forgeOrderEvents' | 'forgeOriginalPaymentRefunded' | 'forgePaymentStatus' | 'fulfillments' | 'giftCards' | 'grantedRefunds' | 'id' | 'invoices' | 'isPaid' | 'isShippingRequired' | 'languageCode' | 'languageCodeEnum' | 'lastDispatchedOrder' | 'lastOperationalStatusUpdatedAt' | 'lastOrderDispatchedAt' | 'lines' | 'linkedOrders' | 'metadata' | 'metafield' | 'metafields' | 'number' | 'operationalStatus' | 'operationalStatusValue' | 'orderTrackingNumber' | 'orderType' | 'origin' | 'original' | 'patientOrderStatus' | 'patientOrderStatusValue' | 'patientStatusTimeline' | 'paymentStatus' | 'paymentStatusDisplay' | 'payments' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'redirectUrl' | 'resendOrders' | 'serviceCharges' | 'shippingAddress' | 'shippingMethod' | 'shippingMethodName' | 'shippingMethods' | 'shippingPrice' | 'shippingTaxClass' | 'shippingTaxClassMetadata' | 'shippingTaxClassName' | 'shippingTaxClassPrivateMetadata' | 'shippingTaxRate' | 'status' | 'statusDisplay' | 'subscriptionSharedData' | 'subtotal' | 'taxExemption' | 'taxLabel' | 'token' | 'total' | 'totalAuthorizePending' | 'totalAuthorized' | 'totalBalance' | 'totalCancelPending' | 'totalCanceled' | 'totalCaptured' | 'totalChargePending' | 'totalCharged' | 'totalGrantedRefund' | 'totalRefundPending' | 'totalRefunded' | 'totalRemainingGrant' | 'trackingClientId' | 'transactions' | 'translatedDiscountName' | 'undiscountedShippingPrice' | 'undiscountedTotal' | 'updatedAt' | 'user' | 'userEmail' | 'voucher' | 'voucherCode' | 'voucherDiscount' | 'weight' | ForgeOrderKeySpecifier)[];
+export type ForgeOrderKeySpecifier = ('actions' | 'assessmentData' | 'authorizeStatus' | 'availableCollectionPoints' | 'availableShippingMethods' | 'bcOrderId' | 'billingAddress' | 'canAddDeleteItems' | 'canFinalize' | 'canResend' | 'channel' | 'chargeStatus' | 'checkoutId' | 'collectionPointName' | 'created' | 'customerNote' | 'deliveryMethod' | 'discount' | 'discountName' | 'discounts' | 'displayGrossPrices' | 'errors' | 'events' | 'externalReference' | 'forgeAdditionalPayments' | 'forgeInvoices' | 'forgeLastAdditionalPaymentCaptured' | 'forgeLastOriginalPaymentCaptured' | 'forgeOrderActions' | 'forgeOrderEvents' | 'forgeOriginalPaymentRefunded' | 'forgePaymentStatus' | 'fulfillments' | 'giftCards' | 'grantedRefunds' | 'id' | 'invoices' | 'isPaid' | 'isShippingRequired' | 'languageCode' | 'languageCodeEnum' | 'lastDispatchedOrder' | 'lastOperationalStatusUpdatedAt' | 'lastOrderDispatchedAt' | 'lines' | 'linkedOrders' | 'metadata' | 'metafield' | 'metafields' | 'number' | 'operationalStatus' | 'operationalStatusValue' | 'orderTrackingNumber' | 'orderType' | 'origin' | 'original' | 'patientOrderStatus' | 'patientOrderStatusValue' | 'patientStatusTimeline' | 'paymentStatus' | 'paymentStatusDisplay' | 'payments' | 'prescriberUser' | 'privateMetadata' | 'privateMetafield' | 'privateMetafields' | 'redirectUrl' | 'resendOrders' | 'serviceCharges' | 'shippingAddress' | 'shippingMethod' | 'shippingMethodName' | 'shippingMethods' | 'shippingPrice' | 'shippingTaxClass' | 'shippingTaxClassMetadata' | 'shippingTaxClassName' | 'shippingTaxClassPrivateMetadata' | 'shippingTaxRate' | 'status' | 'statusDisplay' | 'subscriptionSharedData' | 'subtotal' | 'taxExemption' | 'taxLabel' | 'token' | 'total' | 'totalAuthorizePending' | 'totalAuthorized' | 'totalBalance' | 'totalCancelPending' | 'totalCanceled' | 'totalCaptured' | 'totalChargePending' | 'totalCharged' | 'totalGrantedRefund' | 'totalRefundPending' | 'totalRefunded' | 'totalRemainingGrant' | 'trackingClientId' | 'transactions' | 'translatedDiscountName' | 'undiscountedShippingPrice' | 'undiscountedTotal' | 'updatedAt' | 'user' | 'userEmail' | 'voucher' | 'voucherCode' | 'voucherDiscount' | 'weight' | ForgeOrderKeySpecifier)[];
 export type ForgeOrderFieldPolicy = {
 	actions?: FieldPolicy<any> | FieldReadFunction<any>,
 	assessmentData?: FieldPolicy<any> | FieldReadFunction<any>,
 	authorizeStatus?: FieldPolicy<any> | FieldReadFunction<any>,
 	availableCollectionPoints?: FieldPolicy<any> | FieldReadFunction<any>,
 	availableShippingMethods?: FieldPolicy<any> | FieldReadFunction<any>,
+	bcOrderId?: FieldPolicy<any> | FieldReadFunction<any>,
 	billingAddress?: FieldPolicy<any> | FieldReadFunction<any>,
 	canAddDeleteItems?: FieldPolicy<any> | FieldReadFunction<any>,
 	canFinalize?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -46252,6 +46468,7 @@ export type ForgeOrderFieldPolicy = {
 	paymentStatus?: FieldPolicy<any> | FieldReadFunction<any>,
 	paymentStatusDisplay?: FieldPolicy<any> | FieldReadFunction<any>,
 	payments?: FieldPolicy<any> | FieldReadFunction<any>,
+	prescriberUser?: FieldPolicy<any> | FieldReadFunction<any>,
 	privateMetadata?: FieldPolicy<any> | FieldReadFunction<any>,
 	privateMetafield?: FieldPolicy<any> | FieldReadFunction<any>,
 	privateMetafields?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -46409,6 +46626,12 @@ export type ForgeOrderMarkAsPaidFieldPolicy = {
 	order?: FieldPolicy<any> | FieldReadFunction<any>,
 	orderErrors?: FieldPolicy<any> | FieldReadFunction<any>
 };
+export type ForgeOrderPatientStatusUpdateKeySpecifier = ('errors' | 'order' | 'orderErrors' | ForgeOrderPatientStatusUpdateKeySpecifier)[];
+export type ForgeOrderPatientStatusUpdateFieldPolicy = {
+	errors?: FieldPolicy<any> | FieldReadFunction<any>,
+	order?: FieldPolicy<any> | FieldReadFunction<any>,
+	orderErrors?: FieldPolicy<any> | FieldReadFunction<any>
+};
 export type ForgeOrderQueueCountsKeySpecifier = ('fulfillmentQueue' | 'pctQueue' | 'pharmacistQueue' | 'prescriberQueue' | 'totalOrdersInFlight' | ForgeOrderQueueCountsKeySpecifier)[];
 export type ForgeOrderQueueCountsFieldPolicy = {
 	fulfillmentQueue?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -46499,6 +46722,12 @@ export type ForgePaymentLinkSendFieldPolicy = {
 	transaction?: FieldPolicy<any> | FieldReadFunction<any>,
 	transactionEvent?: FieldPolicy<any> | FieldReadFunction<any>
 };
+export type ForgePaymentStatusCheckKeySpecifier = ('errors' | 'isSucceeded' | 'paymentErrors' | ForgePaymentStatusCheckKeySpecifier)[];
+export type ForgePaymentStatusCheckFieldPolicy = {
+	errors?: FieldPolicy<any> | FieldReadFunction<any>,
+	isSucceeded?: FieldPolicy<any> | FieldReadFunction<any>,
+	paymentErrors?: FieldPolicy<any> | FieldReadFunction<any>
+};
 export type ForgeProductRestrictionsWhitelistCountableConnectionKeySpecifier = ('edges' | 'pageInfo' | 'totalCount' | ForgeProductRestrictionsWhitelistCountableConnectionKeySpecifier)[];
 export type ForgeProductRestrictionsWhitelistCountableConnectionFieldPolicy = {
 	edges?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -46585,6 +46814,15 @@ export type ForgeStatusCountFieldPolicy = {
 	count?: FieldPolicy<any> | FieldReadFunction<any>,
 	displayName?: FieldPolicy<any> | FieldReadFunction<any>,
 	status?: FieldPolicy<any> | FieldReadFunction<any>
+};
+export type ForgeStockKeySpecifier = ('id' | 'productVariant' | 'quantity' | 'quantityAllocated' | 'quantityReserved' | 'warehouse' | ForgeStockKeySpecifier)[];
+export type ForgeStockFieldPolicy = {
+	id?: FieldPolicy<any> | FieldReadFunction<any>,
+	productVariant?: FieldPolicy<any> | FieldReadFunction<any>,
+	quantity?: FieldPolicy<any> | FieldReadFunction<any>,
+	quantityAllocated?: FieldPolicy<any> | FieldReadFunction<any>,
+	quantityReserved?: FieldPolicy<any> | FieldReadFunction<any>,
+	warehouse?: FieldPolicy<any> | FieldReadFunction<any>
 };
 export type ForgeSubscriptionKeySpecifier = ('createdAt' | 'currency' | 'fromRetailPrice' | 'fromSalePrice' | 'id' | 'name' | 'overview' | 'product' | 'subscriptionStatus' | 'subscriptionType' | 'subscriptionVariants' | 'updatedAt' | 'usp1' | 'usp2' | 'usp3' | 'usp4' | ForgeSubscriptionKeySpecifier)[];
 export type ForgeSubscriptionFieldPolicy = {
@@ -47543,7 +47781,7 @@ export type MoneyRangeFieldPolicy = {
 	start?: FieldPolicy<any> | FieldReadFunction<any>,
 	stop?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type MutationKeySpecifier = ('accountAddressCreate' | 'accountAddressDelete' | 'accountAddressUpdate' | 'accountDelete' | 'accountRegister' | 'accountRequestDeletion' | 'accountSetDefaultAddress' | 'accountUpdate' | 'addressCreate' | 'addressDelete' | 'addressSetDefault' | 'addressUpdate' | 'appActivate' | 'appCreate' | 'appDeactivate' | 'appDelete' | 'appDeleteFailedInstallation' | 'appFetchManifest' | 'appInstall' | 'appRetryInstall' | 'appTokenCreate' | 'appTokenDelete' | 'appTokenVerify' | 'appUpdate' | 'assignNavigation' | 'assignWarehouseShippingZone' | 'attributeBulkCreate' | 'attributeBulkDelete' | 'attributeBulkTranslate' | 'attributeBulkUpdate' | 'attributeCreate' | 'attributeDelete' | 'attributeReorderValues' | 'attributeTranslate' | 'attributeUpdate' | 'attributeValueBulkDelete' | 'attributeValueBulkTranslate' | 'attributeValueCreate' | 'attributeValueDelete' | 'attributeValueTranslate' | 'attributeValueUpdate' | 'categoryBulkDelete' | 'categoryCreate' | 'categoryDelete' | 'categoryTranslate' | 'categoryUpdate' | 'channelActivate' | 'channelCreate' | 'channelDeactivate' | 'channelDelete' | 'channelReorderWarehouses' | 'channelUpdate' | 'checkoutAddPromoCode' | 'checkoutBillingAddressUpdate' | 'checkoutComplete' | 'checkoutCreate' | 'checkoutCreateFromOrder' | 'checkoutCustomerAttach' | 'checkoutCustomerDetach' | 'checkoutDeliveryMethodUpdate' | 'checkoutEmailUpdate' | 'checkoutLanguageCodeUpdate' | 'checkoutLineDelete' | 'checkoutLinesAdd' | 'checkoutLinesDelete' | 'checkoutLinesUpdate' | 'checkoutPaymentCreate' | 'checkoutRemovePromoCode' | 'checkoutShippingAddressUpdate' | 'checkoutShippingMethodUpdate' | 'collectionAddProducts' | 'collectionBulkDelete' | 'collectionChannelListingUpdate' | 'collectionCreate' | 'collectionDelete' | 'collectionRemoveProducts' | 'collectionReorderProducts' | 'collectionTranslate' | 'collectionUpdate' | 'conditionAddCategories' | 'conditionAddProducts' | 'conditionBulkDelete' | 'conditionCreate' | 'conditionDelete' | 'conditionRemoveCategories' | 'conditionRemoveProducts' | 'conditionUpdate' | 'confirmAccount' | 'confirmEmailChange' | 'createPaymentCard' | 'createWarehouse' | 'customAccountRegister' | 'customCategoryCreate' | 'customCategoryUpdate' | 'customCheckoutCreate' | 'customCheckoutLinesAdd' | 'customCheckoutLinesUpdate' | 'customCollectionCreate' | 'customCollectionRemoveItems' | 'customCollectionUpdate' | 'customEmailTokenVerify' | 'customProductBulkArchivedUpdate' | 'customProductCreate' | 'customProductMediaCreate' | 'customProductMediaUpdate' | 'customProductUpdate' | 'customProductVariantCreate' | 'customProductVariantUpdate' | 'customProductWithVariantCreate' | 'customRequestPasswordReset' | 'customTokenCreate' | 'customerBulkDelete' | 'customerBulkUpdate' | 'customerCreate' | 'customerDelete' | 'customerUpdate' | 'deleteMetadata' | 'deletePaymentCard' | 'deletePrivateMetadata' | 'deleteWarehouse' | 'digitalContentCreate' | 'digitalContentDelete' | 'digitalContentUpdate' | 'digitalContentUrlCreate' | 'draftOrderBulkDelete' | 'draftOrderComplete' | 'draftOrderCreate' | 'draftOrderDelete' | 'draftOrderLinesBulkDelete' | 'draftOrderUpdate' | 'eventDeliveryRetry' | 'exportGiftCards' | 'exportProducts' | 'exportVoucherCodes' | 'externalAuthenticationUrl' | 'externalLogout' | 'externalNotificationTrigger' | 'externalObtainAccessTokens' | 'externalRefresh' | 'externalVerify' | 'fileUpload' | 'forgeAddOrderActivity' | 'forgeAdditionalPaymentRefund' | 'forgeAdminOrderUpdateLockClear' | 'forgeCheckoutApplyVoucher' | 'forgeCheckoutBillingAddressUpdate' | 'forgeCheckoutClear' | 'forgeCheckoutComplete' | 'forgeCheckoutCustomerAttach' | 'forgeCheckoutDeliveryMethodUpdate' | 'forgeCheckoutLineDelete' | 'forgeCheckoutRemoveVoucher' | 'forgeCheckoutShippingAddressUpdate' | 'forgeCreateProductWhitelistPatient' | 'forgeDeleteProductWhitelistPatient' | 'forgeExtraPaymentComplete' | 'forgeExtraTransactionInitialize' | 'forgeInvoiceResend' | 'forgeOneTimeOrderApprove' | 'forgeOrderCancelIncomplete' | 'forgeOrderLineAdd' | 'forgeOrderLineDelete' | 'forgeOrderMarkAsPaid' | 'forgeOrderResend' | 'forgeOrderSubscriptionCancel' | 'forgeOrderSubscriptionModifyAddons' | 'forgeOrderSubscriptionPauseResume' | 'forgeOrderSubscriptionSkipRefill' | 'forgeOrderSubscriptionUpdate' | 'forgeOrderUpdate' | 'forgePaymentLinkSend' | 'forgeQualifier' | 'forgeRefund' | 'forgeShippingMethodUpdate' | 'forgeSubscriptionCancellationReasonCreate' | 'forgeSubscriptionCancellationReasonDelete' | 'forgeSubscriptionCancellationReasonUpdate' | 'forgeSubscriptionCreate' | 'forgeSubscriptionDelete' | 'forgeSubscriptionFrequencyCreate' | 'forgeSubscriptionFrequencyDelete' | 'forgeSubscriptionFrequencyUpdate' | 'forgeSubscriptionOrderApprove' | 'forgeSubscriptionUpdate' | 'forgeUpdateProductWhitelistPatient' | 'forgeVoucherCreate' | 'forgeVoucherDelete' | 'forgeVoucherUpdate' | 'giftCardActivate' | 'giftCardAddNote' | 'giftCardBulkActivate' | 'giftCardBulkCreate' | 'giftCardBulkDeactivate' | 'giftCardBulkDelete' | 'giftCardCreate' | 'giftCardDeactivate' | 'giftCardDelete' | 'giftCardResend' | 'giftCardSettingsUpdate' | 'giftCardUpdate' | 'invoiceCreate' | 'invoiceDelete' | 'invoiceRequest' | 'invoiceRequestDelete' | 'invoiceSendNotification' | 'invoiceUpdate' | 'menuBulkDelete' | 'menuCreate' | 'menuDelete' | 'menuItemBulkDelete' | 'menuItemCreate' | 'menuItemDelete' | 'menuItemMove' | 'menuItemTranslate' | 'menuItemUpdate' | 'menuUpdate' | 'orderAddNote' | 'orderBulkCancel' | 'orderBulkCreate' | 'orderCancel' | 'orderCapture' | 'orderConfirm' | 'orderCreateFromCheckout' | 'orderDiscountAdd' | 'orderDiscountDelete' | 'orderDiscountUpdate' | 'orderFulfill' | 'orderFulfillmentApprove' | 'orderFulfillmentCancel' | 'orderFulfillmentRefundProducts' | 'orderFulfillmentReturnProducts' | 'orderFulfillmentUpdateTracking' | 'orderGrantRefundCreate' | 'orderGrantRefundUpdate' | 'orderLineDelete' | 'orderLineDiscountRemove' | 'orderLineDiscountUpdate' | 'orderLineUpdate' | 'orderLinesCreate' | 'orderMarkAsPaid' | 'orderNoteAdd' | 'orderNoteUpdate' | 'orderRefund' | 'orderSettingsUpdate' | 'orderUpdate' | 'orderUpdateShipping' | 'orderVoid' | 'pageAttributeAssign' | 'pageAttributeUnassign' | 'pageBulkDelete' | 'pageBulkPublish' | 'pageCreate' | 'pageDelete' | 'pageReorderAttributeValues' | 'pageTranslate' | 'pageTypeBulkDelete' | 'pageTypeCreate' | 'pageTypeDelete' | 'pageTypeReorderAttributes' | 'pageTypeUpdate' | 'pageUpdate' | 'passwordChange' | 'paymentCapture' | 'paymentCheckBalance' | 'paymentGatewayInitialize' | 'paymentGatewayInitializeTokenization' | 'paymentInitialize' | 'paymentMethodInitializeTokenization' | 'paymentMethodProcessTokenization' | 'paymentRefund' | 'paymentVoid' | 'permissionGroupCreate' | 'permissionGroupDelete' | 'permissionGroupUpdate' | 'pluginUpdate' | 'productAttributeAssign' | 'productAttributeAssignmentUpdate' | 'productAttributeUnassign' | 'productBulkCreate' | 'productBulkDelete' | 'productBulkTranslate' | 'productChannelListingUpdate' | 'productCreate' | 'productDelete' | 'productGroupCreate' | 'productGroupDelete' | 'productGroupUpdate' | 'productMediaBulkDelete' | 'productMediaCreate' | 'productMediaDelete' | 'productMediaReorder' | 'productMediaUpdate' | 'productReorderAttributeValues' | 'productTranslate' | 'productTypeBulkDelete' | 'productTypeCreate' | 'productTypeDelete' | 'productTypeReorderAttributes' | 'productTypeUpdate' | 'productUpdate' | 'productVariantBulkCreate' | 'productVariantBulkDelete' | 'productVariantBulkTranslate' | 'productVariantBulkUpdate' | 'productVariantChannelListingUpdate' | 'productVariantCreate' | 'productVariantDelete' | 'productVariantPreorderDeactivate' | 'productVariantReorder' | 'productVariantReorderAttributeValues' | 'productVariantSetDefault' | 'productVariantStocksCreate' | 'productVariantStocksDelete' | 'productVariantStocksUpdate' | 'productVariantTranslate' | 'productVariantUpdate' | 'promotionBulkDelete' | 'promotionCreate' | 'promotionDelete' | 'promotionRuleCreate' | 'promotionRuleDelete' | 'promotionRuleTranslate' | 'promotionRuleUpdate' | 'promotionTranslate' | 'promotionUpdate' | 'requestEmailChange' | 'requestPasswordReset' | 'saleBulkDelete' | 'saleCataloguesAdd' | 'saleCataloguesRemove' | 'saleChannelListingUpdate' | 'saleCreate' | 'saleDelete' | 'saleTranslate' | 'saleUpdate' | 'sendConfirmationEmail' | 'sendOtp' | 'serviceChargeCreate' | 'serviceChargeDelete' | 'serviceChargeUpdate' | 'setPassword' | 'shippingMethodChannelListingUpdate' | 'shippingPriceBulkDelete' | 'shippingPriceCreate' | 'shippingPriceDelete' | 'shippingPriceExcludeProducts' | 'shippingPriceRemoveProductFromExclude' | 'shippingPriceTranslate' | 'shippingPriceUpdate' | 'shippingRestrictionCreate' | 'shippingRestrictionUpdate' | 'shippingZoneBulkDelete' | 'shippingZoneCreate' | 'shippingZoneDelete' | 'shippingZoneUpdate' | 'shopAddressUpdate' | 'shopDomainUpdate' | 'shopFetchTaxRates' | 'shopSettingsTranslate' | 'shopSettingsUpdate' | 'staffBulkDelete' | 'staffCreate' | 'staffDelete' | 'staffNotificationRecipientCreate' | 'staffNotificationRecipientDelete' | 'staffNotificationRecipientUpdate' | 'staffUpdate' | 'stockBulkUpdate' | 'storedPaymentMethodRequestDelete' | 'taxClassCreate' | 'taxClassDelete' | 'taxClassUpdate' | 'taxConfigurationUpdate' | 'taxCountryConfigurationDelete' | 'taxCountryConfigurationUpdate' | 'taxExemptionManage' | 'tokenCreate' | 'tokenRefresh' | 'tokenVerify' | 'tokensDeactivateAll' | 'transactionCreate' | 'transactionEventReport' | 'transactionInitialize' | 'transactionProcess' | 'transactionRequestAction' | 'transactionRequestRefundForGrantedRefund' | 'transactionUpdate' | 'unassignWarehouseShippingZone' | 'updateMetadata' | 'updatePaymentCard' | 'updatePrivateMetadata' | 'updateWarehouse' | 'userAvatarDelete' | 'userAvatarUpdate' | 'userBulkSetActive' | 'userViewSettingUpdate' | 'variantMediaAssign' | 'variantMediaUnassign' | 'verifyOtp' | 'voucherBulkDelete' | 'voucherCataloguesAdd' | 'voucherCataloguesRemove' | 'voucherChannelListingUpdate' | 'voucherCodeBulkDelete' | 'voucherCreate' | 'voucherDelete' | 'voucherTranslate' | 'voucherUpdate' | 'webhookCreate' | 'webhookDelete' | 'webhookDryRun' | 'webhookTrigger' | 'webhookUpdate' | MutationKeySpecifier)[];
+export type MutationKeySpecifier = ('accountAddressCreate' | 'accountAddressDelete' | 'accountAddressUpdate' | 'accountDelete' | 'accountRegister' | 'accountRequestDeletion' | 'accountSetDefaultAddress' | 'accountUpdate' | 'addressCreate' | 'addressDelete' | 'addressSetDefault' | 'addressUpdate' | 'appActivate' | 'appCreate' | 'appDeactivate' | 'appDelete' | 'appDeleteFailedInstallation' | 'appFetchManifest' | 'appInstall' | 'appRetryInstall' | 'appTokenCreate' | 'appTokenDelete' | 'appTokenVerify' | 'appUpdate' | 'assignNavigation' | 'assignWarehouseShippingZone' | 'attributeBulkCreate' | 'attributeBulkDelete' | 'attributeBulkTranslate' | 'attributeBulkUpdate' | 'attributeCreate' | 'attributeDelete' | 'attributeReorderValues' | 'attributeTranslate' | 'attributeUpdate' | 'attributeValueBulkDelete' | 'attributeValueBulkTranslate' | 'attributeValueCreate' | 'attributeValueDelete' | 'attributeValueTranslate' | 'attributeValueUpdate' | 'categoryBulkDelete' | 'categoryCreate' | 'categoryDelete' | 'categoryTranslate' | 'categoryUpdate' | 'channelActivate' | 'channelCreate' | 'channelDeactivate' | 'channelDelete' | 'channelReorderWarehouses' | 'channelUpdate' | 'checkoutAddPromoCode' | 'checkoutBillingAddressUpdate' | 'checkoutComplete' | 'checkoutCreate' | 'checkoutCreateFromOrder' | 'checkoutCustomerAttach' | 'checkoutCustomerDetach' | 'checkoutDeliveryMethodUpdate' | 'checkoutEmailUpdate' | 'checkoutLanguageCodeUpdate' | 'checkoutLineDelete' | 'checkoutLinesAdd' | 'checkoutLinesDelete' | 'checkoutLinesUpdate' | 'checkoutPaymentCreate' | 'checkoutRemovePromoCode' | 'checkoutShippingAddressUpdate' | 'checkoutShippingMethodUpdate' | 'collectionAddProducts' | 'collectionBulkDelete' | 'collectionChannelListingUpdate' | 'collectionCreate' | 'collectionDelete' | 'collectionRemoveProducts' | 'collectionReorderProducts' | 'collectionTranslate' | 'collectionUpdate' | 'conditionAddCategories' | 'conditionAddProducts' | 'conditionBulkDelete' | 'conditionCreate' | 'conditionDelete' | 'conditionRemoveCategories' | 'conditionRemoveProducts' | 'conditionUpdate' | 'confirmAccount' | 'confirmEmailChange' | 'createPaymentCard' | 'createWarehouse' | 'customAccountRegister' | 'customCategoryCreate' | 'customCategoryUpdate' | 'customCheckoutCreate' | 'customCheckoutLinesAdd' | 'customCheckoutLinesUpdate' | 'customCollectionCreate' | 'customCollectionRemoveItems' | 'customCollectionUpdate' | 'customEmailTokenVerify' | 'customProductBulkArchivedUpdate' | 'customProductCreate' | 'customProductMediaCreate' | 'customProductMediaUpdate' | 'customProductUpdate' | 'customProductVariantCreate' | 'customProductVariantUpdate' | 'customProductWithVariantCreate' | 'customRequestPasswordReset' | 'customTokenCreate' | 'customerBulkDelete' | 'customerBulkUpdate' | 'customerCreate' | 'customerDelete' | 'customerUpdate' | 'deleteMetadata' | 'deletePaymentCard' | 'deletePrivateMetadata' | 'deleteWarehouse' | 'digitalContentCreate' | 'digitalContentDelete' | 'digitalContentUpdate' | 'digitalContentUrlCreate' | 'draftOrderBulkDelete' | 'draftOrderComplete' | 'draftOrderCreate' | 'draftOrderDelete' | 'draftOrderLinesBulkDelete' | 'draftOrderUpdate' | 'eventDeliveryRetry' | 'exportGiftCards' | 'exportProducts' | 'exportVoucherCodes' | 'externalAuthenticationUrl' | 'externalLogout' | 'externalNotificationTrigger' | 'externalObtainAccessTokens' | 'externalRefresh' | 'externalVerify' | 'fileUpload' | 'forgeAddOrderActivity' | 'forgeAdditionalPaymentRefund' | 'forgeAdminOrderUpdateLockClear' | 'forgeCheckoutApplyVoucher' | 'forgeCheckoutBillingAddressUpdate' | 'forgeCheckoutClear' | 'forgeCheckoutComplete' | 'forgeCheckoutCustomerAttach' | 'forgeCheckoutDeliveryDetailDetach' | 'forgeCheckoutDeliveryMethodUpdate' | 'forgeCheckoutLineDelete' | 'forgeCheckoutRemoveVoucher' | 'forgeCheckoutShippingAddressUpdate' | 'forgeCreateProductWhitelistPatient' | 'forgeDeleteProductWhitelistPatient' | 'forgeExtraPaymentComplete' | 'forgeExtraTransactionInitialize' | 'forgeInvoiceResend' | 'forgeOneTimeOrderApprove' | 'forgeOrderCancelIncomplete' | 'forgeOrderLineAdd' | 'forgeOrderLineDelete' | 'forgeOrderMarkAsPaid' | 'forgeOrderPatientStatusUpdate' | 'forgeOrderResend' | 'forgeOrderSubscriptionCancel' | 'forgeOrderSubscriptionModifyAddons' | 'forgeOrderSubscriptionPauseResume' | 'forgeOrderSubscriptionSkipRefill' | 'forgeOrderSubscriptionUpdate' | 'forgeOrderUpdate' | 'forgePaymentLinkSend' | 'forgePaymentStatusCheck' | 'forgeQualifier' | 'forgeRefund' | 'forgeShippingMethodUpdate' | 'forgeSubscriptionCancellationReasonCreate' | 'forgeSubscriptionCancellationReasonDelete' | 'forgeSubscriptionCancellationReasonUpdate' | 'forgeSubscriptionCreate' | 'forgeSubscriptionDelete' | 'forgeSubscriptionFrequencyCreate' | 'forgeSubscriptionFrequencyDelete' | 'forgeSubscriptionFrequencyUpdate' | 'forgeSubscriptionOrderApprove' | 'forgeSubscriptionUpdate' | 'forgeUpdateProductWhitelistPatient' | 'forgeVoucherCreate' | 'forgeVoucherDelete' | 'forgeVoucherUpdate' | 'giftCardActivate' | 'giftCardAddNote' | 'giftCardBulkActivate' | 'giftCardBulkCreate' | 'giftCardBulkDeactivate' | 'giftCardBulkDelete' | 'giftCardCreate' | 'giftCardDeactivate' | 'giftCardDelete' | 'giftCardResend' | 'giftCardSettingsUpdate' | 'giftCardUpdate' | 'invoiceCreate' | 'invoiceDelete' | 'invoiceRequest' | 'invoiceRequestDelete' | 'invoiceSendNotification' | 'invoiceUpdate' | 'menuBulkDelete' | 'menuCreate' | 'menuDelete' | 'menuItemBulkDelete' | 'menuItemCreate' | 'menuItemDelete' | 'menuItemMove' | 'menuItemTranslate' | 'menuItemUpdate' | 'menuUpdate' | 'orderAddNote' | 'orderBulkCancel' | 'orderBulkCreate' | 'orderCancel' | 'orderCapture' | 'orderConfirm' | 'orderCreateFromCheckout' | 'orderDiscountAdd' | 'orderDiscountDelete' | 'orderDiscountUpdate' | 'orderFulfill' | 'orderFulfillmentApprove' | 'orderFulfillmentCancel' | 'orderFulfillmentRefundProducts' | 'orderFulfillmentReturnProducts' | 'orderFulfillmentUpdateTracking' | 'orderGrantRefundCreate' | 'orderGrantRefundUpdate' | 'orderLineDelete' | 'orderLineDiscountRemove' | 'orderLineDiscountUpdate' | 'orderLineUpdate' | 'orderLinesCreate' | 'orderMarkAsPaid' | 'orderNoteAdd' | 'orderNoteUpdate' | 'orderRefund' | 'orderSettingsUpdate' | 'orderUpdate' | 'orderUpdateShipping' | 'orderVoid' | 'pageAttributeAssign' | 'pageAttributeUnassign' | 'pageBulkDelete' | 'pageBulkPublish' | 'pageCreate' | 'pageDelete' | 'pageReorderAttributeValues' | 'pageTranslate' | 'pageTypeBulkDelete' | 'pageTypeCreate' | 'pageTypeDelete' | 'pageTypeReorderAttributes' | 'pageTypeUpdate' | 'pageUpdate' | 'passwordChange' | 'paymentCapture' | 'paymentCheckBalance' | 'paymentGatewayInitialize' | 'paymentGatewayInitializeTokenization' | 'paymentInitialize' | 'paymentMethodInitializeTokenization' | 'paymentMethodProcessTokenization' | 'paymentRefund' | 'paymentVoid' | 'permissionGroupCreate' | 'permissionGroupDelete' | 'permissionGroupUpdate' | 'pluginUpdate' | 'productAttributeAssign' | 'productAttributeAssignmentUpdate' | 'productAttributeUnassign' | 'productBulkCreate' | 'productBulkDelete' | 'productBulkTranslate' | 'productChannelListingUpdate' | 'productCreate' | 'productDelete' | 'productGroupCreate' | 'productGroupDelete' | 'productGroupUpdate' | 'productMediaBulkDelete' | 'productMediaCreate' | 'productMediaDelete' | 'productMediaReorder' | 'productMediaUpdate' | 'productReorderAttributeValues' | 'productTranslate' | 'productTypeBulkDelete' | 'productTypeCreate' | 'productTypeDelete' | 'productTypeReorderAttributes' | 'productTypeUpdate' | 'productUpdate' | 'productVariantBulkCreate' | 'productVariantBulkDelete' | 'productVariantBulkTranslate' | 'productVariantBulkUpdate' | 'productVariantChannelListingUpdate' | 'productVariantCreate' | 'productVariantDelete' | 'productVariantPreorderDeactivate' | 'productVariantReorder' | 'productVariantReorderAttributeValues' | 'productVariantSetDefault' | 'productVariantStocksCreate' | 'productVariantStocksDelete' | 'productVariantStocksUpdate' | 'productVariantTranslate' | 'productVariantUpdate' | 'promotionBulkDelete' | 'promotionCreate' | 'promotionDelete' | 'promotionRuleCreate' | 'promotionRuleDelete' | 'promotionRuleTranslate' | 'promotionRuleUpdate' | 'promotionTranslate' | 'promotionUpdate' | 'requestEmailChange' | 'requestPasswordReset' | 'saleBulkDelete' | 'saleCataloguesAdd' | 'saleCataloguesRemove' | 'saleChannelListingUpdate' | 'saleCreate' | 'saleDelete' | 'saleTranslate' | 'saleUpdate' | 'sendConfirmationEmail' | 'sendOtp' | 'serviceChargeCreate' | 'serviceChargeDelete' | 'serviceChargeUpdate' | 'setPassword' | 'shippingMethodChannelListingUpdate' | 'shippingPriceBulkDelete' | 'shippingPriceCreate' | 'shippingPriceDelete' | 'shippingPriceExcludeProducts' | 'shippingPriceRemoveProductFromExclude' | 'shippingPriceTranslate' | 'shippingPriceUpdate' | 'shippingRestrictionCreate' | 'shippingRestrictionUpdate' | 'shippingZoneBulkDelete' | 'shippingZoneCreate' | 'shippingZoneDelete' | 'shippingZoneUpdate' | 'shopAddressUpdate' | 'shopDomainUpdate' | 'shopFetchTaxRates' | 'shopSettingsTranslate' | 'shopSettingsUpdate' | 'staffBulkDelete' | 'staffCreate' | 'staffDelete' | 'staffNotificationRecipientCreate' | 'staffNotificationRecipientDelete' | 'staffNotificationRecipientUpdate' | 'staffUpdate' | 'stockBulkUpdate' | 'storedPaymentMethodRequestDelete' | 'taxClassCreate' | 'taxClassDelete' | 'taxClassUpdate' | 'taxConfigurationUpdate' | 'taxCountryConfigurationDelete' | 'taxCountryConfigurationUpdate' | 'taxExemptionManage' | 'tokenCreate' | 'tokenRefresh' | 'tokenVerify' | 'tokensDeactivateAll' | 'transactionCreate' | 'transactionEventReport' | 'transactionInitialize' | 'transactionProcess' | 'transactionRequestAction' | 'transactionRequestRefundForGrantedRefund' | 'transactionUpdate' | 'unassignWarehouseShippingZone' | 'updateMetadata' | 'updatePaymentCard' | 'updatePrivateMetadata' | 'updateWarehouse' | 'userAvatarDelete' | 'userAvatarUpdate' | 'userBulkSetActive' | 'userViewSettingUpdate' | 'variantMediaAssign' | 'variantMediaUnassign' | 'verifyOtp' | 'voucherBulkDelete' | 'voucherCataloguesAdd' | 'voucherCataloguesRemove' | 'voucherChannelListingUpdate' | 'voucherCodeBulkDelete' | 'voucherCreate' | 'voucherDelete' | 'voucherTranslate' | 'voucherUpdate' | 'webhookCreate' | 'webhookDelete' | 'webhookDryRun' | 'webhookTrigger' | 'webhookUpdate' | MutationKeySpecifier)[];
 export type MutationFieldPolicy = {
 	accountAddressCreate?: FieldPolicy<any> | FieldReadFunction<any>,
 	accountAddressDelete?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -47694,6 +47932,7 @@ export type MutationFieldPolicy = {
 	forgeCheckoutClear?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeCheckoutComplete?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeCheckoutCustomerAttach?: FieldPolicy<any> | FieldReadFunction<any>,
+	forgeCheckoutDeliveryDetailDetach?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeCheckoutDeliveryMethodUpdate?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeCheckoutLineDelete?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeCheckoutRemoveVoucher?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -47708,6 +47947,7 @@ export type MutationFieldPolicy = {
 	forgeOrderLineAdd?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeOrderLineDelete?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeOrderMarkAsPaid?: FieldPolicy<any> | FieldReadFunction<any>,
+	forgeOrderPatientStatusUpdate?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeOrderResend?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeOrderSubscriptionCancel?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeOrderSubscriptionModifyAddons?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -47716,6 +47956,7 @@ export type MutationFieldPolicy = {
 	forgeOrderSubscriptionUpdate?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeOrderUpdate?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgePaymentLinkSend?: FieldPolicy<any> | FieldReadFunction<any>,
+	forgePaymentStatusCheck?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeQualifier?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeRefund?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeShippingMethodUpdate?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -48531,7 +48772,7 @@ export type OrderSettingsUpdateFieldPolicy = {
 	orderSettings?: FieldPolicy<any> | FieldReadFunction<any>,
 	orderSettingsErrors?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type OrderSubscriptionSharedDataTypeKeySpecifier = ('addonVariants' | 'cancellationFeedback' | 'cancellationReason' | 'createdAt' | 'currentStatus' | 'currentStatusDate' | 'currentSubscriptionVariant' | 'currentTitrationStep' | 'currentVariant' | 'frequency' | 'id' | 'nextCheckInDate' | 'nextPaymentDate' | 'nextRefillDate' | 'order' | 'parentOrder' | 'pauseUntil' | 'skippedDates' | 'subscriptionData' | 'subscriptionPlan' | 'subscriptionStatus' | 'updatedAt' | OrderSubscriptionSharedDataTypeKeySpecifier)[];
+export type OrderSubscriptionSharedDataTypeKeySpecifier = ('addonVariants' | 'cancellationFeedback' | 'cancellationReason' | 'createdAt' | 'currentStatus' | 'currentStatusDate' | 'currentStatusValue' | 'currentSubscriptionVariant' | 'currentTitrationStep' | 'currentVariant' | 'frequency' | 'id' | 'nextCheckInDate' | 'nextPaymentDate' | 'nextRefillDate' | 'order' | 'parentOrder' | 'pauseUntil' | 'skippedDates' | 'subscriptionData' | 'subscriptionPlan' | 'subscriptionStatus' | 'updatedAt' | OrderSubscriptionSharedDataTypeKeySpecifier)[];
 export type OrderSubscriptionSharedDataTypeFieldPolicy = {
 	addonVariants?: FieldPolicy<any> | FieldReadFunction<any>,
 	cancellationFeedback?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -48539,6 +48780,7 @@ export type OrderSubscriptionSharedDataTypeFieldPolicy = {
 	createdAt?: FieldPolicy<any> | FieldReadFunction<any>,
 	currentStatus?: FieldPolicy<any> | FieldReadFunction<any>,
 	currentStatusDate?: FieldPolicy<any> | FieldReadFunction<any>,
+	currentStatusValue?: FieldPolicy<any> | FieldReadFunction<any>,
 	currentSubscriptionVariant?: FieldPolicy<any> | FieldReadFunction<any>,
 	currentTitrationStep?: FieldPolicy<any> | FieldReadFunction<any>,
 	currentVariant?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -50275,7 +50517,7 @@ export type PromotionUpdatedEventFieldPolicy = {
 	id?: FieldPolicy<any> | FieldReadFunction<any>,
 	type?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type QueryKeySpecifier = ('_entities' | '_service' | 'address' | 'addressValidationRules' | 'adminOrderUpdateLock' | 'app' | 'appExtension' | 'appExtensions' | 'apps' | 'appsInstallations' | 'archivedOrder' | 'archivedOrders' | 'attribute' | 'attributes' | 'australianStates' | 'autoSuggest' | 'categories' | 'category' | 'channel' | 'channels' | 'checkProductEligibility' | 'checkout' | 'checkoutLines' | 'checkouts' | 'collection' | 'collectionTypes' | 'collections' | 'condition' | 'conditions' | 'customCategories' | 'customCategory' | 'customCheckout' | 'customCheckoutLines' | 'customCheckouts' | 'customCollection' | 'customCollections' | 'customMe' | 'customProduct' | 'customProductVariant' | 'customProductVariants' | 'customProducts' | 'customers' | 'digitalContent' | 'digitalContents' | 'draftOrders' | 'exportFile' | 'exportFiles' | 'forgeAuditLogs' | 'forgeCheckAssessmentEligibility' | 'forgeOrder' | 'forgeOrderQueueCounts' | 'forgeOrderUpcomingRefillDates' | 'forgeOrders' | 'forgeProjectedSubscriptionPrice' | 'forgeSubscription' | 'forgeSubscriptionCancellationReason' | 'forgeSubscriptionCancellationReasons' | 'forgeSubscriptionFrequencies' | 'forgeSubscriptionFrequency' | 'forgeSubscriptions' | 'forgeVoucher' | 'forgeVouchers' | 'giftCard' | 'giftCardCurrencies' | 'giftCardSettings' | 'giftCardTags' | 'giftCards' | 'homepageEvents' | 'me' | 'menu' | 'menuItem' | 'menuItems' | 'menus' | 'operationalStatus' | 'order' | 'orderByToken' | 'orderSettings' | 'orders' | 'ordersTotal' | 'page' | 'pageType' | 'pageTypes' | 'pages' | 'patientOrderStatus' | 'payment' | 'payments' | 'permissionGroup' | 'permissionGroups' | 'plugin' | 'plugins' | 'product' | 'productGroup' | 'productGroups' | 'productRestrictionsWhitelist' | 'productRestrictionsWhitelists' | 'productSearch' | 'productType' | 'productTypes' | 'productVariant' | 'productVariants' | 'products' | 'promotion' | 'promotions' | 'reportProductSales' | 'sale' | 'sales' | 'serviceCharge' | 'serviceCharges' | 'shippingDeliveryRestriction' | 'shippingDeliveryRestrictions' | 'shippingMethod' | 'shippingMethods' | 'shippingZone' | 'shippingZones' | 'shop' | 'staffUsers' | 'stock' | 'stockStatusTypes' | 'stocks' | 'taxClass' | 'taxClasses' | 'taxConfiguration' | 'taxConfigurations' | 'taxCountryConfiguration' | 'taxCountryConfigurations' | 'taxTypes' | 'transaction' | 'translation' | 'translations' | 'treatmentTypes' | 'user' | 'userViewSetting' | 'voucher' | 'vouchers' | 'warehouse' | 'warehouses' | 'webhook' | 'webhookEvents' | 'webhookSamplePayload' | QueryKeySpecifier)[];
+export type QueryKeySpecifier = ('_entities' | '_service' | 'address' | 'addressValidationRules' | 'adminOrderUpdateLock' | 'app' | 'appExtension' | 'appExtensions' | 'apps' | 'appsInstallations' | 'archivedOrder' | 'archivedOrders' | 'attribute' | 'attributes' | 'australianStates' | 'autoSuggest' | 'categories' | 'category' | 'channel' | 'channels' | 'checkProductEligibility' | 'checkout' | 'checkoutLines' | 'checkouts' | 'collection' | 'collectionTypes' | 'collections' | 'condition' | 'conditions' | 'customCategories' | 'customCategory' | 'customCheckout' | 'customCheckoutLines' | 'customCheckouts' | 'customCollection' | 'customCollections' | 'customMe' | 'customProduct' | 'customProductVariant' | 'customProductVariants' | 'customProducts' | 'customers' | 'digitalContent' | 'digitalContents' | 'draftOrders' | 'exportFile' | 'exportFiles' | 'forgeAuditLogs' | 'forgeBcSyncAudits' | 'forgeCheckAssessmentEligibility' | 'forgeOrder' | 'forgeOrderQueueCounts' | 'forgeOrderUpcomingRefillDates' | 'forgeOrders' | 'forgeProjectedSubscriptionPrice' | 'forgeSubscription' | 'forgeSubscriptionCancellationReason' | 'forgeSubscriptionCancellationReasons' | 'forgeSubscriptionFrequencies' | 'forgeSubscriptionFrequency' | 'forgeSubscriptions' | 'forgeVoucher' | 'forgeVouchers' | 'giftCard' | 'giftCardCurrencies' | 'giftCardSettings' | 'giftCardTags' | 'giftCards' | 'homepageEvents' | 'me' | 'menu' | 'menuItem' | 'menuItems' | 'menus' | 'operationalStatus' | 'order' | 'orderByToken' | 'orderSettings' | 'orders' | 'ordersTotal' | 'page' | 'pageType' | 'pageTypes' | 'pages' | 'patientOrderStatus' | 'payment' | 'payments' | 'permissionGroup' | 'permissionGroups' | 'plugin' | 'plugins' | 'product' | 'productGroup' | 'productGroups' | 'productRestrictionsWhitelist' | 'productRestrictionsWhitelists' | 'productSearch' | 'productType' | 'productTypes' | 'productVariant' | 'productVariants' | 'products' | 'promotion' | 'promotions' | 'reportProductSales' | 'sale' | 'sales' | 'serviceCharge' | 'serviceCharges' | 'shippingDeliveryRestriction' | 'shippingDeliveryRestrictions' | 'shippingMethod' | 'shippingMethods' | 'shippingZone' | 'shippingZones' | 'shop' | 'staffUsers' | 'stock' | 'stockStatusTypes' | 'stocks' | 'taxClass' | 'taxClasses' | 'taxConfiguration' | 'taxConfigurations' | 'taxCountryConfiguration' | 'taxCountryConfigurations' | 'taxTypes' | 'transaction' | 'translation' | 'translations' | 'treatmentTypes' | 'user' | 'userViewSetting' | 'voucher' | 'vouchers' | 'warehouse' | 'warehouses' | 'webhook' | 'webhookEvents' | 'webhookSamplePayload' | QueryKeySpecifier)[];
 export type QueryFieldPolicy = {
 	_entities?: FieldPolicy<any> | FieldReadFunction<any>,
 	_service?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -50325,6 +50567,7 @@ export type QueryFieldPolicy = {
 	exportFile?: FieldPolicy<any> | FieldReadFunction<any>,
 	exportFiles?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeAuditLogs?: FieldPolicy<any> | FieldReadFunction<any>,
+	forgeBcSyncAudits?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeCheckAssessmentEligibility?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeOrder?: FieldPolicy<any> | FieldReadFunction<any>,
 	forgeOrderQueueCounts?: FieldPolicy<any> | FieldReadFunction<any>,
@@ -52699,6 +52942,18 @@ export type StrictTypedTypePolicies = {
 		keyFields?: false | AutoSuggestKeySpecifier | (() => undefined | AutoSuggestKeySpecifier),
 		fields?: AutoSuggestFieldPolicy,
 	},
+	BCSyncAuditCountableConnection?: Omit<TypePolicy, "fields" | "keyFields"> & {
+		keyFields?: false | BCSyncAuditCountableConnectionKeySpecifier | (() => undefined | BCSyncAuditCountableConnectionKeySpecifier),
+		fields?: BCSyncAuditCountableConnectionFieldPolicy,
+	},
+	BCSyncAuditCountableEdge?: Omit<TypePolicy, "fields" | "keyFields"> & {
+		keyFields?: false | BCSyncAuditCountableEdgeKeySpecifier | (() => undefined | BCSyncAuditCountableEdgeKeySpecifier),
+		fields?: BCSyncAuditCountableEdgeFieldPolicy,
+	},
+	BCSyncAuditType?: Omit<TypePolicy, "fields" | "keyFields"> & {
+		keyFields?: false | BCSyncAuditTypeKeySpecifier | (() => undefined | BCSyncAuditTypeKeySpecifier),
+		fields?: BCSyncAuditTypeFieldPolicy,
+	},
 	BulkProductError?: Omit<TypePolicy, "fields" | "keyFields"> & {
 		keyFields?: false | BulkProductErrorKeySpecifier | (() => undefined | BulkProductErrorKeySpecifier),
 		fields?: BulkProductErrorFieldPolicy,
@@ -53575,6 +53830,10 @@ export type StrictTypedTypePolicies = {
 		keyFields?: false | ForgeCheckoutCustomerAttachKeySpecifier | (() => undefined | ForgeCheckoutCustomerAttachKeySpecifier),
 		fields?: ForgeCheckoutCustomerAttachFieldPolicy,
 	},
+	ForgeCheckoutDeliveryDetailDetach?: Omit<TypePolicy, "fields" | "keyFields"> & {
+		keyFields?: false | ForgeCheckoutDeliveryDetailDetachKeySpecifier | (() => undefined | ForgeCheckoutDeliveryDetailDetachKeySpecifier),
+		fields?: ForgeCheckoutDeliveryDetailDetachFieldPolicy,
+	},
 	ForgeCheckoutDeliveryMethodUpdate?: Omit<TypePolicy, "fields" | "keyFields"> & {
 		keyFields?: false | ForgeCheckoutDeliveryMethodUpdateKeySpecifier | (() => undefined | ForgeCheckoutDeliveryMethodUpdateKeySpecifier),
 		fields?: ForgeCheckoutDeliveryMethodUpdateFieldPolicy,
@@ -53651,6 +53910,10 @@ export type StrictTypedTypePolicies = {
 		keyFields?: false | ForgeOrderMarkAsPaidKeySpecifier | (() => undefined | ForgeOrderMarkAsPaidKeySpecifier),
 		fields?: ForgeOrderMarkAsPaidFieldPolicy,
 	},
+	ForgeOrderPatientStatusUpdate?: Omit<TypePolicy, "fields" | "keyFields"> & {
+		keyFields?: false | ForgeOrderPatientStatusUpdateKeySpecifier | (() => undefined | ForgeOrderPatientStatusUpdateKeySpecifier),
+		fields?: ForgeOrderPatientStatusUpdateFieldPolicy,
+	},
 	ForgeOrderQueueCounts?: Omit<TypePolicy, "fields" | "keyFields"> & {
 		keyFields?: false | ForgeOrderQueueCountsKeySpecifier | (() => undefined | ForgeOrderQueueCountsKeySpecifier),
 		fields?: ForgeOrderQueueCountsFieldPolicy,
@@ -53690,6 +53953,10 @@ export type StrictTypedTypePolicies = {
 	ForgePaymentLinkSend?: Omit<TypePolicy, "fields" | "keyFields"> & {
 		keyFields?: false | ForgePaymentLinkSendKeySpecifier | (() => undefined | ForgePaymentLinkSendKeySpecifier),
 		fields?: ForgePaymentLinkSendFieldPolicy,
+	},
+	ForgePaymentStatusCheck?: Omit<TypePolicy, "fields" | "keyFields"> & {
+		keyFields?: false | ForgePaymentStatusCheckKeySpecifier | (() => undefined | ForgePaymentStatusCheckKeySpecifier),
+		fields?: ForgePaymentStatusCheckFieldPolicy,
 	},
 	ForgeProductRestrictionsWhitelistCountableConnection?: Omit<TypePolicy, "fields" | "keyFields"> & {
 		keyFields?: false | ForgeProductRestrictionsWhitelistCountableConnectionKeySpecifier | (() => undefined | ForgeProductRestrictionsWhitelistCountableConnectionKeySpecifier),
@@ -53742,6 +54009,10 @@ export type StrictTypedTypePolicies = {
 	ForgeStatusCount?: Omit<TypePolicy, "fields" | "keyFields"> & {
 		keyFields?: false | ForgeStatusCountKeySpecifier | (() => undefined | ForgeStatusCountKeySpecifier),
 		fields?: ForgeStatusCountFieldPolicy,
+	},
+	ForgeStock?: Omit<TypePolicy, "fields" | "keyFields"> & {
+		keyFields?: false | ForgeStockKeySpecifier | (() => undefined | ForgeStockKeySpecifier),
+		fields?: ForgeStockFieldPolicy,
 	},
 	ForgeSubscription?: Omit<TypePolicy, "fields" | "keyFields"> & {
 		keyFields?: false | ForgeSubscriptionKeySpecifier | (() => undefined | ForgeSubscriptionKeySpecifier),

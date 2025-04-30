@@ -7229,6 +7229,18 @@
             "deprecationReason": "Use `shippingMethods`, this field will be removed in 4.0"
           },
           {
+            "name": "bcOrderId",
+            "description": "Order id of BC.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "billingAddress",
             "description": "Billing address. The full data can be access for orders created in Saleor 3.2 and later, for other orders requires one of the following permissions: MANAGE_ORDERS, OWNER.",
             "args": [],
@@ -7879,7 +7891,20 @@
           {
             "name": "linkedOrders",
             "description": "List of linked parent/child/sibling orders (Normal or Refill type).",
-            "args": [],
+            "args": [
+              {
+                "name": "sortBy",
+                "description": "Sorting options for linked orders.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "ForgeOrderSortingInput",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              }
+            ],
             "type": {
               "kind": "LIST",
               "name": null,
@@ -8076,6 +8101,18 @@
                   }
                 }
               }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "prescriberUser",
+            "description": "Forge prescriber user",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "CustomUser",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -16196,6 +16233,372 @@
             "type": {
               "kind": "SCALAR",
               "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [
+          {
+            "kind": "INTERFACE",
+            "name": "Node",
+            "ofType": null
+          }
+        ],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "BCSyncAuditCountableConnection",
+        "description": null,
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "edges",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "BCSyncAuditCountableEdge",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "pageInfo",
+            "description": "Pagination data for this connection.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "PageInfo",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "totalCount",
+            "description": "A total count of items in the collection.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Int",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "BCSyncAuditCountableEdge",
+        "description": null,
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "cursor",
+            "description": "A cursor for use in pagination.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "node",
+            "description": "The item at the end of the edge.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "BCSyncAuditType",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "INPUT_OBJECT",
+        "name": "BCSyncAuditFilterInput",
+        "description": null,
+        "isOneOf": false,
+        "fields": null,
+        "inputFields": [
+          {
+            "name": "dateRange",
+            "description": null,
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "eventName",
+            "description": null,
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "EventNameEnum",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "eventStatus",
+            "description": null,
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "ENUM",
+                  "name": "EventStatusEnum",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "search",
+            "description": null,
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "user",
+            "description": null,
+            "type": {
+              "kind": "LIST",
+              "name": null,
+              "ofType": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              }
+            },
+            "defaultValue": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "interfaces": null,
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "BCSyncAuditType",
+        "description": "Represents an entry in the audit log.",
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "createdAt",
+            "description": "The date and time when the audit log entry was created.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "DateTime",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "errorReason",
+            "description": "A structured error object or message explaining why the event failed, if applicable.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "JSONString",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "eventName",
+            "description": "The type of event or action that was performed (e.g., CREATED, UPDATED, DELETED).",
+            "args": [],
+            "type": {
+              "kind": "ENUM",
+              "name": "EventNameEnum",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "eventPayloadObj",
+            "description": "Detailed payload of the event.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "JSONString",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "eventStatus",
+            "description": "The current status of the event.",
+            "args": [],
+            "type": {
+              "kind": "ENUM",
+              "name": "EventStatusEnum",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "id",
+            "description": "Unique identifier for the bc audit log entry.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "ID",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "lastRetryAt",
+            "description": "The timestamp when the last retry attempt was made for this event.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "DateTime",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "lastRetryError",
+            "description": "A brief description of the error encountered during the last retry attempt, if any.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "noRetries",
+            "description": "The number of retry attempts made to process this event.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "orderNumber",
+            "description": "The unique identifier of the order or object affected by the event.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "successResponse",
+            "description": "The response payload returned when the event was successfully processed.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "JSONString",
               "ofType": null
             },
             "isDeprecated": false,
@@ -28582,6 +28985,18 @@
         "isOneOf": null,
         "fields": [
           {
+            "name": "bcConditionId",
+            "description": "Condition id of BC.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "categories",
             "description": "List of categories the condition belongs to.",
             "args": [],
@@ -33288,6 +33703,18 @@
             "type": {
               "kind": "OBJECT",
               "name": "Image",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "bcCategoryId",
+            "description": "Category id of BC.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
               "ofType": null
             },
             "isDeprecated": false,
@@ -42241,6 +42668,18 @@
             "deprecationReason": null
           },
           {
+            "name": "bcProductId",
+            "description": "Product id of BC.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "channel",
             "description": "Channel given to retrieve this product variant. Also used by federation gateway to resolve this object in a federated query.",
             "args": [],
@@ -42853,7 +43292,7 @@
           },
           {
             "name": "stocks",
-            "description": "Stocks for the product variant.\n\nRequires one of the following permissions: MANAGE_PRODUCTS, MANAGE_ORDERS.",
+            "description": "Stocks for the product variant.",
             "args": [
               {
                 "name": "address",
@@ -42888,7 +43327,7 @@
                 "name": null,
                 "ofType": {
                   "kind": "OBJECT",
-                  "name": "Stock",
+                  "name": "ForgeStock",
                   "ofType": null
                 }
               }
@@ -52012,6 +52451,108 @@
       },
       {
         "kind": "ENUM",
+        "name": "EventNameEnum",
+        "description": null,
+        "isOneOf": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "CANCEL_ORDER",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CREATE_CATEGORY",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CREATE_CONDITION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CREATE_ORDER",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "CREATE_PRODUCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "GET_INVOICE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "GET_SHIPPING_METHOD",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_CATEGORY",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_CONDITION",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_ORDER",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "UPDATE_PRODUCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "EventStatusEnum",
+        "description": null,
+        "isOneOf": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "FAILURE",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "SUCCESS",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
         "name": "EventTypeEnum",
         "description": null,
         "isOneOf": null,
@@ -54948,6 +55489,78 @@
       },
       {
         "kind": "OBJECT",
+        "name": "ForgeCheckoutDeliveryDetailDetach",
+        "description": "Detach shipping/delivery method from the existing checkout.",
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "checkout",
+            "description": "An updated checkout.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "Checkout",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "checkoutErrors",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "CheckoutError",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": true,
+            "deprecationReason": "This field will be removed in Saleor 4.0. Use `errors` field instead."
+          },
+          {
+            "name": "errors",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "CheckoutError",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
         "name": "ForgeCheckoutDeliveryMethodUpdate",
         "description": "Updates the delivery method (shipping method) of the checkout. \n\nTriggers the following webhook events:\n- SHIPPING_LIST_METHODS_FOR_CHECKOUT (sync): Triggered when updating the checkout delivery method with the external one.\n- CHECKOUT_UPDATED (async): A checkout was updated.",
         "isOneOf": null,
@@ -56191,6 +56804,18 @@
             "deprecationReason": "Use `shippingMethods`, this field will be removed in 4.0"
           },
           {
+            "name": "bcOrderId",
+            "description": "Order id of BC.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "billingAddress",
             "description": "Billing address. The full data can be access for orders created in Saleor 3.2 and later, for other orders requires one of the following permissions: MANAGE_ORDERS, OWNER.",
             "args": [],
@@ -56841,7 +57466,20 @@
           {
             "name": "linkedOrders",
             "description": "List of linked parent/child/sibling orders (Normal or Refill type).",
-            "args": [],
+            "args": [
+              {
+                "name": "sortBy",
+                "description": "Sorting options for linked orders.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "ForgeOrderSortingInput",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              }
+            ],
             "type": {
               "kind": "LIST",
               "name": null,
@@ -57124,6 +57762,18 @@
                   }
                 }
               }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "prescriberUser",
+            "description": "Forge prescriber user",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "CustomUser",
+              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null
@@ -60007,6 +60657,78 @@
       },
       {
         "kind": "OBJECT",
+        "name": "ForgeOrderPatientStatusUpdate",
+        "description": "Updates an order patient status.",
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "errors",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "OrderError",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "order",
+            "description": "Forge order.",
+            "args": [],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ForgeOrder",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "orderErrors",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "OrderError",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": true,
+            "deprecationReason": "This field will be removed in Saleor 4.0. Use `errors` field instead."
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
         "name": "ForgeOrderQueueCounts",
         "description": null,
         "isOneOf": null,
@@ -60304,7 +61026,7 @@
       {
         "kind": "OBJECT",
         "name": "ForgeOrderSubscriptionCancel",
-        "description": "Cancel all subscriptions on an order at once. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: CANCEL_SUBSCRIPTIONS.",
+        "description": "Cancel all subscriptions on an order at once. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: AUTHENTICATED_USER.",
         "isOneOf": null,
         "fields": [
           {
@@ -60376,7 +61098,7 @@
       {
         "kind": "OBJECT",
         "name": "ForgeOrderSubscriptionModifyAddons",
-        "description": "Add or remove non-prescription add-on products to the next refill of a subscription order. This mutation only affects the next order in the subscription sequence, not all future orders. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: MANAGE_ORDERS.",
+        "description": "Add or remove non-prescription add-on products to the next refill of a subscription order. This mutation only affects the next order in the subscription sequence, not all future orders. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: CHANGE_ORDER_STATUS.",
         "isOneOf": null,
         "fields": [
           {
@@ -60492,7 +61214,7 @@
       {
         "kind": "OBJECT",
         "name": "ForgeOrderSubscriptionPauseResume",
-        "description": "Pause or resume all subscriptions on an order at once. When pausing, you can specify a date until which the subscriptions should remain paused. NOTE: When action is PAUSE, the pause_until parameter is required. \n\nAdded in Saleor 3.20.",
+        "description": "Pause or resume all subscriptions on an order at once. When pausing, you can specify a date until which the subscriptions should remain paused. NOTE: When action is PAUSE, the pause_until parameter is required. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: AUTHENTICATED_USER.",
         "isOneOf": null,
         "fields": [
           {
@@ -60576,7 +61298,7 @@
       {
         "kind": "OBJECT",
         "name": "ForgeOrderSubscriptionSkipRefill",
-        "description": "Skips the next subscription refill.\n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: SKIP_SUBSCRIPTION_REFILLS.",
+        "description": "Skips the next subscription refill.\n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: AUTHENTICATED_USER.",
         "isOneOf": null,
         "fields": [
           {
@@ -60636,7 +61358,7 @@
       {
         "kind": "OBJECT",
         "name": "ForgeOrderSubscriptionUpdate",
-        "description": "Update subscription data for an order. Updates all future orders by updating the central subscription repository. For adding add-on products to only the next order, use ForgeOrderSubscriptionModifyAddons. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: UPDATE_SUBSCRIPTION.",
+        "description": "Update subscription data for an order. Updates all future orders by updating the central subscription repository. For adding add-on products to only the next order, use ForgeOrderSubscriptionModifyAddons. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: AUTHENTICATED_USER.",
         "isOneOf": null,
         "fields": [
           {
@@ -61441,6 +62163,78 @@
             "deprecationReason": null
           }
         ],
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "ForgePaymentStatusCheck",
+        "description": "Check payment intent status",
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "errors",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "PaymentError",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "isSucceeded",
+            "description": "Payment is succeeded.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "Boolean",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "paymentErrors",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "PaymentError",
+                    "ofType": null
+                  }
+                }
+              }
+            },
+            "isDeprecated": true,
+            "deprecationReason": "This field will be removed in Saleor 4.0. Use `errors` field instead."
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [],
+        "enumValues": null,
         "possibleTypes": null
       },
       {
@@ -62757,6 +63551,120 @@
         ],
         "inputFields": null,
         "interfaces": [],
+        "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "OBJECT",
+        "name": "ForgeStock",
+        "description": "Represents stock.",
+        "isOneOf": null,
+        "fields": [
+          {
+            "name": "id",
+            "description": "The ID of the product.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "ID",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "productVariant",
+            "description": "Information about the product variant.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "CustomProductVariant",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "quantity",
+            "description": "Quantity of a product in the warehouse's possession, including the allocated stock that is waiting for shipment.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "quantityAllocated",
+            "description": "Quantity allocated for orders.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "quantityReserved",
+            "description": "Quantity reserved for checkouts.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "SCALAR",
+                "name": "Int",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "warehouse",
+            "description": "The warehouse associated with the stock.",
+            "args": [],
+            "type": {
+              "kind": "NON_NULL",
+              "name": null,
+              "ofType": {
+                "kind": "OBJECT",
+                "name": "Warehouse",
+                "ofType": null
+              }
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
+        "inputFields": null,
+        "interfaces": [
+          {
+            "kind": "INTERFACE",
+            "name": "Node",
+            "ofType": null
+          }
+        ],
         "enumValues": null,
         "possibleTypes": null
       },
@@ -65828,7 +66736,7 @@
           },
           {
             "name": "collections",
-            "description": "List of collections this voucher applies to.\n\nRequires one of the following permissions: MANAGE_DISCOUNTS.",
+            "description": "List of collections this voucher applies to.\n\nRequires one of the following permissions: VIEW_ALL_VOUCHER_CODE.",
             "args": [
               {
                 "name": "after",
@@ -65889,7 +66797,7 @@
           },
           {
             "name": "conditions",
-            "description": "List of products this voucher applies to.\n\nRequires one of the following permissions: MANAGE_DISCOUNTS.",
+            "description": "List of products this voucher applies to.\n\nRequires one of the following permissions: VIEW_ALL_VOUCHER_CODE.",
             "args": [
               {
                 "name": "after",
@@ -66322,7 +67230,7 @@
           },
           {
             "name": "products",
-            "description": "List of products this voucher applies to.\n\nRequires one of the following permissions: MANAGE_DISCOUNTS.",
+            "description": "List of products this voucher applies to.\n\nRequires one of the following permissions: VIEW_ALL_VOUCHER_CODE.",
             "args": [
               {
                 "name": "after",
@@ -66383,7 +67291,7 @@
           },
           {
             "name": "serviceCharges",
-            "description": "List of service charges this voucher applies to.\n\nRequires one of the following permissions: MANAGE_DISCOUNTS.",
+            "description": "List of service charges this voucher applies to.\n\nRequires one of the following permissions: VIEW_ALL_VOUCHER_CODE.",
             "args": [
               {
                 "name": "after",
@@ -66444,7 +67352,7 @@
           },
           {
             "name": "shippingMethods",
-            "description": "List of shipping methods this voucher applies to.\n\nRequires one of the following permissions: MANAGE_DISCOUNTS.",
+            "description": "List of shipping methods this voucher applies to.\n\nRequires one of the following permissions: VIEW_ALL_VOUCHER_CODE.",
             "args": [
               {
                 "name": "after",
@@ -66642,7 +67550,7 @@
           },
           {
             "name": "variants",
-            "description": "List of product variants this voucher applies to.\n\nAdded in Saleor 3.1.\n\nRequires one of the following permissions: MANAGE_DISCOUNTS.",
+            "description": "List of product variants this voucher applies to.\n\nAdded in Saleor 3.1.\n\nRequires one of the following permissions: VIEW_ALL_VOUCHER_CODE.",
             "args": [
               {
                 "name": "after",
@@ -67733,6 +68641,12 @@
         "inputFields": null,
         "interfaces": null,
         "enumValues": [
+          {
+            "name": "DISABLED",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
           {
             "name": "EXPIRED",
             "description": null,
@@ -90419,6 +91333,31 @@
             "deprecationReason": null
           },
           {
+            "name": "forgeCheckoutDeliveryDetailDetach",
+            "description": "Detach shipping/delivery method from the existing checkout.",
+            "args": [
+              {
+                "name": "id",
+                "description": "The checkout's ID.\n\nAdded in Saleor 3.4.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "ID",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ForgeCheckoutDeliveryDetailDetach",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "forgeCheckoutDeliveryMethodUpdate",
             "description": "Updates the delivery method (shipping method) of the checkout. \n\nTriggers the following webhook events:\n- SHIPPING_LIST_METHODS_FOR_CHECKOUT (sync): Triggered when updating the checkout delivery method with the external one.\n- CHECKOUT_UPDATED (async): A checkout was updated.",
             "args": [
@@ -91037,6 +91976,51 @@
             "deprecationReason": null
           },
           {
+            "name": "forgeOrderPatientStatusUpdate",
+            "description": "Updates an order patient status.",
+            "args": [
+              {
+                "name": "id",
+                "description": "ID of an order to update.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "ID",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
+                "name": "operationalStatus",
+                "description": "Forge order patient status.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "ENUM",
+                    "name": "PatientOperationalStatusEnum",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ForgeOrderPatientStatusUpdate",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "forgeOrderResend",
             "description": "Creates a resend for the order. \n\nRequires one of the following permissions: VIEW_ORDER_DETAILS.",
             "args": [
@@ -91103,7 +92087,7 @@
           },
           {
             "name": "forgeOrderSubscriptionCancel",
-            "description": "Cancel all subscriptions on an order at once. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: CANCEL_SUBSCRIPTIONS.",
+            "description": "Cancel all subscriptions on an order at once. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: AUTHENTICATED_USER.",
             "args": [
               {
                 "name": "cancellationFeedback",
@@ -91160,7 +92144,7 @@
           },
           {
             "name": "forgeOrderSubscriptionModifyAddons",
-            "description": "Add or remove non-prescription add-on products to the next refill of a subscription order. This mutation only affects the next order in the subscription sequence, not all future orders. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: MANAGE_ORDERS.",
+            "description": "Add or remove non-prescription add-on products to the next refill of a subscription order. This mutation only affects the next order in the subscription sequence, not all future orders. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: CHANGE_ORDER_STATUS.",
             "args": [
               {
                 "name": "input",
@@ -91205,7 +92189,7 @@
           },
           {
             "name": "forgeOrderSubscriptionPauseResume",
-            "description": "Pause or resume all subscriptions on an order at once. When pausing, you can specify a date until which the subscriptions should remain paused. NOTE: When action is PAUSE, the pause_until parameter is required. \n\nAdded in Saleor 3.20.",
+            "description": "Pause or resume all subscriptions on an order at once. When pausing, you can specify a date until which the subscriptions should remain paused. NOTE: When action is PAUSE, the pause_until parameter is required. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: AUTHENTICATED_USER.",
             "args": [
               {
                 "name": "action",
@@ -91262,7 +92246,7 @@
           },
           {
             "name": "forgeOrderSubscriptionSkipRefill",
-            "description": "Skips the next subscription refill.\n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: SKIP_SUBSCRIPTION_REFILLS.",
+            "description": "Skips the next subscription refill.\n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: AUTHENTICATED_USER.",
             "args": [
               {
                 "name": "orderId",
@@ -91307,7 +92291,7 @@
           },
           {
             "name": "forgeOrderSubscriptionUpdate",
-            "description": "Update subscription data for an order. Updates all future orders by updating the central subscription repository. For adding add-on products to only the next order, use ForgeOrderSubscriptionModifyAddons. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: UPDATE_SUBSCRIPTION.",
+            "description": "Update subscription data for an order. Updates all future orders by updating the central subscription repository. For adding add-on products to only the next order, use ForgeOrderSubscriptionModifyAddons. \n\nAdded in Saleor 3.20. \n\nRequires one of the following permissions: AUTHENTICATED_USER.",
             "args": [
               {
                 "name": "input",
@@ -91451,6 +92435,35 @@
             "type": {
               "kind": "OBJECT",
               "name": "ForgePaymentLinkSend",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "forgePaymentStatusCheck",
+            "description": "Check payment intent status",
+            "args": [
+              {
+                "name": "paymentIntentId",
+                "description": "Payment intent id.",
+                "type": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "SCALAR",
+                    "name": "String",
+                    "ofType": null
+                  }
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "ForgePaymentStatusCheck",
               "ofType": null
             },
             "isDeprecated": false,
@@ -101215,7 +102228,7 @@
           },
           {
             "name": "userViewSettingUpdate",
-            "description": "User product table columns update. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+            "description": "User product table columns update. \n\nRequires one of the following permissions: VIEW_ALL_PRODUCTS.",
             "args": [
               {
                 "name": "input",
@@ -102085,6 +103098,11 @@
           },
           {
             "kind": "OBJECT",
+            "name": "BCSyncAuditType",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
             "name": "Category",
             "ofType": null
           },
@@ -102251,6 +103269,11 @@
           {
             "kind": "OBJECT",
             "name": "ForgeShippingMethod",
+            "ofType": null
+          },
+          {
+            "kind": "OBJECT",
+            "name": "ForgeStock",
             "ofType": null
           },
           {
@@ -115413,6 +116436,18 @@
             "deprecationReason": null
           },
           {
+            "name": "currentStatusValue",
+            "description": "The display value for the current operational status.",
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "currentSubscriptionVariant",
             "description": "Current subscription variant configuration for this subscription.",
             "args": [],
@@ -119891,6 +120926,36 @@
         "inputFields": null,
         "interfaces": [],
         "enumValues": null,
+        "possibleTypes": null
+      },
+      {
+        "kind": "ENUM",
+        "name": "PatientOperationalStatusEnum",
+        "description": null,
+        "isOneOf": null,
+        "fields": null,
+        "inputFields": null,
+        "interfaces": null,
+        "enumValues": [
+          {
+            "name": "PATIENT_RESPONDED_PCT",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PATIENT_RESPONDED_PH",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "PATIENT_RESPONDED_PR",
+            "description": null,
+            "isDeprecated": false,
+            "deprecationReason": null
+          }
+        ],
         "possibleTypes": null
       },
       {
@@ -149131,6 +150196,91 @@
             "deprecationReason": null
           },
           {
+            "name": "forgeBcSyncAudits",
+            "description": "List of audit log entries.",
+            "args": [
+              {
+                "name": "after",
+                "description": "Return the elements in the list that come after the specified cursor.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
+                "name": "before",
+                "description": "Return the elements in the list that come before the specified cursor.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
+                "name": "filter",
+                "description": "Filtering options for Audit Logs.",
+                "type": {
+                  "kind": "INPUT_OBJECT",
+                  "name": "BCSyncAuditFilterInput",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
+                "name": "first",
+                "description": "Retrieve the first n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
+                "name": "last",
+                "description": "Retrieve the last n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              },
+              {
+                "name": "offset",
+                "description": "Retrieve the offset n elements from the list. Note that the system only allows fetching a maximum of 100 objects in a single query.",
+                "type": {
+                  "kind": "SCALAR",
+                  "name": "Int",
+                  "ofType": null
+                },
+                "defaultValue": null,
+                "isDeprecated": false,
+                "deprecationReason": null
+              }
+            ],
+            "type": {
+              "kind": "OBJECT",
+              "name": "BCSyncAuditCountableConnection",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "forgeCheckAssessmentEligibility",
             "description": null,
             "args": [
@@ -149222,7 +150372,7 @@
           },
           {
             "name": "forgeOrderUpcomingRefillDates",
-            "description": "Get upcoming refill dates for a subscription order.\n\nRequires one of the following permissions: MANAGE_ORDERS, MANAGE_CARE_PLANS.",
+            "description": "Get upcoming refill dates for a subscription order.\n\nRequires one of the following permissions: AUTHENTICATED_USER.",
             "args": [
               {
                 "name": "orderId",
@@ -149499,7 +150649,7 @@
           },
           {
             "name": "forgeSubscriptionCancellationReasons",
-            "description": "List of subscription cancellation reasons.\n\nRequires one of the following permissions: MANAGE_SETTINGS.",
+            "description": "List of subscription cancellation reasons.",
             "args": [
               {
                 "name": "after",
@@ -149560,7 +150710,7 @@
           },
           {
             "name": "forgeSubscriptionFrequencies",
-            "description": "List of subscription frequencies.\n\nRequires one of the following permissions: MANAGE_SETTINGS.",
+            "description": "List of subscription frequencies.",
             "args": [
               {
                 "name": "after",
@@ -149747,7 +150897,7 @@
           },
           {
             "name": "forgeVoucher",
-            "description": "Look up a voucher by ID.\n\nRequires one of the following permissions: MANAGE_DISCOUNTS.",
+            "description": "Look up a voucher by ID.\n\nRequires one of the following permissions: VIEW_ALL_VOUCHER_CODE.",
             "args": [
               {
                 "name": "channel",
@@ -149788,7 +150938,7 @@
           },
           {
             "name": "forgeVouchers",
-            "description": "List of the shop's vouchers.\n\nRequires one of the following permissions: MANAGE_DISCOUNTS.",
+            "description": "List of the shop's vouchers.\n\nRequires one of the following permissions: VIEW_ALL_VOUCHER_CODE.",
             "args": [
               {
                 "name": "after",
@@ -178507,7 +179657,7 @@
       {
         "kind": "OBJECT",
         "name": "UserViewSettingUpdate",
-        "description": "User product table columns update. \n\nRequires one of the following permissions: MANAGE_PRODUCTS.",
+        "description": "User product table columns update. \n\nRequires one of the following permissions: VIEW_ALL_PRODUCTS.",
         "isOneOf": null,
         "fields": [
           {

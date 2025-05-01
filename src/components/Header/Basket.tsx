@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect } from "react";
 
+import Link from "@/components/LinkComponent/linkComponent";
 import client from "@/lib/apollo-client";
 import {
   getFormattedBasketForLoggedIn,

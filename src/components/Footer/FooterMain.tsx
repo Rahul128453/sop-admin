@@ -1,11 +1,11 @@
 import { Mail, Phone } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import React from "react";
 
 import Certificate from "@/components/Footer/Certificate";
 import Links from "@/components/Footer/Links";
 import PaymentIcons from "@/components/Footer/PaymentIcons";
+import Link from "@/components/LinkComponent/linkComponent";
 
 import SocialMediaLinks from "./SocialMediaLinks";
 import type { FooterProps } from "./types";
@@ -40,9 +40,7 @@ const FooterMain: React.FC<FooterProps> = ({
               )}
               {!!socialMedias?.length && (
                 <div className="hidden md:flex">
-                <SocialMediaLinks
-                  socialMedias={socialMedias}
-                />
+                  <SocialMediaLinks socialMedias={socialMedias} />
                 </div>
               )}
             </div>
@@ -84,9 +82,7 @@ const FooterMain: React.FC<FooterProps> = ({
             )}
             {!!socialMedias?.length && (
               <div className="flex md:hidden">
-              <SocialMediaLinks
-                socialMedias={socialMedias}
-              />
+                <SocialMediaLinks socialMedias={socialMedias} />
               </div>
             )}
           </div>

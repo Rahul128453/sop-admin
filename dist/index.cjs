@@ -817,7 +817,6 @@ var RedirectRoute_default = RedirectRoute;
 // src/components/Footer/FooterMain.tsx
 var import_lucide_react3 = require("lucide-react");
 var import_image4 = __toESM(require("next/image"), 1);
-var import_link2 = __toESM(require("next/link"), 1);
 
 // src/components/Footer/Certificate.tsx
 var import_image = __toESM(require("next/image"), 1);
@@ -1140,12 +1139,7 @@ var FooterMain = ({
                 height: 30
               }
             ),
-            !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "hidden md:flex", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-              SocialMediaLinks_default,
-              {
-                socialMedias
-              }
-            ) })
+            !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "hidden md:flex", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(SocialMediaLinks_default, { socialMedias }) })
           ] }),
           (!!phone || !!email || !!hours) && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "flex flex-col gap-2", children: [
             (!!hours || !!phone) && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("p", { className: "flex gap-[7.2px] text-base leading-[1.3]", children: [
@@ -1167,7 +1161,7 @@ var FooterMain = ({
             !!email && /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "flex h-auto flex-row items-center gap-2 text-base font-normal leading-7 text-dark-700", children: "Contact us:" }),
               /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(
-                import_link2.default,
+                LinkComponent,
                 {
                   href: `mailto:${email}`,
                   className: "flex flex-row items-center gap-2 leading-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
@@ -1180,12 +1174,7 @@ var FooterMain = ({
               )
             ] })
           ] }),
-          !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex md:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(
-            SocialMediaLinks_default,
-            {
-              socialMedias
-            }
-          ) })
+          !!socialMedias?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "flex md:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(SocialMediaLinks_default, { socialMedias }) })
         ] }) }),
         !!linksData?.length && /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Links_default, { linksData }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("hr", { className: "hidden my-4 h-px bg-dark-200 sm:flex" }),
@@ -1812,7 +1801,6 @@ var DropdownMenuComponent = ({
 
 // src/components/Header/Basket.tsx
 var import_image8 = __toESM(require("next/image"), 1);
-var import_link3 = __toESM(require("next/link"), 1);
 var import_react7 = require("react");
 
 // src/components/Header/BasketListing.tsx
@@ -2289,7 +2277,7 @@ var Basket = ({
   }, [setBasketData]);
   return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "relative box-border h-auto shrink-0", children: [
     !basketData?.checkoutItems?.length && /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
-      import_link3.default,
+      LinkComponent,
       {
         prefetch: false,
         href: viewBasketRoute ?? "/basket",

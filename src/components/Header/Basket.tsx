@@ -20,13 +20,11 @@ const Basket = ({
   setBasketData,
   basketData,
   isSidebarOpen,
-  viewBasketRoute,
   cartLogo,
 }: {
   setBasketData: (data: BasketValues | null) => void;
   basketData: BasketValues | null;
   isSidebarOpen: boolean;
-  viewBasketRoute: string;
   cartLogo: string;
 }) => {
   useEffect(() => {
@@ -92,7 +90,7 @@ const Basket = ({
       {!basketData?.checkoutItems?.length && (
         <Link
           prefetch={false}
-          href={viewBasketRoute ?? "/basket"}
+          href="/basket"
           className={`flex cursor-pointer flex-col items-center lg:flex-row focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
             isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
           }`}
@@ -113,7 +111,6 @@ const Basket = ({
         <BasketListing
           basketData={basketData as BasketValues}
           isSidebarOpen={isSidebarOpen}
-          viewBasketRoute={viewBasketRoute}
           cartLogo={cartLogo}
         />
       )}

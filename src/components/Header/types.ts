@@ -27,6 +27,4 @@ export interface HeaderProps {
   topSearch: TopSearchProps[];
   topBar: boolean;
   myAccountMenu: MyAccountMenuType[];
-  loginRoute: string;
-  viewBasketRoute: string;
 }

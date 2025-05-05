@@ -28,8 +28,6 @@ const Header: React.FC<HeaderProps> = ({
   topSearch,
   topBar = true,
   myAccountMenu,
-  loginRoute,
-  viewBasketRoute,
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
@@ -235,8 +233,6 @@ const Header: React.FC<HeaderProps> = ({
 
             <NavItems
               isForMobileView
-              loginRoute={loginRoute}
-              viewBasketRoute={viewBasketRoute}
               setSelectedCategory={setSelectedCategory}
               isSidebarOpen={true}
               myAccountMenu={myAccountMenu}
@@ -267,8 +263,6 @@ const Header: React.FC<HeaderProps> = ({
               topSearches={topSearch}
             />
             <NavItems
-              loginRoute={loginRoute}
-              viewBasketRoute={viewBasketRoute}
               setSelectedCategory={setSelectedCategory}
               isSidebarOpen={true}
               myAccountMenu={myAccountMenu}

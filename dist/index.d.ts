@@ -79,8 +79,6 @@ interface HeaderProps {
     topSearch: TopSearchProps[];
     topBar: boolean;
     myAccountMenu: MyAccountMenuType[];
-    loginRoute: string;
-    viewBasketRoute: string;
 }
 
 declare const AuthContext: React__default.Context<AuthContextProps | undefined>;

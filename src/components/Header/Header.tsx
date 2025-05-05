@@ -21,8 +21,6 @@ const Header: React.FC<HeaderProps> = ({
   topSearch,
   topBar = true,
   myAccountMenu,
-  loginRoute,
-  viewBasketRoute,
 }) => {
   return (
     <ApolloProviderWrapper>
@@ -42,8 +40,6 @@ const Header: React.FC<HeaderProps> = ({
                 topSearch={topSearch}
                 topBar={topBar}
                 myAccountMenu={myAccountMenu}
-                loginRoute={loginRoute}
-                viewBasketRoute={viewBasketRoute}
               />
             </ClientRootLayout>
           </RedirectRoute>

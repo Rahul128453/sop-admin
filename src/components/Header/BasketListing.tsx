@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 
 import { formatCurrency } from "@/lib/utils";
 
@@ -10,18 +9,14 @@ import type { BasketValues } from "../utils/types";
 const BasketListing = ({
   basketData,
   isSidebarOpen,
-  viewBasketRoute,
   cartLogo,
 }: {
   basketData: BasketValues;
   isSidebarOpen: boolean;
-  viewBasketRoute: string;
   cartLogo: string;
 }) => {
-  const router = useRouter();
-
   const handleOnBasketClick = () => {
-    router.push(`${viewBasketRoute ?? "/basket"}`);
+    window.location.href = `${window.location.origin}/basket`;
   };
 
   return (

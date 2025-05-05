@@ -960,7 +960,7 @@ function LinkComponent({
       setBaseOrigin(window.location.origin);
     }
   }, []);
-  if (baseOrigin) {
+  if (baseOrigin && !props.href?.startsWith("https")) {
     return /* @__PURE__ */ jsx10(
       "a",
       {

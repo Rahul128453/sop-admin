@@ -25,8 +25,6 @@ type NavItemProps = {
   myAccountMenu: MyAccountMenuType[];
   isForMobileView?: boolean;
   setSelectedCategory: Dispatch<SetStateAction<string>>;
-  loginRoute: string;
-  viewBasketRoute: string;
   cartLogo: string;
   userLogo: string;
   countryLogo: string;
@@ -37,8 +35,6 @@ const NavItems: React.FC<NavItemProps> = ({
   myAccountMenu,
   isForMobileView,
   setSelectedCategory,
-  loginRoute = "/login",
-  viewBasketRoute = "/basket",
   cartLogo,
   userLogo,
   countryLogo,
@@ -68,7 +64,6 @@ const NavItems: React.FC<NavItemProps> = ({
           basketData={basketData}
           setBasketData={setBasketData}
           isSidebarOpen={isSidebarOpen}
-          viewBasketRoute={viewBasketRoute}
           cartLogo={cartLogo}
         />
       </div>
@@ -97,7 +92,7 @@ const NavItems: React.FC<NavItemProps> = ({
         <div className="relative box-border h-auto shrink-0">
           {isNotLoggedIn ? (
             <Link
-              href={loginRoute}
+              href="/login"
               className={`flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600`}
             >
               <Image
@@ -179,7 +174,6 @@ const NavItems: React.FC<NavItemProps> = ({
             basketData={basketData}
             setBasketData={setBasketData}
             isSidebarOpen={isSidebarOpen}
-            viewBasketRoute={viewBasketRoute}
             cartLogo={cartLogo}
           />
         </div>

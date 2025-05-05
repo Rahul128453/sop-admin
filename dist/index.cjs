@@ -1805,7 +1805,6 @@ var import_react7 = require("react");
 
 // src/components/Header/BasketListing.tsx
 var import_image7 = __toESM(require("next/image"), 1);
-var import_navigation3 = require("next/navigation");
 
 // src/components/ui/button.tsx
 var import_react_slot = require("@radix-ui/react-slot");
@@ -1926,12 +1925,10 @@ var import_jsx_runtime22 = require("react/jsx-runtime");
 var BasketListing = ({
   basketData,
   isSidebarOpen,
-  viewBasketRoute,
   cartLogo
 }) => {
-  const router = (0, import_navigation3.useRouter)();
   const handleOnBasketClick = () => {
-    router.push(`${viewBasketRoute ?? "/basket"}`);
+    window.location.href = `${window.location.origin}/basket`;
   };
   return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(
     DropdownMenuComponent,
@@ -2220,7 +2217,6 @@ var Basket = ({
   setBasketData,
   basketData,
   isSidebarOpen,
-  viewBasketRoute,
   cartLogo
 }) => {
   (0, import_react7.useEffect)(() => {
@@ -2280,7 +2276,7 @@ var Basket = ({
       LinkComponent,
       {
         prefetch: false,
-        href: viewBasketRoute ?? "/basket",
+        href: "/basket",
         className: `flex cursor-pointer flex-col items-center lg:flex-row focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
         children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(
           import_image8.default,
@@ -2300,7 +2296,6 @@ var Basket = ({
       {
         basketData,
         isSidebarOpen,
-        viewBasketRoute,
         cartLogo
       }
     )
@@ -2409,8 +2404,6 @@ var NavItems = ({
   myAccountMenu,
   isForMobileView,
   setSelectedCategory,
-  loginRoute = "/login",
-  viewBasketRoute = "/basket",
   cartLogo,
   userLogo,
   countryLogo
@@ -2439,7 +2432,6 @@ var NavItems = ({
           basketData,
           setBasketData,
           isSidebarOpen,
-          viewBasketRoute,
           cartLogo
         }
       )
@@ -2468,7 +2460,7 @@ var NavItems = ({
         /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "relative box-border h-auto shrink-0", children: isNotLoggedIn ? /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
           LinkComponent,
           {
-            href: loginRoute,
+            href: "/login",
             className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600`,
             children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
               import_image10.default,
@@ -2547,7 +2539,6 @@ var NavItems = ({
             basketData,
             setBasketData,
             isSidebarOpen,
-            viewBasketRoute,
             cartLogo
           }
         ) })
@@ -2561,7 +2552,7 @@ var NavItems_default = NavItems;
 var import_sdk = require("@builder.io/sdk");
 var import_lodash = require("lodash");
 var import_lucide_react12 = require("lucide-react");
-var import_navigation4 = require("next/navigation");
+var import_navigation3 = require("next/navigation");
 var import_react10 = require("react");
 
 // src/components/ui/dialog.tsx
@@ -2904,8 +2895,8 @@ var SearchModal = ({
   topSearches,
   setSelectedCategory
 }) => {
-  const router = (0, import_navigation4.useRouter)();
-  const pathname = (0, import_navigation4.usePathname)();
+  const router = (0, import_navigation3.useRouter)();
+  const pathname = (0, import_navigation3.usePathname)();
   const [open, setOpen] = (0, import_react10.useState)(false);
   const [searchValue, setSearchValue] = (0, import_react10.useState)("");
   const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react10.useState)("");
@@ -3105,9 +3096,7 @@ var Header2 = ({
   topSearchTitle,
   topSearch,
   topBar = true,
-  myAccountMenu,
-  loginRoute,
-  viewBasketRoute
+  myAccountMenu
 }) => {
   const [isSidebarOpen, setSidebarOpen] = (0, import_react11.useState)(false);
   const [selectedCategory, setSelectedCategory] = (0, import_react11.useState)("");
@@ -3299,8 +3288,6 @@ var Header2 = ({
                         NavItems_default,
                         {
                           isForMobileView: true,
-                          loginRoute,
-                          viewBasketRoute,
                           setSelectedCategory,
                           isSidebarOpen: true,
                           myAccountMenu,
@@ -3338,8 +3325,6 @@ var Header2 = ({
                       /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
                         NavItems_default,
                         {
-                          loginRoute,
-                          viewBasketRoute,
                           setSelectedCategory,
                           isSidebarOpen: true,
                           myAccountMenu,
@@ -3402,9 +3387,7 @@ var Header3 = ({
   topSearchTitle,
   topSearch,
   topBar = true,
-  myAccountMenu,
-  loginRoute,
-  viewBasketRoute
+  myAccountMenu
 }) => {
   return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(ApolloProvider_default, { children: [
     process.env.NEXT_PUBLIC_NODE_ENV === "stage" && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(MarkerComponent_default, {}),
@@ -3420,9 +3403,7 @@ var Header3 = ({
         topSearchTitle,
         topSearch,
         topBar,
-        myAccountMenu,
-        loginRoute,
-        viewBasketRoute
+        myAccountMenu
       }
     ) }) }) }) }),
     /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Toaster, {})
@@ -3588,20 +3569,6 @@ var HeaderConfig = {
           type: "boolean"
         }
       ]
-    },
-    {
-      name: "loginRoute",
-      friendlyName: "Route to redirect to login page",
-      defaultValue: "/login/",
-      type: "string",
-      required: false
-    },
-    {
-      name: "viewBasketRoute",
-      friendlyName: "Route to redirect to basket page when clicking on View Basket button",
-      defaultValue: "/basket/",
-      type: "string",
-      required: false
     }
   ]
 };

@@ -1780,7 +1780,6 @@ import { useEffect as useEffect7 } from "react";
 
 // src/components/Header/BasketListing.tsx
 import Image7 from "next/image";
-import { useRouter as useRouter2 } from "next/navigation";
 
 // src/components/ui/button.tsx
 import { Slot } from "@radix-ui/react-slot";
@@ -1901,12 +1900,10 @@ import { jsx as jsx22, jsxs as jsxs15 } from "react/jsx-runtime";
 var BasketListing = ({
   basketData,
   isSidebarOpen,
-  viewBasketRoute,
   cartLogo
 }) => {
-  const router = useRouter2();
   const handleOnBasketClick = () => {
-    router.push(`${viewBasketRoute ?? "/basket"}`);
+    window.location.href = `${window.location.origin}/basket`;
   };
   return /* @__PURE__ */ jsx22("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ jsx22(
     DropdownMenuComponent,
@@ -2195,7 +2192,6 @@ var Basket = ({
   setBasketData,
   basketData,
   isSidebarOpen,
-  viewBasketRoute,
   cartLogo
 }) => {
   useEffect7(() => {
@@ -2255,7 +2251,7 @@ var Basket = ({
       LinkComponent,
       {
         prefetch: false,
-        href: viewBasketRoute ?? "/basket",
+        href: "/basket",
         className: `flex cursor-pointer flex-col items-center lg:flex-row focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
         children: /* @__PURE__ */ jsx23(
           Image8,
@@ -2275,7 +2271,6 @@ var Basket = ({
       {
         basketData,
         isSidebarOpen,
-        viewBasketRoute,
         cartLogo
       }
     )
@@ -2384,8 +2379,6 @@ var NavItems = ({
   myAccountMenu,
   isForMobileView,
   setSelectedCategory,
-  loginRoute = "/login",
-  viewBasketRoute = "/basket",
   cartLogo,
   userLogo,
   countryLogo
@@ -2414,7 +2407,6 @@ var NavItems = ({
           basketData,
           setBasketData,
           isSidebarOpen,
-          viewBasketRoute,
           cartLogo
         }
       )
@@ -2443,7 +2435,7 @@ var NavItems = ({
         /* @__PURE__ */ jsx25("div", { className: "relative box-border h-auto shrink-0", children: isNotLoggedIn ? /* @__PURE__ */ jsx25(
           LinkComponent,
           {
-            href: loginRoute,
+            href: "/login",
             className: `flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600`,
             children: /* @__PURE__ */ jsx25(
               Image10,
@@ -2522,7 +2514,6 @@ var NavItems = ({
             basketData,
             setBasketData,
             isSidebarOpen,
-            viewBasketRoute,
             cartLogo
           }
         ) })
@@ -2536,7 +2527,7 @@ var NavItems_default = NavItems;
 import { builder } from "@builder.io/sdk";
 import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
-import { usePathname as usePathname2, useRouter as useRouter3 } from "next/navigation";
+import { usePathname as usePathname2, useRouter as useRouter2 } from "next/navigation";
 import { useCallback as useCallback3, useEffect as useEffect10, useMemo, useState as useState8 } from "react";
 
 // src/components/ui/dialog.tsx
@@ -2879,7 +2870,7 @@ var SearchModal = ({
   topSearches,
   setSelectedCategory
 }) => {
-  const router = useRouter3();
+  const router = useRouter2();
   const pathname = usePathname2();
   const [open, setOpen] = useState8(false);
   const [searchValue, setSearchValue] = useState8("");
@@ -3080,9 +3071,7 @@ var Header2 = ({
   topSearchTitle,
   topSearch,
   topBar = true,
-  myAccountMenu,
-  loginRoute,
-  viewBasketRoute
+  myAccountMenu
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState9(false);
   const [selectedCategory, setSelectedCategory] = useState9("");
@@ -3274,8 +3263,6 @@ var Header2 = ({
                         NavItems_default,
                         {
                           isForMobileView: true,
-                          loginRoute,
-                          viewBasketRoute,
                           setSelectedCategory,
                           isSidebarOpen: true,
                           myAccountMenu,
@@ -3313,8 +3300,6 @@ var Header2 = ({
                       /* @__PURE__ */ jsx30(
                         NavItems_default,
                         {
-                          loginRoute,
-                          viewBasketRoute,
                           setSelectedCategory,
                           isSidebarOpen: true,
                           myAccountMenu,
@@ -3377,9 +3362,7 @@ var Header3 = ({
   topSearchTitle,
   topSearch,
   topBar = true,
-  myAccountMenu,
-  loginRoute,
-  viewBasketRoute
+  myAccountMenu
 }) => {
   return /* @__PURE__ */ jsxs23(ApolloProvider_default, { children: [
     process.env.NEXT_PUBLIC_NODE_ENV === "stage" && /* @__PURE__ */ jsx31(MarkerComponent_default, {}),
@@ -3395,9 +3378,7 @@ var Header3 = ({
         topSearchTitle,
         topSearch,
         topBar,
-        myAccountMenu,
-        loginRoute,
-        viewBasketRoute
+        myAccountMenu
       }
     ) }) }) }) }),
     /* @__PURE__ */ jsx31(Toaster, {})
@@ -3563,20 +3544,6 @@ var HeaderConfig = {
           type: "boolean"
         }
       ]
-    },
-    {
-      name: "loginRoute",
-      friendlyName: "Route to redirect to login page",
-      defaultValue: "/login/",
-      type: "string",
-      required: false
-    },
-    {
-      name: "viewBasketRoute",
-      friendlyName: "Route to redirect to basket page when clicking on View Basket button",
-      defaultValue: "/basket/",
-      type: "string",
-      required: false
     }
   ]
 };

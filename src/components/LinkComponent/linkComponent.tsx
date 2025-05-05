@@ -26,7 +26,7 @@ export default function LinkComponent({
     }
   }, []);
 
-  if (baseOrigin) {
+  if (baseOrigin && !(props.href as string)?.startsWith("https")) {
     return (
       <a
         {...props}

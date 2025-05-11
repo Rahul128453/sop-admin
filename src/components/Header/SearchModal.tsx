@@ -51,7 +51,7 @@ const SearchModal = ({
 
   const debouncedFunction = useMemo(
     () => debounce(setDebouncedSearchValue, 700),
-    []
+    [],
   );
 
   const handleSearchDebounced = useCallback(
@@ -60,7 +60,7 @@ const SearchModal = ({
         debouncedFunction(value);
       }
     },
-    [debouncedFunction]
+    [debouncedFunction],
   );
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -141,7 +141,7 @@ const SearchModal = ({
     (e: KeyboardEvent<HTMLInputElement>) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
         const url = `/browse/q-${encodeURIComponent(
-          searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-")
+          searchValue?.toLocaleLowerCase()?.replaceAll(" ", "-"),
         )}/`;
         router.push(`${window.location.origin}/${url}`);
         if (pathname === url) {
@@ -149,7 +149,7 @@ const SearchModal = ({
         }
       }
     },
-    [searchValue, router, pathname]
+    [searchValue, router, pathname],
   );
 
   const isNoResults =

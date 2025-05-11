@@ -38,10 +38,10 @@ const ScrollToTopButton: React.FC = () => {
         size="md"
         onClick={scrollToTop}
         aria-label="scroll-to-top-btn"
-        variant={"secondary"}
+        variant="secondary"
         className={`w-full border-none bg-grey-50`}
       >
-        <ChevronUp strokeWidth={2.25} size={"14px"} />
+        <ChevronUp strokeWidth={2.25} size="14px" />
         Back to top
       </Button>
     </div>

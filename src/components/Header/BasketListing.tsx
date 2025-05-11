@@ -90,14 +90,14 @@ const BasketListing = ({
                       <p className="text-xs-plus font-semibold line-through !text-button-disabled-text">
                         {formatCurrency(
                           checkoutItem?.undiscountedTotalPrice?.net?.amount,
-                          checkoutItem?.undiscountedTotalPrice?.net?.currency
+                          checkoutItem?.undiscountedTotalPrice?.net?.currency,
                         )}
                       </p>
                     )}
                     <p className="text-xs-plus font-semibold">
                       {formatCurrency(
                         checkoutItem?.totalPrice?.net?.amount,
-                        checkoutItem?.totalPrice?.net?.currency
+                        checkoutItem?.totalPrice?.net?.currency,
                       )}
                     </p>
                   </div>

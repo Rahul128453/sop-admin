@@ -1,18 +1,25 @@
 "use client";
 
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import {
+  Content,
+  Header,
+  Item,
+  Root,
+  Trigger,
+} from "@radix-ui/react-accordion";
 import { ChevronDown, Minus, Plus } from "lucide-react";
-import * as React from "react";
+import type { ComponentPropsWithoutRef, ElementRef } from "react";
+import { forwardRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-const Accordion = AccordionPrimitive.Root;
+const Accordion = Root;
 
-const AccordionItem = React.forwardRef<
-  React.ElementRef<typeof AccordionPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
+const AccordionItem = forwardRef<
+  ElementRef<typeof Item>,
+  ComponentPropsWithoutRef<typeof Item>
 >(({ className, ...props }, ref) => (
-  <AccordionPrimitive.Item
+  <Item
     ref={ref}
     className={cn("border-t border-gray-200", className)}
     {...props}
@@ -20,14 +27,13 @@ const AccordionItem = React.forwardRef<
 ));
 AccordionItem.displayName = "AccordionItem";
 
-interface IAccordionTrigger
-  extends React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger> {
+interface IAccordionTrigger extends ComponentPropsWithoutRef<typeof Trigger> {
   chevronColor?: string;
   isAccordionIconDefault?: boolean;
 }
 
-const AccordionTrigger = React.forwardRef<
-  React.ElementRef<typeof AccordionPrimitive.Trigger>,
+const AccordionTrigger = forwardRef<
+  ElementRef<typeof Trigger>,
   IAccordionTrigger
 >(
   (
@@ -38,18 +44,18 @@ const AccordionTrigger = React.forwardRef<
       chevronColor = "rgb(102, 112, 133)",
       ...props
     },
-    ref
+    ref,
   ) => {
     return (
-      <AccordionPrimitive.Header className="flex">
-        <AccordionPrimitive.Trigger
+      <Header className="flex">
+        <Trigger
           ref={ref}
           className={cn(
             "flex flex-1 items-center justify-between py-4 text-base font-medium leading-base text-grey-old-900 transition-all md:text-xl md:leading-[28px] text-left",
             className,
             isAccordionIconDefault
               ? "[&[data-state=open]>svg]:rotate-180"
-              : "[&[data-state=closed]>#minusicon]:hidden [&[data-state=open]>#plusicon]:hidden"
+              : "[&[data-state=closed]>#minusicon]:hidden [&[data-state=open]>#plusicon]:hidden",
           )}
           {...props}
         >
@@ -73,26 +79,26 @@ const AccordionTrigger = React.forwardRef<
               />
             </>
           )}
-        </AccordionPrimitive.Trigger>
-      </AccordionPrimitive.Header>
+        </Trigger>
+      </Header>
     );
-  }
+  },
 );
-AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
+AccordionTrigger.displayName = Trigger.displayName;
 
-const AccordionContent = React.forwardRef<
-  React.ElementRef<typeof AccordionPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content>
+const AccordionContent = forwardRef<
+  ElementRef<typeof Content>,
+  ComponentPropsWithoutRef<typeof Content>
 >(({ className, children, ...props }, ref) => (
-  <AccordionPrimitive.Content
+  <Content
     ref={ref}
     className="overflow-hidden text-sm font-normal leading-sm text-grey-600 transition-all md:text-base md:leading-base"
     {...props}
   >
     <div className={cn("pb-4 pt-0", className)}>{children}</div>
-  </AccordionPrimitive.Content>
+  </Content>
 ));
 
-AccordionContent.displayName = AccordionPrimitive.Content.displayName;
+AccordionContent.displayName = Content.displayName;
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger };

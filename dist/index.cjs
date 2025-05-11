@@ -67,10 +67,10 @@ function styleInject(css, { insertAt } = {}) {
 styleInject('@tailwind base;\n@tailwind components;\n@tailwind utilities;\nhtml {\n  scroll-behavior: smooth;\n}\n.pr-do-not-use-dbff-a-179hcsm {\n  display: none;\n}\ndiv.pr-do-not-use-baee-a-1bhhqx0 {\n  justify-content: start !important;\n}\n.pr-do-not-use-adfb-a-fgur50 {\n  margin-top: 15px;\n}\ndiv.pr-do-not-use-baee-a-x7t9kj {\n  width: 150px;\n}\n@layer utilities {\n  .text-balance {\n    text-wrap: balance;\n  }\n  .no-scrollbar::-webkit-scrollbar {\n    display: none;\n  }\n  .no-scrollbar {\n    -ms-overflow-style: none;\n    scrollbar-width: none;\n  }\n}\n@layer base {\n  :root {\n    --background: 0 0% 100%;\n    --foreground: 240 10% 3.9%;\n    --card: 0 0% 100%;\n    --card-foreground: 240 10% 3.9%;\n    --popover: 0 0% 100%;\n    --popover-foreground: 240 10% 3.9%;\n    --primary: 240 5.9% 10%;\n    --primary-foreground: 0 0% 98%;\n    --secondary: 240 4.8% 95.9%;\n    --secondary-foreground: 240 5.9% 10%;\n    --muted: 240 4.8% 95.9%;\n    --muted-foreground: 240 3.8% 46.1%;\n    --accent: 240 4.8% 95.9%;\n    --accent-foreground: 240 5.9% 10%;\n    --destructive: 0 84.2% 60.2%;\n    --destructive-foreground: 0 0% 98%;\n    --border: 240 5.9% 90%;\n    --input: 240 5.9% 90%;\n    --ring: 240 10% 3.9%;\n    --chart-1: 12 76% 61%;\n    --chart-2: 173 58% 39%;\n    --chart-3: 197 37% 24%;\n    --chart-4: 43 74% 66%;\n    --chart-5: 27 87% 67%;\n    --radius: 0.5rem;\n  }\n  .dark {\n    --background: 240 10% 3.9%;\n    --foreground: 0 0% 98%;\n    --card: 240 10% 3.9%;\n    --card-foreground: 0 0% 98%;\n    --popover: 240 10% 3.9%;\n    --popover-foreground: 0 0% 98%;\n    --primary: 0 0% 98%;\n    --primary-foreground: 240 5.9% 10%;\n    --secondary: 240 3.7% 15.9%;\n    --secondary-foreground: 0 0% 98%;\n    --muted: 240 3.7% 15.9%;\n    --muted-foreground: 240 5% 64.9%;\n    --accent: 240 3.7% 15.9%;\n    --accent-foreground: 0 0% 98%;\n    --destructive: 0 62.8% 30.6%;\n    --destructive-foreground: 0 0% 98%;\n    --border: 240 3.7% 15.9%;\n    --input: 240 3.7% 15.9%;\n    --ring: 240 4.9% 83.9%;\n    --chart-1: 220 70% 50%;\n    --chart-2: 160 60% 45%;\n    --chart-3: 30 80% 55%;\n    --chart-4: 280 65% 60%;\n    --chart-5: 340 75% 55%;\n  }\n  *,\n  *::before,\n  *::after {\n    @apply box-border;\n  }\n  body {\n    @apply m-0 p-0;\n  }\n  .gradient-div:after {\n    @apply absolute inset-x-0 top-1/2 h-[325px] rounded-full blur-[170px];\n    content: "";\n    background: -moz-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, rgba(44, 106, 239, 0.3)), color-stop(100%, rgba(125, 185, 232, 0)));\n    background: -webkit-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -o-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background: -ms-radial-gradient(center, ellipse cover, rgba(44, 106, 239, 0.3) 0%, rgba(125, 185, 232, 0) 100%);\n    background:\n      radial-gradient(\n        ellipse at center,\n        rgba(44, 106, 239, 0.3) 0%,\n        rgba(125, 185, 232, 0) 100%);\n    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#4d2c6aef", endColorstr="#007db9e8", GradientType=1);\n  }\n  ol,\n  ul,\n  menu {\n    list-style: initial;\n    margin: initial;\n    padding: revert;\n  }\n  ol {\n    list-style: auto;\n  }\n}\ndiv.pac-container {\n  display: flex;\n  flex-direction: column;\n  background-color: #ffffff;\n  padding: 4px;\n  gap: 2px;\n  border-radius: 12px;\n  border: none;\n  box-shadow:\n    0px 8px 40px 0px #0000000a,\n    0px 2px 5px 0px #0000000d,\n    0px 0px 2px 0px #00000026;\n}\ndiv.pac-container:after {\n  content: none !important;\n}\ndiv.pac-item {\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  text-align: left;\n  background-color: #ffffff;\n  padding: 10px 16px;\n  border-radius: 8px;\n  border: none;\n  font-size: 16px !important;\n  font-family: "DM Sans", sans-serif !important;\n  width: 100%;\n}\ndiv.pac-item-query,\ndiv.pac-item span {\n  font-size: 16px !important;\n  font-weight: 400 !important;\n  font-family: "DM Sans", sans-serif !important;\n}\ndiv.pac-item:hover {\n  background-color: #f2f4f7 !important;\n  text-decoration: underline !important;\n}\ndiv.pac-item::after {\n  content: "+";\n  font-size: 20px;\n  opacity: 0;\n  transition: opacity 0.2s ease-in-out;\n  position: absolute;\n  right: 16px;\n}\ndiv.pac-item:hover::after {\n  opacity: 1;\n}\n.pac-icon,\n.pac-icon-marker {\n  display: none !important;\n}\nbutton:focus-visible {\n  outline: none !important;\n  box-shadow: 0 0 0 2px #ff3e1d !important;\n}\n');
 
 // src/components/context/AuthContext.tsx
-var import_react = require("react");
+var import_react2 = require("react");
 
 // src/hooks/use-toast.ts
-var React = __toESM(require("react"), 1);
+var import_react = require("react");
 var TOAST_LIMIT = 1;
 var TOAST_REMOVE_DELAY = 1e6;
 var count = 0;
@@ -171,8 +171,8 @@ function toast({ ...props }) {
   };
 }
 function useToast() {
-  const [state, setState] = React.useState(memoryState);
-  React.useEffect(() => {
+  const [state, setState] = (0, import_react.useState)(memoryState);
+  (0, import_react.useEffect)(() => {
     listeners.push(setState);
     return () => {
       const index = listeners.indexOf(setState);
@@ -402,13 +402,7 @@ function formatCurrency(value, currency) {
     maximumFractionDigits: 2
   }).format(value);
 }
-var getInputSpacing = ({
-  type,
-  fieldDescription,
-  fieldValidated,
-  IconRight,
-  IconLeft
-}) => {
+var getInputSpacing = ({ fieldValidated }) => {
   const variantStyles = {
     iconRightClass: "",
     iconRightInputClass: "",
@@ -417,38 +411,8 @@ var getInputSpacing = ({
     fieldDescriptionClass: "",
     passwordClass: ""
   };
-  if (IconLeft) {
-    variantStyles.iconLeftClass = cn("left-4 top-[1.05rem]");
-    variantStyles.iconLeftInputClass = cn("pl-12");
-  }
   if (fieldValidated) {
     variantStyles.iconRightInputClass = cn("pr-12");
-  }
-  if (IconRight || type === "password") {
-    if (fieldDescription) {
-      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
-      variantStyles.fieldDescriptionClass = cn("right-12");
-    } else {
-      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
-    }
-    variantStyles.iconRightClass = cn("right-4 top-[1.05rem]");
-  }
-  if (type === "password") {
-    if (fieldValidated) {
-      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
-      variantStyles.passwordClass = cn("right-12 top-[1.05rem]");
-    } else {
-      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
-      variantStyles.passwordClass = cn("right-4 top-[1.05rem]");
-    }
-    if (fieldDescription) {
-      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
-    } else {
-      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
-    }
-  }
-  if (fieldDescription && !IconRight && type !== "password") {
-    variantStyles.iconRightInputClass = cn("pr-10");
   }
   return variantStyles;
 };
@@ -462,15 +426,15 @@ var normalizePath = (path) => path.replace(/\/+$/, "") || "/";
 
 // src/components/context/AuthContext.tsx
 var import_jsx_runtime = require("react/jsx-runtime");
-var AuthContext = (0, import_react.createContext)(
+var AuthContext = (0, import_react2.createContext)(
   void 0
 );
 var AuthProvider = ({
   children
 }) => {
-  const [user, setUser] = (0, import_react.useState)(null);
-  const [loading, setLoading] = (0, import_react.useState)(true);
-  (0, import_react.useEffect)(() => {
+  const [user, setUser] = (0, import_react2.useState)(null);
+  const [loading, setLoading] = (0, import_react2.useState)(true);
+  (0, import_react2.useEffect)(() => {
     const initializeUserData = async () => {
       try {
         const data = await handleGetCookie("authUser");
@@ -486,7 +450,7 @@ var AuthProvider = ({
     };
     initializeUserData();
   }, []);
-  const logout = (0, import_react.useCallback)(async () => {
+  const logout = (0, import_react2.useCallback)(async () => {
     try {
       const token = await handleGetCookie("token");
       if (!token?.value) {
@@ -518,7 +482,7 @@ var AuthProvider = ({
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthContext.Provider, { value: { user, loading, logout, setUser }, children });
 };
 var useAuth = () => {
-  const context = (0, import_react.useContext)(AuthContext);
+  const context = (0, import_react2.useContext)(AuthContext);
   if (!context) {
     throw new Error("useAuth must be used within an AuthProvider");
   }
@@ -526,14 +490,14 @@ var useAuth = () => {
 };
 
 // src/components/ui/toast.tsx
-var ToastPrimitives = __toESM(require("@radix-ui/react-toast"), 1);
+var import_react_toast = require("@radix-ui/react-toast");
 var import_class_variance_authority = require("class-variance-authority");
 var import_lucide_react = require("lucide-react");
-var React3 = __toESM(require("react"), 1);
+var import_react3 = require("react");
 var import_jsx_runtime2 = require("react/jsx-runtime");
-var ToastProvider = ToastPrimitives.Provider;
-var ToastViewport = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-  ToastPrimitives.Viewport,
+var ToastProvider = import_react_toast.Provider;
+var ToastViewport = (0, import_react3.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+  import_react_toast.Viewport,
   {
     ref,
     className: cn(
@@ -544,7 +508,7 @@ var ToastViewport = React3.forwardRef(({ className, ...props }, ref) => /* @__PU
     ...props
   }
 ));
-ToastViewport.displayName = ToastPrimitives.Viewport.displayName;
+ToastViewport.displayName = import_react_toast.Viewport.displayName;
 var toastVariants = (0, import_class_variance_authority.cva)(
   "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
   {
@@ -560,9 +524,9 @@ var toastVariants = (0, import_class_variance_authority.cva)(
     }
   }
 );
-var Toast = React3.forwardRef(({ className, variant, children, ...props }, ref) => {
+var Toast = (0, import_react3.forwardRef)(({ className, variant, children, ...props }, ref) => {
   return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
-    ToastPrimitives.Root,
+    import_react_toast.Root,
     {
       ref,
       className: cn(toastVariants({ variant }), className),
@@ -574,9 +538,9 @@ var Toast = React3.forwardRef(({ className, variant, children, ...props }, ref) 
     }
   );
 });
-Toast.displayName = ToastPrimitives.Root.displayName;
-var ToastAction = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-  ToastPrimitives.Action,
+Toast.displayName = import_react_toast.Root.displayName;
+var ToastAction = (0, import_react3.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+  import_react_toast.Action,
   {
     ref,
     className: cn(
@@ -586,9 +550,9 @@ var ToastAction = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE
     ...props
   }
 ));
-ToastAction.displayName = ToastPrimitives.Action.displayName;
-var ToastClose = React3.forwardRef(({ className, variant, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-  ToastPrimitives.Close,
+ToastAction.displayName = import_react_toast.Action.displayName;
+var ToastClose = (0, import_react3.forwardRef)(({ className, variant, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+  import_react_toast.Close,
   {
     ref,
     className: cn(
@@ -600,9 +564,9 @@ var ToastClose = React3.forwardRef(({ className, variant, ...props }, ref) => /*
     children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_lucide_react.X, { className: "size-4" })
   }
 ));
-ToastClose.displayName = ToastPrimitives.Close.displayName;
-var ToastTitle = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-  ToastPrimitives.Title,
+ToastClose.displayName = import_react_toast.Close.displayName;
+var ToastTitle = (0, import_react3.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+  import_react_toast.Title,
   {
     ref,
     className: cn(
@@ -613,9 +577,9 @@ var ToastTitle = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE_
     ...props
   }
 ));
-ToastTitle.displayName = ToastPrimitives.Title.displayName;
-var ToastDescription = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-  ToastPrimitives.Description,
+ToastTitle.displayName = import_react_toast.Title.displayName;
+var ToastDescription = (0, import_react3.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+  import_react_toast.Description,
   {
     ref,
     className: cn(
@@ -626,7 +590,7 @@ var ToastDescription = React3.forwardRef(({ className, ...props }, ref) => /* @_
     ...props
   }
 ));
-ToastDescription.displayName = ToastPrimitives.Description.displayName;
+ToastDescription.displayName = import_react_toast.Description.displayName;
 
 // src/components/ui/toaster.tsx
 var import_jsx_runtime3 = require("react/jsx-runtime");
@@ -649,11 +613,11 @@ function Toaster() {
 
 // src/hooks/useActivityTracker.ts
 var import_navigation = require("next/navigation");
-var import_react2 = require("react");
+var import_react4 = require("react");
 var useActivityTracker = () => {
   const router = (0, import_navigation.useRouter)();
   const { logout } = useAuth();
-  (0, import_react2.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     const updateLastActivity = () => {
       localStorage.setItem("lastActivity", (/* @__PURE__ */ new Date()).toISOString());
     };
@@ -764,10 +728,10 @@ function ClientRootLayout({
 
 // src/components/MarkerComponent.tsx
 var import_browser = __toESM(require("@marker.io/browser"), 1);
-var import_react3 = require("react");
+var import_react5 = require("react");
 var PROJECT_ID = process.env.NEXT_PUBLIC_MARKER_PROJECT_ID ?? "";
 var MarkerComponent = () => {
-  (0, import_react3.useEffect)(() => {
+  (0, import_react5.useEffect)(() => {
     import_browser.default.loadWidget({
       project: PROJECT_ID
     });
@@ -778,7 +742,7 @@ var MarkerComponent_default = MarkerComponent;
 
 // src/components/RedirectRoute.tsx
 var import_navigation2 = require("next/navigation");
-var import_react4 = require("react");
+var import_react6 = require("react");
 var import_jsx_runtime6 = require("react/jsx-runtime");
 var EXCLUDED_PATHS = [
   "/login",
@@ -795,7 +759,7 @@ var EXCLUDED_PATHS = [
 var RedirectRoute = ({ children }) => {
   const pathnameFromHook = (0, import_navigation2.usePathname)();
   const { user, loading } = useAuth();
-  (0, import_react4.useEffect)(() => {
+  (0, import_react6.useEffect)(() => {
     const setRedirectPath = async () => {
       const rawPath = typeof window !== "undefined" ? window.location.pathname : pathnameFromHook;
       const currentPath = normalizePath(rawPath);
@@ -856,13 +820,13 @@ var Certificate_default = Certificate;
 var import_html_react_parser = __toESM(require("html-react-parser"), 1);
 
 // src/components/ui/accordion.tsx
-var AccordionPrimitive = __toESM(require("@radix-ui/react-accordion"), 1);
+var import_react_accordion = require("@radix-ui/react-accordion");
 var import_lucide_react2 = require("lucide-react");
-var React4 = __toESM(require("react"), 1);
+var import_react7 = require("react");
 var import_jsx_runtime8 = require("react/jsx-runtime");
-var Accordion = AccordionPrimitive.Root;
-var AccordionItem = React4.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
-  AccordionPrimitive.Item,
+var Accordion = import_react_accordion.Root;
+var AccordionItem = (0, import_react7.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+  import_react_accordion.Item,
   {
     ref,
     className: cn("border-t border-gray-200", className),
@@ -870,7 +834,7 @@ var AccordionItem = React4.forwardRef(({ className, ...props }, ref) => /* @__PU
   }
 ));
 AccordionItem.displayName = "AccordionItem";
-var AccordionTrigger = React4.forwardRef(
+var AccordionTrigger = (0, import_react7.forwardRef)(
   ({
     className,
     children,
@@ -878,8 +842,8 @@ var AccordionTrigger = React4.forwardRef(
     chevronColor = "rgb(102, 112, 133)",
     ...props
   }, ref) => {
-    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(AccordionPrimitive.Header, { className: "flex", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
-      AccordionPrimitive.Trigger,
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_react_accordion.Header, { className: "flex", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
+      import_react_accordion.Trigger,
       {
         ref,
         className: cn(
@@ -919,9 +883,9 @@ var AccordionTrigger = React4.forwardRef(
     ) });
   }
 );
-AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
-var AccordionContent = React4.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
-  AccordionPrimitive.Content,
+AccordionTrigger.displayName = import_react_accordion.Trigger.displayName;
+var AccordionContent = (0, import_react7.forwardRef)(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+  import_react_accordion.Content,
   {
     ref,
     className: "overflow-hidden text-sm font-normal leading-sm text-grey-600 transition-all md:text-base md:leading-base",
@@ -929,7 +893,7 @@ var AccordionContent = React4.forwardRef(({ className, children, ...props }, ref
     children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: cn("pb-4 pt-0", className), children })
   }
 ));
-AccordionContent.displayName = AccordionPrimitive.Content.displayName;
+AccordionContent.displayName = import_react_accordion.Content.displayName;
 
 // src/components/Footer/AccordionComponent/index.tsx
 var import_jsx_runtime9 = require("react/jsx-runtime");
@@ -974,7 +938,7 @@ function AccordionComponent({
 
 // src/components/LinkComponent/linkComponent.tsx
 var import_link = __toESM(require("next/link"), 1);
-var import_react5 = require("react");
+var import_react8 = require("react");
 var import_jsx_runtime10 = require("react/jsx-runtime");
 function LinkComponent({
   children,
@@ -982,8 +946,8 @@ function LinkComponent({
   onClick,
   ...props
 }) {
-  const [baseOrigin, setBaseOrigin] = (0, import_react5.useState)("");
-  (0, import_react5.useEffect)(() => {
+  const [baseOrigin, setBaseOrigin] = (0, import_react8.useState)("");
+  (0, import_react8.useEffect)(() => {
     const isInsideUsersBasePath = window.location.pathname.startsWith("/users/");
     if (isInsideUsersBasePath) {
       setBaseOrigin(window.location.origin);
@@ -1378,7 +1342,7 @@ var FooterConfig = {
 // src/components/Header/HeaderMain.tsx
 var import_sdk2 = require("@builder.io/sdk");
 var import_image11 = __toESM(require("next/image"), 1);
-var import_react11 = require("react");
+var import_react18 = require("react");
 
 // src/components/Header/CategoriesSection.tsx
 var import_lucide_react4 = require("lucide-react");
@@ -1558,7 +1522,7 @@ var logo_default = Logo;
 
 // src/components/Header/MobileSidebar.tsx
 var import_lucide_react6 = require("lucide-react");
-var import_react6 = require("react");
+var import_react9 = require("react");
 var import_jsx_runtime19 = require("react/jsx-runtime");
 var listHeadingClassName = "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter tracking-heading1";
 var listItemClassName = "border-grey-new-200 flex w-full items-center justify-between border-b";
@@ -1569,7 +1533,7 @@ var MobileSidebar = ({
   conditionsAssociateWithCategory,
   setOpen
 }) => {
-  const [selectedCategory, setSelectedCategory] = (0, import_react6.useState)("");
+  const [selectedCategory, setSelectedCategory] = (0, import_react9.useState)("");
   const conditions = conditionsAssociateWithCategory?.[selectedCategory] || [];
   const handleBack = () => {
     if (selectedCategory) {
@@ -1656,17 +1620,17 @@ var MobileSidebar_default = MobileSidebar;
 // src/components/Header/NavItems.tsx
 var import_lucide_react9 = require("lucide-react");
 var import_image10 = __toESM(require("next/image"), 1);
-var import_react9 = require("react");
+var import_react14 = require("react");
 
 // src/components/ui/dropdown-menu.tsx
-var DropdownMenuPrimitive = __toESM(require("@radix-ui/react-dropdown-menu"), 1);
+var import_react_dropdown_menu = require("@radix-ui/react-dropdown-menu");
 var import_lucide_react7 = require("lucide-react");
-var React5 = __toESM(require("react"), 1);
+var import_react10 = require("react");
 var import_jsx_runtime20 = require("react/jsx-runtime");
-var DropdownMenu = DropdownMenuPrimitive.Root;
-var DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
-var DropdownMenuSubTrigger = React5.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
-  DropdownMenuPrimitive.SubTrigger,
+var DropdownMenu = import_react_dropdown_menu.Root;
+var DropdownMenuTrigger = import_react_dropdown_menu.Trigger;
+var DropdownMenuSubTrigger = (0, import_react10.forwardRef)(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
+  import_react_dropdown_menu.SubTrigger,
   {
     ref,
     className: cn(
@@ -1681,9 +1645,9 @@ var DropdownMenuSubTrigger = React5.forwardRef(({ className, inset, children, ..
     ]
   }
 ));
-DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
-var DropdownMenuSubContent = React5.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
-  DropdownMenuPrimitive.SubContent,
+DropdownMenuSubTrigger.displayName = import_react_dropdown_menu.SubTrigger.displayName;
+var DropdownMenuSubContent = (0, import_react10.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+  import_react_dropdown_menu.SubContent,
   {
     ref,
     className: cn(
@@ -1693,9 +1657,9 @@ var DropdownMenuSubContent = React5.forwardRef(({ className, ...props }, ref) =>
     ...props
   }
 ));
-DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
-var DropdownMenuContent = React5.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(DropdownMenuPrimitive.Portal, { children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
-  DropdownMenuPrimitive.Content,
+DropdownMenuSubContent.displayName = import_react_dropdown_menu.SubContent.displayName;
+var DropdownMenuContent = (0, import_react10.forwardRef)(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_react_dropdown_menu.Portal, { children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+  import_react_dropdown_menu.Content,
   {
     ref,
     sideOffset,
@@ -1706,9 +1670,9 @@ var DropdownMenuContent = React5.forwardRef(({ className, sideOffset = 4, ...pro
     ...props
   }
 ) }));
-DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
-var DropdownMenuItem = React5.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
-  DropdownMenuPrimitive.Item,
+DropdownMenuContent.displayName = import_react_dropdown_menu.Content.displayName;
+var DropdownMenuItem = (0, import_react10.forwardRef)(({ className, inset, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+  import_react_dropdown_menu.Item,
   {
     ref,
     className: cn(
@@ -1719,9 +1683,9 @@ var DropdownMenuItem = React5.forwardRef(({ className, inset, ...props }, ref) =
     ...props
   }
 ));
-DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
-var DropdownMenuCheckboxItem = React5.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
-  DropdownMenuPrimitive.CheckboxItem,
+DropdownMenuItem.displayName = import_react_dropdown_menu.Item.displayName;
+var DropdownMenuCheckboxItem = (0, import_react10.forwardRef)(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
+  import_react_dropdown_menu.CheckboxItem,
   {
     ref,
     className: cn(
@@ -1731,14 +1695,14 @@ var DropdownMenuCheckboxItem = React5.forwardRef(({ className, children, checked
     checked,
     ...props,
     children: [
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(DropdownMenuPrimitive.ItemIndicator, { children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_lucide_react7.Check, { className: "h-4 w-4" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_react_dropdown_menu.ItemIndicator, { children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_lucide_react7.Check, { className: "h-4 w-4" }) }) }),
       children
     ]
   }
 ));
-DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
-var DropdownMenuRadioItem = React5.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
-  DropdownMenuPrimitive.RadioItem,
+DropdownMenuCheckboxItem.displayName = import_react_dropdown_menu.CheckboxItem.displayName;
+var DropdownMenuRadioItem = (0, import_react10.forwardRef)(({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(
+  import_react_dropdown_menu.RadioItem,
   {
     ref,
     className: cn(
@@ -1747,14 +1711,14 @@ var DropdownMenuRadioItem = React5.forwardRef(({ className, children, ...props }
     ),
     ...props,
     children: [
-      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(DropdownMenuPrimitive.ItemIndicator, { children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_lucide_react7.Circle, { className: "h-2 w-2 fill-current" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_react_dropdown_menu.ItemIndicator, { children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_lucide_react7.Circle, { className: "h-2 w-2 fill-current" }) }) }),
       children
     ]
   }
 ));
-DropdownMenuRadioItem.displayName = DropdownMenuPrimitive.RadioItem.displayName;
-var DropdownMenuLabel = React5.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
-  DropdownMenuPrimitive.Label,
+DropdownMenuRadioItem.displayName = import_react_dropdown_menu.RadioItem.displayName;
+var DropdownMenuLabel = (0, import_react10.forwardRef)(({ className, inset, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+  import_react_dropdown_menu.Label,
   {
     ref,
     className: cn(
@@ -1765,16 +1729,16 @@ var DropdownMenuLabel = React5.forwardRef(({ className, inset, ...props }, ref) 
     ...props
   }
 ));
-DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
-var DropdownMenuSeparator = React5.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
-  DropdownMenuPrimitive.Separator,
+DropdownMenuLabel.displayName = import_react_dropdown_menu.Label.displayName;
+var DropdownMenuSeparator = (0, import_react10.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(
+  import_react_dropdown_menu.Separator,
   {
     ref,
     className: cn("-mx-1 my-1 h-px bg-muted", className),
     ...props
   }
 ));
-DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
+DropdownMenuSeparator.displayName = import_react_dropdown_menu.Separator.displayName;
 var DropdownMenuShortcut = ({
   className,
   ...props
@@ -1801,15 +1765,14 @@ var DropdownMenuComponent = ({
 
 // src/components/Header/Basket.tsx
 var import_image8 = __toESM(require("next/image"), 1);
-var import_react7 = require("react");
+var import_react12 = require("react");
 
 // src/components/Header/BasketListing.tsx
 var import_image7 = __toESM(require("next/image"), 1);
 
 // src/components/ui/button.tsx
-var import_react_slot = require("@radix-ui/react-slot");
 var import_class_variance_authority2 = require("class-variance-authority");
-var React6 = __toESM(require("react"), 1);
+var import_react11 = require("react");
 var import_jsx_runtime21 = require("react/jsx-runtime");
 var buttonVariants = (0, import_class_variance_authority2.cva)(
   "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:text-grey-300",
@@ -1818,14 +1781,10 @@ var buttonVariants = (0, import_class_variance_authority2.cva)(
       variant: {
         primary: "bg-blue-600 text-white hover:bg-blue-700 focus-visible:shadow-[0px_0px_0px_4px_rgb(215,232,255,1)] disabled:bg-grey-50",
         secondary: "border border-grey-300 bg-white text-grey-600 shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] hover:bg-grey-50 hover:text-grey-700 focus-visible:shadow-[0px_0px_0px_4px_rgb(244,244,245,1)] disabled:border-grey-200 disabled:bg-white",
-        textGrey: "text-grey-600 disabled:bg-grey-50",
-        link: "cursor-pointer text-blue-700 underline"
+        textGrey: "text-grey-600 disabled:bg-grey-50"
       },
       size: {
-        sm: "h-7 gap-1 px-2 py-1 text-xs [&:has(~svg)]:pr-8 [&>svg]:right-3.5 [&>svg]:top-[0.45rem] [&>svg]:size-3.5",
-        md: "h-10 gap-1 px-4 py-2 text-base [&:has(~svg)]:pr-11 [&>svg]:top-[0.6rem] [&>svg]:size-4",
-        lg: "h-12 gap-1.5 px-6 py-2 text-base [&:has(~svg)]:pr-12 [&>svg]:top-[0.9rem] [&>svg]:size-5",
-        xl: "h-14 gap-1.5 px-10 py-2 text-base [&:has(~svg)]:pr-12 [&>svg]:top-[1.1rem] [&>svg]:size-5"
+        md: "h-10 gap-1 px-4 py-2 text-base [&:has(~svg)]:pr-11 [&>svg]:top-[0.6rem] [&>svg]:size-4"
       },
       radius: {
         round: "rounded",
@@ -1839,33 +1798,9 @@ var buttonVariants = (0, import_class_variance_authority2.cva)(
     }
   }
 );
-var Button = React6.forwardRef(
-  ({
-    className,
-    variant = "primary",
-    size,
-    radius,
-    loading,
-    asChild = false,
-    iconRight,
-    ...props
-  }, ref) => {
-    const Comp = asChild ? import_react_slot.Slot : "button";
-    const IconRight = iconRight;
-    let loadingClass = "";
-    if (loading) {
-      loadingClass = "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 ";
-      switch (variant) {
-        case "primary":
-          loadingClass += "bg-blue-50 text-blue-700 pointer-events-none";
-          break;
-        case "secondary":
-          loadingClass += "pointer-events-none";
-          break;
-        default:
-          loadingClass += "";
-      }
-    }
+var Button = (0, import_react11.forwardRef)(
+  ({ className, variant = "primary", size, radius, ...props }, ref) => {
+    const Comp = "button";
     return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
       Comp,
       {
@@ -1875,45 +1810,11 @@ var Button = React6.forwardRef(
             size,
             radius,
             className
-          }),
-          loadingClass,
-          iconRight && !loading && "gap-2"
+          })
         ),
         ref,
         ...props,
-        children: loading ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "flex items-center gap-1.5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-            "svg",
-            {
-              xmlns: "http://www.w3.org/2000/svg",
-              width: "14",
-              height: "14",
-              viewBox: "0 0 14 14",
-              fill: "none",
-              stroke: "currentColor",
-              className: "animate-spin",
-              children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-                "path",
-                {
-                  d: "M7.00008 1.16699V3.50033M7.00008 10.5003V12.8337M2.87591 2.87616L4.52674 4.52699M9.47341 9.47366L11.1242 11.1245M1.16675 7.00033H3.50008M10.5001 7.00033H12.8334M2.87591 11.1245L4.52674 9.47366M9.47341 4.52699L11.1242 2.87616",
-                  strokeWidth: "1.5",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }
-              )
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "text-current", children: "Loading" })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
-          props.children,
-          IconRight && !loading && /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
-            IconRight,
-            {
-              color: "rgb(71, 84, 103)",
-              className: "size-4"
-            }
-          )
-        ] })
+        children: props.children
       }
     );
   }
@@ -2018,198 +1919,198 @@ var BasketListing_default = BasketListing;
 var import_client3 = require("@apollo/client");
 var Apollo = __toESM(require("@apollo/client"), 1);
 var CategoriesDocument = import_client3.gql`
-    query categories($first: Int!) {
-  categories(first: $first) {
-    edges {
-      node {
-        name
-        slug
+  query categories($first: Int!) {
+    categories(first: $first) {
+      edges {
+        node {
+          name
+          slug
+        }
       }
     }
   }
-}
-    `;
+`;
 var CheckoutsDocument = import_client3.gql`
-    query checkouts($first: Int!) {
-  customMe {
-    id
-    email
-    checkouts(first: $first) {
-      edges {
-        node {
-          id
-          lines {
+  query checkouts($first: Int!) {
+    customMe {
+      id
+      email
+      checkouts(first: $first) {
+        edges {
+          node {
             id
-            variant {
+            lines {
               id
-              qty
-              qtyMeasurementUnit
-              strength
-              strengthMeasurementUnit
-              packSize
-              product {
-                name
-                productType {
+              variant {
+                id
+                qty
+                qtyMeasurementUnit
+                strength
+                strengthMeasurementUnit
+                packSize
+                product {
                   name
-                }
-                conditions {
-                  name
-                }
-                media {
-                  url
-                  alt
-                  id
+                  productType {
+                    name
+                  }
+                  conditions {
+                    name
+                  }
+                  media {
+                    url
+                    alt
+                    id
+                  }
                 }
               }
+              assessmentSubmissionId
+              undiscountedTotalPrice {
+                net {
+                  amount
+                  currency
+                }
+              }
+              totalPrice {
+                net {
+                  amount
+                  currency
+                }
+              }
+              purchaseType
+              assessmentFormId
             }
-            assessmentSubmissionId
-            undiscountedTotalPrice {
+            subtotalPrice {
               net {
                 amount
                 currency
               }
+            }
+            serviceCharges
+            shippingPrice {
+              net {
+                amount
+                currency
+              }
+            }
+            voucherCode
+            discount {
+              amount
+              currency
             }
             totalPrice {
-              net {
+              gross {
+                amount
+                currency
+              }
+              tax {
                 amount
                 currency
               }
             }
-            purchaseType
-            assessmentFormId
+            taxLabel
           }
-          subtotalPrice {
-            net {
-              amount
-              currency
+        }
+      }
+    }
+  }
+`;
+var CustomCheckoutDocument = import_client3.gql`
+  query customCheckout($checkoutId: ID!) {
+    customCheckout(id: $checkoutId) {
+      id
+      lines {
+        id
+        variant {
+          id
+          qty
+          qtyMeasurementUnit
+          strength
+          strengthMeasurementUnit
+          packSize
+          product {
+            name
+            productType {
+              name
+            }
+            conditions {
+              name
+            }
+            media {
+              url
+              alt
+              id
             }
           }
-          serviceCharges
-          shippingPrice {
-            net {
-              amount
-              currency
-            }
-          }
-          voucherCode
-          discount {
+        }
+        assessmentSubmissionId
+        undiscountedTotalPrice {
+          net {
             amount
             currency
           }
-          totalPrice {
-            gross {
-              amount
-              currency
-            }
-            tax {
-              amount
-              currency
-            }
-          }
-          taxLabel
         }
-      }
-    }
-  }
-}
-    `;
-var CustomCheckoutDocument = import_client3.gql`
-    query customCheckout($checkoutId: ID!) {
-  customCheckout(id: $checkoutId) {
-    id
-    lines {
-      id
-      variant {
-        id
-        qty
-        qtyMeasurementUnit
-        strength
-        strengthMeasurementUnit
-        packSize
-        product {
-          name
-          productType {
-            name
-          }
-          conditions {
-            name
-          }
-          media {
-            url
-            alt
-            id
+        purchaseType
+        assessmentFormId
+        totalPrice {
+          net {
+            amount
+            currency
           }
         }
       }
-      assessmentSubmissionId
-      undiscountedTotalPrice {
+      subtotalPrice {
+        net {
+          amount
+          currency
+        }
+        tax {
+          amount
+          currency
+        }
+      }
+      serviceCharges
+      shippingPrice {
         net {
           amount
           currency
         }
       }
-      purchaseType
-      assessmentFormId
+      voucherCode
+      discount {
+        amount
+        currency
+      }
       totalPrice {
-        net {
+        gross {
+          amount
+          currency
+        }
+        tax {
           amount
           currency
         }
       }
+      taxLabel
     }
-    subtotalPrice {
-      net {
-        amount
-        currency
-      }
-      tax {
-        amount
-        currency
-      }
-    }
-    serviceCharges
-    shippingPrice {
-      net {
-        amount
-        currency
-      }
-    }
-    voucherCode
-    discount {
-      amount
-      currency
-    }
-    totalPrice {
-      gross {
-        amount
-        currency
-      }
-      tax {
-        amount
-        currency
-      }
-    }
-    taxLabel
   }
-}
-    `;
+`;
 var ProductSearchDocument = import_client3.gql`
-    query ProductSearch($search: String!, $first: Int!) {
-  productSearch(first: $first, search: $search) {
-    edges {
-      node {
-        id
-        image
-        pricePerDose
-        productName
-        stockStatus
-        conditionName
-        categoryName
+  query ProductSearch($search: String!, $first: Int!) {
+    productSearch(first: $first, search: $search) {
+      edges {
+        node {
+          id
+          image
+          pricePerDose
+          productName
+          stockStatus
+          conditionName
+          categoryName
+        }
       }
     }
   }
-}
-    `;
+`;
 
 // src/components/Header/Basket.tsx
 var import_jsx_runtime23 = require("react/jsx-runtime");
@@ -2219,7 +2120,7 @@ var Basket = ({
   isSidebarOpen,
   cartLogo
 }) => {
-  (0, import_react7.useEffect)(() => {
+  (0, import_react12.useEffect)(() => {
     const getBasketData = async () => {
       try {
         const [token, basketId] = await Promise.all([
@@ -2306,16 +2207,16 @@ var Basket_default = Basket;
 // src/components/Header/MobileAccountSidebar.tsx
 var import_lucide_react8 = require("lucide-react");
 var import_image9 = __toESM(require("next/image"), 1);
-var import_react8 = require("react");
+var import_react13 = require("react");
 var import_jsx_runtime24 = require("react/jsx-runtime");
 var MobileAccountSidebar = ({
   myAccountMenu,
   userLogo
 }) => {
-  const [isOpen, setIsOpen] = (0, import_react8.useState)(false);
-  const [isNotLoggedIn, setIsNotLoggedIn] = (0, import_react8.useState)(true);
+  const [isOpen, setIsOpen] = (0, import_react13.useState)(false);
+  const [isNotLoggedIn, setIsNotLoggedIn] = (0, import_react13.useState)(true);
   const { user, logout } = useAuth();
-  (0, import_react8.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     setIsNotLoggedIn(isEmpty(user));
   }, [user]);
   const handleLogout = () => {
@@ -2408,13 +2309,13 @@ var NavItems = ({
   userLogo,
   countryLogo
 }) => {
-  const [isNotLoggedIn, setIsNotLoggedIn] = (0, import_react9.useState)(true);
-  const [basketData, setBasketData] = (0, import_react9.useState)(null);
+  const [isNotLoggedIn, setIsNotLoggedIn] = (0, import_react14.useState)(true);
+  const [basketData, setBasketData] = (0, import_react14.useState)(null);
   const { user, logout } = useAuth();
-  (0, import_react9.useEffect)(() => {
+  (0, import_react14.useEffect)(() => {
     setIsNotLoggedIn(isEmpty(user));
   }, [user]);
-  const handleLogout = (0, import_react9.useCallback)(() => {
+  const handleLogout = (0, import_react14.useCallback)(() => {
     logout();
   }, [logout]);
   if (isForMobileView) {
@@ -2551,19 +2452,18 @@ var NavItems_default = NavItems;
 // src/components/Header/SearchModal.tsx
 var import_sdk = require("@builder.io/sdk");
 var import_lodash = require("lodash");
-var import_lucide_react12 = require("lucide-react");
+var import_lucide_react11 = require("lucide-react");
 var import_navigation3 = require("next/navigation");
-var import_react10 = require("react");
+var import_react17 = require("react");
 
 // src/components/ui/dialog.tsx
-var DialogPrimitive = __toESM(require("@radix-ui/react-dialog"), 1);
-var import_lucide_react10 = require("lucide-react");
-var React8 = __toESM(require("react"), 1);
+var import_react_dialog = require("@radix-ui/react-dialog");
+var import_react15 = require("react");
 var import_jsx_runtime26 = require("react/jsx-runtime");
-var Dialog = DialogPrimitive.Root;
-var DialogPortal = DialogPrimitive.Portal;
-var DialogOverlay = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
-  DialogPrimitive.Overlay,
+var Dialog = import_react_dialog.Root;
+var DialogPortal = import_react_dialog.Portal;
+var DialogOverlay = (0, import_react15.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+  import_react_dialog.Overlay,
   {
     ref,
     className: cn(
@@ -2573,46 +2473,26 @@ var DialogOverlay = React8.forwardRef(({ className, ...props }, ref) => /* @__PU
     ...props
   }
 ));
-DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
-var DialogContent = React8.forwardRef(
-  ({
-    className,
-    closeButton = false,
-    children,
-    overlayHidden = false,
-    ...props
-  }, ref) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(DialogPortal, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DialogOverlay, { className: cn(overlayHidden ? "hidden" : "") }),
-    /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(
-      DialogPrimitive.Content,
+DialogOverlay.displayName = import_react_dialog.Overlay.displayName;
+var DialogContent = (0, import_react15.forwardRef)(
+  ({ className, children, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(DialogPortal, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DialogOverlay, { className: "" }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+      import_react_dialog.Content,
       {
         ref,
         className: cn(
           "fixed left-1/2 z-50 grid h-[396px] w-full max-w-lg -translate-x-1/2 transform bg-background shadow-lg duration-200 sm:h-fit",
-          // Bottom on mobile, centered on desktop
-          overlayHidden ? "p-0" : "",
           "bottom-0 sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:transform sm:rounded-lg",
           className
         ),
         ...props,
-        children: [
-          children,
-          !closeButton ? null : /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(DialogPrimitive.Close, { className: "absolute right-2 top-2 flex size-9 items-center justify-center rounded-full transition-opacity focus:outline-none disabled:pointer-events-none md:right-4 md:top-4 md:size-8 focus:md:ring-2 focus:md:ring-offset-2 lg:right-4 lg:top-4 lg:size-10 hover:lg:bg-black/20", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
-              import_lucide_react10.X,
-              {
-                className: "size-6 md:size-6 lg:size-7",
-                color: "rgba(255, 255, 255, 1)"
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("span", { className: "sr-only", children: "Close" })
-          ] })
-        ]
+        children
       }
     )
   ] })
 );
-DialogContent.displayName = DialogPrimitive.Content.displayName;
+DialogContent.displayName = import_react_dialog.Content.displayName;
 var DialogHeader = ({
   className,
   ...props
@@ -2638,8 +2518,8 @@ var DialogFooter = ({
   }
 );
 DialogFooter.displayName = "DialogFooter";
-var DialogTitle = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
-  DialogPrimitive.Title,
+var DialogTitle = (0, import_react15.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+  import_react_dialog.Title,
   {
     ref,
     className: cn(
@@ -2649,44 +2529,23 @@ var DialogTitle = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE
     ...props
   }
 ));
-DialogTitle.displayName = DialogPrimitive.Title.displayName;
-var DialogDescription = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
-  DialogPrimitive.Description,
+DialogTitle.displayName = import_react_dialog.Title.displayName;
+var DialogDescription = (0, import_react15.forwardRef)(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+  import_react_dialog.Description,
   {
     ref,
     className: cn("mb-0 text-sm text-muted-foreground sm:mb-3", className),
     ...props
   }
 ));
-DialogDescription.displayName = DialogPrimitive.Description.displayName;
+DialogDescription.displayName = import_react_dialog.Description.displayName;
 
 // src/components/ui/input.tsx
-var import_class_variance_authority4 = require("class-variance-authority");
-var import_lucide_react11 = require("lucide-react");
-var Icons = __toESM(require("lucide-react"), 1);
-var React10 = __toESM(require("react"), 1);
-
-// src/components/ui/label.tsx
-var LabelPrimitive = __toESM(require("@radix-ui/react-label"), 1);
 var import_class_variance_authority3 = require("class-variance-authority");
-var React9 = __toESM(require("react"), 1);
+var import_lucide_react10 = require("lucide-react");
+var import_react16 = require("react");
 var import_jsx_runtime27 = require("react/jsx-runtime");
-var labelVariants = (0, import_class_variance_authority3.cva)(
-  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-);
-var Label2 = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
-  LabelPrimitive.Root,
-  {
-    ref,
-    className: cn(labelVariants(), className),
-    ...props
-  }
-));
-Label2.displayName = LabelPrimitive.Root.displayName;
-
-// src/components/ui/input.tsx
-var import_jsx_runtime28 = require("react/jsx-runtime");
-var inputVariants = (0, import_class_variance_authority4.cva)(
+var inputVariants = (0, import_class_variance_authority3.cva)(
   "flex w-full gap-4 rounded-lg border bg-white text-base text-grey-old-900 ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-grey-old-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:border-grey-old-50 disabled:bg-grey-50 disabled:text-button-disabled-text disabled:opacity-50",
   {
     variants: {
@@ -2705,43 +2564,20 @@ var inputVariants = (0, import_class_variance_authority4.cva)(
     }
   }
 );
-var Input = React10.forwardRef(
+var Input = (0, import_react16.forwardRef)(
   ({
     className,
-    description,
-    fieldDescription,
-    iconLeft,
-    iconRight,
-    label,
     id,
     size,
     type,
     variant,
-    error,
     onBlur,
     onChange,
-    showError = true,
-    wrapperClassName,
-    helperText,
     hideCheckmark = false,
     ...props
   }, ref) => {
-    const [passwordVisible, setPasswordVisible] = React10.useState(false);
-    const [isBlur, setIsBlur] = React10.useState(false);
-    const fieldValidated = !Boolean(error) && Boolean(props.value) && isBlur && type !== "password" && type !== "search" && !hideCheckmark;
-    const hasFieldDescription = fieldDescription !== "" && fieldDescription ? true : false;
-    const handleVisibilityChange = () => {
-      setPasswordVisible(!passwordVisible);
-    };
-    let IconLeft;
-    if (iconLeft) {
-      IconLeft = Icons[iconLeft];
-    }
-    let IconRight;
-    if (iconRight) {
-      IconRight = Icons[iconRight];
-    }
-    variant = Boolean(error) ? "destructive" : variant;
+    const [isBlur, setIsBlur] = (0, import_react16.useState)(false);
+    const fieldValidated = Boolean(props.value) && isBlur && type !== "search" && !hideCheckmark;
     const handleBlur = (e) => {
       if (onBlur) {
         onBlur(e);
@@ -2754,141 +2590,38 @@ var Input = React10.forwardRef(
       }
       setIsBlur(false);
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
-      "div",
-      {
-        className: cn(
-          "flex w-full flex-col",
-          Boolean(label) ? "gap-2" : "",
-          wrapperClassName
-        ),
-        children: [
-          (label || description) && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { children: [
-            label && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-              Label2,
-              {
-                htmlFor: id,
-                className: cn(
-                  "text-pure-black",
-                  size === "small" ? "text-sm leading-sm" : "md:loading-base text-sm leading-sm md:text-base"
-                ),
-                children: label
-              }
-            ),
-            description && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "text-sm leading-sm text-grey-old-500", children: description })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "relative", children: [
-            iconLeft && IconLeft !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-              IconLeft,
-              {
-                color: "#98A2B3",
-                className: cn(
-                  "absolute size-5",
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).iconLeftClass
-                )
-              }
-            ) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-              "input",
-              {
-                type: type === "password" ? passwordVisible ? "text" : "password" : void 0,
-                id,
-                className: cn(
-                  inputVariants({ variant, size, className }),
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).iconRightInputClass,
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).iconLeftInputClass
-                ),
-                onChange: handleChange,
-                onBlur: handleBlur,
-                ref,
-                ...props
-              }
-            ),
-            helperText && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "text-sm leading-sm text-grey-old-500", children: helperText }),
-            iconRight && IconRight !== void 0 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-              IconRight,
-              {
-                color: "#98A2B3",
-                className: cn(
-                  "absolute size-5",
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).iconRightClass
-                )
-              }
-            ) : null,
-            fieldValidated ? (
-              // TODO: change background color
-              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "absolute right-4 top-[1.10rem] flex size-5 items-center justify-center rounded-full bg-red-500", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_lucide_react11.Check, { className: "size-3 text-white" }) })
-            ) : null,
-            type === "password" ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-              "button",
-              {
-                className: cn(
-                  "absolute",
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).passwordClass
-                ),
-                onClick: handleVisibilityChange,
-                type: "button",
-                children: passwordVisible ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_lucide_react11.EyeOff, { color: "#667085", className: "size-5" }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_lucide_react11.Eye, { color: "#667085", className: "size-5" })
-              }
-            ) : null,
-            hasFieldDescription ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
-              "button",
-              {
-                className: cn(
-                  "absolute right-4 top-[1.30rem]",
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).fieldDescriptionClass
-                ),
-                type: "button",
-                children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Icons.HelpCircle, { color: "#98A2B3", className: "size-4" })
-              }
-            ) : null,
-            Boolean(error) && showError && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "mt-2 text-sm leading-sm text-error-old-600", children: error })
-          ] })
-        ]
-      }
-    );
+    return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: cn("flex w-full flex-col"), children: /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "relative", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
+        "input",
+        {
+          type: "text",
+          id,
+          className: cn(
+            inputVariants({ variant, size, className }),
+            getInputSpacing({
+              fieldValidated
+            }).iconRightInputClass,
+            getInputSpacing({
+              fieldValidated
+            }).iconLeftInputClass
+          ),
+          onChange: handleChange,
+          onBlur: handleBlur,
+          ref,
+          ...props
+        }
+      ),
+      fieldValidated ? (
+        // TODO: change background color
+        /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "absolute right-4 top-[1.10rem] flex size-5 items-center justify-center rounded-full bg-red-500", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_lucide_react10.Check, { className: "size-3 text-white" }) })
+      ) : null
+    ] }) });
   }
 );
 Input.displayName = "Input";
 
 // src/components/Header/SearchModal.tsx
-var import_jsx_runtime29 = require("react/jsx-runtime");
+var import_jsx_runtime28 = require("react/jsx-runtime");
 import_sdk.builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var SearchModal = ({
   topSearchTitle,
@@ -2897,16 +2630,16 @@ var SearchModal = ({
 }) => {
   const router = (0, import_navigation3.useRouter)();
   const pathname = (0, import_navigation3.usePathname)();
-  const [open, setOpen] = (0, import_react10.useState)(false);
-  const [searchValue, setSearchValue] = (0, import_react10.useState)("");
-  const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react10.useState)("");
-  const [autoSuggestData, setAutoSuggestData] = (0, import_react10.useState)([]);
-  const [autoSuggestLoading, setAutoSuggestLoading] = (0, import_react10.useState)(false);
-  const debouncedFunction = (0, import_react10.useMemo)(
+  const [open, setOpen] = (0, import_react17.useState)(false);
+  const [searchValue, setSearchValue] = (0, import_react17.useState)("");
+  const [debouncedSearchValue, setDebouncedSearchValue] = (0, import_react17.useState)("");
+  const [autoSuggestData, setAutoSuggestData] = (0, import_react17.useState)([]);
+  const [autoSuggestLoading, setAutoSuggestLoading] = (0, import_react17.useState)(false);
+  const debouncedFunction = (0, import_react17.useMemo)(
     () => (0, import_lodash.debounce)(setDebouncedSearchValue, 700),
     []
   );
-  const handleSearchDebounced = (0, import_react10.useCallback)(
+  const handleSearchDebounced = (0, import_react17.useCallback)(
     (value) => {
       if (value.length > 2 || !value?.length) {
         debouncedFunction(value);
@@ -2919,7 +2652,7 @@ var SearchModal = ({
     setSearchValue(value);
     handleSearchDebounced(value);
   };
-  (0, import_react10.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     const fetchSuggestions = async () => {
       if (!debouncedSearchValue) {
         setAutoSuggestData([]);
@@ -2955,18 +2688,18 @@ var SearchModal = ({
     };
     fetchSuggestions();
   }, [debouncedSearchValue]);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     if (!open) {
       setSearchValue("");
       handleSearchDebounced("");
     }
   }, [open]);
-  (0, import_react10.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     return () => {
       debouncedFunction.cancel();
     };
   }, [debouncedFunction]);
-  const handleKeyDown = (0, import_react10.useCallback)(
+  const handleKeyDown = (0, import_react17.useCallback)(
     (e) => {
       if (e.key === "Enter" && !isEmpty(searchValue)) {
         const url = `/browse/q-${encodeURIComponent(
@@ -2985,8 +2718,8 @@ var SearchModal = ({
   !autoSuggestLoading && // TODO: commented code as part of this FC-1230 ticket
   // isEmpty(productSearchData?.productSearch?.edges) &&
   !isEmpty(debouncedSearchValue);
-  return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime29.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(import_jsx_runtime28.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
       Button,
       {
         onClick: () => {
@@ -2997,24 +2730,24 @@ var SearchModal = ({
         onFocus: () => setSelectedCategory(""),
         className: "w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit hover:border-red-600",
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_lucide_react12.Search, { className: "mr-[5px]" }),
+          /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_lucide_react11.Search, { className: "mr-[5px]" }),
           "Search"
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Dialog, { open, onOpenChange: (val) => setOpen(val), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(DialogTitle, { className: "sr-only", children: "Search" }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Dialog, { open, onOpenChange: (val) => setOpen(val), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(DialogTitle, { className: "sr-only", children: "Search" }),
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
         DialogContent,
         {
           className: "max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:max-w-[743px] !bottom-auto !h-auto",
           onInteractOutside: () => {
             setOpen(false);
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "flex flex-col p-0 lg:p-5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "relative mb-4 max-lg:m-4 lg:mb-6 lg:p-0", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "absolute left-4 top-1/2 z-30 size-6 -translate-y-1/2 text-pure-black lg:size-6", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
-                import_lucide_react12.ArrowLeft,
+          children: /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "flex flex-col p-0 lg:p-5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "relative mb-4 max-lg:m-4 lg:mb-6 lg:p-0", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "absolute left-4 top-1/2 z-30 size-6 -translate-y-1/2 text-pure-black lg:size-6", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
+                import_lucide_react11.ArrowLeft,
                 {
                   strokeWidth: 1.3,
                   className: "cursor-pointer",
@@ -3022,7 +2755,7 @@ var SearchModal = ({
                   onClick: () => setOpen(false)
                 }
               ) }),
-              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
                 Input,
                 {
                   placeholder: "Search",
@@ -3034,32 +2767,32 @@ var SearchModal = ({
                 }
               )
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("hr", { className: "mb-10 block h-0.5 bg-pure-black/10 lg:hidden" }),
-            /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "px-4 lg:px-0", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("hr", { className: "mb-10 block h-0.5 bg-pure-black/10 lg:hidden" }),
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "px-4 lg:px-0", children: [
               isEmpty(autoSuggestData) && // TODO: commented code as part of this FC-1230 ticket
               // isEmpty(productSearchData?.productSearch?.edges) &&
-              (!isNoResults ? /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "mb-2 flex flex-col gap-3", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "text-base text-pure-black leading-[1.6] tracking-heading2 lg:leading-[1.7] lg:tracking-heading1", children: topSearchTitle }),
-                /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "flex flex-wrap gap-2", children: topSearches?.map((data) => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
+              (!isNoResults ? /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mb-2 flex flex-col gap-3", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "text-base text-pure-black leading-[1.6] tracking-heading2 lg:leading-[1.7] lg:tracking-heading1", children: topSearchTitle }),
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("div", { className: "flex flex-wrap gap-2", children: topSearches?.map((data) => /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(
                   LinkComponent,
                   {
                     className: "flex cursor-pointer items-center gap-1 rounded-[100px] border border-[#E8DFD7] px-4 py-[6.5px] text-[15px] font-normal leading-sm text-pure-black",
                     href: data.url,
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_lucide_react12.Search, { className: "inline-block size-4" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_lucide_react11.Search, { className: "inline-block size-4" }),
                       data.label
                     ]
                   },
                   data.label + data.url
                 )) })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("p", { className: "mb-4 mt-2 text-sm font-normal", children: [
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("p", { className: "mb-4 mt-2 text-sm font-normal", children: [
                 'No results for "',
                 debouncedSearchValue,
                 '"'
               ] })),
-              !isEmpty(autoSuggestData) && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "flex flex-col", children: [
-                /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70", children: "Suggested searches" }),
-                autoSuggestData?.map((data, index) => /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
+              !isEmpty(autoSuggestData) && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "flex flex-col", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("p", { className: "py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70", children: "Suggested searches" }),
+                autoSuggestData?.map((data, index) => /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(
                   LinkComponent,
                   {
                     href: !data?.url?.startsWith("/") ? `/${data?.url}` : data?.url,
@@ -3084,7 +2817,7 @@ var SearchModal = ({
 var SearchModal_default = SearchModal;
 
 // src/components/Header/HeaderMain.tsx
-var import_jsx_runtime30 = require("react/jsx-runtime");
+var import_jsx_runtime29 = require("react/jsx-runtime");
 import_sdk2.builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var Header2 = ({
   topBarContent,
@@ -3098,9 +2831,9 @@ var Header2 = ({
   topBar = true,
   myAccountMenu
 }) => {
-  const [isSidebarOpen, setSidebarOpen] = (0, import_react11.useState)(false);
-  const [selectedCategory, setSelectedCategory] = (0, import_react11.useState)("");
-  const [groupedData, setGroupedData] = (0, import_react11.useState)([]);
+  const [isSidebarOpen, setSidebarOpen] = (0, import_react18.useState)(false);
+  const [selectedCategory, setSelectedCategory] = (0, import_react18.useState)("");
+  const [groupedData, setGroupedData] = (0, import_react18.useState)([]);
   const toggleSidebar = () => {
     if (isSidebarOpen) {
       removeOverflowClass();
@@ -3109,7 +2842,7 @@ var Header2 = ({
     }
     setSidebarOpen(!isSidebarOpen);
   };
-  (0, import_react11.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     const fetchBuilderConditions = async () => {
       try {
         const [builderResults, blogData] = await Promise.all([
@@ -3181,13 +2914,13 @@ var Header2 = ({
     };
     fetchBuilderConditions();
   }, []);
-  const categoriesData = (0, import_react11.useMemo)(() => {
+  const categoriesData = (0, import_react18.useMemo)(() => {
     return groupedData.map(({ categoryName, categoryId }) => ({
       name: categoryName,
       slug: categoryId
     }));
   }, [groupedData]);
-  const conditionsAssociateWithCategory = (0, import_react11.useMemo)(() => {
+  const conditionsAssociateWithCategory = (0, import_react18.useMemo)(() => {
     const result = {};
     groupedData.forEach(({ categoryName, conditions }) => {
       result[categoryName] = conditions.map((c) => ({
@@ -3201,7 +2934,7 @@ var Header2 = ({
   const blogContent = groupedData?.find(
     (f) => f.categoryName === selectedCategory
   )?.blogContent;
-  return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
     "header",
     {
       className: cn(
@@ -3210,14 +2943,14 @@ var Header2 = ({
       ),
       "aria-label": "Page header",
       children: [
-        topBarVisible && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+        topBarVisible && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
           "div",
           {
             className: cn(
               "flex flex-col !h-10 max-h-10 gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
               topBarContent.every((s) => !s.shouldShowOnMobile) ? "max-lg:hidden" : ""
             ),
-            children: topBarContent?.map((content) => /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
+            children: topBarContent?.map((content) => /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
               "div",
               {
                 className: cn(
@@ -3225,7 +2958,7 @@ var Header2 = ({
                   content.shouldShowOnMobile ? "" : "hidden lg:flex"
                 ),
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+                  /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                     import_image11.default,
                     {
                       height: 18,
@@ -3236,14 +2969,14 @@ var Header2 = ({
                       priority: true
                     }
                   ),
-                  /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("p", { className: "text-xs-plus leading-[22.1px] text-white", children: content.topLabel })
+                  /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("p", { className: "text-xs-plus leading-[22.1px] text-white", children: content.topLabel })
                 ]
               },
               content.topLabel
             ))
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
           "div",
           {
             onMouseLeave: () => {
@@ -3252,7 +2985,7 @@ var Header2 = ({
             },
             className: "max-w-full w-full  2xl:mx-auto 2xl:w-full 2xl:max-w-screen-2xl lg:px-6 relative flex flex-col px-5",
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(
                 "div",
                 {
                   className: cn(
@@ -3260,16 +2993,16 @@ var Header2 = ({
                     selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : ""
                   ),
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "flex items-center justify-between lg:block", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "flex items-center gap-[13px]", children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "flex items-center justify-between lg:block", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "flex items-center gap-[13px]", children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                           Button,
                           {
                             className: "flex h-auto items-center p-0 text-gray-800 lg:hidden",
                             onClick: toggleSidebar,
                             "aria-label": "Toggle menu 1",
                             variant: "textGrey",
-                            children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+                            children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                               import_image11.default,
                               {
                                 src: hamBurgerLogo || "",
@@ -3282,9 +3015,9 @@ var Header2 = ({
                             )
                           }
                         ),
-                        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(logo_default, { src: logoUrl, height: 24, width: 192 })
+                        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(logo_default, { src: logoUrl, height: 24, width: 192 })
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                         NavItems_default,
                         {
                           isForMobileView: true,
@@ -3297,7 +3030,7 @@ var Header2 = ({
                         }
                       )
                     ] }),
-                    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "mt-4 flex lg:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "mt-4 flex lg:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                       SearchModal_default,
                       {
                         setSelectedCategory,
@@ -3305,7 +3038,7 @@ var Header2 = ({
                         topSearches: topSearch
                       }
                     ) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("div", { className: "hidden lg:block", children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "hidden lg:block", children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                       CategoriesSection_default,
                       {
                         selectedCategory,
@@ -3313,8 +3046,8 @@ var Header2 = ({
                         categories: categoriesData
                       }
                     ) }),
-                    /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)("div", { className: "hidden lg:flex lg:items-center", children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "hidden lg:flex lg:items-center", children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                         SearchModal_default,
                         {
                           setSelectedCategory,
@@ -3322,7 +3055,7 @@ var Header2 = ({
                           topSearches: topSearch
                         }
                       ),
-                      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                         NavItems_default,
                         {
                           setSelectedCategory,
@@ -3337,7 +3070,7 @@ var Header2 = ({
                   ]
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                 MobileSidebar_default,
                 {
                   isSidebarOpen,
@@ -3347,7 +3080,7 @@ var Header2 = ({
                   categories: categoriesData
                 }
               ),
-              selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+              selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
                 CategoryPage_default,
                 {
                   selectedCategory,
@@ -3359,7 +3092,7 @@ var Header2 = ({
             ]
           }
         ),
-        selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+        selectedCategory && /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(
           "div",
           {
             className: cn(
@@ -3376,7 +3109,7 @@ var Header2 = ({
 var HeaderMain_default = Header2;
 
 // src/components/Header/Header.tsx
-var import_jsx_runtime31 = require("react/jsx-runtime");
+var import_jsx_runtime30 = require("react/jsx-runtime");
 var Header3 = ({
   topBarContent,
   logoUrl,
@@ -3389,9 +3122,9 @@ var Header3 = ({
   topBar = true,
   myAccountMenu
 }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(ApolloProvider_default, { children: [
-    process.env.NEXT_PUBLIC_NODE_ENV === "stage" && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(MarkerComponent_default, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(RedirectRoute_default, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ClientRootLayout, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(ApolloProvider_default, { children: [
+    process.env.NEXT_PUBLIC_NODE_ENV === "stage" && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(MarkerComponent_default, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)("main", { children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(RedirectRoute_default, { children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ClientRootLayout, { children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
       HeaderMain_default,
       {
         topBarContent,
@@ -3406,7 +3139,7 @@ var Header3 = ({
         myAccountMenu
       }
     ) }) }) }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Toaster, {})
+    /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Toaster, {})
   ] });
 };
 var Header_default = Header3;

@@ -36,7 +36,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
         "absolute inset-x-6 top-full hidden duration-300 max-w-full rounded-b-2.5xl bg-white px-10 py-8 lg:block",
         selectedCategory
           ? "h-auto max-h-screen opacity-100 z-50"
-          : "max-h-0 h-0 py-0 opacity-0 -z-30"
+          : "max-h-0 h-0 py-0 opacity-0 -z-30",
       )}
     >
       <div className="lg::grid-cols-2 block max-w-full gap-5 lg:grid lg:grid-cols-3">
@@ -51,7 +51,7 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
                   (isGeneralCategory
                     ? subcategories.slice(
                         0,
-                        Math.ceil(subcategories.length / 2)
+                        Math.ceil(subcategories.length / 2),
                       )
                     : subcategories
                   ).map((item, index) => (

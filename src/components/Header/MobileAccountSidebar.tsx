@@ -57,7 +57,7 @@ const MobileAccountSidebar = ({
       <div
         className={cn(
           "fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col items-start bg-white p-6 transition-all duration-300",
-          isOpen ? "translate-x-0" : "-translate-x-full"
+          isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div className="w-full grow">

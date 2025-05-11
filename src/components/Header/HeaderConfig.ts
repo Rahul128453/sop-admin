@@ -45,7 +45,7 @@ export const HeaderConfig: Component = {
         if ((options.get("topBarContent") as Array<Object>)?.length > 4) {
           options.set(
             "topBarContent",
-            (options.get("topBarContent") as Array<Object>)?.slice(0, 4)
+            (options.get("topBarContent") as Array<Object>)?.slice(0, 4),
           );
           alert("You can add a maximum of 4 items");
         }

@@ -81,7 +81,7 @@ const Header: React.FC<HeaderProps> = ({
           const sortingKey = data?.sortingKey ?? null;
           const blogContent = blogData?.find(
             (f) =>
-              f.data?.category?.toLowerCase() === categoryName.toLowerCase()
+              f.data?.category?.toLowerCase() === categoryName.toLowerCase(),
           )?.data;
           if (!grouped[categoryName]) {
             grouped[categoryName] = {
@@ -154,13 +154,13 @@ const Header: React.FC<HeaderProps> = ({
   const topBarVisible = topBar && !!topBarContent?.length;
 
   const blogContent = groupedData?.find(
-    (f) => f.categoryName === selectedCategory
+    (f) => f.categoryName === selectedCategory,
   )?.blogContent;
   return (
     <header
       className={cn(
         "relative box-border flex h-auto shrink-0 flex-col gap-5 bg-transparent",
-        topBarVisible ? "" : "mt-6"
+        topBarVisible ? "" : "mt-6",
       )}
       aria-label="Page header"
     >
@@ -171,7 +171,7 @@ const Header: React.FC<HeaderProps> = ({
             "flex flex-col !h-10 max-h-10 gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
             topBarContent.every((s) => !s.shouldShowOnMobile)
               ? "max-lg:hidden"
-              : ""
+              : "",
           )}
         >
           {topBarContent?.map((content) => (
@@ -179,7 +179,7 @@ const Header: React.FC<HeaderProps> = ({
               key={content.topLabel}
               className={cn(
                 "flex items-center gap-2",
-                content.shouldShowOnMobile ? "" : "hidden lg:flex"
+                content.shouldShowOnMobile ? "" : "hidden lg:flex",
               )}
             >
               <Image
@@ -208,7 +208,7 @@ const Header: React.FC<HeaderProps> = ({
         <div
           className={cn(
             "relative block items-center justify-between rounded-2.5xl duration-0 bg-white px-3 py-4 lg:flex lg:px-8 lg:py-3",
-            selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : ""
+            selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : "",
           )}
         >
           <div className="flex items-center justify-between lg:block">
@@ -295,7 +295,7 @@ const Header: React.FC<HeaderProps> = ({
             selectedCategory ? "opacity-40" : "opacity-0 hidden -z-30",
             topBarVisible
               ? "top-[128px] h-[calc(100vh-128px)]"
-              : "top-[88px] h-[calc(100vh-88px)]"
+              : "top-[88px] h-[calc(100vh-88px)]",
           )}
         />
       )}

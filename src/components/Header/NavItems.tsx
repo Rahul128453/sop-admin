@@ -109,7 +109,9 @@ const NavItems: React.FC<NavItemProps> = ({
                 <button
                   className={cn(
                     "hidden cursor-pointer h-[19px] flex-col items-center gap-1.5 sm:rounded-full lg:flex lg:flex-row",
-                    isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
+                    isSidebarOpen
+                      ? "gap-2 text-white lg:text-grey-old-900"
+                      : "",
                   )}
                 >
                   <Image
@@ -129,7 +131,7 @@ const NavItems: React.FC<NavItemProps> = ({
                   {myAccountMenu?.map(
                     (
                       { icon, label, url, showBadge, showDivider, badgeNumber },
-                      index
+                      index,
                     ) => (
                       <li key={`${label}_${index}`}>
                         <div className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100">
@@ -153,7 +155,7 @@ const NavItems: React.FC<NavItemProps> = ({
                         </div>
                         {showDivider && <hr className="h-px bg-grey-old-200" />}
                       </li>
-                    )
+                    ),
                   )}
                   <li
                     className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100"

@@ -83,7 +83,7 @@ const MobileSidebar = ({
     <div
       className={cn(
         "fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col overflow-y-auto bg-grey-200 px-4 py-6 transition-all duration-300",
-        isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        isSidebarOpen ? "translate-x-0" : "-translate-x-full",
       )}
     >
       <div className="mt-[22px] flex w-full justify-between px-2">
@@ -93,7 +93,7 @@ const MobileSidebar = ({
       <div
         className={cn(
           "grow overflow-auto px-2",
-          !selectedCategory ? "mt-[52px]" : "mt-[28px]"
+          !selectedCategory ? "mt-[52px]" : "mt-[28px]",
         )}
       >
         {selectedCategory ? (
@@ -120,7 +120,7 @@ const MobileSidebar = ({
                 <li
                   className={cn(
                     listItemClassName,
-                    "pb-4 pt-6 text-base leading-[20.8px] text-pure-black"
+                    "pb-4 pt-6 text-base leading-[20.8px] text-pure-black",
                   )}
                 >
                   No Conditions available.

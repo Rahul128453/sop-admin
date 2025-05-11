@@ -56,7 +56,7 @@ const CategoriesSection = ({
               }}
               className={cn(
                 "whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600",
-                selectedCategory === category.name ? "text-red-600" : ""
+                selectedCategory === category.name ? "text-red-600" : "",
               )}
             >
               {category?.name}

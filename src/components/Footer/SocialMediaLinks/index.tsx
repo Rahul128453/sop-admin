@@ -37,7 +37,7 @@ const SocialMediaLinks = ({
             <div
               className={cn(
                 "flex size-12 items-center justify-center rounded-full bg-blue-200",
-                className || ""
+                className || "",
               )}
             >
               {socialMedia?.imageSrc && (

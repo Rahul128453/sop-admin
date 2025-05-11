@@ -35,7 +35,7 @@ import {
 } from "react";
 
 // src/hooks/use-toast.ts
-import * as React from "react";
+import { useEffect, useState } from "react";
 var TOAST_LIMIT = 1;
 var TOAST_REMOVE_DELAY = 1e6;
 var count = 0;
@@ -136,8 +136,8 @@ function toast({ ...props }) {
   };
 }
 function useToast() {
-  const [state, setState] = React.useState(memoryState);
-  React.useEffect(() => {
+  const [state, setState] = useState(memoryState);
+  useEffect(() => {
     listeners.push(setState);
     return () => {
       const index = listeners.indexOf(setState);
@@ -367,13 +367,7 @@ function formatCurrency(value, currency) {
     maximumFractionDigits: 2
   }).format(value);
 }
-var getInputSpacing = ({
-  type,
-  fieldDescription,
-  fieldValidated,
-  IconRight,
-  IconLeft
-}) => {
+var getInputSpacing = ({ fieldValidated }) => {
   const variantStyles = {
     iconRightClass: "",
     iconRightInputClass: "",
@@ -382,38 +376,8 @@ var getInputSpacing = ({
     fieldDescriptionClass: "",
     passwordClass: ""
   };
-  if (IconLeft) {
-    variantStyles.iconLeftClass = cn("left-4 top-[1.05rem]");
-    variantStyles.iconLeftInputClass = cn("pl-12");
-  }
   if (fieldValidated) {
     variantStyles.iconRightInputClass = cn("pr-12");
-  }
-  if (IconRight || type === "password") {
-    if (fieldDescription) {
-      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
-      variantStyles.fieldDescriptionClass = cn("right-12");
-    } else {
-      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
-    }
-    variantStyles.iconRightClass = cn("right-4 top-[1.05rem]");
-  }
-  if (type === "password") {
-    if (fieldValidated) {
-      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
-      variantStyles.passwordClass = cn("right-12 top-[1.05rem]");
-    } else {
-      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
-      variantStyles.passwordClass = cn("right-4 top-[1.05rem]");
-    }
-    if (fieldDescription) {
-      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
-    } else {
-      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
-    }
-  }
-  if (fieldDescription && !IconRight && type !== "password") {
-    variantStyles.iconRightInputClass = cn("pr-10");
   }
   return variantStyles;
 };
@@ -491,14 +455,22 @@ var useAuth = () => {
 };
 
 // src/components/ui/toast.tsx
-import * as ToastPrimitives from "@radix-ui/react-toast";
+import {
+  Action,
+  Close,
+  Description,
+  Provider,
+  Root,
+  Title,
+  Viewport
+} from "@radix-ui/react-toast";
 import { cva } from "class-variance-authority";
 import { X } from "lucide-react";
-import * as React3 from "react";
+import { forwardRef } from "react";
 import { jsx as jsx2, jsxs } from "react/jsx-runtime";
-var ToastProvider = ToastPrimitives.Provider;
-var ToastViewport = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
-  ToastPrimitives.Viewport,
+var ToastProvider = Provider;
+var ToastViewport = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
+  Viewport,
   {
     ref,
     className: cn(
@@ -509,7 +481,7 @@ var ToastViewport = React3.forwardRef(({ className, ...props }, ref) => /* @__PU
     ...props
   }
 ));
-ToastViewport.displayName = ToastPrimitives.Viewport.displayName;
+ToastViewport.displayName = Viewport.displayName;
 var toastVariants = cva(
   "group pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=move]:transition-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[swipe=end]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full data-[state=open]:sm:slide-in-from-bottom-full",
   {
@@ -525,9 +497,9 @@ var toastVariants = cva(
     }
   }
 );
-var Toast = React3.forwardRef(({ className, variant, children, ...props }, ref) => {
+var Toast = forwardRef(({ className, variant, children, ...props }, ref) => {
   return /* @__PURE__ */ jsxs(
-    ToastPrimitives.Root,
+    Root,
     {
       ref,
       className: cn(toastVariants({ variant }), className),
@@ -539,9 +511,9 @@ var Toast = React3.forwardRef(({ className, variant, children, ...props }, ref) 
     }
   );
 });
-Toast.displayName = ToastPrimitives.Root.displayName;
-var ToastAction = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
-  ToastPrimitives.Action,
+Toast.displayName = Root.displayName;
+var ToastAction = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
+  Action,
   {
     ref,
     className: cn(
@@ -551,9 +523,9 @@ var ToastAction = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE
     ...props
   }
 ));
-ToastAction.displayName = ToastPrimitives.Action.displayName;
-var ToastClose = React3.forwardRef(({ className, variant, ...props }, ref) => /* @__PURE__ */ jsx2(
-  ToastPrimitives.Close,
+ToastAction.displayName = Action.displayName;
+var ToastClose = forwardRef(({ className, variant, ...props }, ref) => /* @__PURE__ */ jsx2(
+  Close,
   {
     ref,
     className: cn(
@@ -565,9 +537,9 @@ var ToastClose = React3.forwardRef(({ className, variant, ...props }, ref) => /*
     children: /* @__PURE__ */ jsx2(X, { className: "size-4" })
   }
 ));
-ToastClose.displayName = ToastPrimitives.Close.displayName;
-var ToastTitle = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
-  ToastPrimitives.Title,
+ToastClose.displayName = Close.displayName;
+var ToastTitle = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
+  Title,
   {
     ref,
     className: cn(
@@ -578,9 +550,9 @@ var ToastTitle = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE_
     ...props
   }
 ));
-ToastTitle.displayName = ToastPrimitives.Title.displayName;
-var ToastDescription = React3.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
-  ToastPrimitives.Description,
+ToastTitle.displayName = Title.displayName;
+var ToastDescription = forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx2(
+  Description,
   {
     ref,
     className: cn(
@@ -591,7 +563,7 @@ var ToastDescription = React3.forwardRef(({ className, ...props }, ref) => /* @_
     ...props
   }
 ));
-ToastDescription.displayName = ToastPrimitives.Description.displayName;
+ToastDescription.displayName = Description.displayName;
 
 // src/components/ui/toaster.tsx
 import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
@@ -827,13 +799,19 @@ var Certificate_default = Certificate;
 import parse from "html-react-parser";
 
 // src/components/ui/accordion.tsx
-import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import {
+  Content,
+  Header,
+  Item,
+  Root as Root2,
+  Trigger
+} from "@radix-ui/react-accordion";
 import { ChevronDown, Minus, Plus } from "lucide-react";
-import * as React4 from "react";
+import { forwardRef as forwardRef2 } from "react";
 import { Fragment as Fragment2, jsx as jsx8, jsxs as jsxs4 } from "react/jsx-runtime";
-var Accordion = AccordionPrimitive.Root;
-var AccordionItem = React4.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx8(
-  AccordionPrimitive.Item,
+var Accordion = Root2;
+var AccordionItem = forwardRef2(({ className, ...props }, ref) => /* @__PURE__ */ jsx8(
+  Item,
   {
     ref,
     className: cn("border-t border-gray-200", className),
@@ -841,7 +819,7 @@ var AccordionItem = React4.forwardRef(({ className, ...props }, ref) => /* @__PU
   }
 ));
 AccordionItem.displayName = "AccordionItem";
-var AccordionTrigger = React4.forwardRef(
+var AccordionTrigger = forwardRef2(
   ({
     className,
     children,
@@ -849,8 +827,8 @@ var AccordionTrigger = React4.forwardRef(
     chevronColor = "rgb(102, 112, 133)",
     ...props
   }, ref) => {
-    return /* @__PURE__ */ jsx8(AccordionPrimitive.Header, { className: "flex", children: /* @__PURE__ */ jsxs4(
-      AccordionPrimitive.Trigger,
+    return /* @__PURE__ */ jsx8(Header, { className: "flex", children: /* @__PURE__ */ jsxs4(
+      Trigger,
       {
         ref,
         className: cn(
@@ -890,9 +868,9 @@ var AccordionTrigger = React4.forwardRef(
     ) });
   }
 );
-AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
-var AccordionContent = React4.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ jsx8(
-  AccordionPrimitive.Content,
+AccordionTrigger.displayName = Trigger.displayName;
+var AccordionContent = forwardRef2(({ className, children, ...props }, ref) => /* @__PURE__ */ jsx8(
+  Content,
   {
     ref,
     className: "overflow-hidden text-sm font-normal leading-sm text-grey-600 transition-all md:text-base md:leading-base",
@@ -900,7 +878,7 @@ var AccordionContent = React4.forwardRef(({ className, children, ...props }, ref
     children: /* @__PURE__ */ jsx8("div", { className: cn("pb-4 pt-0", className), children })
   }
 ));
-AccordionContent.displayName = AccordionPrimitive.Content.displayName;
+AccordionContent.displayName = Content.displayName;
 
 // src/components/Footer/AccordionComponent/index.tsx
 import { jsx as jsx9, jsxs as jsxs5 } from "react/jsx-runtime";
@@ -1634,14 +1612,30 @@ import {
 } from "react";
 
 // src/components/ui/dropdown-menu.tsx
-import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import {
+  CheckboxItem,
+  Content as Content2,
+  Group,
+  Item as Item2,
+  ItemIndicator,
+  Label,
+  Portal,
+  RadioGroup,
+  RadioItem,
+  Root as Root3,
+  Separator,
+  Sub,
+  SubContent,
+  SubTrigger,
+  Trigger as Trigger2
+} from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronRight, Circle } from "lucide-react";
-import * as React5 from "react";
+import { forwardRef as forwardRef3 } from "react";
 import { jsx as jsx20, jsxs as jsxs13 } from "react/jsx-runtime";
-var DropdownMenu = DropdownMenuPrimitive.Root;
-var DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
-var DropdownMenuSubTrigger = React5.forwardRef(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ jsxs13(
-  DropdownMenuPrimitive.SubTrigger,
+var DropdownMenu = Root3;
+var DropdownMenuTrigger = Trigger2;
+var DropdownMenuSubTrigger = forwardRef3(({ className, inset, children, ...props }, ref) => /* @__PURE__ */ jsxs13(
+  SubTrigger,
   {
     ref,
     className: cn(
@@ -1656,9 +1650,9 @@ var DropdownMenuSubTrigger = React5.forwardRef(({ className, inset, children, ..
     ]
   }
 ));
-DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName;
-var DropdownMenuSubContent = React5.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx20(
-  DropdownMenuPrimitive.SubContent,
+DropdownMenuSubTrigger.displayName = SubTrigger.displayName;
+var DropdownMenuSubContent = forwardRef3(({ className, ...props }, ref) => /* @__PURE__ */ jsx20(
+  SubContent,
   {
     ref,
     className: cn(
@@ -1668,9 +1662,9 @@ var DropdownMenuSubContent = React5.forwardRef(({ className, ...props }, ref) =>
     ...props
   }
 ));
-DropdownMenuSubContent.displayName = DropdownMenuPrimitive.SubContent.displayName;
-var DropdownMenuContent = React5.forwardRef(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ jsx20(DropdownMenuPrimitive.Portal, { children: /* @__PURE__ */ jsx20(
-  DropdownMenuPrimitive.Content,
+DropdownMenuSubContent.displayName = SubContent.displayName;
+var DropdownMenuContent = forwardRef3(({ className, sideOffset = 4, ...props }, ref) => /* @__PURE__ */ jsx20(Portal, { children: /* @__PURE__ */ jsx20(
+  Content2,
   {
     ref,
     sideOffset,
@@ -1681,9 +1675,9 @@ var DropdownMenuContent = React5.forwardRef(({ className, sideOffset = 4, ...pro
     ...props
   }
 ) }));
-DropdownMenuContent.displayName = DropdownMenuPrimitive.Content.displayName;
-var DropdownMenuItem = React5.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ jsx20(
-  DropdownMenuPrimitive.Item,
+DropdownMenuContent.displayName = Content2.displayName;
+var DropdownMenuItem = forwardRef3(({ className, inset, ...props }, ref) => /* @__PURE__ */ jsx20(
+  Item2,
   {
     ref,
     className: cn(
@@ -1694,9 +1688,9 @@ var DropdownMenuItem = React5.forwardRef(({ className, inset, ...props }, ref) =
     ...props
   }
 ));
-DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
-var DropdownMenuCheckboxItem = React5.forwardRef(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ jsxs13(
-  DropdownMenuPrimitive.CheckboxItem,
+DropdownMenuItem.displayName = Item2.displayName;
+var DropdownMenuCheckboxItem = forwardRef3(({ className, children, checked, ...props }, ref) => /* @__PURE__ */ jsxs13(
+  CheckboxItem,
   {
     ref,
     className: cn(
@@ -1706,14 +1700,14 @@ var DropdownMenuCheckboxItem = React5.forwardRef(({ className, children, checked
     checked,
     ...props,
     children: [
-      /* @__PURE__ */ jsx20("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx20(DropdownMenuPrimitive.ItemIndicator, { children: /* @__PURE__ */ jsx20(Check, { className: "h-4 w-4" }) }) }),
+      /* @__PURE__ */ jsx20("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx20(ItemIndicator, { children: /* @__PURE__ */ jsx20(Check, { className: "h-4 w-4" }) }) }),
       children
     ]
   }
 ));
-DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
-var DropdownMenuRadioItem = React5.forwardRef(({ className, children, ...props }, ref) => /* @__PURE__ */ jsxs13(
-  DropdownMenuPrimitive.RadioItem,
+DropdownMenuCheckboxItem.displayName = CheckboxItem.displayName;
+var DropdownMenuRadioItem = forwardRef3(({ className, children, ...props }, ref) => /* @__PURE__ */ jsxs13(
+  RadioItem,
   {
     ref,
     className: cn(
@@ -1722,14 +1716,14 @@ var DropdownMenuRadioItem = React5.forwardRef(({ className, children, ...props }
     ),
     ...props,
     children: [
-      /* @__PURE__ */ jsx20("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx20(DropdownMenuPrimitive.ItemIndicator, { children: /* @__PURE__ */ jsx20(Circle, { className: "h-2 w-2 fill-current" }) }) }),
+      /* @__PURE__ */ jsx20("span", { className: "absolute left-2 flex h-3.5 w-3.5 items-center justify-center", children: /* @__PURE__ */ jsx20(ItemIndicator, { children: /* @__PURE__ */ jsx20(Circle, { className: "h-2 w-2 fill-current" }) }) }),
       children
     ]
   }
 ));
-DropdownMenuRadioItem.displayName = DropdownMenuPrimitive.RadioItem.displayName;
-var DropdownMenuLabel = React5.forwardRef(({ className, inset, ...props }, ref) => /* @__PURE__ */ jsx20(
-  DropdownMenuPrimitive.Label,
+DropdownMenuRadioItem.displayName = RadioItem.displayName;
+var DropdownMenuLabel = forwardRef3(({ className, inset, ...props }, ref) => /* @__PURE__ */ jsx20(
+  Label,
   {
     ref,
     className: cn(
@@ -1740,16 +1734,16 @@ var DropdownMenuLabel = React5.forwardRef(({ className, inset, ...props }, ref) 
     ...props
   }
 ));
-DropdownMenuLabel.displayName = DropdownMenuPrimitive.Label.displayName;
-var DropdownMenuSeparator = React5.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx20(
-  DropdownMenuPrimitive.Separator,
+DropdownMenuLabel.displayName = Label.displayName;
+var DropdownMenuSeparator = forwardRef3(({ className, ...props }, ref) => /* @__PURE__ */ jsx20(
+  Separator,
   {
     ref,
     className: cn("-mx-1 my-1 h-px bg-muted", className),
     ...props
   }
 ));
-DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
+DropdownMenuSeparator.displayName = Separator.displayName;
 var DropdownMenuShortcut = ({
   className,
   ...props
@@ -1782,10 +1776,9 @@ import { useEffect as useEffect7 } from "react";
 import Image7 from "next/image";
 
 // src/components/ui/button.tsx
-import { Slot } from "@radix-ui/react-slot";
 import { cva as cva2 } from "class-variance-authority";
-import * as React6 from "react";
-import { Fragment as Fragment6, jsx as jsx21, jsxs as jsxs14 } from "react/jsx-runtime";
+import { forwardRef as forwardRef4 } from "react";
+import { jsx as jsx21 } from "react/jsx-runtime";
 var buttonVariants = cva2(
   "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:text-grey-300",
   {
@@ -1793,14 +1786,10 @@ var buttonVariants = cva2(
       variant: {
         primary: "bg-blue-600 text-white hover:bg-blue-700 focus-visible:shadow-[0px_0px_0px_4px_rgb(215,232,255,1)] disabled:bg-grey-50",
         secondary: "border border-grey-300 bg-white text-grey-600 shadow-[0px_1px_2px_0px_rgba(16,24,40,0.05)] hover:bg-grey-50 hover:text-grey-700 focus-visible:shadow-[0px_0px_0px_4px_rgb(244,244,245,1)] disabled:border-grey-200 disabled:bg-white",
-        textGrey: "text-grey-600 disabled:bg-grey-50",
-        link: "cursor-pointer text-blue-700 underline"
+        textGrey: "text-grey-600 disabled:bg-grey-50"
       },
       size: {
-        sm: "h-7 gap-1 px-2 py-1 text-xs [&:has(~svg)]:pr-8 [&>svg]:right-3.5 [&>svg]:top-[0.45rem] [&>svg]:size-3.5",
-        md: "h-10 gap-1 px-4 py-2 text-base [&:has(~svg)]:pr-11 [&>svg]:top-[0.6rem] [&>svg]:size-4",
-        lg: "h-12 gap-1.5 px-6 py-2 text-base [&:has(~svg)]:pr-12 [&>svg]:top-[0.9rem] [&>svg]:size-5",
-        xl: "h-14 gap-1.5 px-10 py-2 text-base [&:has(~svg)]:pr-12 [&>svg]:top-[1.1rem] [&>svg]:size-5"
+        md: "h-10 gap-1 px-4 py-2 text-base [&:has(~svg)]:pr-11 [&>svg]:top-[0.6rem] [&>svg]:size-4"
       },
       radius: {
         round: "rounded",
@@ -1814,33 +1803,9 @@ var buttonVariants = cva2(
     }
   }
 );
-var Button = React6.forwardRef(
-  ({
-    className,
-    variant = "primary",
-    size,
-    radius,
-    loading,
-    asChild = false,
-    iconRight,
-    ...props
-  }, ref) => {
-    const Comp = asChild ? Slot : "button";
-    const IconRight = iconRight;
-    let loadingClass = "";
-    if (loading) {
-      loadingClass = "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 ";
-      switch (variant) {
-        case "primary":
-          loadingClass += "bg-blue-50 text-blue-700 pointer-events-none";
-          break;
-        case "secondary":
-          loadingClass += "pointer-events-none";
-          break;
-        default:
-          loadingClass += "";
-      }
-    }
+var Button = forwardRef4(
+  ({ className, variant = "primary", size, radius, ...props }, ref) => {
+    const Comp = "button";
     return /* @__PURE__ */ jsx21(
       Comp,
       {
@@ -1850,45 +1815,11 @@ var Button = React6.forwardRef(
             size,
             radius,
             className
-          }),
-          loadingClass,
-          iconRight && !loading && "gap-2"
+          })
         ),
         ref,
         ...props,
-        children: loading ? /* @__PURE__ */ jsxs14("div", { className: "flex items-center gap-1.5", children: [
-          /* @__PURE__ */ jsx21(
-            "svg",
-            {
-              xmlns: "http://www.w3.org/2000/svg",
-              width: "14",
-              height: "14",
-              viewBox: "0 0 14 14",
-              fill: "none",
-              stroke: "currentColor",
-              className: "animate-spin",
-              children: /* @__PURE__ */ jsx21(
-                "path",
-                {
-                  d: "M7.00008 1.16699V3.50033M7.00008 10.5003V12.8337M2.87591 2.87616L4.52674 4.52699M9.47341 9.47366L11.1242 11.1245M1.16675 7.00033H3.50008M10.5001 7.00033H12.8334M2.87591 11.1245L4.52674 9.47366M9.47341 4.52699L11.1242 2.87616",
-                  strokeWidth: "1.5",
-                  strokeLinecap: "round",
-                  strokeLinejoin: "round"
-                }
-              )
-            }
-          ),
-          /* @__PURE__ */ jsx21("span", { className: "text-current", children: "Loading" })
-        ] }) : /* @__PURE__ */ jsxs14(Fragment6, { children: [
-          props.children,
-          IconRight && !loading && /* @__PURE__ */ jsx21(
-            IconRight,
-            {
-              color: "rgb(71, 84, 103)",
-              className: "size-4"
-            }
-          )
-        ] })
+        children: props.children
       }
     );
   }
@@ -1896,7 +1827,7 @@ var Button = React6.forwardRef(
 Button.displayName = "Button";
 
 // src/components/Header/BasketListing.tsx
-import { jsx as jsx22, jsxs as jsxs15 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs14 } from "react/jsx-runtime";
 var BasketListing = ({
   basketData,
   isSidebarOpen,
@@ -1908,7 +1839,7 @@ var BasketListing = ({
   return /* @__PURE__ */ jsx22("div", { className: "relative box-border h-auto shrink-0", children: /* @__PURE__ */ jsx22(
     DropdownMenuComponent,
     {
-      title: /* @__PURE__ */ jsxs15(
+      title: /* @__PURE__ */ jsxs14(
         "button",
         {
           className: `relative flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""}`,
@@ -1929,13 +1860,13 @@ var BasketListing = ({
         }
       ),
       width: "w-auto",
-      children: /* @__PURE__ */ jsxs15("div", { className: "w-80 rounded-lg p-4", children: [
-        /* @__PURE__ */ jsxs15("h2", { className: "mb-4 text-lg font-semibold", children: [
+      children: /* @__PURE__ */ jsxs14("div", { className: "w-80 rounded-lg p-4", children: [
+        /* @__PURE__ */ jsxs14("h2", { className: "mb-4 text-lg font-semibold", children: [
           "Items (",
           basketData?.checkoutItems?.length,
           ")"
         ] }),
-        /* @__PURE__ */ jsx22("div", { className: "space-y-4", children: basketData?.checkoutItems?.map((checkoutItem) => /* @__PURE__ */ jsxs15(
+        /* @__PURE__ */ jsx22("div", { className: "space-y-4", children: basketData?.checkoutItems?.map((checkoutItem) => /* @__PURE__ */ jsxs14(
           "div",
           {
             className: "flex items-center space-x-4 rounded-lg border p-2",
@@ -1951,16 +1882,16 @@ var BasketListing = ({
                   priority: true
                 }
               ) }),
-              /* @__PURE__ */ jsxs15("div", { className: "flex-1", children: [
+              /* @__PURE__ */ jsxs14("div", { className: "flex-1", children: [
                 /* @__PURE__ */ jsx22("h3", { className: "text-sm font-medium", children: checkoutItem?.variant?.product?.name }),
-                /* @__PURE__ */ jsxs15("p", { className: "text-xs text-grey-500", children: [
+                /* @__PURE__ */ jsxs14("p", { className: "text-xs text-grey-500", children: [
                   checkoutItem?.variant?.qty,
                   " ",
                   checkoutItem?.variant?.qtyMeasurementUnit,
                   " ",
                   isNaN(checkoutItem?.variant?.packSize) ? `(${checkoutItem?.variant?.packSize})` : ""
                 ] }),
-                /* @__PURE__ */ jsxs15("div", { className: "flex gap-1.5", children: [
+                /* @__PURE__ */ jsxs14("div", { className: "flex gap-1.5", children: [
                   checkoutItem?.undiscountedTotalPrice?.net?.amount > checkoutItem?.totalPrice?.net?.amount && /* @__PURE__ */ jsx22("p", { className: "text-xs-plus font-semibold line-through !text-button-disabled-text", children: formatCurrency(
                     checkoutItem?.undiscountedTotalPrice?.net?.amount,
                     checkoutItem?.undiscountedTotalPrice?.net?.currency
@@ -1993,201 +1924,201 @@ var BasketListing_default = BasketListing;
 import { gql } from "@apollo/client";
 import * as Apollo from "@apollo/client";
 var CategoriesDocument = gql`
-    query categories($first: Int!) {
-  categories(first: $first) {
-    edges {
-      node {
-        name
-        slug
+  query categories($first: Int!) {
+    categories(first: $first) {
+      edges {
+        node {
+          name
+          slug
+        }
       }
     }
   }
-}
-    `;
+`;
 var CheckoutsDocument = gql`
-    query checkouts($first: Int!) {
-  customMe {
-    id
-    email
-    checkouts(first: $first) {
-      edges {
-        node {
-          id
-          lines {
+  query checkouts($first: Int!) {
+    customMe {
+      id
+      email
+      checkouts(first: $first) {
+        edges {
+          node {
             id
-            variant {
+            lines {
               id
-              qty
-              qtyMeasurementUnit
-              strength
-              strengthMeasurementUnit
-              packSize
-              product {
-                name
-                productType {
+              variant {
+                id
+                qty
+                qtyMeasurementUnit
+                strength
+                strengthMeasurementUnit
+                packSize
+                product {
                   name
-                }
-                conditions {
-                  name
-                }
-                media {
-                  url
-                  alt
-                  id
+                  productType {
+                    name
+                  }
+                  conditions {
+                    name
+                  }
+                  media {
+                    url
+                    alt
+                    id
+                  }
                 }
               }
+              assessmentSubmissionId
+              undiscountedTotalPrice {
+                net {
+                  amount
+                  currency
+                }
+              }
+              totalPrice {
+                net {
+                  amount
+                  currency
+                }
+              }
+              purchaseType
+              assessmentFormId
             }
-            assessmentSubmissionId
-            undiscountedTotalPrice {
+            subtotalPrice {
               net {
                 amount
                 currency
               }
+            }
+            serviceCharges
+            shippingPrice {
+              net {
+                amount
+                currency
+              }
+            }
+            voucherCode
+            discount {
+              amount
+              currency
             }
             totalPrice {
-              net {
+              gross {
+                amount
+                currency
+              }
+              tax {
                 amount
                 currency
               }
             }
-            purchaseType
-            assessmentFormId
+            taxLabel
           }
-          subtotalPrice {
-            net {
-              amount
-              currency
+        }
+      }
+    }
+  }
+`;
+var CustomCheckoutDocument = gql`
+  query customCheckout($checkoutId: ID!) {
+    customCheckout(id: $checkoutId) {
+      id
+      lines {
+        id
+        variant {
+          id
+          qty
+          qtyMeasurementUnit
+          strength
+          strengthMeasurementUnit
+          packSize
+          product {
+            name
+            productType {
+              name
+            }
+            conditions {
+              name
+            }
+            media {
+              url
+              alt
+              id
             }
           }
-          serviceCharges
-          shippingPrice {
-            net {
-              amount
-              currency
-            }
-          }
-          voucherCode
-          discount {
+        }
+        assessmentSubmissionId
+        undiscountedTotalPrice {
+          net {
             amount
             currency
           }
-          totalPrice {
-            gross {
-              amount
-              currency
-            }
-            tax {
-              amount
-              currency
-            }
-          }
-          taxLabel
         }
-      }
-    }
-  }
-}
-    `;
-var CustomCheckoutDocument = gql`
-    query customCheckout($checkoutId: ID!) {
-  customCheckout(id: $checkoutId) {
-    id
-    lines {
-      id
-      variant {
-        id
-        qty
-        qtyMeasurementUnit
-        strength
-        strengthMeasurementUnit
-        packSize
-        product {
-          name
-          productType {
-            name
-          }
-          conditions {
-            name
-          }
-          media {
-            url
-            alt
-            id
+        purchaseType
+        assessmentFormId
+        totalPrice {
+          net {
+            amount
+            currency
           }
         }
       }
-      assessmentSubmissionId
-      undiscountedTotalPrice {
+      subtotalPrice {
+        net {
+          amount
+          currency
+        }
+        tax {
+          amount
+          currency
+        }
+      }
+      serviceCharges
+      shippingPrice {
         net {
           amount
           currency
         }
       }
-      purchaseType
-      assessmentFormId
+      voucherCode
+      discount {
+        amount
+        currency
+      }
       totalPrice {
-        net {
+        gross {
+          amount
+          currency
+        }
+        tax {
           amount
           currency
         }
       }
+      taxLabel
     }
-    subtotalPrice {
-      net {
-        amount
-        currency
-      }
-      tax {
-        amount
-        currency
-      }
-    }
-    serviceCharges
-    shippingPrice {
-      net {
-        amount
-        currency
-      }
-    }
-    voucherCode
-    discount {
-      amount
-      currency
-    }
-    totalPrice {
-      gross {
-        amount
-        currency
-      }
-      tax {
-        amount
-        currency
-      }
-    }
-    taxLabel
   }
-}
-    `;
+`;
 var ProductSearchDocument = gql`
-    query ProductSearch($search: String!, $first: Int!) {
-  productSearch(first: $first, search: $search) {
-    edges {
-      node {
-        id
-        image
-        pricePerDose
-        productName
-        stockStatus
-        conditionName
-        categoryName
+  query ProductSearch($search: String!, $first: Int!) {
+    productSearch(first: $first, search: $search) {
+      edges {
+        node {
+          id
+          image
+          pricePerDose
+          productName
+          stockStatus
+          conditionName
+          categoryName
+        }
       }
     }
   }
-}
-    `;
+`;
 
 // src/components/Header/Basket.tsx
-import { jsx as jsx23, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx23, jsxs as jsxs15 } from "react/jsx-runtime";
 var Basket = ({
   setBasketData,
   basketData,
@@ -2246,7 +2177,7 @@ var Basket = ({
     };
     getBasketData();
   }, [setBasketData]);
-  return /* @__PURE__ */ jsxs16("div", { className: "relative box-border h-auto shrink-0", children: [
+  return /* @__PURE__ */ jsxs15("div", { className: "relative box-border h-auto shrink-0", children: [
     !basketData?.checkoutItems?.length && /* @__PURE__ */ jsx23(
       LinkComponent,
       {
@@ -2282,7 +2213,7 @@ var Basket_default = Basket;
 import { LogOut, X as X3 } from "lucide-react";
 import Image9 from "next/image";
 import { useEffect as useEffect8, useState as useState5 } from "react";
-import { Fragment as Fragment7, jsx as jsx24, jsxs as jsxs17 } from "react/jsx-runtime";
+import { Fragment as Fragment6, jsx as jsx24, jsxs as jsxs16 } from "react/jsx-runtime";
 var MobileAccountSidebar = ({
   myAccountMenu,
   userLogo
@@ -2297,7 +2228,7 @@ var MobileAccountSidebar = ({
     setIsOpen(false);
     logout();
   };
-  return /* @__PURE__ */ jsxs17(Fragment7, { children: [
+  return /* @__PURE__ */ jsxs16(Fragment6, { children: [
     isNotLoggedIn ? /* @__PURE__ */ jsx24(LinkComponent, { href: "/login", children: /* @__PURE__ */ jsx24(
       Image9,
       {
@@ -2319,7 +2250,7 @@ var MobileAccountSidebar = ({
         priority: true
       }
     ) }),
-    /* @__PURE__ */ jsxs17(
+    /* @__PURE__ */ jsxs16(
       "div",
       {
         className: cn(
@@ -2327,12 +2258,12 @@ var MobileAccountSidebar = ({
           isOpen ? "translate-x-0" : "-translate-x-full"
         ),
         children: [
-          /* @__PURE__ */ jsxs17("div", { className: "w-full grow", children: [
-            /* @__PURE__ */ jsxs17("div", { className: "mb-[19.5px] mt-[23.5px] flex w-full justify-between", children: [
+          /* @__PURE__ */ jsxs16("div", { className: "w-full grow", children: [
+            /* @__PURE__ */ jsxs16("div", { className: "mb-[19.5px] mt-[23.5px] flex w-full justify-between", children: [
               /* @__PURE__ */ jsx24("p", { className: "text-xl font-normal leading-[25px] text-pure-black", children: "My Account" }),
               /* @__PURE__ */ jsx24(X3, { size: 24, onClick: () => setIsOpen(false) })
             ] }),
-            /* @__PURE__ */ jsx24("ul", { className: "flex list-none flex-col p-0", children: myAccountMenu?.map((option) => /* @__PURE__ */ jsxs17(
+            /* @__PURE__ */ jsx24("ul", { className: "flex list-none flex-col p-0", children: myAccountMenu?.map((option) => /* @__PURE__ */ jsxs16(
               "li",
               {
                 className: "flex items-center gap-2 border-b py-6",
@@ -2353,7 +2284,7 @@ var MobileAccountSidebar = ({
               option.label
             )) })
           ] }),
-          /* @__PURE__ */ jsxs17(
+          /* @__PURE__ */ jsxs16(
             "button",
             {
               onClick: handleLogout,
@@ -2373,7 +2304,7 @@ var MobileAccountSidebar = ({
 var MobileAccountSidebar_default = MobileAccountSidebar;
 
 // src/components/Header/NavItems.tsx
-import { Fragment as Fragment8, jsx as jsx25, jsxs as jsxs18 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx25, jsxs as jsxs17 } from "react/jsx-runtime";
 var NavItems = ({
   isSidebarOpen,
   myAccountMenu,
@@ -2393,7 +2324,7 @@ var NavItems = ({
     logout();
   }, [logout]);
   if (isForMobileView) {
-    return /* @__PURE__ */ jsxs18("div", { className: "flex mr-[13px] lg:mr-0 items-center gap-5 lg:hidden", children: [
+    return /* @__PURE__ */ jsxs17("div", { className: "flex mr-[13px] lg:mr-0 items-center gap-5 lg:hidden", children: [
       /* @__PURE__ */ jsx25(
         MobileAccountSidebar_default,
         {
@@ -2412,7 +2343,7 @@ var NavItems = ({
       )
     ] });
   }
-  return /* @__PURE__ */ jsx25(Fragment8, { children: /* @__PURE__ */ jsxs18(
+  return /* @__PURE__ */ jsx25(Fragment7, { children: /* @__PURE__ */ jsxs17(
     "div",
     {
       className: "hidden lg:flex gap-6 max-md:ml-0 max-md:w-full sm:items-center",
@@ -2472,11 +2403,11 @@ var NavItems = ({
               }
             ),
             width: "w-56",
-            children: /* @__PURE__ */ jsx25("div", { className: "hidden rounded-lg lg:block", children: /* @__PURE__ */ jsxs18("ul", { className: "space-y-2 border-0 pl-0", children: [
+            children: /* @__PURE__ */ jsx25("div", { className: "hidden rounded-lg lg:block", children: /* @__PURE__ */ jsxs17("ul", { className: "space-y-2 border-0 pl-0", children: [
               myAccountMenu?.map(
-                ({ icon, label, url, showBadge, showDivider, badgeNumber }, index) => /* @__PURE__ */ jsxs18("li", { children: [
-                  /* @__PURE__ */ jsxs18("div", { className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100", children: [
-                    /* @__PURE__ */ jsx25("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxs18(LinkComponent, { href: url ?? "", className: "flex space-x-2", children: [
+                ({ icon, label, url, showBadge, showDivider, badgeNumber }, index) => /* @__PURE__ */ jsxs17("li", { children: [
+                  /* @__PURE__ */ jsxs17("div", { className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100", children: [
+                    /* @__PURE__ */ jsx25("div", { className: "flex items-center gap-3", children: /* @__PURE__ */ jsxs17(LinkComponent, { href: url ?? "", className: "flex space-x-2", children: [
                       /* @__PURE__ */ jsx25(
                         Image10,
                         {
@@ -2499,7 +2430,7 @@ var NavItems = ({
                 {
                   className: "flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100",
                   onClick: handleLogout,
-                  children: /* @__PURE__ */ jsxs18("div", { className: "flex items-center gap-3", children: [
+                  children: /* @__PURE__ */ jsxs17("div", { className: "flex items-center gap-3", children: [
                     /* @__PURE__ */ jsx25(LogOut2, { className: "text-grey-old-600" }),
                     /* @__PURE__ */ jsx25("span", { className: "text-grey-old-700", children: "Log out" })
                   ] })
@@ -2531,14 +2462,22 @@ import { usePathname as usePathname2, useRouter as useRouter2 } from "next/navig
 import { useCallback as useCallback3, useEffect as useEffect10, useMemo, useState as useState8 } from "react";
 
 // src/components/ui/dialog.tsx
-import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X as X4 } from "lucide-react";
-import * as React8 from "react";
-import { jsx as jsx26, jsxs as jsxs19 } from "react/jsx-runtime";
-var Dialog = DialogPrimitive.Root;
-var DialogPortal = DialogPrimitive.Portal;
-var DialogOverlay = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx26(
-  DialogPrimitive.Overlay,
+import {
+  Close as Close2,
+  Content as Content3,
+  Description as Description2,
+  Overlay,
+  Portal as Portal2,
+  Root as Root4,
+  Title as Title2,
+  Trigger as Trigger3
+} from "@radix-ui/react-dialog";
+import { forwardRef as forwardRef5 } from "react";
+import { jsx as jsx26, jsxs as jsxs18 } from "react/jsx-runtime";
+var Dialog = Root4;
+var DialogPortal = Portal2;
+var DialogOverlay = forwardRef5(({ className, ...props }, ref) => /* @__PURE__ */ jsx26(
+  Overlay,
   {
     ref,
     className: cn(
@@ -2548,46 +2487,26 @@ var DialogOverlay = React8.forwardRef(({ className, ...props }, ref) => /* @__PU
     ...props
   }
 ));
-DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
-var DialogContent = React8.forwardRef(
-  ({
-    className,
-    closeButton = false,
-    children,
-    overlayHidden = false,
-    ...props
-  }, ref) => /* @__PURE__ */ jsxs19(DialogPortal, { children: [
-    /* @__PURE__ */ jsx26(DialogOverlay, { className: cn(overlayHidden ? "hidden" : "") }),
-    /* @__PURE__ */ jsxs19(
-      DialogPrimitive.Content,
+DialogOverlay.displayName = Overlay.displayName;
+var DialogContent = forwardRef5(
+  ({ className, children, ...props }, ref) => /* @__PURE__ */ jsxs18(DialogPortal, { children: [
+    /* @__PURE__ */ jsx26(DialogOverlay, { className: "" }),
+    /* @__PURE__ */ jsx26(
+      Content3,
       {
         ref,
         className: cn(
           "fixed left-1/2 z-50 grid h-[396px] w-full max-w-lg -translate-x-1/2 transform bg-background shadow-lg duration-200 sm:h-fit",
-          // Bottom on mobile, centered on desktop
-          overlayHidden ? "p-0" : "",
           "bottom-0 sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:transform sm:rounded-lg",
           className
         ),
         ...props,
-        children: [
-          children,
-          !closeButton ? null : /* @__PURE__ */ jsxs19(DialogPrimitive.Close, { className: "absolute right-2 top-2 flex size-9 items-center justify-center rounded-full transition-opacity focus:outline-none disabled:pointer-events-none md:right-4 md:top-4 md:size-8 focus:md:ring-2 focus:md:ring-offset-2 lg:right-4 lg:top-4 lg:size-10 hover:lg:bg-black/20", children: [
-            /* @__PURE__ */ jsx26(
-              X4,
-              {
-                className: "size-6 md:size-6 lg:size-7",
-                color: "rgba(255, 255, 255, 1)"
-              }
-            ),
-            /* @__PURE__ */ jsx26("span", { className: "sr-only", children: "Close" })
-          ] })
-        ]
+        children
       }
     )
   ] })
 );
-DialogContent.displayName = DialogPrimitive.Content.displayName;
+DialogContent.displayName = Content3.displayName;
 var DialogHeader = ({
   className,
   ...props
@@ -2613,8 +2532,8 @@ var DialogFooter = ({
   }
 );
 DialogFooter.displayName = "DialogFooter";
-var DialogTitle = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx26(
-  DialogPrimitive.Title,
+var DialogTitle = forwardRef5(({ className, ...props }, ref) => /* @__PURE__ */ jsx26(
+  Title2,
   {
     ref,
     className: cn(
@@ -2624,44 +2543,23 @@ var DialogTitle = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE
     ...props
   }
 ));
-DialogTitle.displayName = DialogPrimitive.Title.displayName;
-var DialogDescription = React8.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx26(
-  DialogPrimitive.Description,
+DialogTitle.displayName = Title2.displayName;
+var DialogDescription = forwardRef5(({ className, ...props }, ref) => /* @__PURE__ */ jsx26(
+  Description2,
   {
     ref,
     className: cn("mb-0 text-sm text-muted-foreground sm:mb-3", className),
     ...props
   }
 ));
-DialogDescription.displayName = DialogPrimitive.Description.displayName;
+DialogDescription.displayName = Description2.displayName;
 
 // src/components/ui/input.tsx
-import { cva as cva4 } from "class-variance-authority";
-import { Check as Check2, Eye, EyeOff } from "lucide-react";
-import * as Icons from "lucide-react";
-import * as React10 from "react";
-
-// src/components/ui/label.tsx
-import * as LabelPrimitive from "@radix-ui/react-label";
 import { cva as cva3 } from "class-variance-authority";
-import * as React9 from "react";
-import { jsx as jsx27 } from "react/jsx-runtime";
-var labelVariants = cva3(
-  "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-);
-var Label2 = React9.forwardRef(({ className, ...props }, ref) => /* @__PURE__ */ jsx27(
-  LabelPrimitive.Root,
-  {
-    ref,
-    className: cn(labelVariants(), className),
-    ...props
-  }
-));
-Label2.displayName = LabelPrimitive.Root.displayName;
-
-// src/components/ui/input.tsx
-import { jsx as jsx28, jsxs as jsxs20 } from "react/jsx-runtime";
-var inputVariants = cva4(
+import { Check as Check2 } from "lucide-react";
+import { forwardRef as forwardRef6, useState as useState7 } from "react";
+import { jsx as jsx27, jsxs as jsxs19 } from "react/jsx-runtime";
+var inputVariants = cva3(
   "flex w-full gap-4 rounded-lg border bg-white text-base text-grey-old-900 ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-grey-old-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:border-grey-old-50 disabled:bg-grey-50 disabled:text-button-disabled-text disabled:opacity-50",
   {
     variants: {
@@ -2680,43 +2578,20 @@ var inputVariants = cva4(
     }
   }
 );
-var Input = React10.forwardRef(
+var Input = forwardRef6(
   ({
     className,
-    description,
-    fieldDescription,
-    iconLeft,
-    iconRight,
-    label,
     id,
     size,
     type,
     variant,
-    error,
     onBlur,
     onChange,
-    showError = true,
-    wrapperClassName,
-    helperText,
     hideCheckmark = false,
     ...props
   }, ref) => {
-    const [passwordVisible, setPasswordVisible] = React10.useState(false);
-    const [isBlur, setIsBlur] = React10.useState(false);
-    const fieldValidated = !Boolean(error) && Boolean(props.value) && isBlur && type !== "password" && type !== "search" && !hideCheckmark;
-    const hasFieldDescription = fieldDescription !== "" && fieldDescription ? true : false;
-    const handleVisibilityChange = () => {
-      setPasswordVisible(!passwordVisible);
-    };
-    let IconLeft;
-    if (iconLeft) {
-      IconLeft = Icons[iconLeft];
-    }
-    let IconRight;
-    if (iconRight) {
-      IconRight = Icons[iconRight];
-    }
-    variant = Boolean(error) ? "destructive" : variant;
+    const [isBlur, setIsBlur] = useState7(false);
+    const fieldValidated = Boolean(props.value) && isBlur && type !== "search" && !hideCheckmark;
     const handleBlur = (e) => {
       if (onBlur) {
         onBlur(e);
@@ -2729,141 +2604,38 @@ var Input = React10.forwardRef(
       }
       setIsBlur(false);
     };
-    return /* @__PURE__ */ jsxs20(
-      "div",
-      {
-        className: cn(
-          "flex w-full flex-col",
-          Boolean(label) ? "gap-2" : "",
-          wrapperClassName
-        ),
-        children: [
-          (label || description) && /* @__PURE__ */ jsxs20("div", { children: [
-            label && /* @__PURE__ */ jsx28(
-              Label2,
-              {
-                htmlFor: id,
-                className: cn(
-                  "text-pure-black",
-                  size === "small" ? "text-sm leading-sm" : "md:loading-base text-sm leading-sm md:text-base"
-                ),
-                children: label
-              }
-            ),
-            description && /* @__PURE__ */ jsx28("p", { className: "text-sm leading-sm text-grey-old-500", children: description })
-          ] }),
-          /* @__PURE__ */ jsxs20("div", { className: "relative", children: [
-            iconLeft && IconLeft !== void 0 ? /* @__PURE__ */ jsx28(
-              IconLeft,
-              {
-                color: "#98A2B3",
-                className: cn(
-                  "absolute size-5",
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).iconLeftClass
-                )
-              }
-            ) : null,
-            /* @__PURE__ */ jsx28(
-              "input",
-              {
-                type: type === "password" ? passwordVisible ? "text" : "password" : void 0,
-                id,
-                className: cn(
-                  inputVariants({ variant, size, className }),
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).iconRightInputClass,
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).iconLeftInputClass
-                ),
-                onChange: handleChange,
-                onBlur: handleBlur,
-                ref,
-                ...props
-              }
-            ),
-            helperText && /* @__PURE__ */ jsx28("p", { className: "text-sm leading-sm text-grey-old-500", children: helperText }),
-            iconRight && IconRight !== void 0 ? /* @__PURE__ */ jsx28(
-              IconRight,
-              {
-                color: "#98A2B3",
-                className: cn(
-                  "absolute size-5",
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).iconRightClass
-                )
-              }
-            ) : null,
-            fieldValidated ? (
-              // TODO: change background color
-              /* @__PURE__ */ jsx28("div", { className: "absolute right-4 top-[1.10rem] flex size-5 items-center justify-center rounded-full bg-red-500", children: /* @__PURE__ */ jsx28(Check2, { className: "size-3 text-white" }) })
-            ) : null,
-            type === "password" ? /* @__PURE__ */ jsx28(
-              "button",
-              {
-                className: cn(
-                  "absolute",
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).passwordClass
-                ),
-                onClick: handleVisibilityChange,
-                type: "button",
-                children: passwordVisible ? /* @__PURE__ */ jsx28(EyeOff, { color: "#667085", className: "size-5" }) : /* @__PURE__ */ jsx28(Eye, { color: "#667085", className: "size-5" })
-              }
-            ) : null,
-            hasFieldDescription ? /* @__PURE__ */ jsx28(
-              "button",
-              {
-                className: cn(
-                  "absolute right-4 top-[1.30rem]",
-                  getInputSpacing({
-                    type,
-                    fieldDescription: hasFieldDescription,
-                    fieldValidated,
-                    IconRight,
-                    IconLeft
-                  }).fieldDescriptionClass
-                ),
-                type: "button",
-                children: /* @__PURE__ */ jsx28(Icons.HelpCircle, { color: "#98A2B3", className: "size-4" })
-              }
-            ) : null,
-            Boolean(error) && showError && /* @__PURE__ */ jsx28("div", { className: "mt-2 text-sm leading-sm text-error-old-600", children: error })
-          ] })
-        ]
-      }
-    );
+    return /* @__PURE__ */ jsx27("div", { className: cn("flex w-full flex-col"), children: /* @__PURE__ */ jsxs19("div", { className: "relative", children: [
+      /* @__PURE__ */ jsx27(
+        "input",
+        {
+          type: "text",
+          id,
+          className: cn(
+            inputVariants({ variant, size, className }),
+            getInputSpacing({
+              fieldValidated
+            }).iconRightInputClass,
+            getInputSpacing({
+              fieldValidated
+            }).iconLeftInputClass
+          ),
+          onChange: handleChange,
+          onBlur: handleBlur,
+          ref,
+          ...props
+        }
+      ),
+      fieldValidated ? (
+        // TODO: change background color
+        /* @__PURE__ */ jsx27("div", { className: "absolute right-4 top-[1.10rem] flex size-5 items-center justify-center rounded-full bg-red-500", children: /* @__PURE__ */ jsx27(Check2, { className: "size-3 text-white" }) })
+      ) : null
+    ] }) });
   }
 );
 Input.displayName = "Input";
 
 // src/components/Header/SearchModal.tsx
-import { Fragment as Fragment9, jsx as jsx29, jsxs as jsxs21 } from "react/jsx-runtime";
+import { Fragment as Fragment8, jsx as jsx28, jsxs as jsxs20 } from "react/jsx-runtime";
 builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var SearchModal = ({
   topSearchTitle,
@@ -2960,8 +2732,8 @@ var SearchModal = ({
   !autoSuggestLoading && // TODO: commented code as part of this FC-1230 ticket
   // isEmpty(productSearchData?.productSearch?.edges) &&
   !isEmpty(debouncedSearchValue);
-  return /* @__PURE__ */ jsxs21(Fragment9, { children: [
-    /* @__PURE__ */ jsxs21(
+  return /* @__PURE__ */ jsxs20(Fragment8, { children: [
+    /* @__PURE__ */ jsxs20(
       Button,
       {
         onClick: () => {
@@ -2972,23 +2744,23 @@ var SearchModal = ({
         onFocus: () => setSelectedCategory(""),
         className: "w-full lg:mr-4 justify-start rounded-[160px] border-[1.5px] border-button-tertiary-stroke bg-button-search py-[13px] pl-4 pr-[18px] text-xs-plus font-normal leading-[22.1px] text-button-search-text hover:bg-button-search lg:w-fit hover:border-red-600",
         children: [
-          /* @__PURE__ */ jsx29(Search, { className: "mr-[5px]" }),
+          /* @__PURE__ */ jsx28(Search, { className: "mr-[5px]" }),
           "Search"
         ]
       }
     ),
-    /* @__PURE__ */ jsxs21(Dialog, { open, onOpenChange: (val) => setOpen(val), children: [
-      /* @__PURE__ */ jsx29(DialogTitle, { className: "sr-only", children: "Search" }),
-      /* @__PURE__ */ jsx29(
+    /* @__PURE__ */ jsxs20(Dialog, { open, onOpenChange: (val) => setOpen(val), children: [
+      /* @__PURE__ */ jsx28(DialogTitle, { className: "sr-only", children: "Search" }),
+      /* @__PURE__ */ jsx28(
         DialogContent,
         {
           className: "max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:max-w-[743px] !bottom-auto !h-auto",
           onInteractOutside: () => {
             setOpen(false);
           },
-          children: /* @__PURE__ */ jsxs21("div", { className: "flex flex-col p-0 lg:p-5", children: [
-            /* @__PURE__ */ jsxs21("div", { className: "relative mb-4 max-lg:m-4 lg:mb-6 lg:p-0", children: [
-              /* @__PURE__ */ jsx29("div", { className: "absolute left-4 top-1/2 z-30 size-6 -translate-y-1/2 text-pure-black lg:size-6", children: /* @__PURE__ */ jsx29(
+          children: /* @__PURE__ */ jsxs20("div", { className: "flex flex-col p-0 lg:p-5", children: [
+            /* @__PURE__ */ jsxs20("div", { className: "relative mb-4 max-lg:m-4 lg:mb-6 lg:p-0", children: [
+              /* @__PURE__ */ jsx28("div", { className: "absolute left-4 top-1/2 z-30 size-6 -translate-y-1/2 text-pure-black lg:size-6", children: /* @__PURE__ */ jsx28(
                 ArrowLeft,
                 {
                   strokeWidth: 1.3,
@@ -2997,7 +2769,7 @@ var SearchModal = ({
                   onClick: () => setOpen(false)
                 }
               ) }),
-              /* @__PURE__ */ jsx29(
+              /* @__PURE__ */ jsx28(
                 Input,
                 {
                   placeholder: "Search",
@@ -3009,32 +2781,32 @@ var SearchModal = ({
                 }
               )
             ] }),
-            /* @__PURE__ */ jsx29("hr", { className: "mb-10 block h-0.5 bg-pure-black/10 lg:hidden" }),
-            /* @__PURE__ */ jsxs21("div", { className: "px-4 lg:px-0", children: [
+            /* @__PURE__ */ jsx28("hr", { className: "mb-10 block h-0.5 bg-pure-black/10 lg:hidden" }),
+            /* @__PURE__ */ jsxs20("div", { className: "px-4 lg:px-0", children: [
               isEmpty(autoSuggestData) && // TODO: commented code as part of this FC-1230 ticket
               // isEmpty(productSearchData?.productSearch?.edges) &&
-              (!isNoResults ? /* @__PURE__ */ jsxs21("div", { className: "mb-2 flex flex-col gap-3", children: [
-                /* @__PURE__ */ jsx29("p", { className: "text-base text-pure-black leading-[1.6] tracking-heading2 lg:leading-[1.7] lg:tracking-heading1", children: topSearchTitle }),
-                /* @__PURE__ */ jsx29("div", { className: "flex flex-wrap gap-2", children: topSearches?.map((data) => /* @__PURE__ */ jsxs21(
+              (!isNoResults ? /* @__PURE__ */ jsxs20("div", { className: "mb-2 flex flex-col gap-3", children: [
+                /* @__PURE__ */ jsx28("p", { className: "text-base text-pure-black leading-[1.6] tracking-heading2 lg:leading-[1.7] lg:tracking-heading1", children: topSearchTitle }),
+                /* @__PURE__ */ jsx28("div", { className: "flex flex-wrap gap-2", children: topSearches?.map((data) => /* @__PURE__ */ jsxs20(
                   LinkComponent,
                   {
                     className: "flex cursor-pointer items-center gap-1 rounded-[100px] border border-[#E8DFD7] px-4 py-[6.5px] text-[15px] font-normal leading-sm text-pure-black",
                     href: data.url,
                     children: [
-                      /* @__PURE__ */ jsx29(Search, { className: "inline-block size-4" }),
+                      /* @__PURE__ */ jsx28(Search, { className: "inline-block size-4" }),
                       data.label
                     ]
                   },
                   data.label + data.url
                 )) })
-              ] }) : /* @__PURE__ */ jsxs21("p", { className: "mb-4 mt-2 text-sm font-normal", children: [
+              ] }) : /* @__PURE__ */ jsxs20("p", { className: "mb-4 mt-2 text-sm font-normal", children: [
                 'No results for "',
                 debouncedSearchValue,
                 '"'
               ] })),
-              !isEmpty(autoSuggestData) && /* @__PURE__ */ jsxs21("div", { className: "flex flex-col", children: [
-                /* @__PURE__ */ jsx29("p", { className: "py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70", children: "Suggested searches" }),
-                autoSuggestData?.map((data, index) => /* @__PURE__ */ jsx29(
+              !isEmpty(autoSuggestData) && /* @__PURE__ */ jsxs20("div", { className: "flex flex-col", children: [
+                /* @__PURE__ */ jsx28("p", { className: "py-[9px] text-xs-plus font-normal leading-[22.1px] text-pure-black opacity-70", children: "Suggested searches" }),
+                autoSuggestData?.map((data, index) => /* @__PURE__ */ jsx28(
                   LinkComponent,
                   {
                     href: !data?.url?.startsWith("/") ? `/${data?.url}` : data?.url,
@@ -3059,7 +2831,7 @@ var SearchModal = ({
 var SearchModal_default = SearchModal;
 
 // src/components/Header/HeaderMain.tsx
-import { jsx as jsx30, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx29, jsxs as jsxs21 } from "react/jsx-runtime";
 builder2.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY);
 var Header2 = ({
   topBarContent,
@@ -3176,7 +2948,7 @@ var Header2 = ({
   const blogContent = groupedData?.find(
     (f) => f.categoryName === selectedCategory
   )?.blogContent;
-  return /* @__PURE__ */ jsxs22(
+  return /* @__PURE__ */ jsxs21(
     "header",
     {
       className: cn(
@@ -3185,14 +2957,14 @@ var Header2 = ({
       ),
       "aria-label": "Page header",
       children: [
-        topBarVisible && /* @__PURE__ */ jsx30(
+        topBarVisible && /* @__PURE__ */ jsx29(
           "div",
           {
             className: cn(
               "flex flex-col !h-10 max-h-10 gap-4 lg:flex-row items-center justify-center lg:gap-20 bg-red-600 py-1 text-white lg:py-2",
               topBarContent.every((s) => !s.shouldShowOnMobile) ? "max-lg:hidden" : ""
             ),
-            children: topBarContent?.map((content) => /* @__PURE__ */ jsxs22(
+            children: topBarContent?.map((content) => /* @__PURE__ */ jsxs21(
               "div",
               {
                 className: cn(
@@ -3200,7 +2972,7 @@ var Header2 = ({
                   content.shouldShowOnMobile ? "" : "hidden lg:flex"
                 ),
                 children: [
-                  /* @__PURE__ */ jsx30(
+                  /* @__PURE__ */ jsx29(
                     Image11,
                     {
                       height: 18,
@@ -3211,14 +2983,14 @@ var Header2 = ({
                       priority: true
                     }
                   ),
-                  /* @__PURE__ */ jsx30("p", { className: "text-xs-plus leading-[22.1px] text-white", children: content.topLabel })
+                  /* @__PURE__ */ jsx29("p", { className: "text-xs-plus leading-[22.1px] text-white", children: content.topLabel })
                 ]
               },
               content.topLabel
             ))
           }
         ),
-        /* @__PURE__ */ jsxs22(
+        /* @__PURE__ */ jsxs21(
           "div",
           {
             onMouseLeave: () => {
@@ -3227,7 +2999,7 @@ var Header2 = ({
             },
             className: "max-w-full w-full  2xl:mx-auto 2xl:w-full 2xl:max-w-screen-2xl lg:px-6 relative flex flex-col px-5",
             children: [
-              /* @__PURE__ */ jsxs22(
+              /* @__PURE__ */ jsxs21(
                 "div",
                 {
                   className: cn(
@@ -3235,16 +3007,16 @@ var Header2 = ({
                     selectedCategory ? "lg:rounded-bl-none lg:rounded-br-none" : ""
                   ),
                   children: [
-                    /* @__PURE__ */ jsxs22("div", { className: "flex items-center justify-between lg:block", children: [
-                      /* @__PURE__ */ jsxs22("div", { className: "flex items-center gap-[13px]", children: [
-                        /* @__PURE__ */ jsx30(
+                    /* @__PURE__ */ jsxs21("div", { className: "flex items-center justify-between lg:block", children: [
+                      /* @__PURE__ */ jsxs21("div", { className: "flex items-center gap-[13px]", children: [
+                        /* @__PURE__ */ jsx29(
                           Button,
                           {
                             className: "flex h-auto items-center p-0 text-gray-800 lg:hidden",
                             onClick: toggleSidebar,
                             "aria-label": "Toggle menu 1",
                             variant: "textGrey",
-                            children: /* @__PURE__ */ jsx30(
+                            children: /* @__PURE__ */ jsx29(
                               Image11,
                               {
                                 src: hamBurgerLogo || "",
@@ -3257,9 +3029,9 @@ var Header2 = ({
                             )
                           }
                         ),
-                        /* @__PURE__ */ jsx30(logo_default, { src: logoUrl, height: 24, width: 192 })
+                        /* @__PURE__ */ jsx29(logo_default, { src: logoUrl, height: 24, width: 192 })
                       ] }),
-                      /* @__PURE__ */ jsx30(
+                      /* @__PURE__ */ jsx29(
                         NavItems_default,
                         {
                           isForMobileView: true,
@@ -3272,7 +3044,7 @@ var Header2 = ({
                         }
                       )
                     ] }),
-                    /* @__PURE__ */ jsx30("div", { className: "mt-4 flex lg:hidden", children: /* @__PURE__ */ jsx30(
+                    /* @__PURE__ */ jsx29("div", { className: "mt-4 flex lg:hidden", children: /* @__PURE__ */ jsx29(
                       SearchModal_default,
                       {
                         setSelectedCategory,
@@ -3280,7 +3052,7 @@ var Header2 = ({
                         topSearches: topSearch
                       }
                     ) }),
-                    /* @__PURE__ */ jsx30("div", { className: "hidden lg:block", children: /* @__PURE__ */ jsx30(
+                    /* @__PURE__ */ jsx29("div", { className: "hidden lg:block", children: /* @__PURE__ */ jsx29(
                       CategoriesSection_default,
                       {
                         selectedCategory,
@@ -3288,8 +3060,8 @@ var Header2 = ({
                         categories: categoriesData
                       }
                     ) }),
-                    /* @__PURE__ */ jsxs22("div", { className: "hidden lg:flex lg:items-center", children: [
-                      /* @__PURE__ */ jsx30(
+                    /* @__PURE__ */ jsxs21("div", { className: "hidden lg:flex lg:items-center", children: [
+                      /* @__PURE__ */ jsx29(
                         SearchModal_default,
                         {
                           setSelectedCategory,
@@ -3297,7 +3069,7 @@ var Header2 = ({
                           topSearches: topSearch
                         }
                       ),
-                      /* @__PURE__ */ jsx30(
+                      /* @__PURE__ */ jsx29(
                         NavItems_default,
                         {
                           setSelectedCategory,
@@ -3312,7 +3084,7 @@ var Header2 = ({
                   ]
                 }
               ),
-              /* @__PURE__ */ jsx30(
+              /* @__PURE__ */ jsx29(
                 MobileSidebar_default,
                 {
                   isSidebarOpen,
@@ -3322,7 +3094,7 @@ var Header2 = ({
                   categories: categoriesData
                 }
               ),
-              selectedCategory && /* @__PURE__ */ jsx30(
+              selectedCategory && /* @__PURE__ */ jsx29(
                 CategoryPage_default,
                 {
                   selectedCategory,
@@ -3334,7 +3106,7 @@ var Header2 = ({
             ]
           }
         ),
-        selectedCategory && /* @__PURE__ */ jsx30(
+        selectedCategory && /* @__PURE__ */ jsx29(
           "div",
           {
             className: cn(
@@ -3351,7 +3123,7 @@ var Header2 = ({
 var HeaderMain_default = Header2;
 
 // src/components/Header/Header.tsx
-import { jsx as jsx31, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx30, jsxs as jsxs22 } from "react/jsx-runtime";
 var Header3 = ({
   topBarContent,
   logoUrl,
@@ -3364,9 +3136,9 @@ var Header3 = ({
   topBar = true,
   myAccountMenu
 }) => {
-  return /* @__PURE__ */ jsxs23(ApolloProvider_default, { children: [
-    process.env.NEXT_PUBLIC_NODE_ENV === "stage" && /* @__PURE__ */ jsx31(MarkerComponent_default, {}),
-    /* @__PURE__ */ jsx31("main", { children: /* @__PURE__ */ jsx31(AuthProvider, { children: /* @__PURE__ */ jsx31(RedirectRoute_default, { children: /* @__PURE__ */ jsx31(ClientRootLayout, { children: /* @__PURE__ */ jsx31(
+  return /* @__PURE__ */ jsxs22(ApolloProvider_default, { children: [
+    process.env.NEXT_PUBLIC_NODE_ENV === "stage" && /* @__PURE__ */ jsx30(MarkerComponent_default, {}),
+    /* @__PURE__ */ jsx30("main", { children: /* @__PURE__ */ jsx30(AuthProvider, { children: /* @__PURE__ */ jsx30(RedirectRoute_default, { children: /* @__PURE__ */ jsx30(ClientRootLayout, { children: /* @__PURE__ */ jsx30(
       HeaderMain_default,
       {
         topBarContent,
@@ -3381,7 +3153,7 @@ var Header3 = ({
         myAccountMenu
       }
     ) }) }) }) }),
-    /* @__PURE__ */ jsx31(Toaster, {})
+    /* @__PURE__ */ jsx30(Toaster, {})
   ] });
 };
 var Header_default = Header3;

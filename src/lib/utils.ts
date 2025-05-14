@@ -10,14 +10,14 @@ import type {
   TotalPriceType,
 } from "@/components/utils/types";
 import { toast } from "@/hooks/use-toast";
-
 import type {
   APIErrorResponse,
   APIResponse,
   Cookie,
   FetchRequestAPIType,
   InputSpacing,
-} from "./types";
+} from "@/lib/types";
+
 import type { CheckoutsQuery, CustomCheckoutQuery } from "../../saleor/api";
 
 export function cn(...inputs: ClassValue[]) {
@@ -89,7 +89,7 @@ export const handleGetCookie = async (cookieName?: string) => {
       `/api/cookie/${cookieName ? "?cookieName=" + cookieName : ""}`,
       {
         method: "GET",
-      }
+      },
     );
     const data = await res.json();
     return data;
@@ -101,7 +101,7 @@ export const handleGetCookie = async (cookieName?: string) => {
 export const TOKEN_REFRESH_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 const shouldRefreshToken = async (
-  error: APIErrorResponse
+  error: APIErrorResponse,
 ): Promise<boolean> => {
   if (HAS_API_REFRESH_TOKEN_CHANGED) return false;
 
@@ -145,7 +145,7 @@ const handleTokenRefresh = async <T>(
   method: string,
   body: object | null,
   headers: Record<string, string>,
-  authFor: FetchRequestAPIType
+  authFor: FetchRequestAPIType,
 ): Promise<FetchResponse<T>> => {
   HAS_API_REFRESH_TOKEN_CHANGED = true;
 
@@ -161,7 +161,7 @@ const handleTokenRefresh = async <T>(
       {
         refresh_token: refreshTokenValue,
       },
-      "auth"
+      "auth",
     );
 
     const { data: refreshTokenData, success: refreshTokenSuccess } =
@@ -236,7 +236,7 @@ export const fetchRequest = async <T>(
   headers: Record<string, string> = {
     "Content-Type": "application/json",
     "x-api-key": process.env.NEXT_PUBLIC_API_KEY ?? "",
-  }
+  },
 ): Promise<FetchResponse<T>> => {
   const url = buildApiUrl(endPoint, authFor);
   const token = await handleGetCookie("token");
@@ -279,7 +279,7 @@ export const fetchRequest = async <T>(
         method,
         body,
         headers,
-        authFor
+        authFor,
       );
     }
 
@@ -288,7 +288,7 @@ export const fetchRequest = async <T>(
 };
 
 export const getFormattedBasketForNotLoggedIn = (
-  data: CustomCheckoutQuery
+  data: CustomCheckoutQuery,
 ): BasketValues => {
   return {
     checkoutId: data?.customCheckout?.id ?? "",
@@ -303,7 +303,7 @@ export const getFormattedBasketForNotLoggedIn = (
 };
 
 export const getFormattedBasketForLoggedIn = (
-  data: CheckoutsQuery
+  data: CheckoutsQuery,
 ): BasketValues => {
   return {
     checkoutId: data?.customMe?.checkouts?.edges?.[0]?.node?.id ?? "",
@@ -332,13 +332,7 @@ export function formatCurrency(value: number, currency: string) {
   }).format(value);
 }
 
-export const getInputSpacing = ({
-  type,
-  fieldDescription,
-  fieldValidated,
-  IconRight,
-  IconLeft,
-}: InputSpacing) => {
+export const getInputSpacing = ({ fieldValidated }: InputSpacing) => {
   const variantStyles = {
     iconRightClass: "",
     iconRightInputClass: "",
@@ -348,43 +342,8 @@ export const getInputSpacing = ({
     passwordClass: "",
   };
 
-  if (IconLeft) {
-    variantStyles.iconLeftClass = cn("left-4 top-[1.05rem]");
-    variantStyles.iconLeftInputClass = cn("pl-12");
-  }
-
   if (fieldValidated) {
     variantStyles.iconRightInputClass = cn("pr-12");
-  }
-
-  if (IconRight || type === "password") {
-    if (fieldDescription) {
-      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
-      variantStyles.fieldDescriptionClass = cn("right-12");
-    } else {
-      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
-    }
-    variantStyles.iconRightClass = cn("right-4 top-[1.05rem]");
-  }
-
-  if (type === "password") {
-    if (fieldValidated) {
-      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
-      variantStyles.passwordClass = cn("right-12 top-[1.05rem]");
-    } else {
-      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
-      variantStyles.passwordClass = cn("right-4 top-[1.05rem]");
-    }
-
-    if (fieldDescription) {
-      variantStyles.iconRightInputClass = cn("pr-[4.5rem]");
-    } else {
-      variantStyles.iconRightInputClass = cn("pr-[3.25rem]");
-    }
-  }
-
-  if (fieldDescription && !IconRight && type !== "password") {
-    variantStyles.iconRightInputClass = cn("pr-10");
   }
 
   return variantStyles;

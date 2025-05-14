@@ -16,7 +16,7 @@ const PaymentIcons: React.FC<PaymentIconsProps> = ({ paymentIcons }) => {
         paymentIcons.map((icon, index) => (
           <div
             key={index}
-            className={`flex h-6 w-8 flex-col rounded border border-grey-200 ${index === 0 ? '' : 'p-1'} max-md:ml-0`}
+            className={`flex h-6 w-8 flex-col rounded border border-grey-200 ${index === 0 ? "" : "p-1"} max-md:ml-0`}
           >
             {icon?.imageSrc && (
               <Image

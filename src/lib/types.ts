@@ -1,5 +1,3 @@
-import type { HTMLInputTypeAttribute } from "react";
-
 export interface CategoryProps {
   name: string;
   slug: string;
@@ -35,11 +33,7 @@ export const StockBadgeValue = {
 };
 
 export type InputSpacing = {
-  type: HTMLInputTypeAttribute | undefined;
-  fieldDescription: boolean;
   fieldValidated: boolean;
-  IconRight: React.ElementType | undefined;
-  IconLeft: React.ElementType | undefined;
 };
 
 export type Options = {

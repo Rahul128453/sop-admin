@@ -6,8 +6,9 @@ export default defineConfig({
   outDir: "dist",
   dts: true,
   splitting: false,
-  sourcemap: true,
+  sourcemap: false,
   clean: true,
-  minify: false,
-  injectStyle: true,
+  minify: true,
+  injectStyle: false,
+  skipNodeModulesBundle: true,
 });

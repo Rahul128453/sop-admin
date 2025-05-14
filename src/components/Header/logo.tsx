@@ -20,12 +20,13 @@ const Logo: React.FC<LogoProps> = ({ src, height, width }) => {
       >
         {src && (
           <Image
-            src={src}
             alt="Simple Online Doctor Logo"
             className="mb-auto box-border shrink-0 overflow-hidden w-auto h-8 lg:w-[106px] object-fill lg:h-[40px]"
+            fetchPriority="high"
             height={height}
-            width={width}
             priority
+            src={src}
+            width={width}
           />
         )}
       </Link>

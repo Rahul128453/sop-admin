@@ -23,7 +23,7 @@ const Certificate: React.FC<CertificateProps> = ({ certificates }) => {
               "flex flex-col items-center max-md:ml-0 max-md:w-auto",
               icon.height === "Full" && "h-8",
               icon.height === "Medium" && "h-6",
-              icon.height === "Small" && "h-4"
+              icon.height === "Small" && "h-4",
             )}
           >
             {icon?.imageSrc && (
@@ -34,7 +34,7 @@ const Certificate: React.FC<CertificateProps> = ({ certificates }) => {
                   "box-border aspect-auto min-h-3 w-full min-w-5 shrink-0 overflow-hidden object-contain",
                   icon.height === "Full" && "h-9",
                   icon.height === "Medium" && "h-6",
-                  icon.height === "Small" && "h-4"
+                  icon.height === "Small" && "h-4",
                 )}
                 height={24}
                 width={100}

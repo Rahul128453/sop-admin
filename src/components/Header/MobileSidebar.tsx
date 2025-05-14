@@ -1,7 +1,9 @@
 import { ArrowRight, ChevronLeft, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
 
+import Logo from "@/components/Header/logo";
 import Link from "@/components/LinkComponent/linkComponent";
 import {
   cn,
@@ -11,17 +13,9 @@ import {
   removeOverflowClass,
 } from "@/lib/utils";
 
-import CategoriesSection from "./CategoriesSection";
-import Logo from "./logo";
-
-const listHeadingClassName =
-  "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter tracking-heading1";
-
-const listItemClassName =
-  "border-grey-new-200 flex w-full items-center justify-between border-b";
-
-// TODO: commented code as part of this FC-1230 ticket
-// const treatments = ["Mounjaro", "Wegovy", "Saxenda"];
+const CategoriesSection = dynamic(
+  () => import("@/components/Header/CategoriesSection"),
+);
 
 const MobileSidebar = ({
   isSidebarOpen,
@@ -39,6 +33,15 @@ const MobileSidebar = ({
   setOpen: Dispatch<SetStateAction<boolean>>;
 }) => {
   const [selectedCategory, setSelectedCategory] = useState("");
+
+  const listHeadingClassName =
+    "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter tracking-heading1";
+
+  const listItemClassName =
+    "border-grey-new-200 flex w-full items-center justify-between border-b";
+
+  // TODO: commented code as part of this FC-1230 ticket
+  // const treatments = ["Mounjaro", "Wegovy", "Saxenda"];
 
   const conditions = conditionsAssociateWithCategory?.[selectedCategory] || [];
 
@@ -83,7 +86,7 @@ const MobileSidebar = ({
     <div
       className={cn(
         "fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col overflow-y-auto bg-grey-200 px-4 py-6 transition-all duration-300",
-        isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        isSidebarOpen ? "translate-x-0" : "-translate-x-full",
       )}
     >
       <div className="mt-[22px] flex w-full justify-between px-2">
@@ -93,7 +96,7 @@ const MobileSidebar = ({
       <div
         className={cn(
           "grow overflow-auto px-2",
-          !selectedCategory ? "mt-[52px]" : "mt-[28px]"
+          !selectedCategory ? "mt-[52px]" : "mt-[28px]",
         )}
       >
         {selectedCategory ? (
@@ -120,7 +123,7 @@ const MobileSidebar = ({
                 <li
                   className={cn(
                     listItemClassName,
-                    "pb-4 pt-6 text-base leading-[20.8px] text-pure-black"
+                    "pb-4 pt-6 text-base leading-[20.8px] text-pure-black",
                   )}
                 >
                   No Conditions available.

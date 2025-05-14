@@ -1,6 +1,7 @@
 "use client";
 
 import { LogOut } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import React, {
   type Dispatch,
@@ -10,15 +11,21 @@ import React, {
   useState,
 } from "react";
 
+import { useAuth } from "@/components/context/AuthContext";
+import type { MyAccountMenuType } from "@/components/Header/types";
 import Link from "@/components/LinkComponent/linkComponent";
-import { DropdownMenuComponent } from "@/components/ui/dropdown-menu";
+import type { BasketValues } from "@/components/utils/types";
 import { cn, isEmpty, removeOverflowClass } from "@/lib/utils";
 
-import Basket from "./Basket";
-import MobileAccountSidebar from "./MobileAccountSidebar";
-import type { MyAccountMenuType } from "./types";
-import { useAuth } from "../context/AuthContext";
-import type { BasketValues } from "../utils/types";
+const Basket = dynamic(() => import("@/components/Header/Basket"));
+const MobileAccountSidebar = dynamic(
+  () => import("@/components/Header/MobileAccountSidebar"),
+);
+const DropdownMenuComponent = dynamic(() =>
+  import("@/components/ui/dropdown-menu").then(
+    (res) => res.DropdownMenuComponent,
+  ),
+);
 
 type NavItemProps = {
   isSidebarOpen: boolean;
@@ -109,7 +116,9 @@ const NavItems: React.FC<NavItemProps> = ({
                 <button
                   className={cn(
                     "hidden cursor-pointer h-[19px] flex-col items-center gap-1.5 sm:rounded-full lg:flex lg:flex-row",
-                    isSidebarOpen ? "gap-2 text-white lg:text-grey-old-900" : ""
+                    isSidebarOpen
+                      ? "gap-2 text-white lg:text-grey-old-900"
+                      : "",
                   )}
                 >
                   <Image
@@ -129,7 +138,7 @@ const NavItems: React.FC<NavItemProps> = ({
                   {myAccountMenu?.map(
                     (
                       { icon, label, url, showBadge, showDivider, badgeNumber },
-                      index
+                      index,
                     ) => (
                       <li key={`${label}_${index}`}>
                         <div className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100">
@@ -153,7 +162,7 @@ const NavItems: React.FC<NavItemProps> = ({
                         </div>
                         {showDivider && <hr className="h-px bg-grey-old-200" />}
                       </li>
-                    )
+                    ),
                   )}
                   <li
                     className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100"

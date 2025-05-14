@@ -2,9 +2,9 @@
 
 import ClientRootLayout from "@/components/ClientRootLayout";
 import { AuthProvider } from "@/components/context/AuthContext";
-import MarkerComponent from "@/components/MarkerComponent";
 import RedirectRoute from "@/components/RedirectRoute";
 import { Toaster } from "@/components/ui/toaster";
+import ApolloProviderWrapper from "@/lib/ApolloProvider";
 
 import FooterMain from "./FooterMain";
 import type { FooterProps } from "./types";
@@ -20,8 +20,7 @@ const Footer = ({
   phone,
 }: FooterProps) => {
   return (
-    <main>
-      {process.env.NEXT_PUBLIC_NODE_ENV === "stage" && <MarkerComponent />}
+    <ApolloProviderWrapper>
       <AuthProvider>
         <RedirectRoute>
           <ClientRootLayout>
@@ -39,7 +38,7 @@ const Footer = ({
         </RedirectRoute>
       </AuthProvider>
       <Toaster />
-    </main>
+    </ApolloProviderWrapper>
   );
 };
 

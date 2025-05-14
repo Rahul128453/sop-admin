@@ -2,7 +2,6 @@
 
 import ClientRootLayout from "@/components/ClientRootLayout";
 import { AuthProvider } from "@/components/context/AuthContext";
-import MarkerComponent from "@/components/MarkerComponent";
 import RedirectRoute from "@/components/RedirectRoute";
 import { Toaster } from "@/components/ui/toaster";
 import ApolloProviderWrapper from "@/lib/ApolloProvider";
@@ -24,27 +23,24 @@ const Header: React.FC<HeaderProps> = ({
 }) => {
   return (
     <ApolloProviderWrapper>
-      {process.env.NEXT_PUBLIC_NODE_ENV === "stage" && <MarkerComponent />}
-      <main>
-        <AuthProvider>
-          <RedirectRoute>
-            <ClientRootLayout>
-              <HeaderMain
-                topBarContent={topBarContent}
-                logoUrl={logoUrl}
-                cartLogo={cartLogo}
-                userLogo={userLogo}
-                countryLogo={countryLogo}
-                hamBurgerLogo={hamBurgerLogo}
-                topSearchTitle={topSearchTitle}
-                topSearch={topSearch}
-                topBar={topBar}
-                myAccountMenu={myAccountMenu}
-              />
-            </ClientRootLayout>
-          </RedirectRoute>
-        </AuthProvider>
-      </main>
+      <AuthProvider>
+        <RedirectRoute>
+          <ClientRootLayout>
+            <HeaderMain
+              topBarContent={topBarContent}
+              logoUrl={logoUrl}
+              cartLogo={cartLogo}
+              userLogo={userLogo}
+              countryLogo={countryLogo}
+              hamBurgerLogo={hamBurgerLogo}
+              topSearchTitle={topSearchTitle}
+              topSearch={topSearch}
+              topBar={topBar}
+              myAccountMenu={myAccountMenu}
+            />
+          </ClientRootLayout>
+        </RedirectRoute>
+      </AuthProvider>
       <Toaster />
     </ApolloProviderWrapper>
   );

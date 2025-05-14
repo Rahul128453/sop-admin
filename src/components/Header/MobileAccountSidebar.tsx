@@ -2,11 +2,10 @@ import { LogOut, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import { useAuth } from "@/components/context/AuthContext";
+import type { MyAccountMenuType } from "@/components/Header/types";
 import Link from "@/components/LinkComponent/linkComponent";
 import { cn, isEmpty } from "@/lib/utils";
-
-import type { MyAccountMenuType } from "./types";
-import { useAuth } from "../context/AuthContext";
 
 const MobileAccountSidebar = ({
   myAccountMenu,
@@ -57,7 +56,7 @@ const MobileAccountSidebar = ({
       <div
         className={cn(
           "fixed inset-0 z-50 flex h-dvh -translate-x-full flex-col items-start bg-white p-6 transition-all duration-300",
-          isOpen ? "translate-x-0" : "-translate-x-full"
+          isOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
         <div className="w-full grow">

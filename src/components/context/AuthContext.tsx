@@ -19,7 +19,7 @@ import type {
 } from "./constants";
 
 export const AuthContext = createContext<AuthContextProps | undefined>(
-  undefined
+  undefined,
 );
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -61,7 +61,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
             user_id: user?.id,
             token: token.value,
           },
-          "auth"
+          "auth",
         );
       }
 

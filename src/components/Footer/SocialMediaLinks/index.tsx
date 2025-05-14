@@ -28,10 +28,10 @@ const SocialMediaLinks = ({
       {socialMedias?.map((socialMedia, index) => (
         <Link
           key={`${socialMedia?.mediaName}_${index}`}
-          href={socialMedia?.mediaUrl || "#"}
-          target="_blank"
-          rel="noopener noreferrer"
           className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+          href={socialMedia?.mediaUrl || "#"}
+          rel="noopener noreferrer"
+          target="_blank"
         >
           <div className="flex flex-col items-center justify-center gap-y-1">
             <div

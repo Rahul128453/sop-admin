@@ -1,9 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect } from "react";
 
 import Link from "@/components/LinkComponent/linkComponent";
+import type { BasketValues } from "@/components/utils/types";
 import client from "@/lib/apollo-client";
 import {
   getFormattedBasketForLoggedIn,
@@ -12,10 +14,11 @@ import {
   handleSetCookie,
 } from "@/lib/utils";
 
-import BasketListing from "./BasketListing";
 import { CheckoutsDocument, CustomCheckoutDocument } from "../../../saleor/api";
-import type { BasketValues } from "../utils/types";
 
+const BasketListing = dynamic(
+  () => import("@/components/Header/BasketListing"),
+);
 const Basket = ({
   setBasketData,
   basketData,
@@ -48,11 +51,10 @@ const Basket = ({
           });
 
           const newBasketId = data?.customMe?.checkouts?.edges?.[0]?.node?.id;
-          if (newBasketId) {
-            await handleSetCookie({ name: "basket_id", value: newBasketId });
-          } else {
-            await handleSetCookie({ name: "basket_id", value: "" });
-          }
+          await handleSetCookie({
+            name: "basket_id",
+            value: newBasketId || "",
+          });
 
           setBasketData(getFormattedBasketForLoggedIn(data));
         } else if (basketId?.value) {

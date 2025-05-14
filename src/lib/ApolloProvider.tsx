@@ -4,7 +4,7 @@ import { ApolloProvider } from "@apollo/client";
 import type { ReactNode } from "react";
 import React from "react";
 
-import client from "./apollo-client";
+import client from "@/lib/apollo-client";
 
 interface ApolloProviderWrapperProps {
   children: ReactNode;

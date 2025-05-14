@@ -1,6 +1,10 @@
+import dynamic from "next/dynamic";
 import React from "react";
 
-import AccordionComponent from "@/components/Footer/AccordionComponent";
+const AccordionComponent = dynamic(
+  () => import("@/components/Footer/AccordionComponent"),
+  { ssr: false },
+);
 import Link from "@/components/LinkComponent/linkComponent";
 
 export interface LinkDatProps {
@@ -18,20 +22,16 @@ const Links: React.FC<LinkDatProps> = ({ linksData }) => {
     linksData.length > 0 &&
     linksData.map((category) => ({
       headline: category.headline,
-      content: `
-			<ul className='flex flex-col pl-4'>
-				${
-          category.links && category.links.length > 0
-            ? category.links
-                .map(
-                  (link, index) =>
-                    `<li className='mb-4 last:mb-0 list-none pl-0'><a className='text-xs-plus text-dark-900' href="${link.url}" key=${index}>${link.title}</a></li>`,
-                )
-                .join("")
-            : ""
-        }
-			</ul>
-		`,
+      contentData:
+        category.links &&
+        Array.isArray(category.links) &&
+        category.links.length > 0
+          ? category.links.map((link, index) => ({
+              index,
+              title: link.title,
+              url: link.url,
+            }))
+          : [],
     }));
   return (
     <div>

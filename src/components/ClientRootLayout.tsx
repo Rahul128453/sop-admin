@@ -4,7 +4,6 @@ import React from "react";
 
 import { Toaster } from "@/components/ui/toaster";
 import useActivityTracker from "@/hooks/useActivityTracker";
-import ApolloProviderWrapper from "@/lib/ApolloProvider";
 
 export default function ClientRootLayout({
   children,
@@ -13,9 +12,9 @@ export default function ClientRootLayout({
 }) {
   useActivityTracker();
   return (
-    <ApolloProviderWrapper>
-      <main>{children}</main>
+    <>
+      {children}
       <Toaster />
-    </ApolloProviderWrapper>
+    </>
   );
 }

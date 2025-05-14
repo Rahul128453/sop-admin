@@ -1,18 +1,16 @@
 import { builder } from "@builder.io/sdk";
-import { debounce } from "lodash";
 import { ArrowLeft, Search } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import Link from "@/components/LinkComponent/linkComponent";
 import { Button } from "@/components/ui/button";
-// TODO: commented code as part of this FC-1230 ticket
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { useDebounce } from "@/hooks/use-debounce";
 import type { TopSearchProps } from "@/lib/types";
 import { isEmpty, removeOverflowClass } from "@/lib/utils";
-
-import { Dialog, DialogContent, DialogTitle } from "../ui/dialog";
-import { Input } from "../ui/input";
 
 builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
 
@@ -49,10 +47,7 @@ const SearchModal = ({
   >([]);
   const [autoSuggestLoading, setAutoSuggestLoading] = useState(false);
 
-  const debouncedFunction = useMemo(
-    () => debounce(setDebouncedSearchValue, 700),
-    [],
-  );
+  const debouncedFunction = useDebounce(setDebouncedSearchValue, 700);
 
   const handleSearchDebounced = useCallback(
     (value: string) => {
@@ -130,12 +125,6 @@ const SearchModal = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
-
-  useEffect(() => {
-    return () => {
-      debouncedFunction.cancel();
-    };
-  }, [debouncedFunction]);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLInputElement>) => {

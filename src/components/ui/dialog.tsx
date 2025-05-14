@@ -1,31 +1,13 @@
 "use client";
 
-import {
-  Close,
-  Content,
-  Description,
-  Overlay,
-  Portal,
-  Root,
-  Title,
-  Trigger,
-} from "@radix-ui/react-dialog";
-import type {
-  ComponentPropsWithoutRef,
-  ElementRef,
-  HTMLAttributes,
-} from "react";
+import { Content, Overlay, Portal, Root, Title } from "@radix-ui/react-dialog";
+import type { ComponentPropsWithoutRef, ElementRef } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "@/lib/utils";
 
 const Dialog = Root;
-
-const DialogTrigger = Trigger;
-
 const DialogPortal = Portal;
-
-const DialogClose = Close;
 
 const DialogOverlay = forwardRef<
   ElementRef<typeof Overlay>,
@@ -64,31 +46,6 @@ const DialogContent = forwardRef<ElementRef<typeof Content>, IDialogContent>(
 );
 DialogContent.displayName = Content.displayName;
 
-const DialogHeader = ({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement> & { closeButton?: boolean }) => (
-  <div
-    className={cn("flex gap-y-1 text-center sm:text-left", className)}
-    {...props}
-  />
-);
-DialogHeader.displayName = "DialogHeader";
-
-const DialogFooter = ({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
-      className,
-    )}
-    {...props}
-  />
-);
-DialogFooter.displayName = "DialogFooter";
-
 const DialogTitle = forwardRef<
   ElementRef<typeof Title>,
   ComponentPropsWithoutRef<typeof Title>
@@ -104,27 +61,4 @@ const DialogTitle = forwardRef<
 ));
 DialogTitle.displayName = Title.displayName;
 
-const DialogDescription = forwardRef<
-  ElementRef<typeof Description>,
-  ComponentPropsWithoutRef<typeof Description>
->(({ className, ...props }, ref) => (
-  <Description
-    ref={ref}
-    className={cn("mb-0 text-sm text-muted-foreground sm:mb-3", className)}
-    {...props}
-  />
-));
-DialogDescription.displayName = Description.displayName;
-
-export {
-  Dialog,
-  DialogPortal,
-  DialogOverlay,
-  DialogClose,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogFooter,
-  DialogTitle,
-  DialogDescription,
-};
+export { Dialog, DialogContent, DialogOverlay, DialogPortal, DialogTitle };

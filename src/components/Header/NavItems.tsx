@@ -1,6 +1,7 @@
 "use client";
 
 import { LogOut } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import React, {
   type Dispatch,
@@ -10,15 +11,21 @@ import React, {
   useState,
 } from "react";
 
+import { useAuth } from "@/components/context/AuthContext";
+import type { MyAccountMenuType } from "@/components/Header/types";
 import Link from "@/components/LinkComponent/linkComponent";
-import { DropdownMenuComponent } from "@/components/ui/dropdown-menu";
+import type { BasketValues } from "@/components/utils/types";
 import { cn, isEmpty, removeOverflowClass } from "@/lib/utils";
 
-import Basket from "./Basket";
-import MobileAccountSidebar from "./MobileAccountSidebar";
-import type { MyAccountMenuType } from "./types";
-import { useAuth } from "../context/AuthContext";
-import type { BasketValues } from "../utils/types";
+const Basket = dynamic(() => import("@/components/Header/Basket"));
+const MobileAccountSidebar = dynamic(
+  () => import("@/components/Header/MobileAccountSidebar"),
+);
+const DropdownMenuComponent = dynamic(() =>
+  import("@/components/ui/dropdown-menu").then(
+    (res) => res.DropdownMenuComponent,
+  ),
+);
 
 type NavItemProps = {
   isSidebarOpen: boolean;

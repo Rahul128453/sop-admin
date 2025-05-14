@@ -1,10 +1,17 @@
+import dynamic from "next/dynamic";
 import Image from "next/image";
 
+import type { BasketValues } from "@/components/utils/types";
 import { formatCurrency } from "@/lib/utils";
 
-import { Button } from "../ui/button";
-import { DropdownMenuComponent } from "../ui/dropdown-menu";
-import type { BasketValues } from "../utils/types";
+const Button = dynamic(() =>
+  import("@/components/ui/button").then((res) => res.Button),
+);
+const DropdownMenuComponent = dynamic(() =>
+  import("@/components/ui/dropdown-menu").then(
+    (res) => res.DropdownMenuComponent,
+  ),
+);
 
 const BasketListing = ({
   basketData,
@@ -43,7 +50,7 @@ const BasketListing = ({
             )}
           </button>
         }
-        width={"w-auto"}
+        width="w-auto"
       >
         <div className="w-80 rounded-lg p-4">
           <h2 className="mb-4 text-lg font-semibold">

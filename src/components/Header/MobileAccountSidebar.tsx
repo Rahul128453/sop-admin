@@ -2,11 +2,10 @@ import { LogOut, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
+import { useAuth } from "@/components/context/AuthContext";
+import type { MyAccountMenuType } from "@/components/Header/types";
 import Link from "@/components/LinkComponent/linkComponent";
 import { cn, isEmpty } from "@/lib/utils";
-
-import type { MyAccountMenuType } from "./types";
-import { useAuth } from "../context/AuthContext";
 
 const MobileAccountSidebar = ({
   myAccountMenu,

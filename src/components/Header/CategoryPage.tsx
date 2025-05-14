@@ -16,13 +16,13 @@ type CategoryPageProps = {
   };
 };
 
-const COLUMN_MAX_COUNT = 6;
-
 const CategoryPage: React.FC<CategoryPageProps> = ({
   selectedCategory,
   conditionsAssociateWithCategory,
   blogContent,
 }) => {
+  const COLUMN_MAX_COUNT = 6;
+
   const subcategories =
     conditionsAssociateWithCategory?.[selectedCategory] || [];
 

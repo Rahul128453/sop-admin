@@ -1,14 +1,18 @@
 import { Mail, Phone } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import React from "react";
 
-import Certificate from "@/components/Footer/Certificate";
-import Links from "@/components/Footer/Links";
-import PaymentIcons from "@/components/Footer/PaymentIcons";
 import Link from "@/components/LinkComponent/linkComponent";
 
-import SocialMediaLinks from "./SocialMediaLinks";
 import type { FooterProps } from "./types";
+
+const Certificate = dynamic(() => import("@/components/Footer/Certificate"));
+const Links = dynamic(() => import("@/components/Footer/Links"));
+const PaymentIcons = dynamic(() => import("@/components/Footer/PaymentIcons"));
+const SocialMediaLinks = dynamic(
+  () => import("@/components/Footer/SocialMediaLinks"),
+);
 
 const FooterMain: React.FC<FooterProps> = ({
   logoUrl,
@@ -22,10 +26,10 @@ const FooterMain: React.FC<FooterProps> = ({
 }) => {
   return (
     <footer
-      className="max-w-full w-full  2xl:mx-auto 2xl:w-full 2xl:max-w-screen-2xl lg:px-6"
+      className="max-w-full w-full 2xl:mx-auto 2xl:w-full 2xl:max-w-screen-2xl lg:px-6"
       aria-label="Footer"
     >
-      <div className="px-6 lg:px-20 bg-white flex flex-col gap-10 md:gap-2  rounded-[30px] py-8 lg:py-10 lg:mb-6">
+      <div className="px-6 lg:px-20 bg-white flex flex-col gap-10 md:gap-2 rounded-[30px] py-8 lg:py-10 lg:mb-6">
         <div className="flex w-full flex-col justify-between gap-8 md:flex-row">
           <div className="flex w-full flex-col gap-10 md:gap-4">
             <div className="flex w-full items-center justify-between">

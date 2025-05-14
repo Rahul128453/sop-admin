@@ -1,7 +1,9 @@
 import { ArrowRight, ChevronLeft, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import type { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
 
+import Logo from "@/components/Header/logo";
 import Link from "@/components/LinkComponent/linkComponent";
 import {
   cn,
@@ -11,17 +13,9 @@ import {
   removeOverflowClass,
 } from "@/lib/utils";
 
-import CategoriesSection from "./CategoriesSection";
-import Logo from "./logo";
-
-const listHeadingClassName =
-  "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter tracking-heading1";
-
-const listItemClassName =
-  "border-grey-new-200 flex w-full items-center justify-between border-b";
-
-// TODO: commented code as part of this FC-1230 ticket
-// const treatments = ["Mounjaro", "Wegovy", "Saxenda"];
+const CategoriesSection = dynamic(
+  () => import("@/components/Header/CategoriesSection"),
+);
 
 const MobileSidebar = ({
   isSidebarOpen,
@@ -39,6 +33,15 @@ const MobileSidebar = ({
   setOpen: Dispatch<SetStateAction<boolean>>;
 }) => {
   const [selectedCategory, setSelectedCategory] = useState("");
+
+  const listHeadingClassName =
+    "py-2 pr-2 text-xs-plus leading-[22.1px] text-font-quarter tracking-heading1";
+
+  const listItemClassName =
+    "border-grey-new-200 flex w-full items-center justify-between border-b";
+
+  // TODO: commented code as part of this FC-1230 ticket
+  // const treatments = ["Mounjaro", "Wegovy", "Saxenda"];
 
   const conditions = conditionsAssociateWithCategory?.[selectedCategory] || [];
 

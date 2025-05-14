@@ -10,14 +10,14 @@ import type {
   TotalPriceType,
 } from "@/components/utils/types";
 import { toast } from "@/hooks/use-toast";
-
 import type {
   APIErrorResponse,
   APIResponse,
   Cookie,
   FetchRequestAPIType,
   InputSpacing,
-} from "./types";
+} from "@/lib/types";
+
 import type { CheckoutsQuery, CustomCheckoutQuery } from "../../saleor/api";
 
 export function cn(...inputs: ClassValue[]) {

@@ -1,5 +1,3 @@
-import parse from "html-react-parser";
-
 import {
   Accordion,
   AccordionContent,
@@ -12,7 +10,11 @@ interface AccordionComponentProps {
   isAccordionIconDefault?: boolean;
   accordionItems?: {
     headline: string;
-    content: string;
+    contentData: {
+      index: number;
+      title: string;
+      url: string;
+    }[];
   }[];
 }
 
@@ -46,7 +48,18 @@ export default function AccordionComponent({
                 aria-labelledby={`accordion-item-${index + 1}`}
                 className=""
               >
-                {parse(item.content)}
+                <ul className="flex flex-col pl-4">
+                  {item.contentData.map((d) => (
+                    <li
+                      key={[d.index, d.url].join("-")}
+                      className="mb-4 last:mb-0 list-none pl-0"
+                    >
+                      <a className="text-xs-plus text-dark-900" href={d.url}>
+                        {d.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </AccordionContent>
             </AccordionItem>
           );

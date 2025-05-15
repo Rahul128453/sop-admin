@@ -22,10 +22,8 @@ const PaymentIcons: React.FC<PaymentIconsProps> = ({ paymentIcons }) => {
               <Image
                 src={icon.imageSrc}
                 alt={icon.imageAlt}
-                className="!relative box-border aspect-auto h-4 min-h-3 w-auto shrink-0 overflow-hidden"
+                className="!relative box-border aspect-auto h-4 min-h-3 w-auto shrink-0 overflow-hidden object-contain"
                 fill
-                objectFit="contain"
-                objectPosition="relative"
               />
             )}
           </div>

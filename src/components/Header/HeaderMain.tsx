@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import React, { useEffect, useMemo, useState } from "react";
 
+import SearchModal from "@/components/Header/SearchModal";
 import type { HeaderProps } from "@/components/Header/types";
 import type { BuilderCondition, GroupedCategory } from "@/lib/types";
 import { addOverflowClass, cn, removeOverflowClass } from "@/lib/utils";
@@ -23,9 +24,6 @@ const MobileSidebar = dynamic(
   () => import("@/components/Header/MobileSidebar"),
 );
 const NavItems = dynamic(() => import("@/components/Header/NavItems"));
-const SearchModal = dynamic(() => import("@/components/Header/SearchModal"), {
-  ssr: false,
-});
 
 builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
 
@@ -201,6 +199,7 @@ const Header: React.FC<HeaderProps> = ({
                 alt="info icon"
                 className="shrink-0"
                 priority
+                fetchPriority="high"
               />
               <p className="text-xs-plus leading-[22.1px] text-white">
                 {content.topLabel}

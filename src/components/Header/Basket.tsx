@@ -30,62 +30,78 @@ const Basket = ({
   isSidebarOpen: boolean;
   cartLogo: string;
 }) => {
-  useEffect(() => {
-    const getBasketData = async () => {
-      try {
-        const [token, basketId] = await Promise.all([
-          handleGetCookie("token"),
-          handleGetCookie("basket_id"),
-        ]);
+  const getBasketData = async () => {
+    try {
+      const [token, basketId] = await Promise.all([
+        handleGetCookie("token"),
+        handleGetCookie("basket_id"),
+      ]);
 
-        if (token?.value) {
-          const { data } = await client.query({
-            variables: { first: 10 },
-            query: CheckoutsDocument,
-            context: {
-              headers: {
-                Authorization: `Bearer ${token.value}`,
-              },
+      if (token?.value) {
+        const { data } = await client.query({
+          variables: { first: 10 },
+          query: CheckoutsDocument,
+          context: {
+            headers: {
+              Authorization: `Bearer ${token.value}`,
             },
-            fetchPolicy: "no-cache",
-          });
+          },
+          fetchPolicy: "no-cache",
+        });
 
-          const newBasketId = data?.customMe?.checkouts?.edges?.[0]?.node?.id;
-          await handleSetCookie({
-            name: "basket_id",
-            value: newBasketId || "",
-          });
+        const newBasketId = data?.customMe?.checkouts?.edges?.[0]?.node?.id;
+        await handleSetCookie({
+          name: "basket_id",
+          value: newBasketId || "",
+        });
 
-          setBasketData(getFormattedBasketForLoggedIn(data));
-        } else if (basketId?.value) {
-          const { data } = await client.query({
-            variables: { checkoutId: basketId.value },
-            query: CustomCheckoutDocument,
-            fetchPolicy: "no-cache",
-          });
-          const basket_id = data?.customCheckout?.id;
-          if (!basket_id) {
-            await handleSetCookie({ name: "basket_id", value: "" });
-          } else {
-            const assessmentSubmissionId =
-              data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
-            await handleSetCookie({
-              name: "assessment_id",
-              value: assessmentSubmissionId,
-            });
-          }
-          setBasketData(getFormattedBasketForNotLoggedIn(data));
+        setBasketData(getFormattedBasketForLoggedIn(data));
+      } else if (basketId?.value) {
+        const { data } = await client.query({
+          variables: { checkoutId: basketId.value },
+          query: CustomCheckoutDocument,
+          fetchPolicy: "no-cache",
+        });
+        const basket_id = data?.customCheckout?.id;
+        if (!basket_id) {
+          await handleSetCookie({ name: "basket_id", value: "" });
         } else {
-          setBasketData(null);
+          const assessmentSubmissionId =
+            data?.customCheckout?.lines?.[0]?.assessmentSubmissionId;
+          await handleSetCookie({
+            name: "assessment_id",
+            value: assessmentSubmissionId,
+          });
         }
-      } catch {
-        handleSetCookie({ name: "basket_id", value: "" });
+        setBasketData(getFormattedBasketForNotLoggedIn(data));
+      } else {
         setBasketData(null);
       }
+    } catch {
+      handleSetCookie({ name: "basket_id", value: "" });
+      setBasketData(null);
+    }
+  };
+
+  useEffect(() => {
+    getBasketData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const handleBasketItemRemoved = () => {
+      getBasketData();
     };
 
-    getBasketData();
-  }, [setBasketData]);
+    // Listen to the event
+    window.addEventListener("basketItemRemoved", handleBasketItemRemoved);
+
+    // Cleanup listener when the component unmounts
+    return () => {
+      window.removeEventListener("basketItemRemoved", handleBasketItemRemoved);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="relative box-border h-auto shrink-0">

@@ -1630,6 +1630,8 @@ export type ArchivedOrder = {
   __typename?: "ArchivedOrder";
   /** List of actions that can be performed in the current state of an order. */
   actions: Array<OrderAction>;
+  /** Updated next payment date for subscriptions. */
+  approvalExpiryAt?: Maybe<Scalars["DateTime"]["output"]>;
   /** URL detail for real time photos and prior to treatment after order placement. */
   assessmentData?: Maybe<Scalars["JSONString"]["output"]>;
   /**
@@ -3519,6 +3521,11 @@ export type AuditLogType = Node & {
   /** The user who performed the action. */
   user?: Maybe<User>;
 };
+
+export enum AuditStatusesEnum {
+  Failure = "FAILURE",
+  Success = "SUCCESS",
+}
 
 export enum AuditTargetModelEnum {
   Category = "CATEGORY",
@@ -12145,6 +12152,8 @@ export type ForgeOrder = Node &
     __typename?: "ForgeOrder";
     /** List of actions that can be performed in the current state of an order. */
     actions: Array<OrderAction>;
+    /** Updated next payment date for subscriptions. */
+    approvalExpiryAt?: Maybe<Scalars["DateTime"]["output"]>;
     /** URL detail for real time photos and prior to treatment after order placement. */
     assessmentData?: Maybe<Scalars["JSONString"]["output"]>;
     /**
@@ -14389,7 +14398,7 @@ export type ForgeVoucherInput = {
    */
   couponStructure?: InputMaybe<ForgeCouponStructureEnum>;
   /** Voucher value. If percentage, accepts a number between 0 and 100. If fixed amount, accepts a positive number representing the monetary value in AUD. */
-  discountTypeValue: Scalars["Float"]["input"];
+  discountTypeValue: Scalars["Decimal"]["input"];
   /** Choices: fixed or percentage. */
   discountValueType: ForgeDiscountValueTypeEnum;
   /** Determine which users can use the voucher. */
@@ -14405,7 +14414,7 @@ export type ForgeVoucherInput = {
   /** Minimal quantity of checkout items required to apply the voucher. */
   minCheckoutItemsQuantity?: InputMaybe<Scalars["Int"]["input"]>;
   /** Minimum amount of checkout items for voucher to apply. */
-  minSpendAmount: Scalars["Float"]["input"];
+  minSpendAmount: Scalars["Decimal"]["input"];
   /** Voucher name. */
   name: Scalars["String"]["input"];
   /** Voucher can be used only by staff user. */
@@ -20732,7 +20741,7 @@ export type Mutation = {
   /**
    * User product table columns update.
    *
-   * Requires one of the following permissions: VIEW_ALL_PRODUCTS.
+   * Requires one of the following permissions: AUTHENTICATED_USER.
    */
   userViewSettingUpdate?: Maybe<UserViewSettingUpdate>;
   /**
@@ -22981,6 +22990,7 @@ export type ObjectWithMetadataPrivateMetafieldsArgs = {
 export enum OneTimeApproveType {
   ApproveWithAlternativeTreatment = "APPROVE_WITH_ALTERNATIVE_TREATMENT",
   ApproveWithTimeWindow = "APPROVE_WITH_TIME_WINDOW",
+  NormalApprove = "NORMAL_APPROVE",
 }
 
 export enum OperationalStatus {
@@ -23171,12 +23181,6 @@ export type Order = Node &
      * Added in Saleor 3.10.
      */
     externalReference?: Maybe<Scalars["String"]["output"]>;
-    /**
-     * List of events associated with the order.
-     *
-     * Requires one of the following permissions: VIEW_ORDER_HISTORY.
-     */
-    forgeOrderEvents: Array<ForgeOrderEvent>;
     /** List of shipments for the order. */
     fulfillments: Array<Fulfillment>;
     /** List of user gift cards. */
@@ -27591,6 +27595,7 @@ export enum PermissionEnum {
   ManageTranslations = "MANAGE_TRANSLATIONS",
   ManageUsers = "MANAGE_USERS",
   ModifyStockSync = "MODIFY_STOCK_SYNC",
+  ModifySubscription = "MODIFY_SUBSCRIPTION",
   PauseSubscriptions = "PAUSE_SUBSCRIPTIONS",
   PrescriptionVerification = "PRESCRIPTION_VERIFICATION",
   PrintOrderDocuments = "PRINT_ORDER_DOCUMENTS",
@@ -32683,6 +32688,8 @@ export type Query = {
   forgeSubscriptionFrequency?: Maybe<ForgeSubscriptionFrequency>;
   /** List of forge subscriptions. Supports both cursor-based and offset pagination. */
   forgeSubscriptions?: Maybe<ForgeSubscriptionCountableConnection>;
+  /** List of user assessment audit log entries. */
+  forgeUserAssessmentAudits?: Maybe<UserAssessmentAuditTypeCountableConnection>;
   /**
    * Look up a voucher by ID.
    *
@@ -33431,6 +33438,15 @@ export type QueryForgeSubscriptionsArgs = {
   last?: InputMaybe<Scalars["Int"]["input"]>;
   offset?: InputMaybe<Scalars["Int"]["input"]>;
   sortBy?: InputMaybe<ForgeSubscriptionSortingInput>;
+};
+
+export type QueryForgeUserAssessmentAuditsArgs = {
+  after?: InputMaybe<Scalars["String"]["input"]>;
+  before?: InputMaybe<Scalars["String"]["input"]>;
+  filter?: InputMaybe<UserAssessmentAuditFilterInput>;
+  first?: InputMaybe<Scalars["Int"]["input"]>;
+  last?: InputMaybe<Scalars["Int"]["input"]>;
+  offset?: InputMaybe<Scalars["Int"]["input"]>;
 };
 
 export type QueryForgeVoucherArgs = {
@@ -39371,6 +39387,62 @@ export type UserStoredPaymentSourcesArgs = {
   channel?: InputMaybe<Scalars["String"]["input"]>;
 };
 
+export type UserAssessmentAuditFilterInput = {
+  assessmentSubmissionId?: InputMaybe<Scalars["String"]["input"]>;
+  dateRange?: InputMaybe<Scalars["String"]["input"]>;
+  eventName?: InputMaybe<Array<UserAssessmentEventNameEnum>>;
+  eventStatus?: InputMaybe<Array<AuditStatusesEnum>>;
+  orderNumber?: InputMaybe<Scalars["String"]["input"]>;
+};
+
+/** Represents an entry in the audit log. */
+export type UserAssessmentAuditType = Node & {
+  __typename?: "UserAssessmentAuditType";
+  /** The submission ID associated with the assessment. */
+  assessmentSubmissionId?: Maybe<Scalars["String"]["output"]>;
+  /** Details about why the event failed, if applicable. */
+  errorReason?: Maybe<Scalars["JSONString"]["output"]>;
+  /** The type of event or action related to user assessment. */
+  eventName?: Maybe<UserAssessmentEventNameEnum>;
+  /** Detailed payload of the user assessment event. */
+  eventPayloadObj?: Maybe<Scalars["JSONString"]["output"]>;
+  /** The current status of the event. */
+  eventStatus?: Maybe<AuditStatusesEnum>;
+  /** Unique identifier for the user assessment audit log entry. */
+  id: Scalars["ID"]["output"];
+  /** The timestamp of the last retry attempt. */
+  lastRetryAt?: Maybe<Scalars["DateTime"]["output"]>;
+  /** Description of the error during the last retry attempt, if any. */
+  lastRetryError?: Maybe<Scalars["String"]["output"]>;
+  /** The number of retry attempts made for this assessment event. */
+  noRetries?: Maybe<Scalars["Int"]["output"]>;
+  /** The identifier of the related order for the event. */
+  orderNumber?: Maybe<Scalars["String"]["output"]>;
+  /** The response payload returned when the assessment event was successfully processed. */
+  successResponse?: Maybe<Scalars["JSONString"]["output"]>;
+};
+
+export type UserAssessmentAuditTypeCountableConnection = {
+  __typename?: "UserAssessmentAuditTypeCountableConnection";
+  edges: Array<UserAssessmentAuditTypeCountableEdge>;
+  /** Pagination data for this connection. */
+  pageInfo: PageInfo;
+  /** A total count of items in the collection. */
+  totalCount?: Maybe<Scalars["Int"]["output"]>;
+};
+
+export type UserAssessmentAuditTypeCountableEdge = {
+  __typename?: "UserAssessmentAuditTypeCountableEdge";
+  /** A cursor for use in pagination. */
+  cursor: Scalars["String"]["output"];
+  /** The item at the end of the edge. */
+  node: UserAssessmentAuditType;
+};
+
+export enum UserAssessmentEventNameEnum {
+  LinkOrder = "LINK_ORDER",
+}
+
 /**
  * Deletes a user avatar. Only for staff members.
  *
@@ -39550,7 +39622,7 @@ export type UserViewSettingType = {
 /**
  * User product table columns update.
  *
- * Requires one of the following permissions: VIEW_ALL_PRODUCTS.
+ * Requires one of the following permissions: AUTHENTICATED_USER.
  */
 export type UserViewSettingUpdate = {
   __typename?: "UserViewSettingUpdate";
@@ -43883,6 +43955,7 @@ export type AppUpdatedFieldPolicy = {
 };
 export type ArchivedOrderKeySpecifier = (
   | "actions"
+  | "approvalExpiryAt"
   | "assessmentData"
   | "authorizeStatus"
   | "availableCollectionPoints"
@@ -43991,6 +44064,7 @@ export type ArchivedOrderKeySpecifier = (
 )[];
 export type ArchivedOrderFieldPolicy = {
   actions?: FieldPolicy<any> | FieldReadFunction<any>;
+  approvalExpiryAt?: FieldPolicy<any> | FieldReadFunction<any>;
   assessmentData?: FieldPolicy<any> | FieldReadFunction<any>;
   authorizeStatus?: FieldPolicy<any> | FieldReadFunction<any>;
   availableCollectionPoints?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -48530,6 +48604,7 @@ export type ForgeOneTimeOrderApproveFieldPolicy = {
 };
 export type ForgeOrderKeySpecifier = (
   | "actions"
+  | "approvalExpiryAt"
   | "assessmentData"
   | "authorizeStatus"
   | "availableCollectionPoints"
@@ -48644,6 +48719,7 @@ export type ForgeOrderKeySpecifier = (
 )[];
 export type ForgeOrderFieldPolicy = {
   actions?: FieldPolicy<any> | FieldReadFunction<any>;
+  approvalExpiryAt?: FieldPolicy<any> | FieldReadFunction<any>;
   assessmentData?: FieldPolicy<any> | FieldReadFunction<any>;
   authorizeStatus?: FieldPolicy<any> | FieldReadFunction<any>;
   availableCollectionPoints?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -52042,7 +52118,6 @@ export type OrderKeySpecifier = (
   | "errors"
   | "events"
   | "externalReference"
-  | "forgeOrderEvents"
   | "fulfillments"
   | "giftCards"
   | "grantedRefunds"
@@ -52128,7 +52203,6 @@ export type OrderFieldPolicy = {
   errors?: FieldPolicy<any> | FieldReadFunction<any>;
   events?: FieldPolicy<any> | FieldReadFunction<any>;
   externalReference?: FieldPolicy<any> | FieldReadFunction<any>;
-  forgeOrderEvents?: FieldPolicy<any> | FieldReadFunction<any>;
   fulfillments?: FieldPolicy<any> | FieldReadFunction<any>;
   giftCards?: FieldPolicy<any> | FieldReadFunction<any>;
   grantedRefunds?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -56399,6 +56473,7 @@ export type QueryKeySpecifier = (
   | "forgeSubscriptionFrequencies"
   | "forgeSubscriptionFrequency"
   | "forgeSubscriptions"
+  | "forgeUserAssessmentAudits"
   | "forgeVoucher"
   | "forgeVouchers"
   | "giftCard"
@@ -56546,6 +56621,7 @@ export type QueryFieldPolicy = {
   forgeSubscriptionFrequencies?: FieldPolicy<any> | FieldReadFunction<any>;
   forgeSubscriptionFrequency?: FieldPolicy<any> | FieldReadFunction<any>;
   forgeSubscriptions?: FieldPolicy<any> | FieldReadFunction<any>;
+  forgeUserAssessmentAudits?: FieldPolicy<any> | FieldReadFunction<any>;
   forgeVoucher?: FieldPolicy<any> | FieldReadFunction<any>;
   forgeVouchers?: FieldPolicy<any> | FieldReadFunction<any>;
   giftCard?: FieldPolicy<any> | FieldReadFunction<any>;
@@ -59169,6 +59245,53 @@ export type UserFieldPolicy = {
   storedPaymentSources?: FieldPolicy<any> | FieldReadFunction<any>;
   updatedAt?: FieldPolicy<any> | FieldReadFunction<any>;
   userPermissions?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type UserAssessmentAuditTypeKeySpecifier = (
+  | "assessmentSubmissionId"
+  | "errorReason"
+  | "eventName"
+  | "eventPayloadObj"
+  | "eventStatus"
+  | "id"
+  | "lastRetryAt"
+  | "lastRetryError"
+  | "noRetries"
+  | "orderNumber"
+  | "successResponse"
+  | UserAssessmentAuditTypeKeySpecifier
+)[];
+export type UserAssessmentAuditTypeFieldPolicy = {
+  assessmentSubmissionId?: FieldPolicy<any> | FieldReadFunction<any>;
+  errorReason?: FieldPolicy<any> | FieldReadFunction<any>;
+  eventName?: FieldPolicy<any> | FieldReadFunction<any>;
+  eventPayloadObj?: FieldPolicy<any> | FieldReadFunction<any>;
+  eventStatus?: FieldPolicy<any> | FieldReadFunction<any>;
+  id?: FieldPolicy<any> | FieldReadFunction<any>;
+  lastRetryAt?: FieldPolicy<any> | FieldReadFunction<any>;
+  lastRetryError?: FieldPolicy<any> | FieldReadFunction<any>;
+  noRetries?: FieldPolicy<any> | FieldReadFunction<any>;
+  orderNumber?: FieldPolicy<any> | FieldReadFunction<any>;
+  successResponse?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type UserAssessmentAuditTypeCountableConnectionKeySpecifier = (
+  | "edges"
+  | "pageInfo"
+  | "totalCount"
+  | UserAssessmentAuditTypeCountableConnectionKeySpecifier
+)[];
+export type UserAssessmentAuditTypeCountableConnectionFieldPolicy = {
+  edges?: FieldPolicy<any> | FieldReadFunction<any>;
+  pageInfo?: FieldPolicy<any> | FieldReadFunction<any>;
+  totalCount?: FieldPolicy<any> | FieldReadFunction<any>;
+};
+export type UserAssessmentAuditTypeCountableEdgeKeySpecifier = (
+  | "cursor"
+  | "node"
+  | UserAssessmentAuditTypeCountableEdgeKeySpecifier
+)[];
+export type UserAssessmentAuditTypeCountableEdgeFieldPolicy = {
+  cursor?: FieldPolicy<any> | FieldReadFunction<any>;
+  node?: FieldPolicy<any> | FieldReadFunction<any>;
 };
 export type UserAvatarDeleteKeySpecifier = (
   | "accountErrors"
@@ -67044,6 +67167,35 @@ export type StrictTypedTypePolicies = {
   User?: Omit<TypePolicy, "fields" | "keyFields"> & {
     keyFields?: false | UserKeySpecifier | (() => undefined | UserKeySpecifier);
     fields?: UserFieldPolicy;
+  };
+  UserAssessmentAuditType?: Omit<TypePolicy, "fields" | "keyFields"> & {
+    keyFields?:
+      | false
+      | UserAssessmentAuditTypeKeySpecifier
+      | (() => undefined | UserAssessmentAuditTypeKeySpecifier);
+    fields?: UserAssessmentAuditTypeFieldPolicy;
+  };
+  UserAssessmentAuditTypeCountableConnection?: Omit<
+    TypePolicy,
+    "fields" | "keyFields"
+  > & {
+    keyFields?:
+      | false
+      | UserAssessmentAuditTypeCountableConnectionKeySpecifier
+      | (() =>
+          | undefined
+          | UserAssessmentAuditTypeCountableConnectionKeySpecifier);
+    fields?: UserAssessmentAuditTypeCountableConnectionFieldPolicy;
+  };
+  UserAssessmentAuditTypeCountableEdge?: Omit<
+    TypePolicy,
+    "fields" | "keyFields"
+  > & {
+    keyFields?:
+      | false
+      | UserAssessmentAuditTypeCountableEdgeKeySpecifier
+      | (() => undefined | UserAssessmentAuditTypeCountableEdgeKeySpecifier);
+    fields?: UserAssessmentAuditTypeCountableEdgeFieldPolicy;
   };
   UserAvatarDelete?: Omit<TypePolicy, "fields" | "keyFields"> & {
     keyFields?:

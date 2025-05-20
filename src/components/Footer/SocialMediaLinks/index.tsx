@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import Link from "@/components/LinkComponent/linkComponent";
-import { cn } from "@/lib/utils";
 
 interface SocialMediaLinksProps {
   socialMedias: {
@@ -9,22 +8,10 @@ interface SocialMediaLinksProps {
     mediaName: string;
     mediaUrl: string;
   }[];
-  className?: string;
-  wrapperClassName?: string;
-  width?: number;
-  height?: number;
-  isNameVisible?: boolean;
 }
-const SocialMediaLinks = ({
-  socialMedias,
-  className,
-  wrapperClassName,
-  width = 24,
-  height = 24,
-  isNameVisible = false,
-}: SocialMediaLinksProps) => {
+const SocialMediaLinks = ({ socialMedias }: SocialMediaLinksProps) => {
   return (
-    <div className={cn("flex gap-3", wrapperClassName)}>
+    <div className="flex gap-3">
       {socialMedias?.map((socialMedia, index) => (
         <Link
           key={`${socialMedia?.mediaName}_${index}`}
@@ -34,26 +21,16 @@ const SocialMediaLinks = ({
           target="_blank"
         >
           <div className="flex flex-col items-center justify-center gap-y-1">
-            <div
-              className={cn(
-                "flex size-12 items-center justify-center rounded-full bg-blue-200",
-                className || "",
-              )}
-            >
+            <div className="flex size-12 items-center justify-center rounded-full bg-blue-200">
               {socialMedia?.imageSrc && (
                 <Image
-                  width={width}
-                  height={height}
+                  width={24}
+                  height={24}
                   alt={socialMedia?.mediaName}
                   src={socialMedia?.imageSrc}
                 />
               )}
             </div>
-            {isNameVisible && (
-              <p className="w-max text-xs capitalize text-grey-old-500">
-                {socialMedia?.mediaName}
-              </p>
-            )}
           </div>
         </Link>
       ))}

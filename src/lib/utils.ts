@@ -1,6 +1,7 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+import type { CookiesGetResponse } from "@/app/api/cookie/route";
 import type { GenerateTokenResponse } from "@/components/context/constants";
 import type {
   AmountType,
@@ -83,14 +84,10 @@ interface FetchResponse<T> {
   success: boolean;
 }
 
-export const handleGetCookie = async (cookieName?: string) => {
+export const handleGetCookie = async (cookieName: string) => {
   try {
-    const res = await fetch(
-      `/api/cookie/${cookieName ? "?cookieName=" + cookieName : ""}`,
-      {
-        method: "GET",
-      },
-    );
+    const query = `cookieName=${encodeURIComponent(cookieName)}`;
+    const res = await fetch(`/api/cookie/?${query}`, { method: "GET" });
     const data = await res.json();
     return data;
   } catch (error) {
@@ -98,19 +95,36 @@ export const handleGetCookie = async (cookieName?: string) => {
   }
 };
 
-export const TOKEN_REFRESH_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
+export const handleGetCookies = async (
+  cookiesName: string[],
+): Promise<CookiesGetResponse> => {
+  try {
+    const query = cookiesName
+      .map((d) => `cookieName=${encodeURIComponent(d)}`)
+      .join("&");
+    const res = await fetch(`/api/cookie/?${query}`, { method: "GET" });
+    const data = (await res.json()) as CookiesGetResponse;
+    return data || [];
+  } catch {
+    return [];
+  }
+};
+
+const TOKEN_REFRESH_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 const shouldRefreshToken = async (
   error: APIErrorResponse,
 ): Promise<boolean> => {
   if (HAS_API_REFRESH_TOKEN_CHANGED) return false;
 
-  const token = await handleGetCookie("token");
-  const refreshToken = await handleGetCookie("refreshToken");
+  const [cookiesData] = await Promise.all([
+    handleGetCookies(["token", "refreshToken", "lastTokenRefresh"]),
+  ]);
+
+  const [token, refreshToken, lastRefresh] = cookiesData;
 
   if (!token?.value || !refreshToken?.value) return false;
 
-  const lastRefresh = await handleGetCookie("lastTokenRefresh");
   const now = Date.now();
 
   if (lastRefresh?.value) {
@@ -126,7 +140,7 @@ const shouldRefreshToken = async (
   return error.statusCode === 401;
 };
 
-export const handleSetCookie = async (cookieToSet: Cookie) => {
+export const handleSetCookie = async (cookieToSet: Cookie | Cookie[]) => {
   try {
     await fetch("/api/cookie/", {
       method: "POST",
@@ -178,18 +192,21 @@ const handleTokenRefresh = async <T>(
     }
 
     // Update tokens in Cookies
-    await handleSetCookie({
-      name: "token",
-      value: refreshTokenData.data.access_token,
-    });
-    await handleSetCookie({
-      name: "refreshToken",
-      value: refreshTokenData.data.refresh_token,
-    });
-    await handleSetCookie({
-      name: "tokenRefreshedAt",
-      value: String(Date.now()),
-    });
+    await handleSetCookie([
+      {
+        name: "token",
+        value: refreshTokenData.data.access_token,
+      },
+      {
+        name: "refreshToken",
+        value: refreshTokenData.data.refresh_token,
+      },
+      {
+        name: "tokenRefreshedAt",
+        value: String(Date.now()),
+      },
+    ]);
+
     // Retry the original request with updated headers
     const retryHeaders = {
       ...headers,

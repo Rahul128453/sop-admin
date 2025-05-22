@@ -10,7 +10,7 @@ import client from "@/lib/apollo-client";
 import {
   getFormattedBasketForLoggedIn,
   getFormattedBasketForNotLoggedIn,
-  handleGetCookie,
+  handleGetCookies,
   handleSetCookie,
 } from "@/lib/utils";
 
@@ -32,10 +32,11 @@ const Basket = ({
 }) => {
   const getBasketData = async () => {
     try {
-      const [token, basketId] = await Promise.all([
-        handleGetCookie("token"),
-        handleGetCookie("basket_id"),
+      const [cookiesData] = await Promise.all([
+        handleGetCookies(["token", "basket_id"]),
       ]);
+
+      const [token, basketId] = cookiesData;
 
       if (token?.value) {
         const { data } = await client.query({

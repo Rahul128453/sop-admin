@@ -1,46 +1,63 @@
+import type { RequestCookie } from "next/dist/compiled/@edge-runtime/cookies";
 import { cookies } from "next/headers";
 
-import { COOKIE_CONFIG } from "@/lib/contants";
+import type { Cookie } from "@/lib/types";
 
-interface Cookie {
-  name: string;
-  value: string;
-}
+const COOKIE_CONFIG = {
+  maxAge: 60 * 60 * 24 * 7, // 1 week // Need to check the value
+  path: "/",
+  domain: process.env.NEXT_PUBLIC_APP_DOMAIN ?? "localhost",
+  httpOnly: true,
+};
+
+export type CookieGetResponse =
+  | RequestCookie
+  | {
+      value: string;
+      message: string;
+    };
+
+export type CookiesGetResponse = CookieGetResponse[];
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const cookieName = url.searchParams.get("cookieName");
-  const cookieStore = cookies();
+  const cookieNames = url.searchParams.getAll("cookieName");
 
-  if (!cookieName) {
-    const allCookies = cookieStore.getAll();
-    return new Response(JSON.stringify({ ...allCookies }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  const cookieValue = cookieStore.get(cookieName);
-
-  if (!cookieValue) {
+  if (!cookieNames.length) {
     return new Response(JSON.stringify({ message: "Cookie not found!" }), {
       status: 200,
       headers: { "Content-Type": "application/json" },
     });
-  } else {
-    return new Response(JSON.stringify({ ...cookieValue }), {
+  }
+
+  const cookieStore = await cookies();
+
+  const values = cookieNames.map((name) => {
+    const cookie = cookieStore.get(name);
+    return cookie ?? { value: "", message: "Cookie not found!" };
+  });
+
+  return new Response(
+    JSON.stringify(values.length === 1 ? values[0] : values),
+    {
       status: 200,
       headers: { "Content-Type": "application/json" },
-    });
-  }
+    },
+  );
 }
 
 export async function POST(request: Request) {
-  const cookieStore = cookies();
-  const { cookieToSet }: { cookieToSet: Cookie } = await request.json();
+  const cookieStore = await cookies();
+  const { cookieToSet }: { cookieToSet: Cookie | Cookie[] } =
+    await request.json();
 
-  cookieStore.set(cookieToSet?.name, cookieToSet?.value, {
-    ...COOKIE_CONFIG,
-  });
+  if (cookieToSet && Array.isArray(cookieToSet)) {
+    cookieToSet.forEach((d) => {
+      cookieStore.set(d.name, d.value, COOKIE_CONFIG);
+    });
+  } else {
+    cookieStore.set(cookieToSet.name, cookieToSet.value, COOKIE_CONFIG);
+  }
 
   return new Response(JSON.stringify({ message: "Cookies Set" }), {
     status: 200,
@@ -49,31 +66,22 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
 
-  cookieStore.set("token", "", {
-    ...COOKIE_CONFIG,
-    maxAge: 0,
-  });
-  cookieStore.set("refreshToken", "", {
-    ...COOKIE_CONFIG,
-    maxAge: 0,
-  });
-  cookieStore.set("authUser", "", {
-    ...COOKIE_CONFIG,
-    maxAge: 0,
-  });
-  cookieStore.set("basket_id", "", {
-    ...COOKIE_CONFIG,
-    maxAge: 0,
-  });
-  cookieStore.set("tokenRefreshedAt", "", {
-    ...COOKIE_CONFIG,
-    maxAge: 0,
-  });
-  cookieStore.set("assessment_id", "", {
-    ...COOKIE_CONFIG,
-    maxAge: 0,
+  const cookiesToDelete = [
+    "assessment_id",
+    "authUser",
+    "basket_id",
+    "refreshToken",
+    "token",
+    "tokenRefreshedAt",
+  ];
+
+  cookiesToDelete.forEach((name) => {
+    cookieStore.set(name, "", {
+      ...COOKIE_CONFIG,
+      maxAge: 0,
+    });
   });
 
   return new Response(JSON.stringify({ message: "Cookie Deleted" }), {

@@ -19,32 +19,15 @@ const httpLink = new HttpLink({
   credentials: "same-origin",
 });
 
-export async function getLocalToken() {
-  return await handleGetCookie("token");
-}
-
-export function getSessionToken() {
-  return typeof window !== "undefined" ? sessionStorage.getItem("token") : null;
-}
-
 const authMiddleware = new ApolloLink((operation, forward) => {
   return new Observable((observer) => {
     (async () => {
       const authHeaders: Record<string, string> = {};
-      let token: string | null = null;
+      const localToken = await handleGetCookie("token");
+      const token = localToken?.value ?? null;
 
-      if (typeof window !== "undefined") {
-        const isRemoteAccess = sessionStorage.getItem("isRemoteAccess");
-        if (isRemoteAccess === "true") {
-          token = getSessionToken();
-        } else {
-          const localToken = await getLocalToken();
-          token = localToken?.value ?? null;
-        }
-
-        if (token) {
-          authHeaders["authorization"] = `Bearer ${token}`;
-        }
+      if (token) {
+        authHeaders["authorization"] = `Bearer ${token}`;
       }
 
       operation.setContext(({ headers = {} }) => ({

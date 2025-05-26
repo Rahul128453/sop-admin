@@ -3,7 +3,7 @@ export interface CategoryProps {
   slug: string;
 }
 
-export interface APIStatus {
+interface APIStatus {
   success: boolean;
   status_code: number;
 }
@@ -23,18 +23,12 @@ export interface Cookie {
   value: string;
 }
 
-// Our medications section
-export type StockBadgeType = "Available" | "Back soon" | "Running low";
-
-export const StockBadgeValue = {
-  available: "Available",
-  back_soon: "Back soon",
-  running_low: "Running low",
-};
-
-export type InputSpacing = {
-  fieldValidated: boolean;
-};
+// TODO: commented code as part of this FC-1230 ticket
+// export const StockBadgeValue = {
+//   available: "Available",
+//   back_soon: "Back soon",
+//   running_low: "Running low",
+// };
 
 export type Options = {
   get<T = string | boolean | undefined>(key: string): T; // Default to 'string | undefined' but allow overriding

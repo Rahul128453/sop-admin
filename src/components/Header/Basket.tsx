@@ -19,6 +19,7 @@ import { CheckoutsDocument, CustomCheckoutDocument } from "../../../saleor/api";
 const BasketListing = dynamic(
   () => import("@/components/Header/BasketListing"),
 );
+
 const Basket = ({
   setBasketData,
   basketData,
@@ -108,8 +109,7 @@ const Basket = ({
     <div className="relative box-border h-auto shrink-0">
       {!basketData?.checkoutItems?.length && (
         <Link
-          prefetch={false}
-          href="/basket"
+          href="/basket/"
           className={`flex cursor-pointer flex-col items-center lg:flex-row focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 ${
             isSidebarOpen ? "text-white lg:text-grey-old-900" : ""
           }`}
@@ -121,6 +121,7 @@ const Basket = ({
             alt="Cart icon"
             className="size-[19px]"
             priority
+            fetchPriority="high"
           />
         </Link>
       )}

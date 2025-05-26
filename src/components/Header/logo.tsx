@@ -14,7 +14,7 @@ const Logo: React.FC<LogoProps> = ({ src, height, width }) => {
   return (
     <div className="block flex-col max-md:ml-0 lg:flex">
       <Link
-        href={"/"}
+        href="/"
         onClick={() => removeOverflowClass()}
         className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
       >

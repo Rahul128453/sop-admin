@@ -1,3 +1,4 @@
+import type { GetContentOptions } from "@builder.io/sdk";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -10,13 +11,11 @@ import type {
   SubtotalPriceType,
   TotalPriceType,
 } from "@/components/utils/types";
-import { toast } from "@/hooks/use-toast";
 import type {
   APIErrorResponse,
   APIResponse,
   Cookie,
   FetchRequestAPIType,
-  InputSpacing,
 } from "@/lib/types";
 
 import type { CheckoutsQuery, CustomCheckoutQuery } from "../../saleor/api";
@@ -34,7 +33,7 @@ const formatUrl = (url: string) => {
 };
 
 export const getAUTreatmentUrl = (condition: string) => {
-  const rawPath = `/${formatUrl(condition)}`;
+  const rawPath = `/${formatUrl(condition)}/`;
 
   // Only strip /users in client-side (where window is defined)
   if (typeof window !== "undefined") {
@@ -67,7 +66,7 @@ export const isEmpty = (val: any) => {
   return false;
 };
 
-export const buildApiUrl = (endpoint: string, authFor: FetchRequestAPIType) => {
+const buildApiUrl = (endpoint: string, authFor: FetchRequestAPIType) => {
   const baseUrl =
     authFor === "auth"
       ? process.env.NEXT_PUBLIC_AUTH_API_BASE_URL
@@ -157,7 +156,7 @@ export const handleSetCookie = async (cookieToSet: Cookie | Cookie[]) => {
 const handleTokenRefresh = async <T>(
   endPoint: string,
   method: string,
-  body: object | null,
+  body: Record<string, string | undefined> | null = null,
   headers: Record<string, string>,
   authFor: FetchRequestAPIType,
 ): Promise<FetchResponse<T>> => {
@@ -172,9 +171,7 @@ const handleTokenRefresh = async <T>(
     >(
       "auth/generate-token",
       "POST",
-      {
-        refresh_token: refreshTokenValue,
-      },
+      { refresh_token: refreshTokenValue },
       "auth",
     );
 
@@ -235,11 +232,6 @@ export const handleDeleteCookie = async () => {
 const handleSessionExpiration = async () => {
   await handleDeleteCookie();
   localStorage.removeItem("lastActivity");
-  toast({
-    title: "Session Expired",
-    description: "You have been logged out due to token expiration.",
-    variant: "destructive",
-  });
 };
 
 // Flag to track token refresh state
@@ -248,20 +240,24 @@ let HAS_API_REFRESH_TOKEN_CHANGED = false;
 export const fetchRequest = async <T>(
   endPoint: string,
   method: string,
-  body: object | null = null,
+  body: Record<string, string | undefined> | null = null,
   authFor: FetchRequestAPIType,
   headers: Record<string, string> = {
     "Content-Type": "application/json",
     "x-api-key": process.env.NEXT_PUBLIC_API_KEY ?? "",
   },
 ): Promise<FetchResponse<T>> => {
-  const url = buildApiUrl(endPoint, authFor);
-  const token = await handleGetCookie("token");
+  let tokenValue = body?.token;
 
-  if (!isEmpty(token.value)) {
+  if (!tokenValue) {
+    const token = await handleGetCookie("token");
+    tokenValue = token.value;
+  }
+
+  if (!isEmpty(tokenValue)) {
     headers = {
       ...headers,
-      ...(token.value ? { Authorization: `Bearer ${token.value}` } : {}),
+      ...(tokenValue ? { Authorization: `Bearer ${tokenValue}` } : {}),
     };
   }
 
@@ -272,6 +268,7 @@ export const fetchRequest = async <T>(
       ...(body && { body: JSON.stringify(body) }),
     };
 
+    const url = buildApiUrl(endPoint, authFor);
     const response = await fetch(url, options);
     const data: T = await response.json();
 
@@ -349,23 +346,6 @@ export function formatCurrency(value: number, currency: string) {
   }).format(value);
 }
 
-export const getInputSpacing = ({ fieldValidated }: InputSpacing) => {
-  const variantStyles = {
-    iconRightClass: "",
-    iconRightInputClass: "",
-    iconLeftClass: "",
-    iconLeftInputClass: "",
-    fieldDescriptionClass: "",
-    passwordClass: "",
-  };
-
-  if (fieldValidated) {
-    variantStyles.iconRightInputClass = cn("pr-12");
-  }
-
-  return variantStyles;
-};
-
 export const removeOverflowClass = () => {
   document.body.classList.remove("overflow-hidden");
 };
@@ -375,3 +355,27 @@ export const addOverflowClass = () => {
 };
 
 export const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+
+export const BUILDER_GET_OPTIONS_SHORT_CACHE: GetContentOptions = {
+  cacheSeconds: 60 * 15, // Seconds * Minutes
+  cachebust: false,
+  cache: true,
+  staleCacheSeconds: 60 * 60 * 24, // Seconds * Minutes * Hours
+  fetchOptions: {
+    next: {
+      revalidate: 60 * 15, // Seconds * Minutes
+    },
+  },
+};
+
+export const BUILDER_GET_OPTIONS_LONG_CACHE: GetContentOptions = {
+  cacheSeconds: 60 * 60, // Seconds * Minutes
+  cachebust: false,
+  cache: true,
+  staleCacheSeconds: 60 * 60 * 24, // Seconds * Minutes * Hours
+  fetchOptions: {
+    next: {
+      revalidate: 60 * 60, // Seconds * Minutes
+    },
+  },
+};

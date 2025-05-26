@@ -8,7 +8,12 @@ import React, { useEffect, useMemo, useState } from "react";
 import SearchModal from "@/components/Header/SearchModal";
 import type { HeaderProps } from "@/components/Header/types";
 import type { BuilderCondition, GroupedCategory } from "@/lib/types";
-import { addOverflowClass, cn, removeOverflowClass } from "@/lib/utils";
+import {
+  addOverflowClass,
+  BUILDER_GET_OPTIONS_LONG_CACHE,
+  cn,
+  removeOverflowClass,
+} from "@/lib/utils";
 
 const Button = dynamic(() =>
   import("@/components/ui/button").then((res) => res.Button),
@@ -57,8 +62,7 @@ const Header: React.FC<HeaderProps> = ({
       try {
         const [builderResults, blogData] = await Promise.all([
           builder.getAll("url-mapping-model-pim", {
-            enrich: true,
-            cache: false,
+            ...BUILDER_GET_OPTIONS_LONG_CACHE,
             limit: 100,
             query: {
               published: "published",
@@ -68,13 +72,7 @@ const Header: React.FC<HeaderProps> = ({
               },
             },
           }),
-          builder.getAll("blog-data", {
-            cacheSeconds: 60 * 1, // Seconds * Minutes
-            cachebust: false,
-            cache: true,
-            staleCacheSeconds: 60 * 5, // Seconds * Minutes
-            enrich: true,
-          }),
+          builder.getAll("blog-data", BUILDER_GET_OPTIONS_LONG_CACHE),
         ]);
 
         const grouped: Record<string, GroupedCategory> = {};
@@ -237,6 +235,7 @@ const Header: React.FC<HeaderProps> = ({
                   height={13}
                   width={15}
                   priority
+                  fetchPriority="high"
                 />
               </Button>
               <Logo src={logoUrl} height={24} width={192} />

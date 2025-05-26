@@ -8,7 +8,6 @@ import React, {
   useState,
 } from "react";
 
-import { toast } from "@/hooks/use-toast";
 import type { APIResponse } from "@/lib/types";
 import { fetchRequest, handleDeleteCookie, handleGetCookie } from "@/lib/utils";
 
@@ -71,11 +70,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       localStorage.removeItem("lastActivity");
       window.location.href = `${window.location.origin}/login`;
     } catch {
-      toast({
-        title: "Request Failed",
-        description: "Something went wrong. Please try again later.",
-        variant: "destructive",
-      });
+      // eslint-disable-next-line no-console
+      console.error("Logout Request Failed");
     }
   }, [user?.id]);
 

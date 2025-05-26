@@ -33,7 +33,7 @@ interface DropdownMenuProps {
   width: number | string;
 }
 
-export const DropdownMenuComponent = ({
+const DropdownMenuComponent = ({
   title,
   children,
   width,
@@ -50,4 +50,4 @@ export const DropdownMenuComponent = ({
   );
 };
 
-export { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger };
+export { DropdownMenuComponent };

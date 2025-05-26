@@ -9,15 +9,14 @@ import importPlugin from "eslint-plugin-import";
 export default [
   {
     ignores: [
-      "src/assets/css/*",
-      "saleor/*",
-      "dist",
       ".next",
-      "next-env.d.ts",
-      "tsup.config.ts",
-      "tailwind.config.ts",
-      "src/hooks/use-toast.ts",
+      "dist",
+      "saleor/*",
+      "src/assets/css/*",
       "eslint.config.js",
+      "next-env.d.ts",
+      "tailwind.config.ts",
+      "tsup.config.ts",
     ],
   },
   {

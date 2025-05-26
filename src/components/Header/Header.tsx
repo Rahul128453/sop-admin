@@ -3,7 +3,6 @@
 import ClientRootLayout from "@/components/ClientRootLayout";
 import { AuthProvider } from "@/components/context/AuthContext";
 import RedirectRoute from "@/components/RedirectRoute";
-import { Toaster } from "@/components/ui/toaster";
 import ApolloProviderWrapper from "@/lib/ApolloProvider";
 
 import HeaderMain from "./HeaderMain";
@@ -41,7 +40,6 @@ const Header: React.FC<HeaderProps> = ({
           </ClientRootLayout>
         </RedirectRoute>
       </AuthProvider>
-      <Toaster />
     </ApolloProviderWrapper>
   );
 };

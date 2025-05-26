@@ -31,7 +31,7 @@ const MobileAccountSidebar = ({
   return (
     <>
       {isNotLoggedIn ? (
-        <Link href="/login">
+        <Link href="/login/">
           <Image
             width={24}
             height={24}
@@ -39,6 +39,7 @@ const MobileAccountSidebar = ({
             alt="user icon"
             className="!h-[20px] !w-[17px] aspect-[0.85]"
             priority
+            fetchPriority="high"
           />
         </Link>
       ) : (
@@ -50,6 +51,7 @@ const MobileAccountSidebar = ({
             alt="user icon"
             className="h-[19px] w-[16.39px]"
             priority
+            fetchPriority="high"
           />
         </button>
       )}
@@ -77,7 +79,6 @@ const MobileAccountSidebar = ({
                   alt="icon"
                   width={20}
                   height={20}
-                  priority
                 />
                 <Link href={option.url}>{option.label}</Link>
               </li>

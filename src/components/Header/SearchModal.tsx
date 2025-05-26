@@ -10,7 +10,11 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useDebounce } from "@/hooks/use-debounce";
 import type { TopSearchProps } from "@/lib/types";
-import { isEmpty, removeOverflowClass } from "@/lib/utils";
+import {
+  BUILDER_GET_OPTIONS_SHORT_CACHE,
+  isEmpty,
+  removeOverflowClass,
+} from "@/lib/utils";
 
 builder.init(process.env.NEXT_PUBLIC_BUILDER_API_KEY!);
 
@@ -81,9 +85,12 @@ const SearchModal = ({
       try {
         const modelName = "url-mapping-model-pim";
         const builderResults = await builder.getAll(modelName, {
+          ...BUILDER_GET_OPTIONS_SHORT_CACHE,
           enrich: true,
+          options: {
+            enrich: true,
+          },
           limit: 30,
-          cache: false,
           query: {
             published: "published",
             data: {
@@ -183,12 +190,11 @@ const SearchModal = ({
                 />
               </div>
               <Input
-                placeholder="Search"
-                hideCheckmark
-                value={searchValue}
+                className="h-12 rounded-full bg-grey-old-100 pl-12 placeholder:text-base placeholder:text-grey-old-500 lg:pl-12"
                 onChange={handleInputChange}
                 onKeyDown={handleKeyDown}
-                className="h-12 rounded-full bg-grey-old-100 pl-12 placeholder:text-base placeholder:text-grey-old-500 lg:pl-12"
+                placeholder="Search"
+                value={searchValue}
               />
             </div>
             <hr className="mb-10 block h-0.5 bg-pure-black/10 lg:hidden" />

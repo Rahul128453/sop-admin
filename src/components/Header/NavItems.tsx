@@ -93,12 +93,13 @@ const NavItems: React.FC<NavItemProps> = ({
           height={16.39}
           width={19}
           priority
+          fetchPriority="high"
         />
       </button>
       <div className="relative box-border h-auto shrink-0">
         {isNotLoggedIn ? (
           <Link
-            href="/login"
+            href="/login/"
             className={`flex cursor-pointer flex-col items-center lg:flex-row ${isSidebarOpen ? "text-white lg:text-grey-old-900" : ""} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600`}
           >
             <Image
@@ -107,6 +108,7 @@ const NavItems: React.FC<NavItemProps> = ({
               src={userLogo || ""}
               alt="user icon"
               priority
+              fetchPriority="high"
             />
           </Link>
         ) : (
@@ -124,7 +126,6 @@ const NavItems: React.FC<NavItemProps> = ({
                   src={userLogo || ""}
                   alt="user icon"
                   className="h-[19px] w-[16.39px]"
-                  priority
                 />
               </button>
             }
@@ -145,7 +146,6 @@ const NavItems: React.FC<NavItemProps> = ({
                             alt={label}
                             width={24}
                             height={24}
-                            priority
                           />
                           <span className="text-grey-old-700">{label}</span>
                         </div>

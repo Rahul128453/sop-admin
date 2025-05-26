@@ -2,7 +2,6 @@
 
 import React from "react";
 
-import { Toaster } from "@/components/ui/toaster";
 import useActivityTracker from "@/hooks/useActivityTracker";
 
 export default function ClientRootLayout({
@@ -11,10 +10,5 @@ export default function ClientRootLayout({
   children: React.ReactNode;
 }) {
   useActivityTracker();
-  return (
-    <>
-      {children}
-      <Toaster />
-    </>
-  );
+  return <>{children}</>;
 }

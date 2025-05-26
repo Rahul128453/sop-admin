@@ -86,10 +86,6 @@ const SearchModal = ({
         const modelName = "url-mapping-model-pim";
         const builderResults = await builder.getAll(modelName, {
           ...BUILDER_GET_OPTIONS_SHORT_CACHE,
-          enrich: true,
-          options: {
-            enrich: true,
-          },
           limit: 30,
           query: {
             published: "published",

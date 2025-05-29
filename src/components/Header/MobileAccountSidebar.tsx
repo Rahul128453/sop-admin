@@ -70,18 +70,17 @@ const MobileAccountSidebar = ({
           </div>
           <ul className="flex list-none flex-col p-0">
             {myAccountMenu?.map((option) => (
-              <li
-                key={option.label}
-                className="flex items-center gap-2 border-b py-6"
-              >
-                <Image
-                  src={option.icon || ""}
-                  alt="icon"
-                  width={20}
-                  height={20}
-                />
-                <Link href={option.url}>{option.label}</Link>
-              </li>
+              <Link href={option.url} key={option.label}>
+                <li className="flex items-center gap-2 border-b py-6">
+                  <Image
+                    src={option.icon || ""}
+                    alt="icon"
+                    width={20}
+                    height={20}
+                  />
+                  {option.label}
+                </li>
+              </Link>
             ))}
           </ul>
         </div>

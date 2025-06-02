@@ -3,7 +3,6 @@
 import ClientRootLayout from "@/components/ClientRootLayout";
 import { AuthProvider } from "@/components/context/AuthContext";
 import RedirectRoute from "@/components/RedirectRoute";
-import StickyHeader from "@/components/StickyHeader/StickyHeader";
 import ApolloProviderWrapper from "@/lib/ApolloProvider";
 
 import HeaderMain from "./HeaderMain";
@@ -26,20 +25,18 @@ const Header: React.FC<HeaderProps> = ({
       <AuthProvider>
         <RedirectRoute>
           <ClientRootLayout>
-            <StickyHeader>
-              <HeaderMain
-                topBarContent={topBarContent}
-                logoUrl={logoUrl}
-                cartLogo={cartLogo}
-                userLogo={userLogo}
-                countryLogo={countryLogo}
-                hamBurgerLogo={hamBurgerLogo}
-                topSearchTitle={topSearchTitle}
-                topSearch={topSearch}
-                topBar={topBar}
-                myAccountMenu={myAccountMenu}
-              />
-            </StickyHeader>
+            <HeaderMain
+              topBarContent={topBarContent}
+              logoUrl={logoUrl}
+              cartLogo={cartLogo}
+              userLogo={userLogo}
+              countryLogo={countryLogo}
+              hamBurgerLogo={hamBurgerLogo}
+              topSearchTitle={topSearchTitle}
+              topSearch={topSearch}
+              topBar={topBar}
+              myAccountMenu={myAccountMenu}
+            />
           </ClientRootLayout>
         </RedirectRoute>
       </AuthProvider>

@@ -138,8 +138,11 @@ const NavItems: React.FC<NavItemProps> = ({
                     { icon, label, url, showBadge, showDivider, badgeNumber },
                     index,
                   ) => (
-                    <Link key={`${label}_${index}`} href={url ?? ""}>
-                      <li className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100">
+                    <li key={`${label}_${index}`}>
+                      <Link
+                        className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100"
+                        href={url ?? ""}
+                      >
                         <div className="flex items-center gap-3">
                           <Image
                             src={icon || ""}
@@ -155,8 +158,8 @@ const NavItems: React.FC<NavItemProps> = ({
                           </span>
                         )}
                         {showDivider && <hr className="h-px bg-grey-old-200" />}
-                      </li>
-                    </Link>
+                      </Link>
+                    </li>
                   ),
                 )}
                 <li

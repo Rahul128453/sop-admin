@@ -7,6 +7,7 @@ import ApolloProviderWrapper from "@/lib/ApolloProvider";
 
 import HeaderMain from "./HeaderMain";
 import type { HeaderProps } from "./types";
+import StickyHeader from "../StickyHeader/StickyHeader";
 
 const Header: React.FC<HeaderProps> = ({
   topBarContent,
@@ -25,18 +26,20 @@ const Header: React.FC<HeaderProps> = ({
       <AuthProvider>
         <RedirectRoute>
           <ClientRootLayout>
-            <HeaderMain
-              topBarContent={topBarContent}
-              logoUrl={logoUrl}
-              cartLogo={cartLogo}
-              userLogo={userLogo}
-              countryLogo={countryLogo}
-              hamBurgerLogo={hamBurgerLogo}
-              topSearchTitle={topSearchTitle}
-              topSearch={topSearch}
-              topBar={topBar}
-              myAccountMenu={myAccountMenu}
-            />
+            <StickyHeader>
+              <HeaderMain
+                topBarContent={topBarContent}
+                logoUrl={logoUrl}
+                cartLogo={cartLogo}
+                userLogo={userLogo}
+                countryLogo={countryLogo}
+                hamBurgerLogo={hamBurgerLogo}
+                topSearchTitle={topSearchTitle}
+                topSearch={topSearch}
+                topBar={topBar}
+                myAccountMenu={myAccountMenu}
+              />
+            </StickyHeader>
           </ClientRootLayout>
         </RedirectRoute>
       </AuthProvider>

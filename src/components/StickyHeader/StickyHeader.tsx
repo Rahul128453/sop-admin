@@ -12,7 +12,6 @@ const StickyHeader: React.FC<StickyHeaderProps> = ({
 }) => {
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-  const [contentMargin, setContentMargin] = useState("mb-[124px]");
   const headerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -20,10 +19,10 @@ const StickyHeader: React.FC<StickyHeaderProps> = ({
     const updateHeaderHeight = () => {
       if (headerRef.current && contentRef.current) {
         const height = headerRef.current.offsetHeight;
-        contentRef.current.style.marginTop = `${height}px`;
-        setContentMargin(""); // Remove default margin
+        contentRef.current.style.setProperty("--header-height", `${height}px`);
       }
     };
+
     updateHeaderHeight();
     window.addEventListener("resize", updateHeaderHeight);
     return () => {
@@ -37,7 +36,7 @@ const StickyHeader: React.FC<StickyHeaderProps> = ({
       if (!ticking) {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
-          if (currentScrollY > lastScrollY) {
+          if (currentScrollY > lastScrollY && currentScrollY > 100) {
             setIsVisible(false);
           } else {
             setIsVisible(true);
@@ -48,6 +47,7 @@ const StickyHeader: React.FC<StickyHeaderProps> = ({
         ticking = true;
       }
     };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -58,16 +58,19 @@ const StickyHeader: React.FC<StickyHeaderProps> = ({
     <>
       <div
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          isVisible ? "visible translate-y-0" : "invisible -translate-y-full"
+        className={`fixed inset-x-0 top-0 z-50 will-change-transform transition-transform duration-300 ${
+          isVisible ? "translate-y-0" : "-translate-y-full"
         } ${className}`}
         aria-hidden={!isVisible}
         tabIndex={isVisible ? 0 : -1}
-        style={{ visibility: isVisible ? "visible" : "hidden" }}
       >
         {children}
       </div>
-      <div ref={contentRef} className={contentMargin} />
+      <div
+        ref={contentRef}
+        className="mt-[var(--header-height,124px)]"
+        aria-hidden="true"
+      />
     </>
   );
 };

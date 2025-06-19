@@ -17,6 +17,8 @@ import Link from "@/components/LinkComponent/linkComponent";
 import type { BasketValues } from "@/components/utils/types";
 import { cn, isEmpty, removeOverflowClass } from "@/lib/utils";
 
+import NavItem from "./NavItem";
+
 const Basket = dynamic(() => import("@/components/Header/Basket"));
 const MobileAccountSidebar = dynamic(
   () => import("@/components/Header/MobileAccountSidebar"),
@@ -138,28 +140,15 @@ const NavItems: React.FC<NavItemProps> = ({
                     { icon, label, url, showBadge, showDivider, badgeNumber },
                     index,
                   ) => (
-                    <li key={`${label}_${index}`}>
-                      <Link
-                        className="flex cursor-pointer items-center justify-between rounded-lg p-3 hover:bg-grey-old-100"
-                        href={url ?? ""}
-                      >
-                        <div className="flex items-center gap-3">
-                          <Image
-                            src={icon || ""}
-                            alt={label}
-                            width={24}
-                            height={24}
-                          />
-                          <span className="text-grey-old-700">{label}</span>
-                        </div>
-                        {showBadge && (
-                          <span className="ml-auto flex h-6 items-center rounded-full bg-error-old-600 px-2 text-xs font-medium text-white">
-                            {badgeNumber}
-                          </span>
-                        )}
-                        {showDivider && <hr className="h-px bg-grey-old-200" />}
-                      </Link>
-                    </li>
+                    <NavItem
+                      key={`${label}_${index}`}
+                      icon={icon || ""}
+                      url={url || ""}
+                      label={label || ""}
+                      showBadge={showBadge}
+                      showDivider={showDivider}
+                      badgeNumber={badgeNumber}
+                    />
                   ),
                 )}
                 <li

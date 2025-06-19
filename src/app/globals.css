@@ -227,3 +227,14 @@ button:focus-visible {
   outline: none !important;
   box-shadow: 0 0 0 2px #ff3e1d !important;
 }
+.nav-icon {
+  transition: filter 0.2s ease-in-out;
+  filter: brightness(0) saturate(100%) invert(41%) sepia(0%) saturate(0%)
+    hue-rotate(153deg) brightness(97%) contrast(93%);
+}
+
+.nav-link:hover .nav-icon,
+.nav-link.selected .nav-icon {
+  filter: brightness(0) saturate(100%) invert(11%) sepia(7%) saturate(190%)
+    hue-rotate(314deg) brightness(100%) contrast(95%);
+}

@@ -1,5 +1,6 @@
 import { LogOut, X } from "lucide-react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { useAuth } from "@/components/context/AuthContext";
@@ -18,6 +19,8 @@ const MobileAccountSidebar = ({
   const [isNotLoggedIn, setIsNotLoggedIn] = useState(true);
 
   const { user, logout } = useAuth();
+
+  const pathName = usePathname();
 
   useEffect(() => {
     setIsNotLoggedIn(isEmpty(user));
@@ -73,13 +76,19 @@ const MobileAccountSidebar = ({
               <li key={option.label}>
                 <Link
                   href={option.url}
-                  className="flex items-center gap-2 border-b py-6"
+                  className={cn(
+                    "nav-link flex items-center gap-2 border-b py-6",
+                    pathName.includes(option.url)
+                      ? "text-font-primary selected"
+                      : "text-font-tertiary",
+                  )}
                 >
                   <Image
                     src={option.icon || ""}
                     alt="icon"
                     width={20}
                     height={20}
+                    className="nav-icon"
                   />
                   {option.label}
                 </Link>

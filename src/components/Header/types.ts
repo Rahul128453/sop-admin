@@ -27,4 +27,6 @@ export interface HeaderProps {
   topSearch: TopSearchProps[];
   topBar: boolean;
   myAccountMenu: MyAccountMenuType[];
+  switchingSpeed?: number; // Duration in milliseconds for each ticker message
+  enableSwitchingOnMobile?: boolean; // If false, disables ticker on mobile, shows only one
 }

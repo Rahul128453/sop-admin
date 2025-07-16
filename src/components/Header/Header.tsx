@@ -20,6 +20,8 @@ const Header: React.FC<HeaderProps> = ({
   topSearch,
   topBar = true,
   myAccountMenu,
+  switchingSpeed,
+  enableSwitchingOnMobile,
 }) => {
   return (
     <ApolloProviderWrapper>
@@ -38,6 +40,8 @@ const Header: React.FC<HeaderProps> = ({
                 topSearch={topSearch}
                 topBar={topBar}
                 myAccountMenu={myAccountMenu}
+                switchingSpeed={switchingSpeed}
+                enableSwitchingOnMobile={enableSwitchingOnMobile}
               />
             </StickyHeader>
           </ClientRootLayout>

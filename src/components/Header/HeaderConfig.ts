@@ -15,6 +15,22 @@ export const HeaderConfig: Component = {
       helperText: "Toggle to top announcement bar is visible or not.",
     },
     {
+      name: "switchingSpeed",
+      friendlyName: "Switching Speed (in milliseconds)",
+      type: "number",
+      defaultValue: 2400,
+      helperText:
+        "Total cycle time in milliseconds (recommended: 2000-2800ms). Includes 500ms fade-in and 500ms fade-out transitions.",
+    },
+    {
+      name: "enableSwitchingOnMobile",
+      friendlyName: "Enable/Disable Switching on Mobile",
+      type: "boolean",
+      defaultValue: true,
+      helperText:
+        "When disabled, shows only the first message on mobile (no animation).",
+    },
+    {
       name: "topBarContent",
       friendlyName: "Top bar content",
       type: "list",
@@ -45,7 +61,7 @@ export const HeaderConfig: Component = {
         if ((options.get("topBarContent") as Array<Object>)?.length > 4) {
           options.set(
             "topBarContent",
-            (options.get("topBarContent") as Array<Object>)?.slice(0, 4),
+            (options.get("topBarContent") as Array<Object>)?.slice(0, 4)
           );
           alert("You can add a maximum of 4 items");
         }

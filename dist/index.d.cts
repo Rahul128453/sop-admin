@@ -79,6 +79,8 @@ interface HeaderProps {
     topSearch: TopSearchProps[];
     topBar: boolean;
     myAccountMenu: MyAccountMenuType[];
+    switchingSpeed?: number;
+    enableSwitchingOnMobile?: boolean;
 }
 
 declare const AuthContext: React__default.Context<AuthContextProps | undefined>;

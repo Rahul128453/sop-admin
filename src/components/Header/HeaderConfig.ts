@@ -53,7 +53,7 @@ export const HeaderConfig: Component = {
         {
           name: "shouldShowOnMobile",
           friendlyName: "Is it visible on mobile?",
-          defaultValue: "Free next day delivery on orders over £35",
+          defaultValue: false, // or false, depending on your desired default
           type: "boolean",
         },
       ],

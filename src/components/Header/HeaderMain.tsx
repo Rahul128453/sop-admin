@@ -234,13 +234,6 @@ const Header: React.FC<HeaderProps> = ({
               countryLogo={countryLogo}
             />
           </div>
-          <div className="mt-4 flex lg:hidden">
-            <SearchModal
-              setSelectedCategory={setSelectedCategory}
-              topSearchTitle={topSearchTitle}
-              topSearches={topSearch}
-            />
-          </div>
           <div className="hidden lg:block">
             <CategoriesSection
               selectedCategory={selectedCategory}
@@ -248,13 +241,14 @@ const Header: React.FC<HeaderProps> = ({
               categories={categoriesData}
             />
           </div>
-
-          <div className="hidden lg:flex lg:items-center">
-            <SearchModal
-              setSelectedCategory={setSelectedCategory}
-              topSearchTitle={topSearchTitle}
-              topSearches={topSearch}
-            />
+          <div className="lg:flex lg:items-center">
+            <div className="lg:mt-0 flex mt-4">
+              <SearchModal
+                setSelectedCategory={setSelectedCategory}
+                topSearchTitle={topSearchTitle}
+                topSearches={topSearch}
+              />
+            </div>
             <NavItems
               setSelectedCategory={setSelectedCategory}
               isSidebarOpen={true}

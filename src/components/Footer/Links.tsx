@@ -40,9 +40,9 @@ const Links: React.FC<LinkDatProps> = ({ linksData }) => {
           linksData.length > 0 &&
           linksData.map((category, index) => (
             <div className="flex w-full flex-col gap-6 py-6" key={index}>
-              <h2 className="text-dark-700 text-xs-plus leading-[1.7]">
+              <div className="text-dark-700 text-xs-plus leading-[1.7]">
                 {category.headline}
-              </h2>
+              </div>
 
               <ul className="flex flex-col gap-3 pl-0 pr-6">
                 {category.links &&

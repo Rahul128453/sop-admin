@@ -168,7 +168,9 @@ const SearchModal = ({
         Search
       </Button>
       <Dialog open={open} onOpenChange={(val) => setOpen(val)}>
-        <DialogTitle className="sr-only">Search</DialogTitle>
+        <DialogTitle asChild className="sr-only">
+          Search
+        </DialogTitle>
         <DialogContent
           className="max-w-screen max-lg:!h-dvh max-lg:!max-h-dvh translate-x-0 translate-y-0 overflow-auto max-lg:inset-0 max-lg:w-screen lg:top-[64px] lg:max-h-[70dvh] lg:translate-y-0 lg:rounded-[32px] lg:max-w-[743px] !bottom-auto !h-auto"
           onInteractOutside={() => {

@@ -52,9 +52,9 @@ const BasketListing = ({
         width="w-auto"
       >
         <div className="w-80 rounded-lg p-4">
-          <h2 className="mb-4 text-lg font-semibold">
+          <div className="mb-4 text-lg font-semibold">
             Items ({basketData?.checkoutItems?.length})
-          </h2>
+          </div>
 
           <div className="space-y-4">
             {basketData?.checkoutItems?.map((checkoutItem) => (

@@ -43,9 +43,9 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
         <div className="hidden lg:block">
           {selectedCategory && (
             <>
-              <h2 className="mb-3 text-lg font-normal leading-[25.2px] text-font-quarter tracking-heading4">
+              <div className="mb-3 text-lg font-normal leading-[25.2px] text-font-quarter tracking-heading4">
                 {selectedCategory || "Category"}
-              </h2>
+              </div>
               <ul className="space-y-0.5 pl-0 text-grey-old-700">
                 {subcategories.length > 0 ? (
                   (isGeneralCategory
@@ -77,9 +77,9 @@ const CategoryPage: React.FC<CategoryPageProps> = ({
 
         {isGeneralCategory && subcategories.length > COLUMN_MAX_COUNT && (
           <div className="hidden lg:block">
-            <h2 className="invisible mb-3 text-lg font-normal leading-[25.2px] text-font-quarter">
+            <div className="invisible mb-3 text-lg font-normal leading-[25.2px] text-font-quarter">
               {selectedCategory || "Category"}
-            </h2>
+            </div>
             <ul className="space-y-0.5 pl-0 text-grey-old-700">
               {subcategories?.length > 0 &&
                 subcategories

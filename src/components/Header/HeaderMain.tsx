@@ -50,6 +50,7 @@ const Header: React.FC<HeaderProps> = ({
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
   const [groupedData, setGroupedData] = useState<GroupedCategory[]>([]);
+  const [isAtTop, setIsAtTop] = useState(true);
 
   const toggleSidebar = () => {
     if (isSidebarOpen) {
@@ -59,6 +60,21 @@ const Header: React.FC<HeaderProps> = ({
     }
     setSidebarOpen(!isSidebarOpen);
   };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      setIsAtTop(scrollTop === 0);
+    };
+
+    handleScroll();
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const fetchBuilderConditions = async () => {
@@ -162,7 +178,7 @@ const Header: React.FC<HeaderProps> = ({
     return result;
   }, [groupedData]);
 
-  const topBarVisible = topBar && !!topBarContent?.length;
+  const topBarVisible = topBar && !!topBarContent?.length && isAtTop;
 
   const blogContent = groupedData?.find(
     (f) => f.categoryName === selectedCategory

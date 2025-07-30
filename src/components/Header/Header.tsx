@@ -28,7 +28,7 @@ const Header: React.FC<HeaderProps> = ({
       <AuthProvider>
         <RedirectRoute>
           <ClientRootLayout>
-            <StickyHeader>
+            <StickyHeader className="!backdrop-blur-md">
               <HeaderMain
                 topBarContent={topBarContent}
                 logoUrl={logoUrl}

@@ -4,11 +4,13 @@ import type { ReactNode } from "react";
 interface StickyHeaderProps {
   children: ReactNode;
   className?: string;
+  applyBlur?: boolean;
 }
 
 const StickyHeader: React.FC<StickyHeaderProps> = ({
   children,
   className = "",
+  applyBlur,
 }) => {
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -60,7 +62,7 @@ const StickyHeader: React.FC<StickyHeaderProps> = ({
         ref={headerRef}
         className={`fixed inset-x-0 top-0 z-50 will-change-transform transition-transform duration-300 ${
           isVisible ? "translate-y-0" : "-translate-y-full"
-        } ${className}`}
+        } ${className} ${!applyBlur ? "![mask-image:linear-gradient(to_bottom,black_89%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_89%,transparent_100%)]" : ""}`}
         aria-hidden={!isVisible}
         tabIndex={isVisible ? 0 : -1}
       >

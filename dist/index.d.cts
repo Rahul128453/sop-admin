@@ -81,6 +81,7 @@ interface HeaderProps {
     myAccountMenu: MyAccountMenuType[];
     switchingSpeed?: number;
     enableSwitchingOnMobile?: boolean;
+    setApplyBlur: (applyBlur: boolean) => void;
 }
 
 declare const AuthContext: React__default.Context<AuthContextProps | undefined>;

@@ -46,6 +46,7 @@ const Header: React.FC<HeaderProps> = ({
   userLogo,
   switchingSpeed = 2400,
   enableSwitchingOnMobile = true,
+  setApplyBlur,
 }) => {
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>("");
@@ -60,6 +61,31 @@ const Header: React.FC<HeaderProps> = ({
     }
     setSidebarOpen(!isSidebarOpen);
   };
+  
+  useEffect(() => {
+    const target = document.body;
+    if (!target) return;
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (
+          mutation.type === 'attributes' &&
+          mutation.attributeName === 'class'
+        ) {
+          const newClass = target.className;
+          if (newClass?.includes('custom-blur')) {
+            setApplyBlur(true);
+          } else {
+            setApplyBlur(false);
+          }
+        }
+      });
+    });
+
+    observer.observe(target, { attributes: true });
+
+    return () => observer.disconnect();
+  }, []);
+
 
   useEffect(() => {
     const handleScroll = () => {

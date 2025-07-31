@@ -348,10 +348,12 @@ export function formatCurrency(value: number, currency: string) {
 
 export const removeOverflowClass = () => {
   document.body.classList.remove("overflow-hidden");
+  document.body.classList.remove("custom-blur");
 };
 
 export const addOverflowClass = () => {
   document.body.classList.add("overflow-hidden");
+  document.body.classList.add("custom-blur");
 };
 
 export const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";

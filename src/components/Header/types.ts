@@ -29,4 +29,5 @@ export interface HeaderProps {
   myAccountMenu: MyAccountMenuType[];
   switchingSpeed?: number; // Duration in milliseconds for each ticker message
   enableSwitchingOnMobile?: boolean; // If false, disables ticker on mobile, shows only one
+  setApplyBlur: (applyBlur: boolean) => void;
 }

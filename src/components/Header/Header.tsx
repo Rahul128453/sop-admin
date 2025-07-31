@@ -8,6 +8,7 @@ import ApolloProviderWrapper from "@/lib/ApolloProvider";
 import HeaderMain from "./HeaderMain";
 import type { HeaderProps } from "./types";
 import StickyHeader from "../StickyHeader/StickyHeader";
+import { useState } from "react";
 
 const Header: React.FC<HeaderProps> = ({
   topBarContent,
@@ -23,12 +24,13 @@ const Header: React.FC<HeaderProps> = ({
   switchingSpeed,
   enableSwitchingOnMobile,
 }) => {
+  const [applyBlur, setApplyBlur] = useState(false);
   return (
     <ApolloProviderWrapper>
       <AuthProvider>
         <RedirectRoute>
           <ClientRootLayout>
-            <StickyHeader className="!backdrop-blur-md">
+            <StickyHeader className="!backdrop-blur-md !backdrop-blur-[4px] pb-[18px] md:pb-5 lg:pb-5 rounded-bl-[30px] rounded-br-[30px] rounded-tl-none rounded-tr-none" applyBlur={applyBlur}>
               <HeaderMain
                 topBarContent={topBarContent}
                 logoUrl={logoUrl}
@@ -42,6 +44,7 @@ const Header: React.FC<HeaderProps> = ({
                 myAccountMenu={myAccountMenu}
                 switchingSpeed={switchingSpeed}
                 enableSwitchingOnMobile={enableSwitchingOnMobile}
+                setApplyBlur={setApplyBlur}
               />
             </StickyHeader>
           </ClientRootLayout>

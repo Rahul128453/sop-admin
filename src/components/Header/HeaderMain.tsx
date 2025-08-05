@@ -274,6 +274,7 @@ const Header: React.FC<HeaderProps> = ({
               cartLogo={cartLogo}
               userLogo={userLogo}
               countryLogo={countryLogo}
+              setApplyBlur={setApplyBlur}
             />
           </div>
           <div className="hidden lg:block">
@@ -298,6 +299,7 @@ const Header: React.FC<HeaderProps> = ({
               cartLogo={cartLogo}
               userLogo={userLogo}
               countryLogo={countryLogo}
+              setApplyBlur={setApplyBlur}
             />
           </div>
         </div>

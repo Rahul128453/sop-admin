@@ -37,6 +37,7 @@ type NavItemProps = {
   cartLogo: string;
   userLogo: string;
   countryLogo: string;
+  setApplyBlur: (applyBlur: boolean) => void;
 };
 
 const NavItems: React.FC<NavItemProps> = ({
@@ -47,6 +48,7 @@ const NavItems: React.FC<NavItemProps> = ({
   cartLogo,
   userLogo,
   countryLogo,
+  setApplyBlur,
 }) => {
   const [isNotLoggedIn, setIsNotLoggedIn] = useState(true);
   const [basketData, setBasketData] = useState<BasketValues | null>(null);
@@ -67,6 +69,7 @@ const NavItems: React.FC<NavItemProps> = ({
         <MobileAccountSidebar
           myAccountMenu={myAccountMenu}
           userLogo={userLogo}
+          setApplyBlur={setApplyBlur}
         />
 
         <Basket

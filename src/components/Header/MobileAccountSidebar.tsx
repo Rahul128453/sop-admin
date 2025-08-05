@@ -11,9 +11,11 @@ import { cn, isEmpty } from "@/lib/utils";
 const MobileAccountSidebar = ({
   myAccountMenu,
   userLogo,
+  setApplyBlur,
 }: {
   myAccountMenu: MyAccountMenuType[];
   userLogo: string;
+  setApplyBlur: (applyBlur: boolean) => void;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isNotLoggedIn, setIsNotLoggedIn] = useState(true);
@@ -25,6 +27,17 @@ const MobileAccountSidebar = ({
   useEffect(() => {
     setIsNotLoggedIn(isEmpty(user));
   }, [user]);
+
+  useEffect(() => {
+    if(isOpen){
+    setApplyBlur(true);
+    }else{
+      setApplyBlur(false);
+    }
+    return () => {
+      setApplyBlur(false);
+    }
+  }, [isOpen]);
 
   const handleLogout = () => {
     setIsOpen(false);

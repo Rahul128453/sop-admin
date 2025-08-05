@@ -65,19 +65,21 @@ const Header: React.FC<HeaderProps> = ({
   useEffect(() => {
     const target = document.body;
     if (!target) return;
+    let timeoutId: NodeJS.Timeout | null = null;
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
         if (
           mutation.type === 'attributes' &&
           mutation.attributeName === 'class'
         ) {
+          if (timeoutId) clearTimeout(timeoutId);
           const newClass = target.className;
           if (newClass?.includes('custom-blur')) {
-            setTimeout(() => {
+            timeoutId = setTimeout(() => {
               setApplyBlur(true);
             }, 100)
           } else {
-            setTimeout(() => {
+            timeoutId = setTimeout(() => {
               setApplyBlur(false);
             }, 100)
           }
@@ -87,7 +89,10 @@ const Header: React.FC<HeaderProps> = ({
 
     observer.observe(target, { attributes: true });
 
-    return () => observer.disconnect();
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      observer.disconnect();
+    };
   }, []);
 
 

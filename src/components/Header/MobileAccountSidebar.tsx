@@ -29,15 +29,17 @@ const MobileAccountSidebar = ({
   }, [user]);
 
   useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>;
     if (isOpen) {
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         setApplyBlur(true);
       }, 10);
     } else {
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         setApplyBlur(false);
       }, 60);
     }
+    return () => clearTimeout(timeoutId);
   }, [isOpen]);
 
   const handleLogout = () => {

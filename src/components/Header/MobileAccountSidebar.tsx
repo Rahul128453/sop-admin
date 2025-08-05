@@ -29,13 +29,14 @@ const MobileAccountSidebar = ({
   }, [user]);
 
   useEffect(() => {
-    if(isOpen){
-    setApplyBlur(true);
-    }else{
-      setApplyBlur(false);
-    }
-    return () => {
-      setApplyBlur(false);
+    if (isOpen) {
+      setTimeout(() => {
+        setApplyBlur(true);
+      }, 10);
+    } else {
+      setTimeout(() => {
+        setApplyBlur(false);
+      }, 60);
     }
   }, [isOpen]);
 

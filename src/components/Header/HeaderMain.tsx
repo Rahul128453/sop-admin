@@ -73,9 +73,13 @@ const Header: React.FC<HeaderProps> = ({
         ) {
           const newClass = target.className;
           if (newClass?.includes('custom-blur')) {
-            setApplyBlur(true);
+            setTimeout(() => {
+              setApplyBlur(true);
+            }, 100)
           } else {
-            setApplyBlur(false);
+            setTimeout(() => {
+              setApplyBlur(false);
+            }, 100)
           }
         }
       });

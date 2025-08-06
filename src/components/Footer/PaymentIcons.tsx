@@ -16,13 +16,13 @@ const PaymentIcons: React.FC<PaymentIconsProps> = ({ paymentIcons }) => {
         paymentIcons.map((icon, index) => (
           <div
             key={index}
-            className={`flex h-6 w-8 flex-col rounded border border-grey-200 ${index === 0 ? "" : "p-1"} max-md:ml-0`}
+            className={`flex h-6 w-[34px] flex-col rounded border border-grey-200 ${index === 0 ? "" : "p-1"} max-md:ml-0`}
           >
             {icon?.imageSrc && (
               <Image
                 src={icon.imageSrc}
                 alt={icon.imageAlt}
-                className="!relative box-border aspect-auto h-4 min-h-3 w-auto shrink-0 overflow-hidden object-contain"
+                className="!relative box-border aspect-auto h-full w-full shrink-0 overflow-hidden object-contain"
                 fill
               />
             )}

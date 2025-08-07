@@ -62,7 +62,7 @@ const StickyHeader: React.FC<StickyHeaderProps> = ({
         ref={headerRef}
         className={`fixed inset-x-0 top-0 z-50 will-change-transform transition-transform duration-300 ${
           isVisible ? "translate-y-0" : "-translate-y-full"
-        } ${className} ${!applyBlur ? "![mask-image:linear-gradient(to_bottom,black_89%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_89%,transparent_100%)]" : ""}`}
+        } ${className} ${!applyBlur ? "![mask-image:linear-gradient(to_bottom,black_89%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_89%,transparent_100%)]" : "pb-[5px]"}`}
         aria-hidden={!isVisible}
         tabIndex={isVisible ? 0 : -1}
       >

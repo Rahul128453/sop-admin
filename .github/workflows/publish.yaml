@@ -1,26 +1,31 @@
-name: Publish to GitHub Packages
+name: Publish Package to GitHub Packages
+
 on:
   push:
     branches:
-      - develop
+      - develop  # publish only on main branch pushes
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           registry-url: https://npm.pkg.github.com/
-          scope: '@bikash-webwizard'
 
-      - run: npm ci
+      - name: Install dependencies
+        run: npm install
 
-      - run: npm publish
+      - name: Build package
+        run: npm run build
+
+      - name: Publish package
         env:
-          TOKEN: ${{ secrets.GLOBAL_AUTH_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}  # this must be set in repo secrets
+        run: npm publish

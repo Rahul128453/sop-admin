@@ -188,7 +188,7 @@ const SearchModal = ({
                 />
               </div>
               <Input
-                className="h-12 rounded-full bg-grey-old-100 pl-12 placeholder:text-base placeholder:text-grey-old-500 lg:pl-12"
+                className="h-12 rounded-full pl-12 placeholder:text-base placeholder:text-grey-old-500 lg:pl-12 !w-full !hover:border-red-600 !hover:shadow-none !shadow-none !bg-dark-50"
                 onChange={handleInputChange}
                 onKeyDown={handleKeyDown}
                 placeholder="Search"

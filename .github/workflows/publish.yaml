@@ -27,5 +27,5 @@ jobs:
 
       - name: Publish package
         env:
-          GH_PAT: ${{ secrets.GH_PAT }}  # this must be set in repo secrets
+          GH_PAT: ${{ secrets.GLOBAL_AUTH_TOKEN }}  # this must be set in repo secrets
         run: npm publish
